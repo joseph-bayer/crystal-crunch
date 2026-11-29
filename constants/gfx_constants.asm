@@ -34,3 +34,19 @@ DEF SPRITE_GFX_LIST_CAPACITY EQU 32 ; see wUsedSprites
 	const ANIM_MON_EGG2
 
 DEF OAM_YCOORD_HIDDEN EQU 160 ; hides an OAM offscreen
+
+; The small font (SmallFontGFX, gfx/blackjack/small_font.png): 4x8 characters, two to a tile,
+; in this order. Blackjack and the Pokégear's map and JUGGLER cards draw with it.
+	const_def
+	const SMALL_FONT_SPACE      ; 00
+	const SMALL_FONT_0          ; 01, to 9
+	const_skip 9
+	const SMALL_FONT_A          ; 0b, to Z
+	const_skip 25
+	const SMALL_FONT_CURSOR     ; 25
+	const SMALL_FONT_QUESTION   ; 26
+	const SMALL_FONT_APOSTROPHE ; 27
+	const SMALL_FONT_PERIOD     ; 28
+	const SMALL_FONT_HYPHEN     ; 29
+DEF NUM_SMALL_FONT_CHARS EQU const_value
+DEF SMALL_FONT_TILES EQU NUM_SMALL_FONT_CHARS / 2

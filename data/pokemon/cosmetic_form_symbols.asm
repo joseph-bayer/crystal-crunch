@@ -628,3 +628,4 @@ RaichuFormSymbols:
 	db 0
 	db "<CARTRIDGE>"
 	assert_table_length NUM_RAICHU_FORMS
+

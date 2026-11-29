@@ -630,3 +630,21 @@ INCLUDE "gfx/pokemon/raichu/shiny.pal"
 INCBIN	"gfx/pokemon/raichu_rb/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_RAICHU_FORMS
+
+TeddiursaPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/teddiursa/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/teddiursa/shiny.pal"
+INCBIN	"gfx/pokemon/teddiursa_circus/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/teddiursa/shiny.pal"
+	assert_table_length NUM_TEDDIURSA_FORMS
+
+UrsaringPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/ursaring/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/ursaring/shiny.pal"
+INCBIN	"gfx/pokemon/ursaring_circus/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/ursaring/shiny.pal"
+	assert_table_length NUM_URSARING_FORMS

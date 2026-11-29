@@ -87,7 +87,7 @@ clean: tidy
 	        -o -name "*.rgbgfxmap" \
 	        -o -name "*.sgb.tilemap" \) \
 	     -delete
-	$(RM) gfx/blackjack/*.tilemap
+	$(RM) gfx/blackjack/*.tilemap gfx/pokegear/juggler_lcd.tilemap gfx/pokegear/juggler_lcd.attrmap
 	find gfx/pokemon -mindepth 1 \
 	     ! -path "gfx/pokemon/unown/*" \
 	     \( -name "bitmask.asm" \
@@ -316,6 +316,13 @@ gfx/pokedex/question_mark.2bpp: rgbgfx += --columns
 gfx/pokedex/slowpoke.2bpp: tools/gfx += --trim-whitespace
 
 gfx/pokegear/pokegear_sprites.2bpp: tools/gfx += --trim-whitespace
+# The JUGGLER card's LCD keeps each different tile once, counting X and Y flips, with a tilemap
+# (its ids from $80, vTiles4) and an attribute map for the flips
+gfx/pokegear/juggler_lcd.2bpp: rgbgfx += --mirror-tiles
+gfx/pokegear/juggler_lcd.tilemap: gfx/pokegear/juggler_lcd.png
+	$(RGBGFX) --colors dmg=e4 --mirror-tiles --base-tiles 0x80 --tilemap $@ $<
+gfx/pokegear/juggler_lcd.attrmap: gfx/pokegear/juggler_lcd.png
+	$(RGBGFX) --colors dmg=e4 --mirror-tiles --attr-map $@ $<
 
 gfx/mystery_gift/mystery_gift.2bpp: tools/gfx += --trim-whitespace
 

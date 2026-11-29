@@ -744,6 +744,19 @@ DEF NUM_SCIZOR_FORMS EQU const_value ; 3
   const PINSIR_SLATE_FORM	; 2
 DEF NUM_PINSIR_FORMS EQU const_value ; 3
 
+; Teddiursa forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const TEDDIURSA_PLAIN_FORM  ; 0
+  const TEDDIURSA_CIRCUS_FORM ; 1 -- the café juggler's, below the level Ursaring's takes over
+DEF NUM_TEDDIURSA_FORMS EQU const_value ; 2
+	assert TEDDIURSA_CIRCUS_FORM == URSARING_CIRCUS_FORM, "badge scaling keeps the form as the stage changes"
+
+; Ursaring forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const URSARING_PLAIN_FORM  ; 0
+  const URSARING_CIRCUS_FORM ; 1 -- the café juggler's
+DEF NUM_URSARING_FORMS EQU const_value ; 2
+
 ; Egg patterns: which egg graphics an egg is drawn with, picked by the species inside (see
 ; SpecialEggPatterns). A pattern stands where a form number would in the EGG rows of the cosmetic
 ; tables, so it must fit in FORM_MASK.

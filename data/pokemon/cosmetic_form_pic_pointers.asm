@@ -223,8 +223,8 @@ CosmeticFormPicPointersTable::
 	dw ShucklePicPointers			; SHUCKLE (d5) - has cosmetic forms
 	dw 0					; HERACROSS (d6) - no cosmetic forms
 	dw 0					; SNEASEL (d7) - no cosmetic forms
-	dw 0					; TEDDIURSA (d8) - no cosmetic forms
-	dw 0					; URSARING (d9) - no cosmetic forms
+	dw TeddiursaPicPointers		; TEDDIURSA (d8) - has cosmetic forms
+	dw UrsaringPicPointers		; URSARING (d9) - has cosmetic forms
 	dw 0					; SLUGMA (da) - no cosmetic forms
 	dw 0					; MAGCARGO (db) - no cosmetic forms
 	dw 0					; SWINUB (dc) - no cosmetic forms
@@ -903,3 +903,21 @@ RaichuPicPointers::
 	dba RaichuRBFrontpic
 	dba RaichuRBBackpic
 	assert_table_length NUM_RAICHU_FORMS
+
+TeddiursaPicPointers::
+; entries correspond to Teddiursa's forms, two apiece
+	table_width 3 * 2
+	dba TeddiursaFrontpic
+	dba TeddiursaBackpic
+	dba TeddiursaCircusFrontpic
+	dba TeddiursaCircusBackpic
+	assert_table_length NUM_TEDDIURSA_FORMS
+
+UrsaringPicPointers::
+; entries correspond to Ursaring's forms, two apiece
+	table_width 3 * 2
+	dba UrsaringFrontpic
+	dba UrsaringBackpic
+	dba UrsaringCircusFrontpic
+	dba UrsaringCircusBackpic
+	assert_table_length NUM_URSARING_FORMS

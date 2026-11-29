@@ -588,6 +588,7 @@ DEF KRIS EQU __trainer_class__
 	const IRWIN2 ; unused
 	const IRWIN3 ; unused
 	const IRWIN4 ; unused
+	const JEAN
 
 	trainerclass BLACKBELT_T ; 32
 	const KENJI1 ; unused

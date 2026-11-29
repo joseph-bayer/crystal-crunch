@@ -212,3 +212,8 @@ PichuBetaBitmask:		INCLUDE "gfx/pokemon/pichu_beta/bitmask.asm"
 
 RaichuPlainBitmask:		INCLUDE "gfx/pokemon/raichu/bitmask.asm"
 RaichuRBBitmask:		INCLUDE "gfx/pokemon/raichu_rb/bitmask.asm"
+
+TeddiursaPlainBitmask:		INCLUDE "gfx/pokemon/teddiursa/bitmask.asm"
+TeddiursaCircusBitmask:		INCLUDE "gfx/pokemon/teddiursa_circus/bitmask.asm"
+UrsaringPlainBitmask:		INCLUDE "gfx/pokemon/ursaring/bitmask.asm"
+UrsaringCircusBitmask:		INCLUDE "gfx/pokemon/ursaring_circus/bitmask.asm"

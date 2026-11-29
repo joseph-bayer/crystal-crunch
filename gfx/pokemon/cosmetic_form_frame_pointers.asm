@@ -223,8 +223,8 @@ CosmeticFormFramePointersTable:
 	dw ShuckleFramesPointers		; SHUCKLE (d5) - has cosmetic forms
 	dw 0					; HERACROSS (d6) - no cosmetic forms
 	dw 0					; SNEASEL (d7) - no cosmetic forms
-	dw 0					; TEDDIURSA (d8) - no cosmetic forms
-	dw 0					; URSARING (d9) - no cosmetic forms
+	dw TeddiursaFramesPointers	; TEDDIURSA (d8) - has cosmetic forms
+	dw UrsaringFramesPointers	; URSARING (d9) - has cosmetic forms
 	dw 0					; SLUGMA (da) - no cosmetic forms
 	dw 0					; MAGCARGO (db) - no cosmetic forms
 	dw 0					; SWINUB (dc) - no cosmetic forms
@@ -671,3 +671,15 @@ RaichuFramesPointers:
 	dw RaichuPlainFrames ; looks plain
 	dw RaichuRBFrames
 	assert_table_length NUM_RAICHU_FORMS
+
+TeddiursaFramesPointers:
+	table_width 2
+	dw TeddiursaPlainFrames
+	dw TeddiursaCircusFrames
+	assert_table_length NUM_TEDDIURSA_FORMS
+
+UrsaringFramesPointers:
+	table_width 2
+	dw UrsaringPlainFrames
+	dw UrsaringCircusFrames
+	assert_table_length NUM_URSARING_FORMS

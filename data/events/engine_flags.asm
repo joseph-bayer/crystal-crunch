@@ -196,4 +196,6 @@ EngineFlags:
 
 	engine_flag wDailyFlags3, DAILYFLAGS3_MYSTERY_ISLAND_F
 
+	engine_flag wPokegearFlags, POKEGEAR_JUGGLER_CARD_F
+
 	assert_table_length NUM_ENGINE_FLAGS

@@ -141,6 +141,7 @@ _UpdateSound::
 	ld [wCurTrackDuty], a
 	; volume envelope
 	ld a, [hli]
+	call DuckMusicEnvelope
 	ld [wCurTrackVolumeEnvelope], a
 	; frequency
 	ld a, [hli]
@@ -1245,6 +1246,7 @@ ReadNoiseSample:
 	ld [wNoiseSampleDelay], a
 	ld a, [de]
 	inc de
+	call DuckMusicEnvelope
 	ld [wCurTrackVolumeEnvelope], a
 	ld a, [de]
 	inc de
@@ -2653,6 +2655,7 @@ HandleVolumeScript:
 	and $f
 	or d
 .got_envelope
+	call DuckMusicEnvelope
 	ld [wCurTrackVolumeEnvelope], a
 	ld hl, CHANNEL_NOTE_FLAGS
 	add hl, bc
@@ -3352,3 +3355,44 @@ PlayTrainerEncounterMusic::
 	add hl, de
 	ld e, [hl]
 	jmp PlayMusic
+
+DuckMusicEnvelope:
+; a = the current channel's volume envelope, halved while wMusicDuck is set if it's a music channel:
+; a pulse or noise envelope's volume (its high nibble) halved; the wave channel's output level (bits
+; 4-5: 1 full, 2 half, 3 a quarter, 0 off) one step down. Keeps every other register.
+	push bc
+	ld b, a
+	ld a, [wMusicDuck]
+	and a
+	jr z, .keep
+	ld a, [wCurChannel]
+	cp NUM_MUSIC_CHANS
+	jr nc, .keep
+	cp CHAN3
+	jr z, .wave
+	ld a, b
+	and $f0
+	srl a
+	xor b ; the low nibble, b's
+	and $f0
+	xor b
+	pop bc
+	ret
+
+.wave
+	ld a, b
+	and $30
+	jr z, .keep
+	cp $30
+	jr z, .keep
+	add $10
+	xor b ; the other bits, b's
+	and $30
+	xor b
+	pop bc
+	ret
+
+.keep
+	ld a, b
+	pop bc
+	ret

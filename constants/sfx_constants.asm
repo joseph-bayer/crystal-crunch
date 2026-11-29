@@ -211,4 +211,9 @@
 	const SFX_THUNDER_OW                  ; cf (Sour Crystal)
 	const SFX_THUNDERBOLT                 ; d0 (Sour Crystal)
 	const SFX_DEAL_CARD                   ; d1 (blackjack)
+	const SFX_JUGGLER_CATCH               ; d2 (the Pokégear's JUGGLER; before the steps, so a step
+	const SFX_JUGGLER_MISS                ; d3  playing doesn't keep it from sounding: PlaySFX)
+	const SFX_JUGGLER_STEP_INNER          ; d4 (a ball moves, by its arc)
+	const SFX_JUGGLER_STEP_MIDDLE         ; d5
+	const SFX_JUGGLER_STEP_OUTER          ; d6
 DEF NUM_SFX EQU const_value

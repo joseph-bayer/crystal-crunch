@@ -1634,5 +1634,13 @@
 	const EVENT_BLACKJACK_MUSIC_BIT_0
 	const EVENT_BLACKJACK_MUSIC_BIT_1
 
+; Beat Juggler Jean in the Olivine Café: he gave the JUGGLER card and doesn't battle again
+	const EVENT_BEAT_JUGGLER_JEAN
+
+; The Pokégear JUGGLER card's high score, 0-999, in ten flags, bit 0 first
+	const EVENT_JUGGLER_HIGH_SCORE_BIT_0
+	const_skip 9
+DEF NUM_JUGGLER_HIGH_SCORE_FLAGS EQU const_value - EVENT_JUGGLER_HIGH_SCORE_BIT_0
+
 	const_next 2304
 DEF NUM_EVENTS EQU const_value

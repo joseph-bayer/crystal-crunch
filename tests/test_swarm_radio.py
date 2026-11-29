@@ -30,7 +30,7 @@ POKEGEAR = 1 << 7 # POKEGEAR_OBTAINED_F, after a const_skip the constants reader
 MAP_CARD = 1 << C["POKEGEAR_MAP_CARD_F"]
 RADIO_CARD = 1 << C["POKEGEAR_RADIO_CARD_F"]
 POKEGEARCARD_MAP = 1 # engine/pokegear/pokegear.asm
-POKEGEARCARD_RADIO = 3
+POKEGEARCARD_RADIO = 4 # after the JUGGLER card
 
 SWARM_STATION = "Guild Swarm News"
 SEEDS = range(1, 301)

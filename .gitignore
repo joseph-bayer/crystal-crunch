@@ -16,6 +16,8 @@
 *.animated.tilemap
 *.sgb.tilemap
 gfx/blackjack/*.tilemap
+gfx/pokegear/juggler_lcd.tilemap
+gfx/pokegear/juggler_lcd.attrmap
 gfx/pokemon/*/bitmask.asm
 gfx/pokemon/*/frames.asm
 gfx/pokemon/*/*/bitmask.asm

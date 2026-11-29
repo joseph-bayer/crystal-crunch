@@ -870,3 +870,9 @@ DragonairRBFrontpic: INCBIN "gfx/pokemon/dragonair_rb/front.animated.2bpp.lz"
 DragonairRBBackpic:  INCBIN "gfx/pokemon/dragonair_rb/back.2bpp.lz"
 DragoniteRBFrontpic: INCBIN "gfx/pokemon/dragonite_rb/front.animated.2bpp.lz"
 DragoniteRBBackpic:  INCBIN "gfx/pokemon/dragonite_rb/back.2bpp.lz"
+
+; The café juggler's Teddiursa and Ursaring
+TeddiursaCircusFrontpic: INCBIN "gfx/pokemon/teddiursa_circus/front.animated.2bpp.lz"
+TeddiursaCircusBackpic:  INCBIN "gfx/pokemon/teddiursa_circus/back.2bpp.lz"
+UrsaringCircusFrontpic: INCBIN "gfx/pokemon/ursaring_circus/front.animated.2bpp.lz"
+UrsaringCircusBackpic:  INCBIN "gfx/pokemon/ursaring_circus/back.2bpp.lz"

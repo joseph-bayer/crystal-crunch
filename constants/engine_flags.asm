@@ -184,4 +184,6 @@
 	const ENGINE_KRIS_IN_CABLE_CLUB
 ; wDailyFlags3
 	const ENGINE_MYSTERY_ISLAND
+; wPokegearFlags (appended, so no flag before it moves)
+	const ENGINE_JUGGLER_CARD
 DEF NUM_ENGINE_FLAGS EQU const_value

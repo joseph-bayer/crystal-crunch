@@ -212,3 +212,8 @@ PichuBetaAnimation:		INCLUDE "gfx/pokemon/pichu_beta/anim.asm"
 
 RaichuPlainAnimation:		INCLUDE "gfx/pokemon/raichu/anim.asm"
 RaichuRBAnimation:		INCLUDE "gfx/pokemon/raichu_rb/anim.asm"
+
+TeddiursaPlainAnimation:		INCLUDE "gfx/pokemon/teddiursa/anim.asm"
+TeddiursaCircusAnimation:		INCLUDE "gfx/pokemon/teddiursa_circus/anim.asm"
+UrsaringPlainAnimation:		INCLUDE "gfx/pokemon/ursaring/anim.asm"
+UrsaringCircusAnimation:		INCLUDE "gfx/pokemon/ursaring_circus/anim.asm"

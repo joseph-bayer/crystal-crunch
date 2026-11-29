@@ -212,3 +212,8 @@ PichuBetaFrames:		INCLUDE "gfx/pokemon/pichu_beta/frames.asm"
 
 RaichuPlainFrames:		INCLUDE "gfx/pokemon/raichu/frames.asm"
 RaichuRBFrames:		INCLUDE "gfx/pokemon/raichu_rb/frames.asm"
+
+TeddiursaPlainFrames:		INCLUDE "gfx/pokemon/teddiursa/frames.asm"
+TeddiursaCircusFrames:		INCLUDE "gfx/pokemon/teddiursa_circus/frames.asm"
+UrsaringPlainFrames:		INCLUDE "gfx/pokemon/ursaring/frames.asm"
+UrsaringCircusFrames:		INCLUDE "gfx/pokemon/ursaring_circus/frames.asm"

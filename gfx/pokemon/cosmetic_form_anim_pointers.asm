@@ -223,8 +223,8 @@ CosmeticFormAnimationPointerTable:
 	dw ShuckleAnimationPointers		; SHUCKLE (d5) - has cosmetic forms
 	dw 0					; HERACROSS (d6) - no cosmetic forms
 	dw 0					; SNEASEL (d7) - no cosmetic forms
-	dw 0					; TEDDIURSA (d8) - no cosmetic forms
-	dw 0					; URSARING (d9) - no cosmetic forms
+	dw TeddiursaAnimationPointers	; TEDDIURSA (d8) - has cosmetic forms
+	dw UrsaringAnimationPointers	; URSARING (d9) - has cosmetic forms
 	dw 0					; SLUGMA (da) - no cosmetic forms
 	dw 0					; MAGCARGO (db) - no cosmetic forms
 	dw 0					; SWINUB (dc) - no cosmetic forms
@@ -484,8 +484,8 @@ CosmeticFormIdleAnimationPointers:
 	dw ShuckleAnimationIdlePointers		; SHUCKLE (d5) - has cosmetic forms
 	dw 0                           		; HERACROSS (d6) - no cosmetic forms
 	dw 0                           		; SNEASEL (d7) - no cosmetic forms
-	dw 0                           		; TEDDIURSA (d8) - no cosmetic forms
-	dw 0                           		; URSARING (d9) - no cosmetic forms
+	dw TeddiursaAnimationIdlePointers	; TEDDIURSA (d8) - has cosmetic forms
+	dw UrsaringAnimationIdlePointers	; URSARING (d9) - has cosmetic forms
 	dw 0                           		; SLUGMA (da) - no cosmetic forms
 	dw 0                           		; MAGCARGO (db) - no cosmetic forms
 	dw 0                           		; SWINUB (dc) - no cosmetic forms
@@ -1325,6 +1325,18 @@ RaichuAnimationPointers:
 	dw RaichuRBAnimation
 	assert_table_length NUM_RAICHU_FORMS
 
+TeddiursaAnimationPointers:
+	table_width 2
+	dw TeddiursaPlainAnimation
+	dw TeddiursaCircusAnimation
+	assert_table_length NUM_TEDDIURSA_FORMS
+
+UrsaringAnimationPointers:
+	table_width 2
+	dw UrsaringPlainAnimation
+	dw UrsaringCircusAnimation
+	assert_table_length NUM_URSARING_FORMS
+
 PichuAnimationIdlePointers:
 	table_width 2
 	dw PichuPlainAnimationIdle
@@ -1340,3 +1352,15 @@ RaichuAnimationIdlePointers:
 	dw RaichuPlainAnimationIdle ; looks plain
 	dw RaichuRBAnimationIdle
 	assert_table_length NUM_RAICHU_FORMS
+
+TeddiursaAnimationIdlePointers:
+	table_width 2
+	dw TeddiursaPlainAnimationIdle
+	dw TeddiursaCircusAnimationIdle
+	assert_table_length NUM_TEDDIURSA_FORMS
+
+UrsaringAnimationIdlePointers:
+	table_width 2
+	dw UrsaringPlainAnimationIdle
+	dw UrsaringCircusAnimationIdle
+	assert_table_length NUM_URSARING_FORMS

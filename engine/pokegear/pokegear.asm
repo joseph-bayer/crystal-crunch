@@ -2,9 +2,25 @@
 	const_def
 	const POKEGEARCARD_CLOCK ; 0
 	const POKEGEARCARD_MAP   ; 1
-	const POKEGEARCARD_PHONE ; 2
-	const POKEGEARCARD_RADIO ; 3
+	const POKEGEARCARD_PHONE   ; 2
+	const POKEGEARCARD_JUGGLER ; 3
+	const POKEGEARCARD_RADIO   ; 4
 DEF NUM_POKEGEAR_CARDS EQU const_value
+
+; VRAM bank 1's BG tiles the Pokégear uses, after the map's view labels (LoadMapViewLabelGFX): the
+; JUGGLER tab's icon and the JUGGLER card's digits, loaded when the Pokégear opens; then tiles the
+; map card's names and the JUGGLER card's poses share, each card drawing its own as it opens
+DEF POKEGEAR_JUGGLER_ICON_TILE EQU MAP_VIEW_LABEL_SHEET_TILES ; 2x2
+DEF POKEGEAR_JUGGLER_DIGIT_TILE EQU POKEGEAR_JUGGLER_ICON_TILE + 4
+DEF POKEGEAR_SHARED_TILE EQU POKEGEAR_JUGGLER_DIGIT_TILE + 11 ; NUM_JUGGLER_DIGIT_GLYPHS
+DEF POKEGEAR_NAME_TILE EQU POKEGEAR_SHARED_TILE ; the map card's names, 2 lines of 9
+DEF POKEGEAR_NAME_X EQU 11 ; the names' first column, after the tabs and the marker
+
+; what JugglerCard_Frame asks of the Pokégear
+	const_def 1
+	const JUGGLER_TAB_LEFT  ; 1
+	const JUGGLER_TAB_RIGHT ; 2
+	const JUGGLER_TAB_QUIT  ; 3
 
 DEF PHONE_DISPLAY_HEIGHT EQU 4
 DEF PHONE_REMATCH_ICON_TILE EQU $5e ; the last two tiles of gfx/pokegear/pokegear.png
@@ -24,6 +40,8 @@ DEF PHONE_REMATCH_ICON_TILE EQU $5e ; the last two tiles of gfx/pokegear/pokegea
 	const POKEGEARSTATE_FINISHPHONECALL ; a
 	const POKEGEARSTATE_RADIOINIT       ; b
 	const POKEGEARSTATE_RADIOJOYPAD     ; c
+	const POKEGEARSTATE_JUGGLERINIT     ; d
+	const POKEGEARSTATE_JUGGLERJOYPAD   ; e
 
 PokeGear:
 	ld hl, wOptions
@@ -53,7 +71,16 @@ PokeGear:
 	cp POKEGEARCARD_MAP
 	jr nz, .no_map_trainers
 	farcall MapTrainers_Draw ; the REMATCH and GIFTS views' icons, after the structs'
+	jr .drawn
+
 .no_map_trainers
+	cp POKEGEARCARD_JUGGLER
+	jr nz, .drawn
+	ld a, [wJumptableIndex] ; not till the card is drawn: switching to it, its state comes a frame first
+	cp POKEGEARSTATE_JUGGLERJOYPAD
+	jr nz, .drawn
+	farcall JugglerCard_DrawSprites ; what the LCD has lit, after the structs'
+.drawn
 	call DelayFrame
 	jr .loop
 
@@ -87,6 +114,7 @@ PokeGear:
 	ld a, $7
 	ldh [hWX], a
 	call Pokegear_LoadGFX
+	farcall JugglerCard_LoadGFX
 	farcall ClearSpriteAnims
 	call InitPokegearModeIndicatorArrow
 	ld a, 8
@@ -185,14 +213,26 @@ AnimatePokegearModeIndicatorArrow:
 	ld a, [hl]
 	ld hl, SPRITEANIMSTRUCT_XOFFSET
 	add hl, bc
-	ld [hl], a
+	ld [hli], a
+; off the screen's bottom on the JUGGLER card but while it's idle: a game, or a question, is up
+	assert SPRITEANIMSTRUCT_YOFFSET == SPRITEANIMSTRUCT_XOFFSET + 1
+	ld [hl], 0
+	ld a, e
+	cp POKEGEARCARD_JUGGLER
+	ret nz
+	ld a, [wJugglerMode]
+	and a
+	assert JUGGLER_IDLE == 0
+	ret z
+	ld [hl], $90
 	ret
 
 .XCoords:
 	db $00 ; POKEGEARCARD_CLOCK
 	db $10 ; POKEGEARCARD_MAP
 	db $20 ; POKEGEARCARD_PHONE
-	db $30 ; POKEGEARCARD_RADIO
+	db $30 ; POKEGEARCARD_JUGGLER
+	db $40 ; POKEGEARCARD_RADIO
 
 TownMap_GetCurrentLandmark:
 	ld a, [wMapGroup]
@@ -246,6 +286,7 @@ InitPokegearTilemap:
 	call _hl_
 	call Pokegear_FinishTilemap
 	call TownMapPals
+	call Pokegear_BankOneAttrs
 	ld a, [wPokegearCard]
 	cp POKEGEARCARD_MAP
 	jr nz, .no_view_label
@@ -308,7 +349,12 @@ InitPokegearTilemap:
 	dw .Clock
 	dw .Map
 	dw .Phone
+	dw .Juggler
 	dw .Radio
+	assert @ - .Jumptable == NUM_POKEGEAR_CARDS * 2
+
+.Juggler:
+	farjp JugglerCard_DrawTilemap
 
 .Clock:
 	ld de, ClockTilemapRLE
@@ -338,7 +384,7 @@ InitPokegearTilemap:
 	hlcoord 19, 2
 	ld [hl], $17
 	ld a, [wPokegearMapCursorLandmark]
-	jmp PokegearMap_UpdateLandmarkName
+	jmp PokegearMap_PlaceSmallName
 
 .Radio:
 	ld de, RadioTilemapRLE
@@ -373,12 +419,13 @@ InitPokegearTilemap:
 	ret
 
 Pokegear_FinishTilemap:
+; The tabs' icons, two tiles across each: CLOCK, MAP, PHONE, JUGGLER, RADIO.
 	hlcoord 0, 0
-	ld bc, $8
+	ld bc, NUM_POKEGEAR_CARDS * 2
 	ld a, $4f
 	rst ByteFill
 	hlcoord 0, 1
-	ld bc, $8
+	ld bc, NUM_POKEGEAR_CARDS * 2
 	ld a, $4f
 	rst ByteFill
 	ld de, wPokegearFlags
@@ -388,6 +435,9 @@ Pokegear_FinishTilemap:
 	ld a, [de]
 	bit POKEGEAR_PHONE_CARD_F, a
 	call nz, .PlacePhoneIcon
+	ld a, [de]
+	bit POKEGEAR_JUGGLER_CARD_F, a
+	call nz, .PlaceJugglerIcon
 	ld a, [de]
 	bit POKEGEAR_RADIO_CARD_F, a
 	call nz, .PlaceRadioIcon
@@ -405,8 +455,23 @@ Pokegear_FinishTilemap:
 	ld a, $44
 	jr .PlacePokegearCardIcon
 
-.PlaceRadioIcon:
+.PlaceJugglerIcon:
+; from VRAM bank 1 (Pokegear_BankOneAttrs), its tiles in order: top left, top right, bottom left,
+; bottom right
 	hlcoord 6, 0
+	ld a, POKEGEAR_JUGGLER_ICON_TILE
+	ld [hli], a
+	inc a
+	ld [hl], a
+	hlcoord 6, 1
+	inc a
+	ld [hli], a
+	inc a
+	ld [hl], a
+	ret
+
+.PlaceRadioIcon:
+	hlcoord 8, 0
 	ld a, $42
 .PlacePokegearCardIcon:
 	ld [hli], a
@@ -438,6 +503,8 @@ PokegearJumptable:
 	dw PokegearPhone_FinishPhoneCall
 	dw PokegearRadio_Init
 	dw PokegearRadio_Joypad
+	dw PokegearJuggler_Init
+	dw PokegearJuggler_Joypad
 
 PokegearClock_Init:
 	call InitPokegearTilemap
@@ -455,52 +522,11 @@ PokegearClock_Joypad:
 	jr nz, .quit
 	ld a, [hl]
 	and PAD_LEFT
-	jr nz, .left
+	jmp nz, Pokegear_CardLeft ; wraps round to the last card owned
 	ld a, [hl]
 	and PAD_RIGHT
-	ret z
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_MAP_CARD_F, a
-	jr z, .no_map_card
-	lb bc, POKEGEARCARD_MAP, POKEGEARSTATE_MAPCHECKREGION
-	jr .done
-
-.no_map_card
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_PHONE_CARD_F, a
-	jr z, .no_phone_card
-	lb bc, POKEGEARCARD_PHONE, POKEGEARSTATE_PHONEINIT
-	jr .done
-
-.no_phone_card
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_RADIO_CARD_F, a
-	ret z
-	lb bc, POKEGEARCARD_RADIO, POKEGEARSTATE_RADIOINIT
-.done
-	jmp Pokegear_SwitchPage
-
-.left
-; Left on the clock wraps round to the last card owned.
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_RADIO_CARD_F, a
-	jr z, .left_no_radio_card
-	lb bc, POKEGEARCARD_RADIO, POKEGEARSTATE_RADIOINIT
-	jr .done
-
-.left_no_radio_card
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_PHONE_CARD_F, a
-	jr z, .left_no_phone_card
-	lb bc, POKEGEARCARD_PHONE, POKEGEARSTATE_PHONEINIT
-	jr .done
-
-.left_no_phone_card
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_MAP_CARD_F, a
-	ret z
-	lb bc, POKEGEARCARD_MAP, POKEGEARSTATE_MAPCHECKREGION
-	jr .done
+	jmp nz, Pokegear_CardRight
+	ret
 
 .quit
 	ld hl, wJumptableIndex
@@ -863,24 +889,10 @@ PokegearMap_ContinueMap:
 	jr .DPad
 
 .right
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_PHONE_CARD_F, a
-	jr z, .no_phone
-	lb bc, POKEGEARCARD_PHONE, POKEGEARSTATE_PHONEINIT
-	jr .done
-
-.no_phone
-; With no card to the right, wrap round to the clock.
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_RADIO_CARD_F, a
-	jr z, .left
-	lb bc, POKEGEARCARD_RADIO, POKEGEARSTATE_RADIOINIT
-	jr .done
+	jmp Pokegear_CardRight
 
 .left
-	lb bc, POKEGEARCARD_CLOCK, POKEGEARSTATE_CLOCKINIT
-.done
-	jmp Pokegear_SwitchPage
+	jmp Pokegear_CardLeft
 
 .fly
 ; A on a visited town flies there at once, as Polished Crystal does: queue the party menu Fly's own
@@ -936,7 +948,7 @@ PokegearMap_ContinueMap:
 	dec [hl]
 .done_dpad
 	ld a, [wPokegearMapCursorLandmark]
-	call PokegearMap_UpdateLandmarkName
+	call PokegearMap_PlaceSmallName
 	ld a, [wPokegearMapCursorObjectPointer]
 	ld c, a
 	ld a, [wPokegearMapCursorObjectPointer + 1]
@@ -1123,7 +1135,7 @@ PokegearRadio_Joypad:
 	jr nz, .left
 	ld a, [hl]
 	and PAD_RIGHT
-	jr nz, .no_map ; the radio is the last card, so Right wraps round to the clock
+	jmp nz, Pokegear_CardRight ; the radio is the last card, so Right wraps round to the clock
 	ld hl, wPokegearRadioChannelAddr
 	ld a, [hli]
 	ld h, [hl]
@@ -1134,23 +1146,7 @@ PokegearRadio_Joypad:
 	jmp FarCall_hl
 
 .left
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_PHONE_CARD_F, a
-	jr z, .no_phone
-	lb bc, POKEGEARCARD_PHONE, POKEGEARSTATE_PHONEINIT
-	jr .switch_page
-
-.no_phone
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_MAP_CARD_F, a
-	jr z, .no_map
-	lb bc, POKEGEARCARD_MAP, POKEGEARSTATE_MAPCHECKREGION
-	jr .switch_page
-
-.no_map
-	lb bc, POKEGEARCARD_CLOCK, POKEGEARSTATE_CLOCKINIT
-.switch_page
-	jmp Pokegear_SwitchPage
+	jmp Pokegear_CardLeft
 
 .cancel
 	ld hl, wJumptableIndex
@@ -1190,24 +1186,10 @@ PokegearPhone_Joypad:
 	jmp PokegearPhone_GetDPad
 
 .left
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_MAP_CARD_F, a
-	jr z, .no_map
-	lb bc, POKEGEARCARD_MAP, POKEGEARSTATE_MAPCHECKREGION
-	jr .switch_page
-
-.no_map
-	lb bc, POKEGEARCARD_CLOCK, POKEGEARSTATE_CLOCKINIT
-	jr .switch_page
+	jmp Pokegear_CardLeft
 
 .right
-; With no radio card, wrap round to the clock.
-	ld a, [wPokegearFlags]
-	bit POKEGEAR_RADIO_CARD_F, a
-	jr z, .no_map
-	lb bc, POKEGEARCARD_RADIO, POKEGEARSTATE_RADIOINIT
-.switch_page
-	jmp Pokegear_SwitchPage
+	jmp Pokegear_CardRight
 
 .b
 	ld hl, wJumptableIndex
@@ -1680,6 +1662,171 @@ PokegearPhoneContactSubmenu:
 .CallCancelJumptable:
 	dw .Call
 	dw .Cancel
+
+PokegearJuggler_Init:
+	call InitPokegearTilemap
+	ld a, TRUE ; the LCD's colours, after its attributes (JugglerCard_DrawTilemap)
+	ldh [hCGBPalUpdate], a
+	ld hl, wJumptableIndex
+	inc [hl]
+	jmp ExitPokegearRadio_HandleMusic
+
+PokegearJuggler_Joypad:
+; The game runs in its own bank, and says when the player changes tabs or leaves.
+	farcall JugglerCard_Frame
+	assert JUGGLER_TAB_LEFT == 1 && JUGGLER_TAB_RIGHT == 2 && JUGGLER_TAB_QUIT == 3
+	dec a
+	jr z, Pokegear_CardLeft
+	dec a
+	jr z, Pokegear_CardRight
+	dec a
+	ret nz
+	ld hl, wJumptableIndex
+	set JUMPTABLE_EXIT_F, [hl]
+	ret
+
+Pokegear_CardRight:
+; The next card owned to the right, wrapping round to the clock.
+	ld a, [wPokegearCard]
+.next
+	inc a
+	cp NUM_POKEGEAR_CARDS
+	jr c, .check
+	xor a ; POKEGEARCARD_CLOCK
+.check
+	call Pokegear_HasCard
+	jr z, .next
+	jr Pokegear_SwitchToCard
+
+Pokegear_CardLeft:
+; The next card owned to the left, wrapping round from the clock to the last.
+	ld a, [wPokegearCard]
+.prev
+	and a
+	jr nz, .dec
+	ld a, NUM_POKEGEAR_CARDS
+.dec
+	dec a
+	call Pokegear_HasCard
+	jr z, .prev
+	; fallthrough
+
+Pokegear_SwitchToCard:
+; Card a, from its first state.
+	ld c, a
+	ld b, 0
+	ld hl, .FirstStates
+	add hl, bc
+	ld b, a
+	ld c, [hl]
+	jmp Pokegear_SwitchPage
+
+.FirstStates:
+; entries correspond to POKEGEARCARD_* constants
+	db POKEGEARSTATE_CLOCKINIT
+	db POKEGEARSTATE_MAPCHECKREGION
+	db POKEGEARSTATE_PHONEINIT
+	db POKEGEARSTATE_JUGGLERINIT
+	db POKEGEARSTATE_RADIOINIT
+	assert @ - .FirstStates == NUM_POKEGEAR_CARDS
+
+Pokegear_HasCard:
+; nz if the player has card a (the clock, always). Keeps a.
+	push af
+	and a
+	jr z, .clock
+	ld c, a
+	ld b, 0
+	ld hl, .Flags - 1
+	add hl, bc
+	ld a, [wPokegearFlags]
+	and [hl]
+	jr .done
+
+.clock
+	inc a
+.done
+	pop hl
+	ld a, h ; keeps the flags
+	ret
+
+.Flags:
+; entries correspond to POKEGEARCARD_* constants after the clock
+	db 1 << POKEGEAR_MAP_CARD_F
+	db 1 << POKEGEAR_PHONE_CARD_F
+	db 1 << POKEGEAR_JUGGLER_CARD_F
+	db 1 << POKEGEAR_RADIO_CARD_F
+	assert @ - .Flags == NUM_POKEGEAR_CARDS - 1
+
+Pokegear_BankOneAttrs:
+; The tiles from VRAM bank 1 need its bit in their attributes: the JUGGLER tab's icon, the map
+; card's place name, and the JUGGLER card's LCD. Call after TownMapPals, which gives every tile the
+; attributes of its id.
+	ld a, [wPokegearFlags]
+	bit POKEGEAR_JUGGLER_CARD_F, a
+	jr z, .no_icon
+	ld a, OAM_BANK1 | PAL_TOWNMAP_CITY ; as the other icons
+	hlcoord 6, 0, wAttrmap
+	ld [hli], a
+	ld [hl], a
+	hlcoord 6, 1, wAttrmap
+	ld [hli], a
+	ld [hl], a
+.no_icon
+	ld a, [wPokegearCard]
+	cp POKEGEARCARD_JUGGLER
+	jr z, .juggler
+	cp POKEGEARCARD_MAP
+	ret nz
+	ld a, OAM_BANK1
+	hlcoord POKEGEAR_NAME_X, 0, wAttrmap
+	ld bc, POKEGEAR_NAME_TILES
+	rst ByteFill
+	hlcoord POKEGEAR_NAME_X, 1, wAttrmap
+	ld bc, POKEGEAR_NAME_TILES
+	rst ByteFill
+	ret
+
+.juggler
+	farjp JugglerCard_Attrs
+
+PokegearMap_PlaceSmallName:
+; The map card's name for landmark a, in the small font: up to 18 letters a line in the 9 tiles
+; after the marker, its two lines split where the name breaks (<BSP> or <WBR>). The tiles are VRAM
+; bank 1's from POKEGEAR_NAME_TILE, redrawn for each name; Pokegear_BankOneAttrs points the cells
+; at that bank.
+	ld e, a
+	farcall GetLandmarkName
+	hlcoord POKEGEAR_NAME_X - 1, 0
+	ld [hl], $34 ; the marker
+	hlcoord POKEGEAR_NAME_X - 1, 1
+	ld [hl], " "
+	hlcoord POKEGEAR_NAME_X, 0
+	ld a, POKEGEAR_NAME_TILE
+	call .Cells
+	hlcoord POKEGEAR_NAME_X, 1
+	call .Cells
+	ldh a, [rVBK]
+	push af
+	ld a, 1
+	ldh [rVBK], a
+	ld de, wStringBuffer1
+	ld hl, vTiles5 tile POKEGEAR_NAME_TILE
+	lb bc, 2, 0 ; two lines, black on white
+	farcall SmallFont_DrawLines
+	pop af
+	ldh [rVBK], a
+	ret
+
+.Cells:
+; a line's tile ids from a, at hl; a goes on past them
+	ld b, POKEGEAR_NAME_TILES
+.cell
+	ld [hli], a
+	inc a
+	dec b
+	jr nz, .cell
+	ret
 
 Pokegear_SwitchPage:
 	ld de, SFX_READ_TEXT_2

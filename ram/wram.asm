@@ -751,7 +751,23 @@ wMapRegionScroll:: db ; MAP_SCROLL_* constant: whether, and which way, the next 
 wMapScrollHeaderRows:: db ; how many rows at the top hold still through the slide
 wMapScrollHeaderLastLine:: db ; scratch for MapRegionScroll_Slide
 wMapTrainerIconCount:: db
+UNION
 wMapTrainerIcons:: ds MAX_MAP_TRAINER_ICONS * MAP_TRAINER_ICON_LENGTH ; sorted north to south
+NEXTU
+; the JUGGLER card (engine/pokegear/juggler.asm), whose state the map card's icons don't need: the
+; map card makes them each time it opens, and the JUGGLER card starts afresh
+wJugglerMode:: db ; JUGGLER_DEMO, JUGGLER_PLAYING or JUGGLER_OVER
+wJugglerHands:: db ; 0: left hand outer, right inner; 1: both middle; 2: left inner, right outer
+wJugglerTurn:: db ; the arc whose ball moves next: 0 inner, 1 middle, 2 outer
+wJugglerTimer:: db ; frames to the next move
+wJugglerBallPos:: ds NUM_JUGGLER_ARCS ; each arc's ball: 0 its left catch spot; -1 dropped
+wJugglerBallDir:: ds NUM_JUGGLER_ARCS ; 1 to the right, -1 to the left
+wJugglerScore:: dw
+wJugglerHighScore:: dw
+wJugglerMiss:: db ; 0, JUGGLER_MISS_LEFT or JUGGLER_MISS_RIGHT
+wJugglerCrashFrame:: db ; how far through the crash's loop, after a drop
+wJugglerDigits:: ds JUGGLER_DIGIT_CELLS ; what each digit cell shows
+ENDU
 wMapTrainerSpriteCount:: db
 wMapTrainerSprites:: ds MAX_MAP_TRAINER_SPRITES ; the overworld sprites loaded, in tile order
 wMapTrainerPages:: db
@@ -762,6 +778,10 @@ wMapTrainerTurnRound:: db ; scratch for MapTrainers_ShowTurn: how often that pag
 wMapTrainerPlayerAside:: db ; scratch for MapTrainers_ShowTurn: a trainer has the player's landmark
 wMapTrainersShownCount:: db
 wMapTrainersShown:: ds MAX_MAP_TRAINERS_SHOWN * 4 ; each icon's OAM y, x, tile and attributes
+
+; a line of small-font text on its way to VRAM (SmallFont_DrawLines), for the map and JUGGLER cards
+wSmallFontGlyphs:: ds SMALL_FONT_LINE_TILES * 2
+wSmallFontLine:: ds SMALL_FONT_LINE_TILES * TILE_1BPP_SIZE
 
 NEXTU
 ; trade
@@ -3664,3 +3684,10 @@ SECTION "Map Icon Scratch", WRAM0
 ; before the aligned "Overworld Map"
 wMapIconGroupSize:: db
 wMapIconRank:: db
+
+
+SECTION "Music Duck", WRAM0
+
+; nonzero: the music's channels play at half volume, the sound effects' as they are (the JUGGLER's
+; beeps over the music). In WRAM0: the sound engine runs in VBlank, whatever WRAMX bank is in
+wMusicDuck:: db

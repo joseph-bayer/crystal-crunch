@@ -223,8 +223,8 @@ CosmeticFormBitmaskPointersTable:
 	dw ShuckleBitmasksPointers		; SHUCKLE (d5) - has cosmetic forms
 	dw 0					; HERACROSS (d6) - no cosmetic forms
 	dw 0					; SNEASEL (d7) - no cosmetic forms
-	dw 0					; TEDDIURSA (d8) - no cosmetic forms
-	dw 0					; URSARING (d9) - no cosmetic forms
+	dw TeddiursaBitmasksPointers	; TEDDIURSA (d8) - has cosmetic forms
+	dw UrsaringBitmasksPointers	; URSARING (d9) - has cosmetic forms
 	dw 0					; SLUGMA (da) - no cosmetic forms
 	dw 0					; MAGCARGO (db) - no cosmetic forms
 	dw 0					; SWINUB (dc) - no cosmetic forms
@@ -671,3 +671,15 @@ RaichuBitmasksPointers:
 	dw RaichuPlainBitmask ; looks plain
 	dw RaichuRBBitmask
 	assert_table_length NUM_RAICHU_FORMS
+
+TeddiursaBitmasksPointers:
+	table_width 2
+	dw TeddiursaPlainBitmask
+	dw TeddiursaCircusBitmask
+	assert_table_length NUM_TEDDIURSA_FORMS
+
+UrsaringBitmasksPointers:
+	table_width 2
+	dw UrsaringPlainBitmask
+	dw UrsaringCircusBitmask
+	assert_table_length NUM_URSARING_FORMS

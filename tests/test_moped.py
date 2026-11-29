@@ -191,7 +191,7 @@ def test_ride_music_plays_after_a_warp(game, item):
 
 
 POKEGEAR_FLAGS = 1 << 7 | 1 << 1 | 1 << 0 # the Pokégear, its radio card and its map card
-POKEGEARCARD_RADIO = 3
+POKEGEARCARD_RADIO = 4 # after the JUGGLER card
 ENTER_MAP_MUSIC = 0xff # wPokegearRadioMusicPlaying: tuned off every station, the map music is off
 
 

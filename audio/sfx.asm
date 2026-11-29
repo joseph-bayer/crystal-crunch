@@ -4474,6 +4474,60 @@ Sfx_DealCard:
 	noise_note 2, 15, 1, 18
 	sound_ret
 
+; The Pokégear's JUGGLER: short square-wave beeps, as an LCD game's
+Sfx_JugglerStepInner:
+; the inner arc's ball moves: two semitones below the middle's
+	channel_count 1
+	channel 5, .Ch5
+
+.Ch5:
+	duty_cycle 2
+	square_note 1, 15, 1, 1859
+	sound_ret
+
+Sfx_JugglerStepMiddle:
+; the middle arc's ball moves
+	channel_count 1
+	channel 5, .Ch5
+
+.Ch5:
+	duty_cycle 2
+	square_note 1, 15, 1, 1880
+	sound_ret
+
+Sfx_JugglerStepOuter:
+; the outer arc's ball moves: two semitones above the middle's
+	channel_count 1
+	channel 5, .Ch5
+
+.Ch5:
+	duty_cycle 2
+	square_note 1, 15, 1, 1898
+	sound_ret
+
+Sfx_JugglerCatch:
+; a ball is caught
+	channel_count 1
+	channel 5, .Ch5
+
+.Ch5:
+	duty_cycle 2
+	square_note 2, 15, 1, 1985
+	square_note 2, 15, 1, 2001
+	sound_ret
+
+Sfx_JugglerMiss:
+; a ball drops
+	channel_count 1
+	channel 5, .Ch5
+
+.Ch5:
+	duty_cycle 3
+	square_note 6, 15, 0, 1500
+	square_note 6, 15, 0, 1450
+	square_note 12, 15, 2, 1400
+	sound_ret
+
 Sfx_Supersonic_Ch5:
 	duty_cycle 2
 	square_note 15, 3, -7, 1984

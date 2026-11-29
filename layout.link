@@ -342,6 +342,7 @@ ROMX $7c
 ROMX $7d
 	"Pokedex 2"
 	"Pokegear Clock Card"
+	"Pokegear Juggler"
 ROMX $7e
 	"Crystal Events"
 ROMX $7f
@@ -357,6 +358,7 @@ WRAM0
 	"Key Items List"
 	"Rocket Mon"
 	"Map Icon Scratch"
+	"Music Duck"
 	align 8
 	"Sprites"
 	"Tilemap"

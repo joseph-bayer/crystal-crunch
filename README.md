@@ -572,6 +572,7 @@ Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal
 - **[FrenchOrange](https://github.com/FrenchOrange)**
   - Lorelei's and Agatha's trainer sprites
   - Help with the Shaman's overworld sprite
+  - Juggler overworld sprite
 - **MauveSea**
   - Giovanni's trainer sprite
 - **[Nayru62](https://github.com/Nayru62)**

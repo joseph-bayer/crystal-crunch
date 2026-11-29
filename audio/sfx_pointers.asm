@@ -212,4 +212,9 @@ SFX:
 	dba Sfx_Thunder_OW
 	dba Sfx_Thunderbolt
 	dba Sfx_DealCard
+	dba Sfx_JugglerCatch
+	dba Sfx_JugglerMiss
+	dba Sfx_JugglerStepInner
+	dba Sfx_JugglerStepMiddle
+	dba Sfx_JugglerStepOuter
 	assert_table_length NUM_SFX

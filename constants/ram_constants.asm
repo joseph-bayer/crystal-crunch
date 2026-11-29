@@ -357,8 +357,30 @@ DEF NUM_BADGES       EQU NUM_JOHTO_BADGES + NUM_KANTO_BADGES
 	const POKEGEAR_RADIO_CARD_F ; 1
 	const POKEGEAR_PHONE_CARD_F ; 2
 	const POKEGEAR_EXPN_CARD_F  ; 3
-	const_skip 3
+	const POKEGEAR_JUGGLER_CARD_F ; 4: the JUGGLER LCD game, from the Olivine Café juggler
+	const_skip 2
 	const POKEGEAR_OBTAINED_F   ; 7
+
+; a line of the Pokégear's small-font text (SmallFont_DrawLines): this many tiles, two letters each;
+; the map card's place names are two of them
+DEF SMALL_FONT_LINE_TILES EQU 9
+DEF POKEGEAR_NAME_TILES EQU SMALL_FONT_LINE_TILES
+
+; wJugglerMode::
+	const_def
+	const JUGGLER_IDLE    ; 0: nobody playing: every segment lit, the time in the digits
+	const JUGGLER_PLAYING ; 1
+	const JUGGLER_OVER    ; 2: a ball dropped; TRY AGAIN? asks, the score in the digits
+	const JUGGLER_PAUSED  ; 3: QUIT? asks, the game waiting
+DEF NUM_JUGGLER_MODES EQU const_value
+
+; wJugglerMiss::
+	const_def 1
+	const JUGGLER_MISS_LEFT  ; 1
+	const JUGGLER_MISS_RIGHT ; 2
+
+DEF NUM_JUGGLER_ARCS EQU 3 ; inner, middle, outer
+DEF JUGGLER_DIGIT_CELLS EQU 4 ; the hour's two digits, the minutes' two
 
 ; wWhichRegisteredItem::
 DEF REGISTERED_POCKET EQU %11000000

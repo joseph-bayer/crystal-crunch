@@ -117,6 +117,7 @@
 	const SPRITE_KRIS_MOPED ; 70
 	const SPRITE_OLD_AMBER ; 71
 	const SPRITE_OLD_AMBER_GUY ; 72
+	const SPRITE_JUGGLER ; 73
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)

@@ -212,3 +212,8 @@ PichuBetaAnimationIdle:		INCLUDE "gfx/pokemon/pichu_beta/anim_idle.asm"
 
 RaichuPlainAnimationIdle:		INCLUDE "gfx/pokemon/raichu/anim_idle.asm"
 RaichuRBAnimationIdle:		INCLUDE "gfx/pokemon/raichu_rb/anim_idle.asm"
+
+TeddiursaPlainAnimationIdle:		INCLUDE "gfx/pokemon/teddiursa/anim_idle.asm"
+TeddiursaCircusAnimationIdle:		INCLUDE "gfx/pokemon/teddiursa_circus/anim_idle.asm"
+UrsaringPlainAnimationIdle:		INCLUDE "gfx/pokemon/ursaring/anim_idle.asm"
+UrsaringCircusAnimationIdle:		INCLUDE "gfx/pokemon/ursaring_circus/anim_idle.asm"

@@ -791,6 +791,11 @@ SECTION "Pokegear Clock Card", ROMX
 INCLUDE "engine/pokegear/clock_card.asm"
 
 
+SECTION "Pokegear Juggler", ROMX
+
+INCLUDE "engine/pokegear/juggler.asm"
+
+
 SECTION "Pokedex Graphics", ROMX
 
 PokedexLZ:
@@ -849,3 +854,4 @@ INCLUDE "data/trainers/parties.asm"
 SECTION "Blackjack", ROMX
 
 INCLUDE "engine/games/blackjack.asm"
+INCLUDE "engine/gfx/small_font.asm"

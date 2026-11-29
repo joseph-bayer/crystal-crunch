@@ -247,6 +247,9 @@ def test_reader_grows_a_scaled_party(game):
 JOHTO_SCALED_PARTIES = [("CAMPER", "TED"), ("PICNICKER", "ERIN1"), ("HIKER", "BAILEY"),
 	("POKEMANIAC", "MILLER"), ("SUPER_NERD", "MARKUS"), ("BLACKBELT_T", "KIYO"), ("SUPER_NERD", "HUGH")]
 
+# Johto parties on an uncapped map, which keep rising into Kanto's levels: the café's juggler
+UNCAPPED_JOHTO_PARTIES = [("JUGGLER", "JEAN")]
+
 # Kanto's gyms: map file, leader, then the gym's trainers
 KANTO_GYMS = {
 	"PewterGym": (("BROCK", "BROCK1"), [("CAMPER", "JERRY")]),
@@ -316,7 +319,7 @@ MT_MOON_RIVAL = [("RIVAL2", "RIVAL2_1_TOTODILE"), ("RIVAL2", "RIVAL2_1_CHIKORITA
 	("RIVAL2", "RIVAL2_1_CYNDAQUIL")]
 KANTO_PARTIES = KANTO_LEADERS + KANTO_GYM_TRAINERS + KANTO_ROUTE_TRAINERS + MT_MOON_RIVAL
 NEW_KANTO_TRAINERS = [trainer for trainers in NEW_KANTO_TRAINER_ROUTES.values() for trainer in trainers]
-SCALED_PARTIES = JOHTO_SCALED_PARTIES + KANTO_PARTIES + NEW_KANTO_TRAINERS
+SCALED_PARTIES = JOHTO_SCALED_PARTIES + UNCAPPED_JOHTO_PARTIES + KANTO_PARTIES + NEW_KANTO_TRAINERS
 
 
 def scaled_parties():
@@ -612,11 +615,18 @@ def test_every_scaled_map_has_a_cap():
 
 
 def test_no_johto_map_reads_kanto_levels():
-	"""Entries 8 and up are Kanto's: every scaled Johto map stops at 7 badges."""
+	"""Entries 8 and up are Kanto's: every scaled Johto map stops at 7 badges, but the uncapped
+	ones."""
 	from harness import data
 	maps = {trainer_map(*party) for party in JOHTO_SCALED_PARTIES} | set(SCALED_WILD_MAPS)
 	caps = data.badge_scaling_caps()
 	assert {m: caps[m] for m in maps if caps[m] > 7} == {}
+
+
+def test_the_uncapped_johto_maps_have_no_cap():
+	from harness import data
+	maps = {trainer_map(*party) for party in UNCAPPED_JOHTO_PARTIES}
+	assert not maps & set(data.badge_scaling_caps())
 
 
 @pytest.mark.parametrize("badges", [7, 8, 16])

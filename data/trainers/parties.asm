@@ -5471,6 +5471,25 @@ JugglerGroup:
 	dw ELECTRODE
 	db -1 ; end
 
+	next_list_item ; JUGGLER (7)
+	db "JEAN@", TRAINERTYPE_FORM
+	db LEVEL_FROM_BADGES - 3
+	dw ELECTRODE
+	db PLAIN_FORM
+	db LEVEL_FROM_BADGES - 3
+	dw ELECTRODE
+	db PLAIN_FORM
+	db LEVEL_FROM_BADGES - 3
+	dw ELECTRODE
+	db PLAIN_FORM
+	db LEVEL_FROM_BADGES + 1
+	dw MR__MIME
+	db PLAIN_FORM
+	db LEVEL_FROM_BADGES + 2 ; a circus Teddiursa below level 30
+	dw URSARING
+	db URSARING_CIRCUS_FORM
+	db -1 ; end
+
 	end_list_items
 
 SECTION "Blackbelt Trainer Party", ROMX

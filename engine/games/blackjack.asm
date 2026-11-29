@@ -91,12 +91,6 @@ DEF BJ_MEOWTH_STEP      EQU 16 ; idle and slump: calm
 DEF BJ_MEOWTH_CHEER_STEP EQU 6 ; cheer: a quick hop
 DEF BJ_MEOWTH_BIG_CHEER_STEP EQU 5 ; big cheer: the same hop, quicker
 
-; small_font.png: 4x8 characters, two to a tile, in this order
-DEF BJ_SMALL_SPACE EQU 0
-DEF BJ_SMALL_0     EQU 1 ; to 9
-DEF BJ_SMALL_A     EQU 11 ; to Z
-DEF BJ_SMALL_CURSOR EQU BJ_SMALL_A + 26
-DEF BJ_SMALL_QUESTION EQU BJ_SMALL_CURSOR + 1
 ; The sidebar's text tiles are drawn in WRAM bank 6's scratch, as DecompressRequest2bpp does
 DEF wBlackjackSidebarTiles EQUS "wDecompressScratch"
 DEF BJ_FIELD_INK EQUS "(wDecompressScratch + $180)" ; a field's ink, tile by tile, before it's drawn
@@ -1159,7 +1153,7 @@ Blackjack_TitleGlyph:
 	ld a, "▶"
 .got_char
 	push de
-	call Blackjack_SidebarText.Glyph
+	call SmallFont_Glyph
 	pop de
 	ld e, a ; the character: even on a tile's left half, odd on its right
 	srl a
@@ -1168,7 +1162,7 @@ Blackjack_TitleGlyph:
 	add a
 	ld c, a
 	ld b, 0
-	ld hl, BlackjackSmallFontGFX
+	ld hl, SmallFontGFX
 	add hl, bc
 	ld a, [wBlackjackTitleCount]
 	ld c, a ; the pixel
@@ -3647,10 +3641,10 @@ Blackjack_SidebarText:
 	ld de, BJ_FIELD_INK
 .ink_tile
 	ld a, [hli]
-	call .Glyph
+	call SmallFont_Glyph
 	ld [wBlackjackGlyphLeft], a
 	ld a, [hli]
-	call .Glyph
+	call SmallFont_Glyph
 	ld [wBlackjackGlyphRight], a
 	ld c, 0
 .ink_row
@@ -3866,37 +3860,6 @@ Blackjack_SidebarText:
 	inc h
 	ret
 
-.Glyph:
-; The small font's character for the normal font's character a: a space, a digit, a capital or
-; the cursor
-	cp " "
-	jr z, .space
-	cp "▶"
-	jr z, .cursor
-	cp "?"
-	jr z, .question
-	cp "0"
-	jr nc, .digit
-	sub "A" - BJ_SMALL_A
-	ret
-
-.cursor
-	ld a, BJ_SMALL_CURSOR
-	ret
-
-.question
-	ld a, BJ_SMALL_QUESTION
-	ret
-
-.digit
-	sub "0" - BJ_SMALL_0
-	ret
-
-.space
-	assert BJ_SMALL_SPACE == 0
-	xor a
-	ret
-
 .GlyphRow:
 ; Row c of the small font's character a, in the high nibble. Keeps bc, de and hl.
 	push hl
@@ -3906,9 +3869,9 @@ Blackjack_SidebarText:
 	add a
 	add a
 	add c
-	add LOW(BlackjackSmallFontGFX)
+	add LOW(SmallFontGFX)
 	ld l, a
-	adc HIGH(BlackjackSmallFontGFX)
+	adc HIGH(SmallFontGFX)
 	sub l
 	ld h, a
 	pop af
@@ -4403,7 +4366,7 @@ BlackjackFeltGFX:
 INCBIN "gfx/blackjack/felt.2bpp"
 	assert @ - BlackjackFeltGFX == BJ_FELT_PNG_TILES tiles
 
-BlackjackButtonsGFX:
+BlackjackButtonsGFX::
 INCBIN "gfx/blackjack/buttons.2bpp"
 
 BlackjackPlusGFX:
@@ -4432,11 +4395,6 @@ BlackjackMeowthTilemap:
 ; where they go in each frame, frame after frame, row by row
 INCBIN "gfx/blackjack/meowth.tilemap"
 	assert @ - BlackjackMeowthTilemap == BJ_MEOWTH_FRAMES * BJ_MEOWTH_TILES
-
-BlackjackSmallFontGFX:
-; 4x8 characters, two to a tile: a space, 0-9, A-Z, the cursor, "?"
-INCBIN "gfx/blackjack/small_font.1bpp"
-	assert @ - BlackjackSmallFontGFX == (BJ_SMALL_QUESTION + 2) / 2 * TILE_HEIGHT
 
 
 ; The hole card's flip frames, kept apart from Blackjack's bank for its room; copied in with the
