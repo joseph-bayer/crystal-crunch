@@ -27,4 +27,6 @@ DecorationNames:
 	li "BLUE"
 	li "YELLOW"
 	li "GREEN"
+	li "CRANE GAME PLUSH"
+	li " PLUSH"
 	assert_list_length NUM_DECO_NAMES

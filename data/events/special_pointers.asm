@@ -173,6 +173,9 @@ SpecialsPointers::
 ; Celadon Game Corner
 	add_special GameCornerPrizeRBMonCheckDex
 	add_special CoinsVerticalMenu
+	add_special CraneGame
+	add_special CraneRestock
+	add_special CraneRestockDay
 
 if DEF(_DEBUG)
 	add_special RestartClock ; the phone debug NPC's clock tool

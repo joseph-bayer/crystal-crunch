@@ -321,6 +321,15 @@ wBoxPartialDataEnd::
 
 SECTION UNION "Miscellaneous", WRAM0
 
+; the bedroom PC's list of plushes won
+wPlushDecoSpecies:: db ; the one chosen
+wPlushDecoForm:: db ; the preview's form byte: always the plain one
+wPlushDecoStateFlags:: db ; wStateFlags as the list opened
+wPlushDecoList:: ds 1 + NUM_PLUSH_SPECIES + 1 ; how many, their species indexes, -1
+
+
+SECTION UNION "Miscellaneous", WRAM0
+
 ; battle tower temp struct
 wBT_OTTemp:: battle_tower_struct wBT_OTTemp
 
@@ -780,6 +789,7 @@ wMapTrainersShownCount:: db
 wMapTrainersShown:: ds MAX_MAP_TRAINERS_SHOWN * 4 ; each icon's OAM y, x, tile and attributes
 
 ; a line of small-font text on its way to VRAM (SmallFont_DrawLines), for the map and JUGGLER cards
+wSmallFontLineTiles:: db ; a line's tiles
 wSmallFontGlyphs:: ds SMALL_FONT_LINE_TILES * 2
 wSmallFontLine:: ds SMALL_FONT_LINE_TILES * TILE_1BPP_SIZE
 
@@ -842,6 +852,32 @@ wBetaPokerSGBPals:: dw
 wBetaPokerSGBAttr:: db
 wBetaPokerSGBCol:: db
 wBetaPokerSGBRow:: db
+
+NEXTU
+; the crane game
+wCraneStock:: ds CRANE_SLOTS * CRANE_SLOT_LENGTH ; the plushes, then the item ball
+wCraneDrops:: db ; drops left of the credit
+wCraneX:: db ; the claw's left edge, in pixels on screen
+wCraneY:: db ; its top edge
+wCraneDir:: db ; 1 or -1, as it sweeps
+wCraneHeld:: db ; the stock slot it holds, + 1; 0 for none
+wCraneTimer:: db
+wCraneClosed:: db ; TRUE while the claw is closed
+wCraneResult:: db ; the slot won this drop, + 1; 0 for a miss
+wCraneForm:: db ; scratch: a plush's form byte, for its icon's colors
+wCranePlushY:: db ; the held plush's top edge, in pixels on screen
+wCraneBeltTimer:: db ; frames to the belt's next pixel
+wCraneWheelTimer:: db ; the belt's pixels to the wheels' next trade
+wCraneWheelTile:: db ; the wheel's tile id
+wCraneBar:: db ; what A and B do (CRANE_BAR_*)
+wCraneMascot:: db ; how the mascot takes the last drop (CRANE_MASCOT_*)
+wCraneMascotLast:: db ; its state at the last frame, to start over when it changes
+wCraneMascotTime:: db ; frames into its animation
+wCraneMascotFrame:: db ; the frame shown, -1 for none yet
+wCraneMessage:: ds SCREEN_WIDTH * 2 + 4 ; the row of text, then "@"
+wCraneButtonCells:: ds 2 ; the row's cells for the A and B buttons, CRANE_NO_BUTTON for none
+wCraneLeadingZero:: db ; scratch: TRUE while a counter's digits are leading zeros
+wCraneBin:: db ; the stock slot in the bin, + 1; 0 for none
 
 NEXTU
 ; blackjack
@@ -1997,7 +2033,8 @@ UNION
 wDecoNameBuffer:: ds ITEM_NAME_LENGTH
 NEXTU
 wNumOwnedDecoCategories:: db
-wOwnedDecoCategories:: ds 16
+wOwnedDecoCategories:: ds 32 ; every doll, both trophies, the CRANE GAME PLUSH row, PUT IT AWAY and CANCEL: 26
+wOwnedDecoCategoriesEnd::
 ENDU
 
 
@@ -3620,6 +3657,24 @@ wDexAltShiniesCaught:: flag_array DEX_ALT_SHINY_CAPACITY
 wDexFormsEnd::
 
 wDexFormsHold:: db ; nonzero while a mon is added that mustn't count as met (GiveEgg)
+
+
+SECTION "Plushes", WRAMX
+
+; The plushes won from the CRANE GAME, one bit a species. Saved to SRAM copies of
+; their own rather than inside wGameData, so saves made before it load as none won.
+wPlushes::
+wPlushesWon:: flag_array NUM_PLUSH_SPECIES
+wPlushesDay:: db ; the day (wCurDay) today's picks were made
+wPlushesToday:: ds CRANE_STOCK ; today's plushes, species indexes picked at random; 0 for none (an item
+                               ; ball in its place), CRANE_TODAY_BALL_WON once that ball is won
+wPlushesOrdered:: db ; the plush ordered from the restock man, for the next new day's picks; 0 for none
+wPlushesOffers:: ds CRANE_OFFERS ; the three he offers, kept for the day he offered them; 0 for none
+wPlushesOrderDay:: db ; that day (wCurDay)
+wPlushesBallWon:: db ; TRUE once today's item ball (the one after the plushes) is won
+wPlushesLeft::  db ; the plush on the bedroom's left doll spot, when it's DECO_LEFT_PLUSH: a species index
+wPlushesRight:: db ; and on the right, when it's DECO_RIGHT_PLUSH
+wPlushesEnd::
 
 
 SECTION "Scratch RAM", WRAMX

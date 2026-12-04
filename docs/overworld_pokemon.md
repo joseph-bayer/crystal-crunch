@@ -91,7 +91,7 @@ dolls and the day-care mons too.
 `ClaimOverworldMonPalette` hands one out from `PAL_OW_MON_1`..`_4`:
 
 1. `_GetSpritePalette.is_pokemon` reads `wCurIcon` and `wForm`, which `GetMonSprite` has just
-   filled in. A mon slot, a `SpriteMons` id, a doll's variable sprite and a day-care mon therefore
+   filled in. A mon slot, a `SpriteMons` id, a doll's variable sprite, a day-care mon and a CRANE GAME plush therefore
    all arrive by the same door.
 2. `GetArrangedMonIconColors` turns those into two colors.
 3. The claim searches `wOverworldMonPals` for those exact colors, reusing the index if they are
@@ -124,7 +124,8 @@ takes one, not only the wandering mon.
   - the day-care mon, `SPRITE_DAY_CARE_MON_1` / `_2`;
   - Raikou, Entei and Suicune's own sprites, including Suicune's one-time sightings, since they
     share a visit with the wanderers;
-  - dolls, through variable sprites (the player's room only).
+  - dolls, through variable sprites (the player's room only), CRANE GAME plushes included
+    (`SPRITE_PLUSH_1` / `_2`, whose species is in the plush record).
 - **What doesn't:** an object with its own palette byte skips the claim, as the Red Gyarados
   (`PAL_NPC_RED`) and the silver beast statues do. `SPRITE_SURF`, the big Snorlax, Lapras and Onix
   and the other ordinary sprites aren't Pokémon sprites to this code. The follower has its own

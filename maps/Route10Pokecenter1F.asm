@@ -3,11 +3,13 @@
 	const ROUTE10POKECENTER1F_GENTLEMAN
 	const ROUTE10POKECENTER1F_GYM_GUIDE
 	const ROUTE10POKECENTER1F_COOLTRAINER_F
+	const ROUTE10POKECENTER1F_CRANE_RESTOCK_MAN
 
 Route10Pokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, Route10Pokecenter1FCraneRestockCallback
 
 Route10Pokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -78,6 +80,23 @@ Route10Pokecenter1FCooltrainerFText:
 	line "PLANT."
 	done
 
+Route10Pokecenter1FCraneRestockCallback:
+	special CraneRestockDay
+	endcallback
+
+Route10Pokecenter1FCraneGameScript:
+	reanchormap
+	special CraneGame
+	closetext
+	end
+
+Route10Pokecenter1FCraneRestockManScript:
+	faceplayer
+	opentext
+	special CraneRestock
+	closetext
+	end
+
 Route10Pokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -89,9 +108,11 @@ Route10Pokecenter1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  1, BGEVENT_UP, Route10Pokecenter1FCraneGameScript
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FNurseScript, -1
 	object_event  7,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FGentlemanScript, -1
 	object_event  7,  2, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FGymGuideScript, -1
 	object_event  1,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FCooltrainerFScript, -1
+	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN

@@ -14,10 +14,13 @@ are supported. Anything else stops the conversion with an error rather than gues
 
 Timing: Puzzle Challenge ticks tempo/30 times a frame, and a note lasts its length in ticks.
 Every length must be a multiple of 3 ticks, which becomes one Crystal unit of note_type 12 at
-tempo 1920 / tempo.
+tempo 1920 / tempo. The exception is a pulse note of another length while a volume script plays:
+it gets a note_type of its own (4 per tick, length 1), and note_type 12 comes back before the
+next event. That note_type also sets the volume envelope, which the volume script overrides.
 
 Pitch: Puzzle Challenge octave k is played as Crystal octave k + 1. Puzzle Challenge's own
-frequency table isn't in the disassembly, so this is a best guess.
+frequency table isn't in the disassembly, so this is a best guess. musicd7 (a semitone
+transpose) is folded into each note's pitch.
 """
 
 import argparse
@@ -37,6 +40,7 @@ PITCH_SCRIPTS = {
     55: "PITCH_SCRIPT_PUZZLE_VIBRATO",
     56: "PITCH_SCRIPT_PUZZLE_VIBRATO_2",
     58: "PITCH_SCRIPT_PUZZLE_SCOOP",
+    59: "PITCH_SCRIPT_PUZZLE_SHORT_SCOOP",
     60: "PITCH_SCRIPT_PUZZLE_FALL",
 }
 
@@ -47,10 +51,14 @@ VOLUME_SCRIPTS = {
     161: "VOLUME_SCRIPT_PUZZLE_HOLD_10",
     164: "VOLUME_SCRIPT_PUZZLE_HOLD_7",
     165: "VOLUME_SCRIPT_PUZZLE_HOLD_6",
+    31: "VOLUME_SCRIPT_PUZZLE_STEP_FADE",
+    32: "VOLUME_SCRIPT_PUZZLE_ECHO",
+    36: "VOLUME_SCRIPT_PUZZLE_ECHO_2",
+    179: "VOLUME_SCRIPT_PUZZLE_HOLD_7_FADE",
 }
 
 # musicd8 id -> (volume, fade) for envelopes that are one plain NRx2 step
-# (221's release lasts 1 frame at volume 2, so it's dropped)
+# (the releases of 221-226 last 1 frame at volume 2, so they're dropped)
 PLAIN_ENVELOPES = {
     204: (4, 1),
     205: (5, 1),
@@ -60,6 +68,16 @@ PLAIN_ENVELOPES = {
     209: (9, 1),
     210: (10, 1),
     221: (6, 2),
+    223: (8, 2),
+    224: (9, 2),
+    226: (11, 2),
+}
+
+# musicd8 id -> ch3 level that one step holds with no release, which is a plain note at that
+# volume; it has to match the volume the wave command sets
+CH3_WAVE_VOLUME = 1
+CH3_PLAIN_LEVELS = {
+    27: 1,
 }
 
 # wave id -> WaveSamples2 index
@@ -67,7 +85,7 @@ WAVES = {59: 0, 61: 1, 63: 2, 64: 3, 65: 4, 66: 5}
 
 # noise id -> Drumkit7 instrument
 DRUMKIT = 7
-NOISE = {3: 1, 11: 2, 16: 3, 17: 4}
+NOISE = {3: 1, 11: 2, 16: 3, 17: 4, 15: 5, 18: 6}
 
 DUTY = {
     "duty_cycle_12_5": 0,
@@ -109,25 +127,35 @@ def number(text, where):
 
 
 def simulate(labels, items, start):
-    """Follows one channel's flow and returns {item index: set of sticky lengths seen there}."""
-    seen_lengths = {}
+    """Follows one channel's flow and returns {item index: set of states seen there}.
+
+    A state is (sticky length, semitone transpose, whether a volume script is on)."""
+    seen_states = {}
     visited = set()
     pc = labels[start] + 1
     length = None
+    transpose = 0
+    volume_script = False
     stack = []
     while True:
-        state = (pc, length, tuple(stack))
-        if state in visited:
-            return seen_lengths
-        visited.add(state)
+        state = (length, transpose, volume_script)
+        if (pc, state, tuple(stack)) in visited:
+            return seen_states
+        visited.add((pc, state, tuple(stack)))
         if pc >= len(items):
             raise ConvertError(f"{start}: runs off the end of the file")
         label, command, args, where = items[pc]
-        seen_lengths.setdefault(pc, set()).add(length)
+        seen_states.setdefault(pc, set()).add(state)
         if label is not None:
             pc += 1
         elif command == "note_length":
             length = number(args[0], where)
+            pc += 1
+        elif command == "musicd7":
+            transpose = number(args[0], where)
+            pc += 1
+        elif command == "musicd8":
+            volume_script = number(args[0], where) in VOLUME_SCRIPTS
             pc += 1
         elif command == "song_call":
             stack.append(pc + 1)
@@ -139,21 +167,22 @@ def simulate(labels, items, start):
         elif command == "song_jump":
             pc = labels[args[0]] + 1
         elif command == "song_end":
-            return seen_lengths
+            return seen_states
         else:
             pc += 1
 
 
 class ChannelWriter:
-    def __init__(self, channel, labels, items, names, lengths):
+    def __init__(self, channel, labels, items, names, states):
         self.channel = channel
         self.labels = labels
         self.items = items
         self.names = names
-        self.lengths = lengths
+        self.states = states
         self.lines = []
         self.octave = None
         self.tempo = None
+        self.speed = NOTE_TYPE
 
     def emit(self, text):
         self.lines.append("\t" + text)
@@ -166,13 +195,50 @@ class ChannelWriter:
             raise ConvertError(f"line {where}: length {ticks} ticks is more than {MAX_UNITS} units")
         return units
 
+    def state(self, index, where, field, what):
+        """The one value of a state field (0 length, 1 transpose, 2 volume script) at an item."""
+        states = self.states.get(index)
+        if states is None:
+            raise ConvertError(f"line {where}: never reached, so its {what} is unknown")
+        values = {state[field] for state in states}
+        if len(values) != 1 or None in values:
+            raise ConvertError(f"line {where}: reached with {what}s {sorted(values, key=str)}")
+        return next(iter(values))
+
     def sticky(self, index, where):
-        lengths = self.lengths.get(index)
-        if lengths is None:
-            raise ConvertError(f"line {where}: never reached, so its note length is unknown")
-        if len(lengths) != 1 or None in lengths:
-            raise ConvertError(f"line {where}: reached with note lengths {sorted(lengths, key=str)}")
-        return next(iter(lengths))
+        return self.state(index, where, 0, "note length")
+
+    def set_speed(self, speed, index, where):
+        """Switches note_type for a pulse note whose length isn't a whole unit."""
+        if speed == self.speed:
+            return
+        if self.channel > 2:
+            raise ConvertError(f"line {where}: a length that isn't a multiple of {TICKS_PER_UNIT} ticks on ch{self.channel}")
+        # note_type also sets the volume envelope, which only a volume script makes harmless
+        if not self.state(index, where, 2, "volume script"):
+            raise ConvertError(f"line {where}: note_type change needed without a volume script playing")
+        self.emit(f"note_type {speed}, 0, 0")
+        self.speed = speed
+
+    def timed(self, index, where):
+        """Returns the length to write for a note or rest, switching note_type if needed."""
+        ticks = self.event_ticks(index, where)
+        speed_per_tick = NOTE_TYPE // TICKS_PER_UNIT
+        if ticks % TICKS_PER_UNIT == 0:
+            self.set_speed(NOTE_TYPE, index, where)
+            if ticks > MAX_UNITS * TICKS_PER_UNIT and self.items[index][1] == "note_pitch":
+                return ticks // TICKS_PER_UNIT  # split with tie by the caller
+            return self.units(ticks, where)
+        if self.items[index][1] != "note_pitch":
+            raise ConvertError(f"line {where}: length {ticks} isn't a multiple of {TICKS_PER_UNIT} ticks")
+        if speed_per_tick * ticks > 0xff:
+            raise ConvertError(f"line {where}: length {ticks} ticks is too long for one note_type")
+        self.set_speed(speed_per_tick * ticks, index, where)
+        return 1
+
+    def end_block(self, where):
+        if self.speed != NOTE_TYPE:
+            raise ConvertError(f"line {where}: block ends before note_type {NOTE_TYPE} comes back")
 
     def event_ticks(self, index, where):
         """The event's length, plus every continue_note that directly follows it."""
@@ -206,11 +272,13 @@ class ChannelWriter:
         while index < end:
             self.item(index)
             index += 1
+        self.end_block(self.items[end - 1][3])
 
     def item(self, index):
         label, command, args, where = self.items[index]
         ch = self.channel
         if label is not None:
+            self.end_block(where)
             self.lines.append(f".{self.names[label]}:")
             self.octave = None
             return
@@ -226,8 +294,7 @@ class ChannelWriter:
                 print(f"warning: line {where}: tempo {tempo} rounds to {round(1920 / tempo)}", file=sys.stderr)
             self.emit(f"tempo {round(1920 / tempo)}")
         elif command == "musicd7":
-            if number(args[0], where) != 0:
-                raise ConvertError(f"line {where}: musicd7 (semitone transpose) other than 0")
+            pass  # folded into the notes' pitches
         elif command == "musice3":
             if ch == 4:
                 raise ConvertError(f"line {where}: musice3 on ch4")
@@ -260,6 +327,10 @@ class ChannelWriter:
                 volume, fade = PLAIN_ENVELOPES[id_]
                 self.emit("volume_script NO_VOLUME_SCRIPT")
                 self.emit(f"volume_envelope {volume}, {fade}")
+            elif id_ in CH3_PLAIN_LEVELS and ch == 3:
+                if CH3_PLAIN_LEVELS[id_] != CH3_WAVE_VOLUME:
+                    raise ConvertError(f"line {where}: musicd8 {id_} level differs from the wave command's volume")
+                self.emit("volume_script NO_VOLUME_SCRIPT")
             else:
                 raise ConvertError(f"line {where}: no volume script for musicd8 {id_} on ch{ch}")
         elif command == "wave":
@@ -269,19 +340,38 @@ class ChannelWriter:
             if id_ not in WAVES:
                 raise ConvertError(f"line {where}: no WaveSamples2 entry for wave {id_}")
             self.emit(f"volume_envelope 1, {WAVES[id_]}")
+        elif command == "note_pitch" and ch == 4:
+            # A pitched noise note takes NR42 from ch4's volume_envelope or musicd8. With neither
+            # anywhere on the channel, NR42 keeps the song's starting $08, which is silent, so the
+            # note only stops the drum before it, as a rest.
+            for j in self.states:
+                if self.items[j][1] in ("volume_envelope", "musicd8"):
+                    raise ConvertError(f"line {where}: note_pitch on ch4 with a ch4 volume envelope")
+            self.emit(f"rest {self.units(self.event_ticks(index, where), where)}")
         elif command == "note_pitch":
-            if ch == 4:
-                raise ConvertError(f"line {where}: note_pitch on ch4")
             pitch = args[0]
             if pitch not in PITCHES:
                 raise ConvertError(f"line {where}: unknown pitch {pitch}")
-            octave = number(args[1], where) + 1
+            length = self.timed(index, where)
+            semitone = PITCHES.index(pitch) + 12 * number(args[1], where)
+            semitone += self.state(index, where, 1, "transpose")
+            if semitone < 0:
+                raise ConvertError(f"line {where}: transposed below octave 0")
+            pitch = PITCHES[semitone % 12]
+            octave = semitone // 12 + 1
+            if not 1 <= octave <= 8:
+                raise ConvertError(f"line {where}: octave {octave} is out of range")
             if octave != self.octave:
                 self.emit(f"octave {octave}")
                 self.octave = octave
-            self.emit(f"note {pitch}, {self.units(self.event_ticks(index, where), where)}")
+            # a note longer than one Crystal note goes on with tie, which doesn't restart it
+            while length > MAX_UNITS:
+                self.emit(f"note {pitch}, {MAX_UNITS}")
+                self.emit("tie")
+                length -= MAX_UNITS
+            self.emit(f"note {pitch}, {length}")
         elif command == "rest":
-            self.emit(f"rest {self.units(self.event_ticks(index, where), where)}")
+            self.emit(f"rest {self.timed(index, where)}")
         elif command == "noise":
             if ch != 4:
                 raise ConvertError(f"line {where}: noise on ch{ch}")
@@ -290,11 +380,14 @@ class ChannelWriter:
                 raise ConvertError(f"line {where}: no Drumkit{DRUMKIT} instrument for noise {id_}")
             self.emit(f"drum_note {NOISE[id_]}, {self.units(self.event_ticks(index, where), where)}")
         elif command == "song_call":
+            self.end_block(where)
             self.emit(f"sound_call .{self.names[args[0]]}")
             self.octave = None
         elif command == "song_ret":
+            self.end_block(where)
             self.emit("sound_ret")
         elif command == "song_jump":
+            self.end_block(where)
             self.emit(f"sound_loop 0, .{self.names[args[0]]}")
         else:
             raise ConvertError(f"line {where}: unsupported command {command}")
@@ -329,8 +422,8 @@ def convert(song_path, name, output):
     for n, _ in enumerate(channels, 1):
         out.append(f"\tchannel {n}, Music_{name}_Ch{n}")
     for n, label in enumerate(channels, 1):
-        lengths = simulate(labels, items, label)
-        writer = ChannelWriter(n, labels, items, names, lengths)
+        states = simulate(labels, items, label)
+        writer = ChannelWriter(n, labels, items, names, states)
         out.append("")
         out.append(f"Music_{name}_Ch{n}:")
         writer.write(label)

@@ -62,6 +62,10 @@ DecorationAttributes:
 	decoration DECO_PLANT,   GOLD_TROPHY,     SET_UP_DOLL,       EVENT_DECO_GOLD_TROPHY,             SPRITE_GOLD_TROPHY
 	decoration DECO_PLANT,   SILVER_TROPHY,   SET_UP_DOLL,       EVENT_DECO_SILVER_TROPHY,           SPRITE_SILVER_TROPHY
 	assert_table_length NUM_DECOS + NUM_DECO_CATEGORIES + 1
+	decoration DECO_PLANT,   PLUSH_ROW,       CHOOSE_PLUSH,      EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, 0
+	decoration DECO_PLUSH,   0,               0,                 EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, SPRITE_PLUSH_1
+	decoration DECO_PLUSH,   1,               0,                 EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, SPRITE_PLUSH_2
+	assert_table_length NUM_DECO_ATTRIBUTES
 
 DecorationAttributePokemonNames:
 	dw BULBASAUR  ;  0

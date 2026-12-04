@@ -177,6 +177,8 @@ assert SPRITE_OW_MON + NUM_OW_MON_SLOTS <= $e0, 	"the mon slots have run into SP
 	const_next $e0
 	const SPRITE_DAY_CARE_MON_1 ; e0
 	const SPRITE_DAY_CARE_MON_2 ; e1
+	const SPRITE_PLUSH_1 ; e2 ; the plush on the left doll spot (wPlushesLeft)
+	const SPRITE_PLUSH_2 ; e3 ; the plush on the right doll spot (wPlushesRight)
 
 ; wVariableSprites indexes (see wram.asm)
 	const_next $f0

@@ -108,6 +108,7 @@ _ResetWRAM:
 ; inherit the save's remembered shinies.
 	farcall ClearRememberedShinies
 	farcall ClearSwarmState ; past wGameDataEnd too
+	farcall ClearPlushes ; and so are the plushes won
 
 	ld hl, wShadowOAM
 	ld bc, wOptions - wShadowOAM

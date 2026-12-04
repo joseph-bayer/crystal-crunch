@@ -215,7 +215,7 @@ UnusedMemoryGame:
 	ld a, BANK(_MemoryGame)
 	ld hl, _MemoryGame
 ; fallthrough
-StartGameCornerGame:
+StartGameCornerGame::
 	call FarQueueScript
 	call FadeToMenu
 	ld hl, wQueuedScriptBank

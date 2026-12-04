@@ -9,6 +9,10 @@ VolumeScripts:
 	dw .puzzle_hold_10,     .puzzle_hold_10_release
 	dw .puzzle_hold_7,      .puzzle_hold_7_release
 	dw .puzzle_hold_6,      .puzzle_hold_6_release
+	dw .puzzle_step_fade,   NoVolumeRelease
+	dw .puzzle_echo,        NoVolumeRelease
+	dw .puzzle_echo_2,      .puzzle_swell_release
+	dw .puzzle_hold_7,      .puzzle_hold_7_fade_release
 	assert_table_length NUM_VOLUME_SCRIPTS
 
 ; from the Pokémon Puzzle Challenge sound engine
@@ -51,6 +55,49 @@ VolumeScripts:
 
 .puzzle_hold_6
 	volume_step  6,  0,  1
+	volume_script_end
+
+.puzzle_step_fade
+	volume_step  9,  2,  5
+	volume_step  7,  2,  5
+	volume_step  6,  2,  5
+	volume_step  4,  2,  5
+	volume_step  2,  2,  5
+	volume_step  1,  2,  5
+	volume_script_end
+
+.puzzle_echo
+	volume_step  9,  2,  5
+	volume_step  1,  1,  1
+	volume_step  6,  2,  5
+	volume_step  1,  1,  1
+	volume_step  5,  2,  5
+	volume_step  1,  1,  1
+	volume_step  4,  2,  5
+	volume_step  1,  1,  1
+	volume_step  2,  2,  5
+	volume_step  1,  1,  1
+	volume_step  1,  2,  5
+	volume_step  1,  1,  1
+	volume_script_end
+
+.puzzle_echo_2
+	volume_step  7,  2,  6
+	volume_step  1,  1,  2
+	volume_step  5,  2,  6
+	volume_step  1,  1,  2
+	volume_step  3,  2,  6
+	volume_step  1,  1,  2
+	volume_step  2,  2,  6
+	volume_step  1,  1,  2
+	volume_step  1,  2,  6
+	volume_step  1,  1,  2
+	volume_step  1,  2,  6
+	volume_step  1,  1,  2
+	volume_script_end
+
+.puzzle_hold_7_fade_release
+	volume_step  7,  2, 100
 	volume_script_end
 
 .puzzle_hold_6_release

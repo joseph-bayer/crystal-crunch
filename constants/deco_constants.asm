@@ -15,6 +15,7 @@ DEF DECOATTR_STRUCT_LENGTH EQU _RS
 	const DECO_POSTER
 	const DECO_DOLL
 	const DECO_BIGDOLL
+	const DECO_PLUSH ; a CRANE GAME plush: its name is the side, and the side's species is in the record
 DEF NUM_DECO_TYPES EQU const_value - 1
 
 ; DecorationNames indexes (see data/decorations/names.asm)
@@ -45,6 +46,8 @@ DEF NUM_DECO_TYPES EQU const_value - 1
 	const BLUE_CARPET
 	const YELLOW_CARPET
 	const GREEN_CARPET
+	const PLUSH_ROW
+	const _PLUSH
 DEF NUM_DECO_NAMES EQU const_value
 
 ; DoDecorationAction2.DecoActions indexes (see engine/overworld/decorations.asm)
@@ -63,6 +66,7 @@ DEF NUM_DECO_NAMES EQU const_value
 	const PUT_AWAY_BIG_DOLL
 	const SET_UP_DOLL
 	const PUT_AWAY_DOLL
+	const CHOOSE_PLUSH
 DEF NUM_DECO_ACTIONS EQU const_value - 1
 
 ; DecorationIDs indexes (see data/decorations/decorations.asm)
@@ -178,3 +182,9 @@ DEF NUM_DECOS EQU const_value
 	const DECO_GOLD_TROPHY_DOLL
 	const DECO_SILVER_TROPHY_DOLL
 DEF NUM_DECO_CATEGORIES EQU const_value - 1 - NUM_DECOS
+; The CRANE GAME's plushes, after the rest so saved DECO_* values keep their meaning. One row opens
+; the list of plushes won; a plush set up is the side it's on, its species kept in the plush record.
+	const DECO_PLUSHES     ; the ORNAMENT list's CRANE GAME PLUSH row
+	const DECO_LEFT_PLUSH  ; wPlushesLeft's plush
+	const DECO_RIGHT_PLUSH ; wPlushesRight's plush
+DEF NUM_DECO_ATTRIBUTES EQU const_value

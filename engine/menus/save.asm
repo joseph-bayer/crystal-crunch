@@ -366,6 +366,7 @@ SavePlayerData:
 
 SavePokemonData:
 	farcall SaveDexForms ; the Pokédex's forms record goes with the Pokémon data
+	farcall SavePlushes ; and so do the plushes won
 	farcall SaveRememberedShinies ; and so do the remembered overworld shinies
 	ld a, BANK(sPokemonData)
 	call OpenSRAM
@@ -460,6 +461,7 @@ SaveBackupPlayerData:
 
 SaveBackupPokemonData:
 	farcall SaveBackupDexForms ; the Pokédex's forms record goes with the Pokémon data
+	farcall SaveBackupPlushes
 	farcall SaveBackupRememberedShinies
 	ld a, BANK(sBackupPokemonData)
 	call OpenSRAM
@@ -691,6 +693,7 @@ LoadPlayerData:
 
 LoadPokemonData:
 	farcall LoadDexForms ; the Pokédex's forms record goes with the Pokémon data
+	farcall LoadPlushes ; and so do the plushes won
 	farcall LoadRememberedShinies ; and so do the remembered overworld shinies
 	ld a, BANK(sPokemonData)
 	call OpenSRAM
@@ -798,6 +801,7 @@ LoadBackupPlayerData:
 
 LoadBackupPokemonData:
 	farcall LoadBackupDexForms ; the Pokédex's forms record goes with the Pokémon data
+	farcall LoadBackupPlushes
 	farcall LoadBackupRememberedShinies
 	ld a, BANK(sBackupPokemonData)
 	call OpenSRAM

@@ -137,7 +137,7 @@ Deco_FillTempWithMinusOne:
 	ld [hli], a
 	assert wNumOwnedDecoCategories + 1 == wOwnedDecoCategories
 	ld a, -1
-	ld bc, 16
+	ld bc, wOwnedDecoCategoriesEnd - wOwnedDecoCategories
 	jmp ByteFill
 
 CheckAllDecorationFlags:
@@ -281,9 +281,24 @@ DecoOrnamentMenu:
 	ret
 
 FindOwnedOrnaments:
+; the dolls owned, then the CRANE GAME PLUSH row once any plush is won
+	call Deco_FillTempWithMinusOne
 	ld hl, .ornaments
-	ld c, DOLLS
-	jmp FindOwnedDecosInCategory
+	call CheckAllDecorationFlags
+	call AnyPlushWon
+	jr z, .no_plushes
+	ld a, DECO_PLUSHES
+	call AppendDecoIndex
+.no_plushes
+	ld a, [wNumOwnedDecoCategories]
+	and a
+	ret z
+	ld a, DOLLS
+	call AppendDecoIndex
+	xor a
+	call AppendDecoIndex
+	scf
+	ret
 
 .ornaments:
 	db DECO_PIKACHU_DOLL ; 1e
@@ -450,6 +465,7 @@ DoDecorationAction2:
 	dw DecoAction_putawaybigdoll
 	dw DecoAction_setupornament
 	dw DecoAction_putawayornament
+	dw DecoAction_chooseplush
 	assert_table_length NUM_DECO_ACTIONS + 1
 
 GetDecorationFlag:
@@ -499,6 +515,7 @@ GetDecoName:
 	dw .poster
 	dw .doll
 	dw .bigdoll
+	dw .plush
 	assert_table_length NUM_DECO_TYPES + 1
 
 .plant:
@@ -534,6 +551,19 @@ GetDecoName:
 	pop de
 	ld a, e
 ; fallthrough
+.plush:
+; e = the side, 0 left or 1 right
+	ld a, e
+	add DECO_LEFT_PLUSH
+	call GetPlushOnSide
+	ld l, a
+	ld h, 0
+.plush_hl
+; hl = the species index; bc = where the name goes
+	call .getpokename_hl
+	ld a, _PLUSH
+	jr .getdeconame
+
 .getpokename:
 	push bc
 	ld c, a
@@ -544,6 +574,9 @@ GetDecoName:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+	pop bc
+.getpokename_hl
+	push bc
 	call GetPokemonIDFromIndex
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -842,11 +875,314 @@ DecoAction_AskWhichSide:
 	scf
 	ret
 
+DEF PLUSH_PREVIEW_TILE EQU $00 ; the preview's icon in OBJ tiles, over a map sprite's: the room reloads after
+DEF PLUSH_PREVIEW_PAL  EQU 0   ; and in this OBJ palette
+DEF PLUSH_PREVIEW_Y    EQU 2 * TILE_WIDTH + 16 ; in the box right of the list
+DEF PLUSH_PREVIEW_X    EQU 16 * TILE_WIDTH + 8
+
+DecoAction_chooseplush:
+; The list of plushes won, the one under the cursor shown in a box beside it; one chosen goes on a doll
+; spot. The preview borrows a map sprite's tiles and palette, so the room reloads afterwards, as it
+; does once anything is set up.
+	call BuildPlushDecoList
+	call LoadStandardMenuHeader
+	ld hl, .MenuHeader
+	call CopyMenuHeader
+	xor a
+	ldh [hBGMapMode], a
+	call InitScrollingMenu
+	call .PreviewBox
+; The map's sprites stay as they are (hidden behind the menus) while the list is up, so the side
+; question's boxes don't redraw them over the preview.
+	ld hl, wStateFlags
+	ld a, [hl]
+	ld [wPlushDecoStateFlags], a
+	res SPRITE_UPDATES_DISABLED_F, [hl]
+	xor a
+	ld [wMenuScrollPosition], a
+	call ScrollingMenu
+	ld a, [wMenuJoypad]
+	cp PAD_B
+	jr z, .done
+	ld a, [wMenuSelection]
+	cp -1
+	jr z, .done
+	ld [wPlushDecoSpecies], a
+	call DecoAction_SetUpPlush
+.done
+	call HidePlushPreview
+	ld a, [wPlushDecoStateFlags]
+	and 1 << SPRITE_UPDATES_DISABLED_F
+	ld hl, wStateFlags
+	or [hl]
+	ld [hl], a
+	ld a, TRUE
+	ld [wChangedDecorations], a
+	call ExitMenu
+	xor a
+	ret
+
+.PreviewBox:
+; the box for the preview, right of the list and clear of the side menu (0-13), and blank around it
+	hlcoord 13, 0
+	lb bc, SCREEN_HEIGHT, 1
+	call ClearBox
+	hlcoord 14, 0
+	lb bc, 4, 4
+	call Textbox
+	hlcoord 14, 6
+	lb bc, SCREEN_HEIGHT - 6, SCREEN_WIDTH - 14
+	call ClearBox
+	hlcoord 13, 0, wAttrmap
+	lb bc, SCREEN_HEIGHT, 1
+	ld a, PAL_BG_TEXT
+	call FillBoxWithByte
+	hlcoord 14, 6, wAttrmap
+	lb bc, SCREEN_HEIGHT - 6, SCREEN_WIDTH - 14
+	ld a, PAL_BG_TEXT
+	jmp FillBoxWithByte
+
+.MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 1, 1, 11, SCREEN_HEIGHT - 2 ; the box is drawn a tile outside these: names are 10 letters
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db SCROLLINGMENU_DISPLAY_ARROWS | SCROLLINGMENU_ENABLE_FUNCTION3 ; flags
+	db 8, 0 ; rows, columns
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dbw 0, wPlushDecoList
+	dba PlushDecoMenuFunction
+	dbw 0, NULL
+	dba PlushDecoPreview
+
+PlushDecoMenuFunction:
+; the species' name alone: the list is the plushes
+	ld a, [wMenuSelection]
+	push de
+	ld l, a
+	ld h, 0
+	call GetPokemonIDFromIndex
+	ld [wNamedObjectIndex], a
+	call GetPokemonName
+	pop hl
+	rst PlaceString
+	ret
+
+PlushDecoPreview:
+; The plush under the cursor, as it sits on the table: its icon in its own colors. Nothing on CANCEL.
+	ld a, [wMenuSelection]
+	cp -1
+	jr z, HidePlushPreview
+	ld l, a
+	ld h, 0
+	call GetPokemonIDFromIndex
+	ld [wCurIcon], a
+	xor a ; PLAIN_FORM
+	ld [wForm], a
+	ld [wPlushDecoForm], a
+	ld a, PLUSH_PREVIEW_TILE
+	farcall GetIcon_a
+	ld a, [wCurIcon]
+	ld e, PLUSH_PREVIEW_PAL
+	ld bc, wPlushDecoForm
+	farcall LoadMonIconOBPal
+	farcall ApplyOBPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ld hl, wShadowOAM
+	lb bc, PLUSH_PREVIEW_Y, PLUSH_PREVIEW_X
+	ld e, PLUSH_PREVIEW_TILE
+	call .Row
+	lb bc, PLUSH_PREVIEW_Y + TILE_WIDTH, PLUSH_PREVIEW_X
+.Row:
+; two of the icon's tiles, e and e + 1, at y b and x c and c + 8
+	call .Sprite
+	ld a, c
+	add TILE_WIDTH
+	ld c, a
+.Sprite:
+	ld a, b
+	ld [hli], a
+	ld a, c
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	inc e
+	ld a, PLUSH_PREVIEW_PAL
+	ld [hli], a
+	ret
+
+HidePlushPreview:
+	ld hl, wShadowOAM
+	ld bc, 4 * OBJ_SIZE
+	xor a
+	jmp ByteFill
+
+DecoAction_SetUpPlush:
+; wPlushDecoSpecies onto the side the player picks. One already on the other side moves.
+	ld hl, WhichSidePutOnText
+	call DecoAction_AskWhichSide
+	ret c
+	assert DECO_RIGHT_PLUSH == DECO_LEFT_PLUSH + 1
+	ld a, [wSelectedDecorationSide]
+	dec a ; right side?
+	ld a, DECO_RIGHT_PLUSH
+	jr z, .got_deco
+	dec a ; DECO_LEFT_PLUSH
+.got_deco
+	ld [wCurDecoration], a
+; the same plush already here?
+	ld b, a
+	ld a, [wSelectedDecoration]
+	cp b
+	jr nz, .not_here
+	call GetPlushOnSide
+	ld b, a
+	ld a, [wPlushDecoSpecies]
+	cp b
+	jr nz, .not_here
+	ld hl, AlreadySetUpText
+	jmp MenuTextboxBackup
+
+.not_here
+; on the other side, it moves
+	ld a, [wOtherDecoration]
+	cp DECO_LEFT_PLUSH
+	jr c, .named
+	call GetPlushOnSide
+	ld b, a
+	ld a, [wPlushDecoSpecies]
+	cp b
+	jr nz, .named
+	xor a
+	ld [wOtherDecoration], a
+.named
+	ld a, [wSelectedDecoration]
+	and a
+	jr z, .nothing_there
+	ld hl, wStringBuffer3
+	call GetDecorationName ; still the one it replaces
+	ld hl, wStringBuffer4
+	call .name
+	ld hl, PutAwayAndSetUpText
+	jr .set_up
+
+.nothing_there
+	ld hl, wStringBuffer3
+	call .name
+	ld hl, SetUpTheDecoText
+.set_up
+	call MenuTextboxBackup
+	ld a, [wCurDecoration]
+	ld [wSelectedDecoration], a
+	sub DECO_LEFT_PLUSH
+	ld e, a
+	ld d, 0
+	ld hl, wPlushesLeft
+	add hl, de
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPlushesLeft)
+	ldh [rWBK], a
+	ld a, [wPlushDecoSpecies]
+	ld [hl], a
+	pop af
+	ldh [rWBK], a
+	ld a, TRUE
+	ld [wChangedDecorations], a
+	jmp DecoAction_FinishUp_Ornament
+
+.name
+; "<NAME> PLUSH" of wPlushDecoSpecies at hl
+	push hl
+	ld a, [wPlushDecoSpecies]
+	ld l, a
+	ld h, 0
+	ld bc, wStringBuffer2
+	call GetDecoName.plush_hl
+	pop hl
+	ld de, wStringBuffer2
+	jmp CopyName2
+
+GetPlushOnSide:
+; a = DECO_LEFT_PLUSH or DECO_RIGHT_PLUSH -> a = the species index of the plush on that side
+	sub DECO_LEFT_PLUSH
+	ld e, a
+	ld d, 0
+	ld hl, wPlushesLeft
+	add hl, de
+	ld a, BANK(wPlushesLeft)
+	jmp GetFarWRAMByte
+
+AnyPlushWon:
+; nz if any plush is won
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPlushesWon)
+	ldh [rWBK], a
+	ld hl, wPlushesWon
+	ld c, (NUM_PLUSH_SPECIES + 7) / 8
+	xor a
+.loop
+	or [hl]
+	inc hl
+	dec c
+	jr nz, .loop
+	ld b, a
+	pop af
+	ldh [rWBK], a
+	ld a, b
+	and a
+	ret
+
+BuildPlushDecoList:
+; wPlushDecoList: how many plushes are won, their species indexes in order, -1
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPlushesWon)
+	ldh [rWBK], a
+	ld hl, wPlushesWon
+	ld de, wPlushDecoList + 1
+	lb bc, 0, 1 ; how many, the species
+.byte
+	ld a, [hli]
+	push hl
+	ld l, a
+	ld h, 8 ; its bits
+.bit
+	srl l
+	jr nc, .next
+	ld a, c
+	ld [de], a
+	inc de
+	inc b
+.next
+	inc c
+	ld a, c
+	cp NUM_PLUSH_SPECIES + 1
+	jr nc, .done
+	dec h
+	jr nz, .bit
+	pop hl
+	jr .byte
+
+.done
+	pop hl
+	ld a, -1
+	ld [de], a
+	ld a, b
+	ld [wPlushDecoList], a
+	pop af
+	ldh [rWBK], a
+	ret
+
 QueryWhichSide:
 	ld hl, wDecoRightOrnament
 	ld de, wDecoLeftOrnament
 	ld a, [wSelectedDecorationSide]
-	cp 1 ; right side
+	dec a ; right side?
 	ret z
 	; left side, swap hl and de
 	push hl
@@ -1101,11 +1437,11 @@ ToggleDecorationsVisibility:
 	ld de, EVENT_PLAYERS_HOUSE_2F_DOLL_1
 	ld hl, wVariableSprites + SPRITE_DOLL_1 - SPRITE_VARS
 	ld a, [wDecoLeftOrnament]
-	call ToggleDecorationVisibility
+	call ToggleOrnamentVisibility
 	ld de, EVENT_PLAYERS_HOUSE_2F_DOLL_2
 	ld hl, wVariableSprites + SPRITE_DOLL_2 - SPRITE_VARS
 	ld a, [wDecoRightOrnament]
-	call ToggleDecorationVisibility
+	call ToggleOrnamentVisibility
 	ld de, EVENT_PLAYERS_HOUSE_2F_BIG_DOLL
 	ld hl, wVariableSprites + SPRITE_BIG_DOLL - SPRITE_VARS
 	ld a, [wDecoBigDoll]
@@ -1121,6 +1457,23 @@ ToggleDecorationVisibility:
 .hide
 	ld b, SET_FLAG
 	jmp EventFlagAction
+
+ToggleOrnamentVisibility:
+; a plush whose species is gone (its record didn't load) is nothing
+	cp DECO_LEFT_PLUSH
+	jr c, ToggleDecorationVisibility
+	push de
+	push hl
+	push af
+	call GetPlushOnSide
+	and a
+	pop bc
+	ld a, b
+	pop hl
+	pop de
+	jr nz, ToggleDecorationVisibility
+	xor a
+	jr ToggleDecorationVisibility
 
 _GetDecorationSprite:
 	ld c, a

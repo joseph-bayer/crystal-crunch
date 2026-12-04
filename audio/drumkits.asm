@@ -113,6 +113,8 @@ Drumkit7:
 	dw PuzzleHat
 	dw PuzzleLongHat
 	dw PuzzleSnare
+	dw PuzzleCrash
+	dw PuzzleSnare2
 
 Drum00:
 	noise_note 32, 1, 1, 0
@@ -351,4 +353,19 @@ PuzzleSnare:
 	noise_step 1, 3, 8, $3d
 	noise_step 3, 6, 2, $03
 	noise_step 1, 0, 8, $03
+	sound_ret
+
+PuzzleCrash:
+	noise_step 16, 13, 2, $02
+	noise_freq_step 1, $02
+	noise_step 1, 0, 8, $02
+	sound_ret
+
+PuzzleSnare2:
+	noise_step 1, 10, 8, $2f
+	noise_step 1,  6, 8, $2f
+	noise_step 1,  3, 8, $2f
+	noise_step 1,  2, 8, $2f
+	noise_step 1,  1, 8, $2f
+	noise_step 1,  0, 8, $2f
 	sound_ret

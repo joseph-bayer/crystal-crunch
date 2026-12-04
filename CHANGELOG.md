@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Crane Game
+- **A crane game in every Pokémon Center**: 20 coins buys two tries to grab a plush off the conveyor belt, with Clefairy cheering you on. Two plushes ride the belt each day, along with an item ball holding a vitamin, and each can be won once a day. Once every plush is won, the belt carries vitamins instead. It plays Pikachu's theme from Pokémon Puzzle Challenge.
+- **Collect a plush of every Pokémon** that doesn't already have a doll, and set them up in your bedroom from your PC's DECORATION > ORNAMENT menu.
+- **The restock guy** visits the Pokémon Centers on Tuesdays. Help him pick tomorrow's plush.
+- **A girl in Cherrygrove's Pokémon Center** tells you where to get a COIN CASE.
+
 ### Shinies and swarms
 - **New Red/Blue forms**: Rhyhorn, Rhydon, Kangaskhan, Venonat, Venomoth, Lapras, Farfetch'd, Cubone, Marowak, Exeggcute, Exeggutor, Dratini, Dragonair and Dragonite.
 - **RB Dratini** is a new prize at the Celadon Game Corner: 9900 coins for a Lv 25 one. The prize menu shows your coins at its top.

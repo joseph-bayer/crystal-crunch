@@ -851,6 +851,11 @@ INCLUDE "engine/16/table_functions.asm"
 INCLUDE "data/trainers/parties.asm"
 
 
+SECTION "Crane Game", ROMX
+
+INCLUDE "engine/games/crane_game.asm"
+
+
 SECTION "Blackjack", ROMX
 
 INCLUDE "engine/games/blackjack.asm"
