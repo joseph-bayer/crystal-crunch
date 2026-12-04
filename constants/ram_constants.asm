@@ -509,3 +509,23 @@ DEF LCDC_DEFAULT EQU LCDC_ON | LCDC_WIN_9C00 | LCDC_WIN_ON | LCDC_BLOCK21 | LCDC
 
 ; rIE::
 DEF IE_DEFAULT EQU IE_SERIAL | IE_TIMER | IE_STAT | IE_VBLANK
+
+; the CRANE GAME (engine/games/crane_game.asm)
+DEF CRANE_COST         EQU 20 ; coins a credit
+DEF CRANE_DROPS        EQU 2  ; drops a credit
+DEF CRANE_STOCK        EQU 2  ; plushes in the machine a day
+DEF CRANE_BALL_SLOT    EQU CRANE_STOCK ; and an item ball after them
+DEF CRANE_SLOTS        EQU CRANE_STOCK + 1
+DEF CRANE_OFFERS       EQU 3  ; plushes the restock man offers
+DEF CRANE_BALL_INDEX   EQU $ffff ; the item ball's CRANE_SLOT_INDEX, where a plush's species goes
+DEF CRANE_TODAY_BALL_WON EQU $ff ; in wPlushesToday: the item ball in that plush's place, won today
+DEF NUM_PLUSH_SPECIES  EQUS "NUM_ORIGINAL_POKEMON" ; the species a plush can be (defined after this file)
+DEF PLUSH_SAVE_MAGIC   EQU $c1a3 ; marks a saved copy of the plush record; anything else loads as none won
+
+; a stock slot in wCraneStock
+	const_def
+	const CRANE_SLOT_INDEX    ; 0: the species' index, a word (0: an empty slot)
+	const_skip
+	const CRANE_SLOT_WON      ; 2: TRUE once won this visit: gone from the belt
+	const CRANE_SLOT_X        ; 3: its left edge on the belt, in pixels on screen
+DEF CRANE_SLOT_LENGTH EQU const_value

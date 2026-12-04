@@ -3,12 +3,14 @@
 	const FUCHSIAPOKECENTER1F_COOLTRAINER_M
 	const FUCHSIAPOKECENTER1F_COOLTRAINER_F
 	const FUCHSIAPOKECENTER1F_JANINE_IMPERSONATOR
+	const FUCHSIAPOKECENTER1F_CRANE_RESTOCK_MAN
 
 FuchsiaPokecenter1F_MapScripts:
 	def_scene_scripts
 	scene_script FuchsiaPokeCenter1FNoopScene ; unusable
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, FuchsiaPokecenter1FCraneRestockCallback
 
 FuchsiaPokeCenter1FNoopScene:
 	end
@@ -86,6 +88,23 @@ FuchsiaPokecenter1FJanineImpersonatorText2:
 	line "like her now!"
 	done
 
+FuchsiaPokecenter1FCraneRestockCallback:
+	special CraneRestockDay
+	endcallback
+
+FuchsiaPokecenter1FCraneGameScript:
+	reanchormap
+	special CraneGame
+	closetext
+	end
+
+FuchsiaPokecenter1FCraneRestockManScript:
+	faceplayer
+	opentext
+	special CraneRestock
+	closetext
+	end
+
 FuchsiaPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -97,9 +116,11 @@ FuchsiaPokecenter1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  1, BGEVENT_UP, FuchsiaPokecenter1FCraneGameScript
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FNurseScript, -1
 	object_event  8,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FCooltrainerMScript, -1
 	object_event  1,  4, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FCooltrainerFScript, -1
 	object_event  5,  3, SPRITE_JANINE_IMPERSONATOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FJanineImpersonatorScript, -1
+	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN

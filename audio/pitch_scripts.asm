@@ -10,6 +10,7 @@ PitchScripts:
 	dw .puzzle_vibrato_2
 	dw .puzzle_scoop
 	dw .puzzle_fall
+	dw .puzzle_short_scoop
 	assert_table_length NUM_PITCH_SCRIPTS
 
 ; The Pokémon Puzzle Challenge scripts step every tick, which is 2.14 frames at its tempo 14;
@@ -62,3 +63,14 @@ PitchScripts:
 	pitch_step -12, 2
 	pitch_step -14, 2
 	pitch_step -16, 0
+
+.puzzle_short_scoop
+	pitch_step  -8, 2
+	pitch_step  -4, 2
+	pitch_step   0, 5
+.puzzle_short_scoop_loop
+	pitch_step   1, 4
+	pitch_step   2, 4
+	pitch_step   1, 4
+	pitch_step   0, 5
+	pitch_loop .puzzle_short_scoop, .puzzle_short_scoop_loop

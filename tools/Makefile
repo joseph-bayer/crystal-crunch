@@ -7,6 +7,7 @@ tools := \
 	gbcpal \
 	bankends \
 	gfx \
+	glass_first \
 	lzcomp \
 	make_patch \
 	png_dimensions \

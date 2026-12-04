@@ -4,11 +4,13 @@
 	const CELADONPOKECENTER1F_PHARMACIST
 	const CELADONPOKECENTER1F_COOLTRAINER_F
 	const CELADONPOKECENTER1F_EUSINE
+	const CELADONPOKECENTER1F_CRANE_RESTOCK_MAN
 
 CeladonPokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, CeladonPokecenter1FCraneRestockCallback
 
 CeladonPokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -143,6 +145,23 @@ NoBeastsText:
 	line "you, <PLAYER>!"
 	done
 
+CeladonPokecenter1FCraneRestockCallback:
+	special CraneRestockDay
+	endcallback
+
+CeladonPokecenter1FCraneGameScript:
+	reanchormap
+	special CraneGame
+	closetext
+	end
+
+CeladonPokecenter1FCraneRestockManScript:
+	faceplayer
+	opentext
+	special CraneRestock
+	closetext
+	end
+
 CeladonPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -154,6 +173,7 @@ CeladonPokecenter1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  1, BGEVENT_UP, CeladonPokecenter1FCraneGameScript
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FNurseScript, -1
@@ -161,3 +181,4 @@ CeladonPokecenter1F_MapEvents:
 	object_event  0,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FPharmacistScript, -1
 	object_event  8,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FCooltrainerFScript, -1
 	object_event  4,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonEusine, EVENT_SET_WHEN_FOUGHT_HO_OH
+	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN

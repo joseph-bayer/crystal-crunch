@@ -3,11 +3,13 @@
 	const BLACKTHORNPOKECENTER1F_GENTLEMAN
 	const BLACKTHORNPOKECENTER1F_TWIN
 	const BLACKTHORNPOKECENTER1F_COOLTRAINER_M
+	const BLACKTHORNPOKECENTER1F_CRANE_RESTOCK_MAN
 
 BlackthornPokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, BlackthornPokecenter1FCraneRestockCallback
 
 BlackthornPokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -47,6 +49,23 @@ BlackthornPokecenter1FTwinText:
 	cont "forget an HM move."
 	done
 
+BlackthornPokecenter1FCraneRestockCallback:
+	special CraneRestockDay
+	endcallback
+
+BlackthornPokecenter1FCraneGameScript:
+	reanchormap
+	special CraneGame
+	closetext
+	end
+
+BlackthornPokecenter1FCraneRestockManScript:
+	faceplayer
+	opentext
+	special CraneRestock
+	closetext
+	end
+
 BlackthornPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -58,9 +77,11 @@ BlackthornPokecenter1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  1, BGEVENT_UP, BlackthornPokecenter1FCraneGameScript
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornPokecenter1FNurseScript, -1
 	object_event  5,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornPokecenter1FGentlemanScript, -1
 	object_event  1,  4, SPRITE_TWIN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BlackthornPokecenter1FTwinScript, -1
 	object_event  7,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornPokecenter1FCooltrainerMScript, -1
+	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlackthornPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN

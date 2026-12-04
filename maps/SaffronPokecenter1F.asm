@@ -3,11 +3,13 @@
 	const SAFFRONPOKECENTER1F_TEACHER
 	const SAFFRONPOKECENTER1F_FISHER
 	const SAFFRONPOKECENTER1F_YOUNGSTER
+	const SAFFRONPOKECENTER1F_CRANE_RESTOCK_MAN
 
 SaffronPokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, SaffronPokecenter1FCraneRestockCallback
 
 SaffronPokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -86,6 +88,23 @@ SaffronPokecenter1FYoungsterText:
 	line "SAFFRON."
 	done
 
+SaffronPokecenter1FCraneRestockCallback:
+	special CraneRestockDay
+	endcallback
+
+SaffronPokecenter1FCraneGameScript:
+	reanchormap
+	special CraneGame
+	closetext
+	end
+
+SaffronPokecenter1FCraneRestockManScript:
+	faceplayer
+	opentext
+	special CraneRestock
+	closetext
+	end
+
 SaffronPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -97,9 +116,11 @@ SaffronPokecenter1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  1, BGEVENT_UP, SaffronPokecenter1FCraneGameScript
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FNurseScript, -1
 	object_event  7,  2, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FTeacherScript, -1
 	object_event  8,  6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FFisherScript, -1
 	object_event  1,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FYoungsterScript, -1
+	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN

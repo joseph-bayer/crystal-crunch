@@ -163,6 +163,22 @@ sSwarmState:: ds wSwarmStateEnd - wSwarmState
 sSwarmStateChecksum:: dw
 
 
+SECTION "Plushes Save", SRAM
+
+; wPlushes, guarded by its own magic and checksum like the forms record: older saves have neither,
+; and load as no plushes won
+sPlushesMagic:: dw
+sPlushes:: ds wPlushesEnd - wPlushes
+sPlushesChecksum:: dw
+
+
+SECTION "Plushes Backup", SRAM
+
+sBackupPlushesMagic:: dw
+sBackupPlushes:: ds wPlushesEnd - wPlushes
+sBackupPlushesChecksum:: dw
+
+
 SECTION "Swarm State Backup", SRAM
 
 sBackupSwarmStateMagic:: dw

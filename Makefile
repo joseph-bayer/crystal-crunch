@@ -88,6 +88,9 @@ clean: tidy
 	        -o -name "*.sgb.tilemap" \) \
 	     -delete
 	$(RM) gfx/blackjack/*.tilemap gfx/pokegear/juggler_lcd.tilemap gfx/pokegear/juggler_lcd.attrmap
+	$(RM) gfx/crane_game/screen.tilemap gfx/crane_game/screen.attrmap
+	$(RM) gfx/crane_game/screen.auto.tilemap gfx/crane_game/screen.auto.attrmap
+	$(RM) gfx/crane_game/wheels.attrmap gfx/crane_game/clefairy.tilemap
 	find gfx/pokemon -mindepth 1 \
 	     ! -path "gfx/pokemon/unown/*" \
 	     \( -name "bitmask.asm" \
@@ -297,6 +300,39 @@ gfx/mail/large_note.1bpp: tools/gfx += --remove-whitespace
 gfx/mail/surf_mail_border.1bpp: tools/gfx += --remove-whitespace
 gfx/mail/flower_mail_border.1bpp: tools/gfx += --remove-whitespace
 gfx/mail/litebluemail_border.1bpp: tools/gfx += --remove-whitespace
+
+# The CRANE GAME's screen, the whole of it, a colour picture: each different tile once, counting
+# X and Y flips, at most crane_screen_tiles of them (vTiles2 $00-$7d: the wheel's turned drawing
+# takes $7e and $7f is the text box's space; CRANE_SCREEN_TILES in engine/games/crane_game.asm
+# must match), with a tilemap,
+# an attribute map (palettes and flips) and its palettes, at most 6 (the 7th is the counters', the 8th the mascot's).
+# rgbgfx picks the palettes first; then the glass's colour, the one at the top-left pixel of tile
+# column 10, row 5, is made colour 0 of every palette that has it, since the plushes going round are
+# drawn behind the background and show only over colour 0; then the picture is cut with those.
+crane_screen_tiles = 126
+crane_screen_rgbgfx = --mirror-tiles --nb-tiles $(crane_screen_tiles)
+crane_glass_cell = 10 5
+# cells whose top-left pixel's colour becomes colour 0 of their own palette: the strip's black, the bin's dark grey
+crane_palette_cells = 1 12 2 14
+# The crane's mascot (Meowth's frames from Blackjack until Clefairy is drawn), cut like Meowth's
+gfx/crane_game/clefairy.2bpp: rgbgfx += --unique-tiles
+gfx/crane_game/clefairy.tilemap: gfx/crane_game/clefairy.png
+	$(RGBGFX) --colors dmg=e4 --unique-tiles --tilemap $@ $<
+gfx/crane_game/screen.auto.2bpp: gfx/crane_game/screen.png
+	$(RGBGFX) $(crane_screen_rgbgfx) --nb-palettes 6 -o $@ 		--tilemap gfx/crane_game/screen.auto.tilemap --attr-map gfx/crane_game/screen.auto.attrmap 		--palette gfx/crane_game/screen.auto.gbcpal $<
+gfx/crane_game/screen.gbcpal: gfx/crane_game/screen.auto.2bpp
+	tools/glass_first $(crane_glass_cell) 20 $(crane_palette_cells) $< gfx/crane_game/screen.auto.tilemap 		gfx/crane_game/screen.auto.attrmap gfx/crane_game/screen.auto.gbcpal $@
+gfx/crane_game/screen.2bpp: gfx/crane_game/screen.png gfx/crane_game/screen.gbcpal
+	$(RGBGFX) $(crane_screen_rgbgfx) --colors gbc:gfx/crane_game/screen.gbcpal -o $@ $<
+gfx/crane_game/screen.tilemap: gfx/crane_game/screen.png gfx/crane_game/screen.gbcpal
+	$(RGBGFX) $(crane_screen_rgbgfx) --colors gbc:gfx/crane_game/screen.gbcpal --tilemap $@ $<
+gfx/crane_game/screen.attrmap: gfx/crane_game/screen.png gfx/crane_game/screen.gbcpal
+	$(RGBGFX) $(crane_screen_rgbgfx) --colors gbc:gfx/crane_game/screen.gbcpal --attr-map $@ $<
+# The belt wheel's turned drawing, one tile cut with the screen's final palettes, so their colour
+# indices are the screen's; the attribute map, made alongside, is only for the tests, to check which
+# palette rgbgfx picked.
+gfx/crane_game/wheels.2bpp: gfx/crane_game/wheels.png gfx/crane_game/screen.gbcpal
+	$(RGBGFX) --colors gbc:gfx/crane_game/screen.gbcpal -o $@ --attr-map gfx/crane_game/wheels.attrmap $<
 
 gfx/blackjack/card_parts.2bpp: tools/gfx += --trim-whitespace
 # Meowth's frames, the sidebar and the title's logo keep each different tile once, with a tilemap of

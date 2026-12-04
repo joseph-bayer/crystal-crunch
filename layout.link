@@ -161,6 +161,7 @@ ROMX $31
 ROMX $32
 	"bank32"
 	"The End"
+	"Crane Game"
 ROMX $33
 	"Move Animations"
 	"Extra Songs 2"
@@ -400,6 +401,7 @@ WRAMX 5
 	"Pokedex Listings"
 	"Used Storage"
 	"Pokedex Forms"
+	"Plushes"
 WRAMX 6
 	"Scratch RAM"
 WRAMX 7
@@ -419,6 +421,7 @@ SRAM $00
 	"Pokedex Forms Backup"
 	"Remembered Shinies Backup"
 	"Swarm State Backup"
+	"Plushes Backup"
 SRAM $01
 	"Save"
 	"Box Metadata"
@@ -431,6 +434,7 @@ SRAM $01
 	"Pokedex Forms Save"
 	"Remembered Shinies Save"
 	"Swarm State Save"
+	"Plushes Save"
 SRAM $02
 	"PokeDB Bank 1"
 SRAM $03

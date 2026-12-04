@@ -271,7 +271,7 @@ SetBounceFacing:
 
 IsMonIconSprite:
 ; carry if the object's sprite is a Pokemon drawn from its party icon (SPRITE_POKEMON up to the
-; variable sprites: SpriteMons, the SPRITE_OW_MON_* slots and the day-care mons)
+; variable sprites: SpriteMons, the SPRITE_OW_MON_* slots, the day-care mons and the plushes)
 	ld hl, OBJECT_SPRITE
 	add hl, bc
 	ld a, [hl]

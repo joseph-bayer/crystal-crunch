@@ -113,4 +113,5 @@ Music:
 	dba Music_PuzzleTotodile
 	dba Music_TcgRonald
 	dba Music_TcgDuelTheme1
+	dba Music_PuzzlePikachu
 	assert_table_length NUM_MUSIC_SONGS

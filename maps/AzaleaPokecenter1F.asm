@@ -3,12 +3,14 @@
 	const AZALEAPOKECENTER1F_GENTLEMAN
 	const AZALEAPOKECENTER1F_FISHING_GURU
 	const AZALEAPOKECENTER1F_POKEFAN_F
+	const AZALEAPOKECENTER1F_CRANE_RESTOCK_MAN
 
 AzaleaPokecenter1F_MapScripts:
 	def_scene_scripts
 	scene_script AzaleaPokecenter1FNoopScene ; unusable
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, AzaleaPokecenter1FCraneRestockCallback
 
 AzaleaPokecenter1FNoopScene:
 	end
@@ -62,6 +64,23 @@ AzaleaPokecenter1FPokefanFText:
 	line "APRICORNS."
 	done
 
+AzaleaPokecenter1FCraneRestockCallback:
+	special CraneRestockDay
+	endcallback
+
+AzaleaPokecenter1FCraneGameScript:
+	reanchormap
+	special CraneGame
+	closetext
+	end
+
+AzaleaPokecenter1FCraneRestockManScript:
+	faceplayer
+	opentext
+	special CraneRestock
+	closetext
+	end
+
 AzaleaPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -73,9 +92,11 @@ AzaleaPokecenter1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  1, BGEVENT_UP, AzaleaPokecenter1FCraneGameScript
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaPokecenter1FNurseScript, -1
 	object_event  9,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaPokecenter1FGentlemanScript, -1
 	object_event  6,  1, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaPokecenter1FFishingGuruScript, -1
 	object_event  1,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaPokecenter1FPokefanFScript, -1
+	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, AzaleaPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN

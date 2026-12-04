@@ -18,6 +18,12 @@
 gfx/blackjack/*.tilemap
 gfx/pokegear/juggler_lcd.tilemap
 gfx/pokegear/juggler_lcd.attrmap
+gfx/crane_game/screen.tilemap
+gfx/crane_game/screen.attrmap
+gfx/crane_game/screen.auto.tilemap
+gfx/crane_game/screen.auto.attrmap
+gfx/crane_game/wheels.attrmap
+gfx/crane_game/clefairy.tilemap
 gfx/pokemon/*/bitmask.asm
 gfx/pokemon/*/frames.asm
 gfx/pokemon/*/*/bitmask.asm

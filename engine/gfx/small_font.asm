@@ -9,11 +9,13 @@ SmallFontGFXEnd::
 
 SmallFont_Glyph::
 ; The small font's character for the normal font's character a: a space, a digit, a capital, the
-; cursor, "?", "'", "." or "-"
+; cursor, "?", "'", ".", "-" or "!"
 	cp " "
 	jr z, .space
 	cp "-"
 	jr z, .hyphen
+	cp "!"
+	jr z, .exclamation
 	cp "▶"
 	jr z, .cursor
 	cp "?"
@@ -47,6 +49,10 @@ SmallFont_Glyph::
 	ld a, SMALL_FONT_HYPHEN
 	ret
 
+.exclamation
+	ld a, SMALL_FONT_EXCLAMATION
+	ret
+
 .digit
 	sub "0" - SMALL_FONT_0
 	ret
@@ -60,11 +66,28 @@ SmallFont_DrawLines::
 ; The text at de, b lines of it, into VRAM at hl (in the bank rVBK has), each line SMALL_FONT_LINE_TILES
 ; tiles after the last, two letters to a tile. A line ends at "@", which blanks the lines after it,
 ; or where the text breaks (<BSP> or <WBR>). c = 0 draws black on white, $ff white on black.
+	ld a, SMALL_FONT_LINE_TILES
+	ld [wSmallFontLineTiles], a
+	; fallthrough
+
+SmallFont_DrawLinesOfWidth::
+; SmallFont_DrawLines with lines of wSmallFontLineTiles tiles, any number of them: a line goes
+; SMALL_FONT_LINE_TILES tiles at a time.
 .line
 	push bc
+	ld a, [wSmallFontLineTiles]
+.chunk
+	ld b, a ; the line's tiles left
+	cp SMALL_FONT_LINE_TILES + 1
+	jr c, .got_count
+	ld a, SMALL_FONT_LINE_TILES
+.got_count
+	push bc
+	push af ; this chunk's tiles
 	push hl
 	ld hl, wSmallFontGlyphs
-	ld b, SMALL_FONT_LINE_TILES * 2
+	add a
+	ld b, a
 .glyph
 	ld a, [de]
 	cp "@"
@@ -83,19 +106,14 @@ SmallFont_DrawLines::
 	ld [hli], a
 	dec b
 	jr nz, .glyph
-	ld a, [de]
-	cp "@"
-	jr z, .draw
-	inc de ; past the break
-.draw
 	pop hl
-	pop bc
-	push bc
+	pop af
+	push af
 	push de
 	push hl
 	ld de, wSmallFontGlyphs
 	ld hl, wSmallFontLine
-	ld b, SMALL_FONT_LINE_TILES
+	ld b, a
 .tile
 	push bc
 	ld b, 0 ; the row
@@ -126,17 +144,40 @@ SmallFont_DrawLines::
 	dec b
 	jr nz, .tile
 	pop hl
+	pop de
+	pop af
+	push af
+	push de
 	push hl
+	ld c, a
+	ld b, BANK(@)
 	ld de, wSmallFontLine
-	lb bc, BANK(@), SMALL_FONT_LINE_TILES
 	call Get1bpp
 	pop hl
-	ld bc, SMALL_FONT_LINE_TILES tiles
-	add hl, bc
 	pop de
+	pop af
+	push af
+	assert SMALL_FONT_LINE_TILES tiles < $100
+	swap a ; tiles
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	pop af
+	pop bc
+	cpl
+	inc a
+	add b ; the tiles left after this chunk
+	jr nz, .chunk
+	ld a, [de]
+	cp "@"
+	jr z, .next_line
+	inc de ; past the break
+.next_line
 	pop bc
 	dec b
-	jr nz, .line
+	jmp nz, .line
 	ret
 
 .GlyphRow:

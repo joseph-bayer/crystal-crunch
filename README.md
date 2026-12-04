@@ -110,6 +110,21 @@ Start the game with the partner you want, using the **[Crystal Crunch Starter In
 
 </details>
 
+### Crane Game!
+<details>
+<summary>Show details</summary>
+
+<img src="screenshots/32-crane-game-pokecenter.png">
+<img src="screenshots/33-crane-game-carrying.png">
+
+- Every Pokémon Center has a crane game! 20 coins buys two tries to grab a plush off the conveyor belt, with Clefairy cheering you on.
+- Two plushes ride a moving belt each day, along with an item ball holding a vitamin. Each can be won once a day.
+- Collect a plush of every Pokémon that doesn't already have a doll. Once you've won them all, the CRANE GAME carries vitamins instead.
+- On Tuesdays the restock guy visits the Pokémon Centers. Help him pick tomorrow's plush.
+- Show off your plushes in your bedroom: set them up from your PC's DECORATION > ORNAMENT menu.
+
+</details>
+
 ### An Improved Kanto Experience
 <details>
 <summary>Show details</summary>

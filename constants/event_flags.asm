@@ -305,7 +305,7 @@
 	const EVENT_JOSE_ASKED_FOR_PHONE_NUMBER
 	const EVENT_CAUGHT_MEW ; was unused
 	const EVENT_REENA_ASKED_FOR_PHONE_NUMBER
-	const_skip ; unused in Crystal
+	const EVENT_CRANE_RESTOCK_MAN ; was unused: set on every day but Tuesday, hiding him
 	const EVENT_JOEY_ASKED_FOR_PHONE_NUMBER
 	const_skip ; unused in Crystal
 	const EVENT_WADE_ASKED_FOR_PHONE_NUMBER

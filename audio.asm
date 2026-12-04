@@ -21,7 +21,6 @@ INCLUDE "audio/music/newbarktown.asm"
 INCLUDE "audio/music/vermilioncity.asm"
 INCLUDE "audio/music/titlescreen.asm"
 INCLUDE "audio/music/ruinsofalphinterior.asm"
-INCLUDE "audio/music/trainervictory.asm"
 
 
 SECTION "Songs 2", ROMX
@@ -134,6 +133,8 @@ INCLUDE "audio/music/suicunebattle.asm"
 INCLUDE "audio/music/battletowerlobby.asm"
 INCLUDE "audio/music/mobilecenter.asm"
 INCLUDE "audio/music/puzzletotodile.asm"
+INCLUDE "audio/music/trainervictory.asm"
+INCLUDE "audio/music/puzzlepikachu.asm"
 
 
 SECTION "Extra Songs 1", ROMX

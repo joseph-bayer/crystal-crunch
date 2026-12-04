@@ -198,6 +198,10 @@ GetMonSprite:
 	jr z, .BreedMon1
 	cp SPRITE_DAY_CARE_MON_2
 	jr z, .BreedMon2
+	cp SPRITE_PLUSH_1
+	jr z, .Plush
+	cp SPRITE_PLUSH_2
+	jr z, .Plush
 	cp SPRITE_VARS
 	jr nc, .Variable
 	jr .pokemon_sprite
@@ -271,6 +275,26 @@ GetMonSprite:
 	lb hl, 0, WALKING_SPRITE
 	and a
 	ret
+
+.Plush
+; a plush in the bedroom: its species is in the plush record, its form always the plain one
+	assert SPRITE_PLUSH_2 == SPRITE_PLUSH_1 + 1 && wPlushesRight == wPlushesLeft + 1
+	sub SPRITE_PLUSH_1
+	ld e, a
+	ld d, 0
+	ld hl, wPlushesLeft
+	add hl, de
+	ld a, BANK(wPlushesLeft)
+	call GetFarWRAMByte
+	and a
+	jr z, .NoBreedmon
+	ld l, a
+	ld h, d
+	xor a ; PLAIN_FORM
+	ld [wForm], a
+	call GetPokemonIDFromIndex
+	ld d, 0 ; not a day-care mon
+	jr .Mon
 
 GetFollowerPartySlot::
 ; Returns the 1-based party slot that follows you in a, or 0 for nobody. Preserves bc, de and hl.
