@@ -70,6 +70,18 @@ def consts_between(text, start=None, end=None):
 	return names
 
 
+def species_forms(mon_text):
+	"""{species: its form constants}, from constants/pokemon_constants.asm: each `const_def 0` block
+	that ends in DEF NUM_<SPECIES>_FORMS. A block's lines stop at the next const_def or DEF NUM_, so
+	Unown's letters (which end in DEF NUM_UNOWN) don't run on into the next species' forms."""
+	forms = {}
+	for block in re.finditer(r"const_def 0[^\n]*\n((?:(?![ \t]*(?:const_def|DEF NUM_))[^\n]*\n)*)DEF NUM_(\w+)_FORMS EQU", mon_text):
+		forms[block.group(2)] = re.findall(r"^\s*const (\w+)", block.group(1), re.M)
+	# Unown's letters are its forms, listed as UNOWN_A onward up to NUM_UNOWN
+	forms["UNOWN"] = re.findall(r"^\s*const (UNOWN_\w+)", mon_text.split("; Unown forms")[1].split("DEF NUM_UNOWN EQU")[0], re.M)
+	return forms
+
+
 def strings_of(text, pattern):
 	return [m.group(1) for m in re.finditer(pattern, text, re.M)]
 
@@ -146,11 +158,7 @@ def main():
 	mon_text = read("constants/pokemon_constants.asm")
 	species = consts_between(mon_text, r"const_def 1", r"DEF NUM_POKEMON")
 	species_names = [text_of(s) for s in strings_of(read("data/pokemon/names.asm").split("PokemonNames::")[1], r'^\tdb "([^"]*)"')]
-	forms = {}
-	for block in re.finditer(r"const_def 0[^\n]*\n(.*?)DEF NUM_(\w+)_FORMS EQU", mon_text, re.S):
-		forms[block.group(2)] = re.findall(r"^\s*const (\w+)", block.group(1), re.M)
-	# Unown's letters are its forms, listed as UNOWN_A onward up to NUM_UNOWN
-	forms["UNOWN"] = re.findall(r"^\s*const (UNOWN_\w+)", mon_text.split("; Unown forms")[1].split("DEF NUM_UNOWN EQU")[0], re.M)
+	forms = species_forms(mon_text)
 	# Offered: not a form that changes nothing ("looks plain" by its constant: one a species evolves
 	# into from a form of its own, or a number kept unused), nor any of an unoffered species'. Their
 	# numbers stay theirs; they're only left out of the list.
