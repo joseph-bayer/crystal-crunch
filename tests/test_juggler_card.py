@@ -252,7 +252,8 @@ def test_without_the_card_the_tabs_skip_it(game):
 	game.press("left", after=40)
 	game.press("left", after=40)
 	assert game.peek("wPokegearCard") == PHONE
-	assert game.peek("wTilemap", 6) == 0x4f, "no JUGGLER icon"
+	assert game.peek("wTilemap", 6) == 0x42, "no JUGGLER icon: RADIO's takes its place"
+	assert game.peek("wTilemap", 8) == 0x4f
 
 
 def test_the_icons_columns(game):

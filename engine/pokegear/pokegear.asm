@@ -205,19 +205,19 @@ InitPokegearModeIndicatorArrow:
 	ret
 
 AnimatePokegearModeIndicatorArrow:
-	ld hl, wPokegearCard
-	ld e, [hl]
-	ld d, 0
-	ld hl, .XCoords
-	add hl, de
-	ld a, [hl]
+; under the card's icon, wherever the cards owned have put it
+	ld a, [wPokegearCard]
+	push bc
+	call Pokegear_TabSlot
+	pop bc
+	swap a ; 16 pixels a slot
 	ld hl, SPRITEANIMSTRUCT_XOFFSET
 	add hl, bc
 	ld [hli], a
 ; off the screen's bottom on the JUGGLER card but while it's idle: a game, or a question, is up
 	assert SPRITEANIMSTRUCT_YOFFSET == SPRITEANIMSTRUCT_XOFFSET + 1
 	ld [hl], 0
-	ld a, e
+	ld a, [wPokegearCard]
 	cp POKEGEARCARD_JUGGLER
 	ret nz
 	ld a, [wJugglerMode]
@@ -226,13 +226,6 @@ AnimatePokegearModeIndicatorArrow:
 	ret z
 	ld [hl], $90
 	ret
-
-.XCoords:
-	db $00 ; POKEGEARCARD_CLOCK
-	db $10 ; POKEGEARCARD_MAP
-	db $20 ; POKEGEARCARD_PHONE
-	db $30 ; POKEGEARCARD_JUGGLER
-	db $40 ; POKEGEARCARD_RADIO
 
 TownMap_GetCurrentLandmark:
 	ld a, [wMapGroup]
@@ -419,7 +412,8 @@ InitPokegearTilemap:
 	ret
 
 Pokegear_FinishTilemap:
-; The tabs' icons, two tiles across each: CLOCK, MAP, PHONE, JUGGLER, RADIO.
+; The tabs' icons, two tiles across each, side by side in card order (CLOCK, MAP, PHONE, JUGGLER,
+; RADIO) with no gap for a card the player doesn't have.
 	hlcoord 0, 0
 	ld bc, NUM_POKEGEAR_CARDS * 2
 	ld a, $4f
@@ -428,62 +422,72 @@ Pokegear_FinishTilemap:
 	ld bc, NUM_POKEGEAR_CARDS * 2
 	ld a, $4f
 	rst ByteFill
-	ld de, wPokegearFlags
-	ld a, [de]
-	bit POKEGEAR_MAP_CARD_F, a
-	call nz, .PlaceMapIcon
-	ld a, [de]
-	bit POKEGEAR_PHONE_CARD_F, a
-	call nz, .PlacePhoneIcon
-	ld a, [de]
-	bit POKEGEAR_JUGGLER_CARD_F, a
-	call nz, .PlaceJugglerIcon
-	ld a, [de]
-	bit POKEGEAR_RADIO_CARD_F, a
-	call nz, .PlaceRadioIcon
 	hlcoord 0, 0
-	ld a, $46
-	jr .PlacePokegearCardIcon
-
-.PlaceMapIcon:
-	hlcoord 2, 0
-	ld a, $40
-	jr .PlacePokegearCardIcon
-
-.PlacePhoneIcon:
-	hlcoord 4, 0
-	ld a, $44
-	jr .PlacePokegearCardIcon
-
-.PlaceJugglerIcon:
-; from VRAM bank 1 (Pokegear_BankOneAttrs), its tiles in order: top left, top right, bottom left,
-; bottom right
-	hlcoord 6, 0
-	ld a, POKEGEAR_JUGGLER_ICON_TILE
-	ld [hli], a
-	inc a
-	ld [hl], a
-	hlcoord 6, 1
-	inc a
-	ld [hli], a
-	inc a
-	ld [hl], a
+	ld e, POKEGEARCARD_CLOCK
+.loop
+	ld a, e
+	push hl
+	call Pokegear_HasCard
+	pop hl
+	jr z, .next
+	call .PlaceIcon
+	inc hl
+	inc hl
+.next
+	inc e
+	ld a, e
+	cp NUM_POKEGEAR_CARDS
+	jr c, .loop
 	ret
 
-.PlaceRadioIcon:
-	hlcoord 8, 0
-	ld a, $42
-.PlacePokegearCardIcon:
+.PlaceIcon:
+; Card a's icon at hl, on rows 0 and 1. Keeps de and hl.
+	push hl
+	cp POKEGEARCARD_JUGGLER
+	jr z, .juggler
+	ld c, a
+	ld b, 0
+	ld hl, .IconTiles
+	add hl, bc
+	ld a, [hl]
+	pop hl
+	push hl
 	ld [hli], a
 	inc a
 	ld [hld], a
-	ld bc, $14
+	ld bc, SCREEN_WIDTH
 	add hl, bc
 	add $f
 	ld [hli], a
 	inc a
-	ld [hld], a
+	ld [hl], a
+	pop hl
 	ret
+
+.juggler
+; from VRAM bank 1 (Pokegear_BankOneAttrs), its tiles in order: top left, top right, bottom left,
+; bottom right
+	ld a, POKEGEAR_JUGGLER_ICON_TILE
+	ld [hli], a
+	inc a
+	ld [hld], a
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	inc a
+	ld [hli], a
+	inc a
+	ld [hl], a
+	pop hl
+	ret
+
+.IconTiles:
+; entries correspond to POKEGEARCARD_* constants: each icon's top left tile
+	db $46 ; POKEGEARCARD_CLOCK
+	db $40 ; POKEGEARCARD_MAP
+	db $44 ; POKEGEARCARD_PHONE
+	db POKEGEAR_JUGGLER_ICON_TILE ; POKEGEARCARD_JUGGLER, drawn by .juggler
+	db $42 ; POKEGEARCARD_RADIO
+	assert @ - .IconTiles == NUM_POKEGEAR_CARDS
 
 PokegearJumptable:
 	jumptable .Jumptable, wJumptableIndex
@@ -1114,7 +1118,7 @@ TownMap_GetKantoLandmarkLimits:
 
 PokegearRadio_Init:
 	call InitPokegearTilemap
-	depixel 4, 10, 4, 4
+	depixel 6, 10, 4, 4 ; on the dial, which sits two rows down to clear the tabs
 	ld a, SPRITE_ANIM_OBJ_RADIO_TUNING_KNOB
 	call InitSpriteAnimStruct
 	ld hl, SPRITEANIMSTRUCT_TILE_ID
@@ -1758,6 +1762,25 @@ Pokegear_HasCard:
 	db 1 << POKEGEAR_RADIO_CARD_F
 	assert @ - .Flags == NUM_POKEGEAR_CARDS - 1
 
+Pokegear_TabSlot:
+; a = the slot of card a's icon in the tab row: how many cards the player has before it.
+	ld d, a
+	ld e, 0
+.loop
+	ld a, d
+	and a
+	jr z, .done
+	dec a
+	ld d, a
+	call Pokegear_HasCard
+	jr z, .loop
+	inc e
+	jr .loop
+
+.done
+	ld a, e
+	ret
+
 Pokegear_BankOneAttrs:
 ; The tiles from VRAM bank 1 need its bit in their attributes: the JUGGLER tab's icon, the map
 ; card's place name, and the JUGGLER card's LCD. Call after TownMapPals, which gives every tile the
@@ -1765,11 +1788,18 @@ Pokegear_BankOneAttrs:
 	ld a, [wPokegearFlags]
 	bit POKEGEAR_JUGGLER_CARD_F, a
 	jr z, .no_icon
+	ld a, POKEGEARCARD_JUGGLER
+	call Pokegear_TabSlot
+	add a ; two tiles a slot
+	ld e, a
+	ld d, 0
+	hlcoord 0, 0, wAttrmap
+	add hl, de
 	ld a, OAM_BANK1 | PAL_TOWNMAP_CITY ; as the other icons
-	hlcoord 6, 0, wAttrmap
 	ld [hli], a
 	ld [hl], a
-	hlcoord 6, 1, wAttrmap
+	ld de, SCREEN_WIDTH - 1
+	add hl, de
 	ld [hli], a
 	ld [hl], a
 .no_icon

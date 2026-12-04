@@ -21,6 +21,7 @@
 ### Pokégear
 - **BALL**: a new Pokégear tab between PHONE and RADIO, a Pokemon themed version of Game & Watch Ball. Juggler Jean in the Olivine Café installs it after a battle.
 - **The map card's place names** are in a smaller font, so long names fit beside the new tab.
+- **The tabs close up**: a card you don't have yet no longer leaves a gap between the icons. The PHONE screen's frame and the RADIO's tuning dial moved over to make room for all five.
 
 ### Pokémon
 - **Change a Pokémon's ball**: USE a ball from the Bag outside battle and pick a party Pokémon to place it in that ball. The ball is used up and the old one is gone; a Pokémon already in that ball, or an Egg, can't.
