@@ -876,3 +876,6 @@ TeddiursaCircusFrontpic: INCBIN "gfx/pokemon/teddiursa_circus/front.animated.2bp
 TeddiursaCircusBackpic:  INCBIN "gfx/pokemon/teddiursa_circus/back.2bpp.lz"
 UrsaringCircusFrontpic: INCBIN "gfx/pokemon/ursaring_circus/front.animated.2bpp.lz"
 UrsaringCircusBackpic:  INCBIN "gfx/pokemon/ursaring_circus/back.2bpp.lz"
+
+; Eusine's Suicune, in Ditto's colours
+SuicuneDittoFrontpic: INCBIN "gfx/pokemon/suicune_ditto/front.animated.2bpp.lz"

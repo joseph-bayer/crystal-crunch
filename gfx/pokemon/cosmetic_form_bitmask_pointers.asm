@@ -252,7 +252,7 @@ CosmeticFormBitmaskPointersTable:
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
 	dw 0					; ENTEI (f4) - no cosmetic forms
-	dw 0					; SUICUNE (f5) - no cosmetic forms
+	dw SuicuneBitmasksPointers		; SUICUNE (f5) - has cosmetic forms
 	dw 0					; LARVITAR (f6) - no cosmetic forms
 	dw 0					; PUPITAR (f7) - no cosmetic forms
 	dw 0					; TYRANITAR (f8) - no cosmetic forms
@@ -683,3 +683,9 @@ UrsaringBitmasksPointers:
 	dw UrsaringPlainBitmask
 	dw UrsaringCircusBitmask
 	assert_table_length NUM_URSARING_FORMS
+
+SuicuneBitmasksPointers:
+	table_width 2
+	dw SuicunePlainBitmask
+	dw SuicuneDittoBitmask
+	assert_table_length NUM_SUICUNE_FORMS

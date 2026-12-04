@@ -102,6 +102,7 @@ ROMX $16
 	"Map Scripts 2"
 ROMX $17
 	"Map Scripts 3"
+	"Dynamic Pals System"
 ROMX $18
 	"Map Scripts 4"
 	"Tileset Data 10"
@@ -195,7 +196,6 @@ ROMX $3e
 ROMX $3f
 	"bank3F"
 ROMX $40
-	"Dynamic Pals System"
 	"bank2_2"
 ROMX $41
 	"bank41"

@@ -38,6 +38,7 @@ DEF NUM_E4_SEATS EQU const_value
 	const E4_ROSTER_AGATHA
 	const E4_ROSTER_GIOVANNI
 	const E4_ROSTER_TORU
+	const E4_ROSTER_EUSINE
 DEF NUM_E4_ROSTER EQU const_value - 1
 
 ; EliteFourRoster entry fields (the e4_roster macro)

@@ -64,6 +64,7 @@ EliteFourRoster:
 	e4_roster .Agatha,   AGATHA,   AGATHA_ELITE_FOUR,   0,                 0, SPRITE_AGATHA,        PAL_OW_PURPLE, E4_LAYOUT_KOGA,  GENGAR,     GENGAR_RB_FORM,     AgathaEliteFourBeforeText,     AgathaEliteFourBeatenText,     AgathaEliteFourAfterText,      0, -1
 	e4_roster .Giovanni, GIOVANNI, GIOVANNI_ELITE_FOUR, 0,                 0, SPRITE_GIOVANNI,      PAL_OW_GRAY,   E4_LAYOUT_KAREN, PERSIAN,    PLAIN_FORM,         GiovanniEliteFourBeforeText,   GiovanniEliteFourBeatenText,   GiovanniEliteFourAfterText,    GiovanniEliteFourHallOfFameText, -1
 	e4_roster .Toru,     TORU,     TORU_ELITE_FOUR,     0,                 0, SPRITE_COOLTRAINER_M, PAL_NPC_BLUE,  E4_LAYOUT_WILL,  KANGASKHAN, KANGASKHAN_RB_FORM, ToruEliteFourBeforeText,       ToruEliteFourBeatenText,       ToruEliteFourAfterText,        0, -1
+	e4_roster .Eusine,   MYSTICALMAN, EUSINE_ELITE_FOUR, .EusineNicknames, 0, SPRITE_SUPER_NERD,    PAL_NPC_BLUE,  E4_LAYOUT_WILL,  SUICUNE,    SUICUNE_DITTO_FORM, EusineEliteFourBeforeText,     EusineEliteFourBeatenText,     EusineEliteFourAfterText,      0, EVENT_EUSINE_JOINED_OPEN_LEAGUE
 	assert_table_length NUM_E4_ROSTER
 
 .Will:  db "WILL@"
@@ -91,12 +92,17 @@ EliteFourRoster:
 .Agatha: db "AGATHA@"
 .Giovanni: db "???@"
 .Toru: db "TORU@"
+.Eusine: db "EUSINE@"
 
 ; Nickname lists: db party slot (0-5), then the name, up to MON_NAME_LENGTH - 1 characters and
 ; "@"; db -1 ends the list. A slot past the team's size is skipped.
 
 .JasmineNicknames:
 	db 5, "AMPHY@" ; her Ampharos, the Olivine lighthouse's (champion only: it's her sixth)
+	db -1
+
+.EusineNicknames:
+	db 4, "SUICUNE?@" ; his Suicune in Ditto's colours
 	db -1
 
 EliteFourRoomLayouts:

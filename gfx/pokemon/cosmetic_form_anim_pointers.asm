@@ -252,7 +252,7 @@ CosmeticFormAnimationPointerTable:
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
 	dw 0					; ENTEI (f4) - no cosmetic forms
-	dw 0					; SUICUNE (f5) - no cosmetic forms
+	dw SuicuneAnimationPointers		; SUICUNE (f5) - has cosmetic forms
 	dw 0					; LARVITAR (f6) - no cosmetic forms
 	dw 0					; PUPITAR (f7) - no cosmetic forms
 	dw 0					; TYRANITAR (f8) - no cosmetic forms
@@ -513,7 +513,7 @@ CosmeticFormIdleAnimationPointers:
 	dw 0                           		; BLISSEY (f2) - no cosmetic forms
 	dw 0                           		; RAIKOU (f3) - no cosmetic forms
 	dw 0                           		; ENTEI (f4) - no cosmetic forms
-	dw 0                           		; SUICUNE (f5) - no cosmetic forms
+	dw SuicuneAnimationIdlePointers		; SUICUNE (f5) - has cosmetic forms
 	dw 0                           		; LARVITAR (f6) - no cosmetic forms
 	dw 0                           		; PUPITAR (f7) - no cosmetic forms
 	dw 0                           		; TYRANITAR (f8) - no cosmetic forms
@@ -1364,3 +1364,15 @@ UrsaringAnimationIdlePointers:
 	dw UrsaringPlainAnimationIdle
 	dw UrsaringCircusAnimationIdle
 	assert_table_length NUM_URSARING_FORMS
+
+SuicuneAnimationPointers:
+	table_width 2
+	dw SuicunePlainAnimation
+	dw SuicuneDittoAnimation
+	assert_table_length NUM_SUICUNE_FORMS
+
+SuicuneAnimationIdlePointers:
+	table_width 2
+	dw SuicunePlainAnimationIdle
+	dw SuicuneDittoAnimationIdle
+	assert_table_length NUM_SUICUNE_FORMS

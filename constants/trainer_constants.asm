@@ -783,6 +783,7 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass MYSTICALMAN ; 43
 	const EUSINE
+	const EUSINE_ELITE_FOUR ; the Open League (data/events/elite_four_roster.asm)
 
 	trainerclass LORELEI
 	const LORELEI_ELITE_FOUR ; the Open League (data/events/elite_four_roster.asm)

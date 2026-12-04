@@ -502,3 +502,26 @@ ToruEliteFourAfterText:
 	line "for such an"
 	cont "incredible battle!"
 	done
+
+EusineEliteFourBeforeText:
+	text "EUSINE: Let me"
+	line "show you how much"
+	cont "my research has"
+	cont "paid off!"
+	done
+
+EusineEliteFourBeatenText:
+	text "EUSINE: Did my"
+	line "secret weapon"
+	cont "surprise you?"
+	done
+
+EusineEliteFourAfterText:
+	text "EUSINE: You're the"
+	line "real deal,"
+	cont "<PLAYER>."
+
+	para "I'll keep studying"
+	line "to become a famous"
+	cont "#MANIAC!"
+	done

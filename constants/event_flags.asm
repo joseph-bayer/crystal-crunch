@@ -1642,5 +1642,8 @@
 	const_skip 9
 DEF NUM_JUGGLER_HIGH_SCORE_FLAGS EQU const_value - EVENT_JUGGLER_HIGH_SCORE_BIT_0
 
+; Eusine agreed on Tin Tower 1F to take on the Elite Four: the Open League can roll him
+	const EVENT_EUSINE_JOINED_OPEN_LEAGUE
+
 	const_next 2304
 DEF NUM_EVENTS EQU const_value

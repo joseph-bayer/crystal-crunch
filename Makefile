@@ -242,6 +242,10 @@ gfx/pokemon/snorlax_apricorn/normal.gbcpal: gfx/pokemon/snorlax_apricorn/front.g
 gfx/pokemon/charmeleon_rocket/normal.gbcpal: gfx/pokemon/charmeleon_rocket/front.gbcpal
 	tools/gbcpal $(tools/gbcpal) $@ $^
 
+# Eusine's Suicune likewise: Ditto's colours, Suicune's back
+gfx/pokemon/suicune_ditto/normal.gbcpal: gfx/pokemon/suicune_ditto/front.gbcpal
+	tools/gbcpal $(tools/gbcpal) $@ $^
+
 # Rocket Charizard, same again
 gfx/pokemon/charizard_rocket/normal.gbcpal: gfx/pokemon/charizard_rocket/front.gbcpal
 	tools/gbcpal $(tools/gbcpal) $@ $^

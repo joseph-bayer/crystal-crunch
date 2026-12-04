@@ -241,7 +241,7 @@ _CGB_PokegearPals:
 	ld bc, 2 palettes
 	call FarCopyColorWRAM
 	ld de, wOBPals1 palette 1 ; the player's icon
-	call LoadPlayerDaytimeOBPal
+	farcall LoadPlayerDaytimeOBPal
 	call ApplyPals
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a

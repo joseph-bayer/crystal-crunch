@@ -277,7 +277,30 @@ TinTower1FSage6Script:
 	jumptextfaceplayer TinTower1FSage6Text2
 
 TinTower1FEusine:
-	jumptextfaceplayer TinTower1FEusineHoOhText
+; with every badge, he takes on the Elite Four too: the Open League can roll him from then on
+	faceplayer
+	opentext
+	checkevent EVENT_EUSINE_JOINED_OPEN_LEAGUE
+	iftrue .Joined
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .Join
+	writetext TinTower1FEusineHoOhText
+	waitbutton
+	closetext
+	end
+
+.Join:
+	writetext TinTower1FEusineJoinsText
+	waitbutton
+	closetext
+	setevent EVENT_EUSINE_JOINED_OPEN_LEAGUE
+	end
+
+.Joined:
+	writetext TinTower1FEusineJoinedText
+	waitbutton
+	closetext
+	end
 
 TinTower1FPlayerEntersMovement:
 	slow_step UP
@@ -525,6 +548,36 @@ TinTower1FEusineHoOhText:
 
 	para "to become a famous"
 	line "#MANIAC!"
+	done
+
+TinTower1FEusineJoinsText:
+	text "You have all 16"
+	line "badges, now?"
+
+	para "That's impressive."
+
+	para "I think I might"
+	line "take on the ELITE"
+	cont "FOUR challenge"
+	cont "myself."
+
+	para "My #MON and I"
+	line "have grown so much"
+	cont "stronger since we"
+	cont "last battled."
+
+	para "Also, I have a"
+	line "secret weapon now!"
+
+	para "Look out for me"
+	line "on the INDIGO"
+	cont "PLATEAU, <PLAYER>!"
+	done
+
+TinTower1FEusineJoinedText:
+	text "Look out for me"
+	line "on the INDIGO"
+	cont "PLATEAU, <PLAYER>!"
 	done
 
 TinTower1FSage4Text2:

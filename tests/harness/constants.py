@@ -37,8 +37,9 @@ def _consts(path):
 		if m:
 			value = _number(m.group(1))
 			continue
-		if re.match(r"const_skip\b", code):
-			value += step
+		m = re.match(r"const_skip\b\s*(\S*)", code)
+		if m: # const_skip n skips n, as the macro does; it once always skipped one
+			value += step * (_number(m.group(1)) if m.group(1) else 1)
 			continue
 		m = re.match(r"const_align\s+(\S+)", code)
 		if m: # up to the next multiple of 2 ** n, as the key items, balls and TMs start

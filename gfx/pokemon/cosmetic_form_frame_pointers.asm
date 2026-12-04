@@ -252,7 +252,7 @@ CosmeticFormFramePointersTable:
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
 	dw 0					; ENTEI (f4) - no cosmetic forms
-	dw 0					; SUICUNE (f5) - no cosmetic forms
+	dw SuicuneFramesPointers		; SUICUNE (f5) - has cosmetic forms
 	dw 0					; LARVITAR (f6) - no cosmetic forms
 	dw 0					; PUPITAR (f7) - no cosmetic forms
 	dw 0					; TYRANITAR (f8) - no cosmetic forms
@@ -683,3 +683,9 @@ UrsaringFramesPointers:
 	dw UrsaringPlainFrames
 	dw UrsaringCircusFrames
 	assert_table_length NUM_URSARING_FORMS
+
+SuicuneFramesPointers:
+	table_width 2
+	dw SuicunePlainFrames
+	dw SuicuneDittoFrames
+	assert_table_length NUM_SUICUNE_FORMS

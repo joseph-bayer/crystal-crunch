@@ -51,6 +51,9 @@ A Red/Blue or beta Pokémon has no gender, so it breeds as whichever gender its 
 - The janitor in the Celadon Game Corner, by the trash can along the back wall, gives you an old deck of cards: the SPACEWORLD deck, with the cards from the unfinished poker game in the Spaceworld '97 demo.
 - Once you have it, the blackjack title screen shows the deck choice: press Left or Right to pick DEFAULT or SPACEWORLD. The game remembers the one you played last.
 
+## The Open League
+- Eusine joins once you hold all 16 badges: talk to him on Tin Tower 1F, where he stays after you've fought Ho-Oh. From then on he can turn up in any seat, Champion included.
+
 ## Cosmetic Forms
 | Species	| Form			| How to Obtain |
 |---------------|-----------------------|---------------|

@@ -252,7 +252,7 @@ CosmeticFormPalettePointersTable:
 	dw 0					; BLISSEY (f2)
 	dw 0					; RAIKOU (f3)
 	dw 0					; ENTEI (f4)
-	dw 0					; SUICUNE (f5)
+	dw SuicunePalettes			; SUICUNE (f5)
 	dw 0					; LARVITAR (f6)
 	dw 0					; PUPITAR (f7)
 	dw 0					; TYRANITAR (f8)

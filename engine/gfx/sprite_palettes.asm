@@ -96,10 +96,8 @@ CopySpritePal::
 ; arranged colors. Bookend them white and black the way every mon pic is.
 ; Read them out here, while the dynamic palette system's WRAM bank is still current.
 ; WriteIconPalette switches to the palette bank, which these colors do not live in, so anything
-; still unread by then comes back as zeroes.
-; Reached without a bank switch, so a layout change that separated the two would otherwise fail
-; silently at runtime rather than here.
-	assert BANK(WriteIconPalette) == BANK(@), "CopySpritePal calls WriteIconPalette directly"
+; still unread by then comes back as zeroes. Both colors are in registers before the far call, so
+; the ROM bank it switches doesn't matter either.
 	ld a, [hli]
 	ld c, a
 	ld a, [hli]
@@ -111,7 +109,7 @@ CopySpritePal::
 	ld e, l ; de = the dark color
 	call .TimeOfDayAdjust
 	pop hl ; the destination pushed on entry
-	call WriteIconPalette
+	farcall WriteIconPalette
 	jr .apply
 
 .got_pal
@@ -267,7 +265,7 @@ LoadMapTrainerOBPals::
 	ld de, wOBPals1 palette MAP_TRAINER_FIRST_PAL
 	ld bc, NUM_MAP_TRAINER_PALS palettes
 	call FarCopyColorWRAM
-	jmp LoadHeldItemOBPal
+	farjp LoadHeldItemOBPal
 
 ApplyOBPals:
 	ld hl, wOBPals1

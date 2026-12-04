@@ -757,6 +757,12 @@ DEF NUM_TEDDIURSA_FORMS EQU const_value ; 2
   const URSARING_CIRCUS_FORM ; 1 -- the café juggler's
 DEF NUM_URSARING_FORMS EQU const_value ; 2
 
+; Suicune forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const SUICUNE_PLAIN_FORM ; 0
+  const SUICUNE_DITTO_FORM ; 1 -- Eusine's, in the Open League
+DEF NUM_SUICUNE_FORMS EQU const_value ; 2
+
 ; Egg patterns: which egg graphics an egg is drawn with, picked by the species inside (see
 ; SpecialEggPatterns). A pattern stands where a form number would in the EGG rows of the cosmetic
 ; tables, so it must fit in FORM_MASK.
