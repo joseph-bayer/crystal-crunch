@@ -27,6 +27,9 @@
 - **Change a Pokémon's ball**: USE a ball from the Bag outside battle and pick a party Pokémon to place it in that ball. The ball is used up and the old one is gone; a Pokémon already in that ball, or an Egg, can't.
 - **Each ball has its own picture** on the stats screen, in two colours.
 
+### Battles
+- **Stat changes have an animation**, modified from Polished Crystal. Instead of color-coded by stat, red is for buffs, blue is for debuffs. Arrow graphic modified to look less like gen 3+.
+
 ### Blackjack
 - **Pick the music** on Blackjack's title screen: Ronald's theme, the Game Corner's music, or the Pokémon TCG's duel theme. Up and Down move between DECK and MUSIC, the one you're on in white, and the game remembers your pick. Press START to play: A no longer starts the game, so it can't be pressed by mistake while picking.
 - **Sounds** as you move through the options, change them and sit down at the table.

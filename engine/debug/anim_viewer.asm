@@ -33,6 +33,8 @@ DebugSpecialAnims:
 	dw ANIM_SAP
 	dw ANIM_HELD_ITEM_TRIGGER
 	dw ANIM_FUTURE_SIGHT_FORESAW
+	dw ANIM_STAT_UP
+	dw ANIM_STAT_DOWN
 	dw ANIM_SEND_OUT_MON
 	dw ANIM_RETURN_MON
 	dw ANIM_PLAYER_STAT_DOWN
@@ -61,6 +63,8 @@ DebugSpecialAnimNames:
 	li "LEECH SEED"
 	li "HELD ITEM"
 	li "FORESAW"
+	li "STAT UP"
+	li "STAT DOWN"
 	li "SEND OUT"
 	li "RETURN"
 	li "YOUR STAT DOWN"

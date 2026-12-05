@@ -217,4 +217,6 @@ SFX:
 	dba Sfx_JugglerStepInner
 	dba Sfx_JugglerStepMiddle
 	dba Sfx_JugglerStepOuter
+	dba Sfx_StatUp
+	dba Sfx_StatDown
 	assert_table_length NUM_SFX

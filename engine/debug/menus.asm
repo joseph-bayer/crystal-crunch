@@ -363,6 +363,7 @@ DebugBattlesScript::
 	ifequal 1, .HPBattles
 	ifequal 2, .BrockPic
 	ifequal 3, .Trade
+	ifequal 4, .StatBattle
 	closetext
 	end
 
@@ -377,18 +378,30 @@ DebugBattlesScript::
 	closetext
 	farsjump PlayersHouseDebugTraderScript
 
+.StatBattle:
+; Six mons whose moves raise or lower every stat a status move can: the stat change animations in
+; all seven colours, once or twice per use. Like the HP battles, it can be lost without whiting out.
+	closetext
+	winlosstext PlayersHouseDebugBattleWinText, PlayersHouseDebugBattleWinText
+	loadtrainer SCIENTIST, SCIENTIST_DEBUG_STATS
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	startbattle
+	reloadmap
+	end
+
 .MenuHeader:
 	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 0, 13, 9
+	menu_coords 0, 0, 13, 11
 	dw .MenuData
 	db 1 ; default option
 
 .MenuData:
 	db STATICMENU_CURSOR ; flags
-	db 4 ; items
+	db 5 ; items
 	db "HP BATTLES@"
 	db "BROCK PIC@"
 	db "TRADE@"
+	db "STAT BATTLE@"
 	db "CANCEL@"
 
 DebugToolsScript::

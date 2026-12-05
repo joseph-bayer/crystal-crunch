@@ -1,10 +1,19 @@
 ; BattleAnimCommands indexes (see engine/battle_anims/anim_commands.asm)
-	const_def $d0
+	const_def $cf
 DEF FIRST_BATTLE_ANIM_CMD EQU const_value
 
 MACRO anim_wait
 	assert (\1) < FIRST_BATTLE_ANIM_CMD, "anim_wait argument must be less than {FIRST_BATTLE_ANIM_CMD}"
 	db \1
+ENDM
+
+	const anim_statloop_command ; $cf
+MACRO anim_statloop
+; Polished Crystal: loop back to the address until the script has run once per stage of the stat
+; change (wLoweredStat's upper nibble + 1)
+	db anim_statloop_command
+	dw \1 ; address
+	assert BANK(\1) == BANK(@), "a battle anim script can only reach labels in its own bank (use anim_call)"
 ENDM
 
 	const anim_obj_command ; $d0

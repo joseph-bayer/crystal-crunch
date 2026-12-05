@@ -168,6 +168,11 @@ SECTION "Effect Commands", ROMX
 INCLUDE "engine/battle/effect_commands.asm"
 
 
+SECTION "Stat Change Anim", ROMX
+
+INCLUDE "engine/battle/stat_change_anim.asm"
+
+
 SECTION "Enemy Trainers", ROMX
 
 INCLUDE "engine/battle/ai/items.asm"

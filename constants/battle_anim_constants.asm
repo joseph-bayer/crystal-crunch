@@ -241,6 +241,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLE_ANIM_OBJ_KARATE_CHOP         ; d0
 	const BATTLE_ANIM_OBJ_WHIRLPOOL           ; d1
 	const BATTLE_ANIM_OBJ_FLAMETHROWER_ALT    ; d2
+	const BATTLE_ANIM_OBJ_STAT_UP             ; d3
+	const BATTLE_ANIM_OBJ_STAT_DOWN           ; d4
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -328,6 +330,7 @@ DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_SLOW      ; 50
 	const BATTLE_ANIM_FUNC_FALL_AND_STOP             ; 51
 	const BATTLE_ANIM_FUNC_FLAMETHROWER
+	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_STATS
 DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -530,6 +533,8 @@ DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 	const BATTLE_ANIM_FRAMESET_GROWING_BUBBLE             ; c4
 	const BATTLE_ANIM_FRAMESET_FIRE_BLAST_IMPACT          ; c5
 	const BATTLE_ANIM_FRAMESET_FLAMETHROWER_ALT           ; c6
+	const BATTLE_ANIM_FRAMESET_STAT_UP                    ; c7
+	const BATTLE_ANIM_FRAMESET_STAT_DOWN                  ; c8
 DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)
@@ -763,6 +768,7 @@ DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 	const BATTLE_ANIM_OAMSET_E2
 	const BATTLE_ANIM_OAMSET_E3
 	const BATTLE_ANIM_OAMSET_E4
+	const BATTLE_ANIM_OAMSET_STAT
 DEF NUM_BATTLE_ANIM_OAMSETS EQU const_value
 
 assert NUM_BATTLE_ANIM_OAMSETS <= FIRST_OAM_CMD, \
@@ -880,8 +886,9 @@ DEF NUM_BATTLE_BG_EFFECTS EQU const_value
 	const BATTLE_ANIM_GFX_GLOW           ; 30
 	const BATTLE_ANIM_GFX_WATER_BALL     ; 31
 	const BATTLE_ANIM_GFX_CHOP           ; 32
-	const BATTLE_ANIM_GFX_PLAYERHEAD     ; 33
-	const BATTLE_ANIM_GFX_ENEMYFEET      ; 34
+	const BATTLE_ANIM_GFX_STATS          ; 33
+	const BATTLE_ANIM_GFX_PLAYERHEAD     ; 34
+	const BATTLE_ANIM_GFX_ENEMYFEET      ; 35
 DEF NUM_BATTLE_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -963,6 +970,8 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_SHADOW_BALL     ; 21
 	const PAL_BTLCUSTOM_ZAP_CANNON      ; 22
 	const PAL_BTLCUSTOM_SNOW            ; 23
+	const PAL_BTLCUSTOM_STAT_UP         ; 24
+	const PAL_BTLCUSTOM_STAT_DOWN       ; 25
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1
