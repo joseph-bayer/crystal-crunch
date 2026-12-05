@@ -2065,7 +2065,7 @@ BattleCommand_MoveAnimNoSub:
 	xor 1
 	ld [wBattleAnimParam], a
 	ld a, [de]
-	cp 1
+	dec a ; z if [de] == 1
 	push af
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -4631,6 +4631,8 @@ BattleCommand_StatUpMessage:
 	ld a, [wFailedMessage]
 	and a
 	ret nz
+	ld de, ANIM_STAT_UP
+	farcall PlayStatChangeAnim
 	ld a, [wLoweredStat]
 	and $f
 	ld b, a
@@ -4661,6 +4663,11 @@ BattleCommand_StatDownMessage:
 	ld a, [wFailedMessage]
 	and a
 	ret nz
+	; the stat that fell is the other side's
+	call BattleCommand_SwitchTurn
+	ld de, ANIM_STAT_DOWN
+	farcall PlayStatChangeAnim
+	call BattleCommand_SwitchTurn
 	ld a, [wLoweredStat]
 	and $f
 	ld b, a
@@ -5260,7 +5267,7 @@ BattleCommand_ForceSwitch:
 	jr c, .fail
 
 	ld a, [wEnemyGoesFirst]
-	cp $1
+	dec a
 	jr z, .switch_fail
 
 	call UpdateBattleMonInParty
@@ -5406,9 +5413,8 @@ BattleCommand_EndLoop:
 	and a
 	jr nz, .check_ot_beat_up
 	ld a, [wPartyCount]
-	cp 1
-	jr z, .only_one_beatup
 	dec a
+	jr z, .only_one_beatup
 	jr .double_hit
 
 .check_ot_beat_up
@@ -5416,10 +5422,8 @@ BattleCommand_EndLoop:
 	cp WILD_BATTLE
 	jr z, .only_one_beatup
 	ld a, [wOTPartyCount]
-	cp 1
-	jr z, .only_one_beatup
 	dec a
-	jr .double_hit
+	jr nz, .double_hit
 
 .only_one_beatup
 	ld a, BATTLE_VARS_SUBSTATUS3

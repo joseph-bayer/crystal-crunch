@@ -215,6 +215,8 @@ ROMX $45
 ROMX $46
 	"mobile46"
 	"Fade System"
+	"Stat Change Anim"
+	"Stat Change Sound Effects"
 ROMX $47
 	"Overworld Mons"
 ROMX $48

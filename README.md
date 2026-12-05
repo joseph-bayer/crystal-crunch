@@ -564,6 +564,7 @@ Ported from or based on [Polished Crystal](https://github.com/Rangi42/polishedcr
 - The unlimited phone contact list and the one-byte special phone call fix
 - More Pokémon able to learn the HMs, Rock Smash and Headbutt
 - Badge-scaled trainer and wild levels: the `LEVEL_FROM_BADGES` encoding and the base level per badge count
+- Stat change animation code and sounds
 
 ### Sour Crystal
 Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal):
@@ -596,6 +597,7 @@ Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal
   - Type tiles and Pokédex tiles modified from Nayru's Pokédex
   - Unown party menu icons, recolored here so a shiny Unown stands out. I could not find specific artist credits for these icons. If you made them, please let me know and I'll update this!
   - Campfire sprite and fire-pit tiles in the Shaman's cave
+  - Stat change arrows
 - **[Sour Crystal](https://github.com/SoupPotato/sourcrystal)**
   - Most Pokémon party menu icons
   - New and redrawn move animation graphics

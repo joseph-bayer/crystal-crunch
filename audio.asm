@@ -166,6 +166,11 @@ SECTION "Sound Effects", ROMX
 INCLUDE "audio/sfx.asm"
 
 
+SECTION "Stat Change Sound Effects", ROMX
+
+INCLUDE "audio/sfx_stat_change.asm"
+
+
 SECTION "Crystal Sound Effects", ROMX
 
 INCLUDE "audio/sfx_crystal.asm"

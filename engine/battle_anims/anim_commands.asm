@@ -48,8 +48,14 @@ _PlayBattleAnim:
 BattleAnimRunScript:
 	ld a, [wFXAnimID + 1]
 	add a
-	jr c, .play_anyway
+	jr nc, .conditional
+	; a negative ID: plays unconditionally down to LAST_UNSKIPPABLE_ANIM
+	assert HIGH(LAST_UNSKIPPABLE_ANIM) == HIGH(-NUM_BATTLE_ANIMS)
+	ld a, [wFXAnimID]
+	cp LOW(LAST_UNSKIPPABLE_ANIM)
+	jr nc, .play_anyway
 
+.conditional
 	farcall CheckBattleScene
 	jr c, .disabled
 
@@ -263,7 +269,7 @@ RunBattleAnimCommand:
 	ret
 
 .not_done_with_anim
-	cp anim_obj_command
+	cp FIRST_BATTLE_ANIM_CMD
 	jr nc, .do_anim
 
 	ld [wBattleAnimDelay], a
@@ -277,7 +283,7 @@ RunBattleAnimCommand:
 .DoCommand:
 ; Execute battle animation command in [wBattleAnimByte].
 	ld a, [wBattleAnimByte]
-	sub anim_obj_command
+	sub FIRST_BATTLE_ANIM_CMD
 
 	ld e, a
 	ld d, 0
@@ -292,6 +298,7 @@ RunBattleAnimCommand:
 BattleAnimCommands::
 ; entries correspond to anim_* constants (see macros/scripts/battle_anims.asm)
 	table_width 2
+	dw BattleAnimCmd_StatLoop          ; cf
 	dw BattleAnimCmd_Obj               ; d0
 	dw BattleAnimCmd_1GFX              ; d1
 	dw BattleAnimCmd_2GFX              ; d2
@@ -393,8 +400,17 @@ BattleAnimCmd_Jump:
 	ld [hl], d
 	ret
 
+BattleAnimCmd_StatLoop:
+; Polished Crystal: loop once per stage the stat changed (wLoweredStat's upper nibble + 1).
+	ld a, [wLoweredStat]
+	swap a
+	and $f
+	inc a
+	jr DoBattleAnimLoop
+
 BattleAnimCmd_Loop:
 	call GetBattleAnimByte
+DoBattleAnimLoop:
 	ld hl, wBattleAnimFlags
 	bit BATTLEANIM_IN_LOOP_F, [hl]
 	jr nz, .continue_loop

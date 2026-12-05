@@ -1,4 +1,6 @@
 BattleAnimationsNegatives::
+	dw BattleAnim_StatDown
+	dw BattleAnim_StatUp
 	dw BattleAnim_FutureSightForesaw
 	dw BattleAnim_HeldItemTrigger
 	dw BattleAnim_InSun
@@ -28,6 +30,39 @@ BattleAnimationsNegatives::
 .IndirectEnd::
 
 BattleAnim_Miss:
+	anim_ret
+
+BattleAnim_StatUp:
+; Polished Crystal: arrows rise off the Pokémon, tinted red, once per stage.
+	anim_setobjpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_STAT_UP
+	anim_call BattleAnimSub_StatChange
+.loop
+	anim_sound 0, 0, SFX_STAT_UP
+	anim_obj BATTLE_ANIM_OBJ_STAT_UP, 44, 107, $30
+	anim_wait 12
+	anim_statloop .loop
+	anim_wait 8
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_BLACK_REPEATING
+	anim_ret
+
+BattleAnim_StatDown:
+; Polished Crystal: arrows fall off the Pokémon, tinted blue, once per stage.
+	anim_setobjpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_STAT_DOWN
+	anim_call BattleAnimSub_StatChange
+.loop
+	anim_sound 0, 0, SFX_STAT_DOWN
+	anim_obj BATTLE_ANIM_OBJ_STAT_DOWN, 44, 56, $10
+	anim_wait 12
+	anim_statloop .loop
+	anim_wait 8
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_BLACK_REPEATING
+	anim_ret
+
+BattleAnimSub_StatChange:
+; Call after anim_setobjpal, which resets OBP0: the arrows need OBP0 $30 to draw white.
+	anim_1gfx BATTLE_ANIM_GFX_STATS
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_BLACK_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_obp0 $30
 	anim_ret
 
 BattleAnim_HeldItemTrigger:

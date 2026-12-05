@@ -199,6 +199,8 @@ BattleAnimFrameData:
 	dw .Frameset_GrowingBubble           ; BATTLE_ANIM_FRAMESET_GROWING_BUBBLE
 	dw .Frameset_FireBlastImpact         ; BATTLE_ANIM_FRAMESET_FIRE_BLAST_IMPACT
 	dw .Frameset_Flamethrower_Alt        ; BATTLE_ANIM_FRAMESET_FLAMETHROWER_ALT
+	dw .Frameset_StatUp                  ; BATTLE_ANIM_FRAMESET_STAT_UP
+	dw .Frameset_StatDown                ; BATTLE_ANIM_FRAMESET_STAT_DOWN
 	assert_table_length NUM_BATTLE_ANIM_FRAMESETS
 
 .Frameset_HitBig:
@@ -1326,4 +1328,12 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_0A,  3
 	battleoamframe BATTLE_ANIM_OAMSET_0E,  4
 	battleoamframe BATTLE_ANIM_OAMSET_0A,  4
+	battleoamdelete
+
+.Frameset_StatUp:
+	battleoamframe BATTLE_ANIM_OAMSET_STAT, 16
+	battleoamdelete
+
+.Frameset_StatDown:
+	battleoamframe BATTLE_ANIM_OAMSET_STAT, 16, B_OAM_YFLIP
 	battleoamdelete

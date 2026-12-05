@@ -270,7 +270,8 @@ DEF CANNOT_MOVE EQU $ff
 
 ; Battle animations use the same constants as the moves
 	const ANIM_SWEET_SCENT_2     ; fc
-; Animations with negative IDs will play even when animations are disabled
+; Animations with negative IDs down to LAST_UNSKIPPABLE_ANIM play even when animations are disabled,
+; and keep the HUD on screen
 	const_def -1, -1
 	const ANIM_HIT_CONFUSION     ;  -1 (ffff)
 	const ANIM_SHAKE             ;  -2 (fffe)
@@ -300,4 +301,9 @@ DEF CANNOT_MOVE EQU $ff
 	const ANIM_IN_SUN            ; -18 (ffe8) (Sour Crystal)
 	const ANIM_HELD_ITEM_TRIGGER ; -19 (ffe7) (Sour Crystal)
 	const ANIM_FUTURE_SIGHT_FORESAW ; -1a (ffe6) (Sour Crystal)
+	DEF LAST_UNSKIPPABLE_ANIM EQU ANIM_FUTURE_SIGHT_FORESAW
+; negative IDs from here on play like a move's animation: skipped with animations off, the HUD
+; hidden while they play and the battle colours reloaded after
+	const ANIM_STAT_UP           ; -1b (ffe5) (Polished Crystal)
+	const ANIM_STAT_DOWN         ; -1c (ffe4) (Polished Crystal)
 DEF NUM_BATTLE_ANIMS EQU -const_value - 1

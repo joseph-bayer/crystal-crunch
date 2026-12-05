@@ -1027,7 +1027,7 @@ PlayersHouseDebugGlyphShardText:
 	line "GLYPH SHARD."
 	done
 
-PlayersHouseDebugBattleWinText:
+PlayersHouseDebugBattleWinText::
 	text "DEBUG: test over."
 	done
 

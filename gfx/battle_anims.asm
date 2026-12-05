@@ -49,3 +49,4 @@ AnimObjVortexGFX:     INCBIN "gfx/battle_anims/vortex.2bpp.lz"
 AnimObjGlowGFX:       INCBIN "gfx/battle_anims/glow.2bpp.lz"
 AnimObjWaterBallGFX:  INCBIN "gfx/battle_anims/waterball.2bpp.lz"
 AnimObjChopGFX:       INCBIN "gfx/battle_anims/chop.2bpp.lz"
+AnimObjStatsGFX:      INCBIN "gfx/battle_anims/stats.2bpp.lz" ; Polished Crystal

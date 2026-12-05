@@ -236,6 +236,7 @@ BattleAnimOAMData:
 	battleanimoam $10, 16, .OAMData_e0 ; BATTLE_ANIM_OAMSET_E2
 	battleanimoam $18, 16, .OAMData_e0 ; BATTLE_ANIM_OAMSET_E3
 	battleanimoam $12,  8, .OAMData_48 ; BATTLE_ANIM_OAMSET_E4
+	battleanimoam $00, 16, .OAMData_Stats ; BATTLE_ANIM_OAMSET_STAT
 	assert_table_length NUM_BATTLE_ANIM_OAMSETS
 
 .OAMData_11:
@@ -1139,4 +1140,21 @@ BattleAnimOAMData:
 	dbsprite   0,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
 	dbsprite   1,   1, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
 
-
+.OAMData_Stats:
+; Polished Crystal: a row of eight arrows, two tiles tall
+	dbsprite  -3,  -1, 0, 0, $00, 0
+	dbsprite  -2,  -1, 0, 0, $00, 0
+	dbsprite  -1,  -1, 0, 0, $00, 0
+	dbsprite   0,  -1, 0, 0, $00, 0
+	dbsprite   1,  -1, 0, 0, $00, 0
+	dbsprite   2,  -1, 0, 0, $00, 0
+	dbsprite   3,  -1, 0, 0, $00, 0
+	dbsprite   4,  -1, 0, 0, $00, 0
+	dbsprite  -3,   0, 0, 0, $01, 0
+	dbsprite  -2,   0, 0, 0, $01, 0
+	dbsprite  -1,   0, 0, 0, $01, 0
+	dbsprite   0,   0, 0, 0, $01, 0
+	dbsprite   1,   0, 0, 0, $01, 0
+	dbsprite   2,   0, 0, 0, $01, 0
+	dbsprite   3,   0, 0, 0, $01, 0
+	dbsprite   4,   0, 0, 0, $01, 0

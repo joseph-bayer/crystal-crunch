@@ -101,6 +101,7 @@ DoBattleAnimFrame:
 	dba BattleAnimFunc_RadialMoveOut_Slow
 	dba BattleAnimFunc_FallAndStop
 	dba BattleAnimFunc_Flamethrower
+	dba BattleAnimFunc_RadialMoveOut_Stats
 	assert_table_length NUM_BATTLE_ANIM_FUNCS
 
 PUSHS ; push the current section onto the stack.
@@ -4079,6 +4080,13 @@ BattleAnimFunc_RadialMoveOut_Slow:
 	dw BattleAnimRadial_StepSlow
 	dw DoNothing
 
+BattleAnimFunc_RadialMoveOut_Stats:
+; Polished Crystal: the stat change arrows, at half the speed of BattleAnimFunc_RadialMoveOut. Their
+; frameset ends after 16 frames, so they get about 48 pixels out, staying over the Pokemon.
+	call BattleAnim_AnonJumptable
+	dw BattleAnimRadial_Init
+	dw BattleAnimRadial_StepStats
+
 BattleAnimRadial_Init:
 	ld hl, BATTLEANIMSTRUCT_VAR2
 	add hl, bc
@@ -4106,6 +4114,13 @@ BattleAnimRadial_StepShort:
 	ld hl, 6.0 ; speed
 	call BattleAnimRadial_SetDistance
 	cp 60 ; final distance
+	jr BattleAnimRadial_Move
+
+BattleAnimRadial_StepStats:
+	call BattleAnimRadial_GetDistance
+	ld hl, 3.0 ; speed
+	call BattleAnimRadial_SetDistance
+	cp 80 ; final distance
 	jr BattleAnimRadial_Move
 
 BattleAnimRadial_StepSlow:

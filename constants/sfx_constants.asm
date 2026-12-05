@@ -216,4 +216,6 @@
 	const SFX_JUGGLER_STEP_INNER          ; d4 (a ball moves, by its arc)
 	const SFX_JUGGLER_STEP_MIDDLE         ; d5
 	const SFX_JUGGLER_STEP_OUTER          ; d6
+	const SFX_STAT_UP                     ; d7 (Polished Crystal)
+	const SFX_STAT_DOWN                   ; d8 (Polished Crystal)
 DEF NUM_SFX EQU const_value
