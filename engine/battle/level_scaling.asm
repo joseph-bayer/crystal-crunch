@@ -27,7 +27,7 @@ SetLevelFromByte::
 	ret
 
 LevelFromBadges::
-; Return the level for a trainer party or wild slot level byte in a. A byte up to MAX_LEVEL is the
+; Return the level for a trainer party, wild slot or givepoke level byte in a. A byte up to MAX_LEVEL is the
 ; level itself; above it, the base level for the player's badge count (no more than the map's cap
 ; in BadgeScalingCaps) plus (a - LEVEL_FROM_BADGES), kept within MIN_LEVEL to MAX_LEVEL.
 ; Preserves bc, de and hl.

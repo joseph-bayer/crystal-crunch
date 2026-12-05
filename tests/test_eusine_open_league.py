@@ -121,7 +121,7 @@ def test_without_every_badge_he_only_talks_of_ho_oh(game):
 	set_badges(game, 15)
 	said = talk_to_eusine(game)
 	assert "rainbow" in said.lower() or "RAINBOW" in said, said
-	assert "16 BADGES" not in said
+	assert "all 16" not in said
 	assert not game.event_flag(JOINED)
 
 
@@ -129,10 +129,10 @@ def test_with_every_badge_he_joins(game):
 	after_ho_oh(game)
 	set_badges(game, 16)
 	said = talk_to_eusine(game)
-	assert "16 BADGES!" in said and "Look for me there," in said, said
+	assert "all 16" in said and "secret weapon now!" in said, said
 	assert game.event_flag(JOINED)
 	said = talk_to_eusine(game)
-	assert "See you at" in said and "16 BADGES" not in said, said
+	assert "Look out for me" in said and "all 16" not in said, said
 
 
 def rom_bytes(game, symbol, offset, count):

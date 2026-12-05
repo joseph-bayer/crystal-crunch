@@ -504,11 +504,12 @@ def test_wanderers_scale(game, map_name, badges):
 
 
 def test_scaling_stays_in_its_tables():
-	"""Only the parties and the grass, water and wanderer tables use LEVEL_FROM_BADGES: fishing,
-	headbutt trees, swarms, populations and the rest keep their written levels."""
+	"""Only the parties, the grass, water and wanderer tables and the revived fossils use
+	LEVEL_FROM_BADGES: fishing, headbutt trees, swarms, populations and the rest keep their written
+	levels."""
 	import glob
 	allowed = {"data/trainers/parties.asm", "data/wild/johto_grass.asm", "data/wild/johto_water.asm",
-		"data/wild/overworld_mons.asm"}
+		"data/wild/overworld_mons.asm", "maps/RuinsOfAlphResearchCenter.asm"}
 	users = set()
 	for path in glob.glob(str(constants.ROOT / "data" / "**" / "*.asm"), recursive=True) \
 			+ glob.glob(str(constants.ROOT / "maps" / "*.asm")):
@@ -596,7 +597,8 @@ def test_open_league_seats_set_their_own_levels(game, seat, trainer_class, train
 # M5: a badge cap per map. A capped map's scaled levels stop rising at its cap; others don't.
 
 AGREED_CAPS = {"ROUTE_46": 7, "MOUNT_MORTAR_1F_OUTSIDE": 7, "MOUNT_MORTAR_1F_INSIDE": 7,
-	"MOUNT_MORTAR_B1F": 7, "MOUNT_MORTAR_2F_INSIDE": 7}
+	"MOUNT_MORTAR_B1F": 7, "MOUNT_MORTAR_2F_INSIDE": 7,
+	"RUINS_OF_ALPH_RESEARCH_CENTER": 6} # revived fossils: level 30 at most
 
 # Before Kanto scaled: Mt. Mortar 2F was capped at 8 badges, which then read 45.
 BEFORE_KANTO = "80236a122"

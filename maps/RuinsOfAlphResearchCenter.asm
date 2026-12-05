@@ -360,7 +360,7 @@ FossilScientist:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	waitbutton
-	givepoke AERODACTYL, 25
+	givepoke AERODACTYL, LEVEL_FROM_BADGES - 1
 	closetext
 	end
 
@@ -375,7 +375,7 @@ FossilScientist:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	waitbutton
-	givepoke KABUTO, 15
+	givepoke KABUTO, LEVEL_FROM_BADGES - 1
 	closetext
 	end
 
@@ -390,7 +390,7 @@ FossilScientist:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	waitbutton
-	givepoke OMANYTE, 30
+	givepoke OMANYTE, LEVEL_FROM_BADGES - 1
 	closetext
 	end
 

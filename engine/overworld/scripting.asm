@@ -1901,8 +1901,9 @@ Script_givepoke:
 	; Load species
 	call LoadScriptPokemonID
 	ld [wCurPartySpecies], a
-	; Load level
+	; Load level (a byte above MAX_LEVEL scales with badges)
 	rst GetScriptByte
+	farcall LevelFromBadges
 	ld [wCurPartyLevel], a
 	; Load item
 	rst GetScriptByte

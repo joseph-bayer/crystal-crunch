@@ -1,7 +1,7 @@
 ; significant level values
 DEF MAX_LEVEL EQU 100
 DEF MIN_LEVEL EQU 2
-; A trainer party or wild slot level byte above MAX_LEVEL scales with the player's badges: the base
+; A trainer party, wild slot or givepoke level byte above MAX_LEVEL scales with the player's badges: the base
 ; level for their badge count (BadgeBaseLevels) plus (byte - LEVEL_FROM_BADGES), kept within
 ; MIN_LEVEL to MAX_LEVEL. Offsets of -77 to +77 fit: db LEVEL_FROM_BADGES - 2
 DEF LEVEL_FROM_BADGES EQU 178

@@ -24,6 +24,7 @@
 - **The tabs close up**: a card you don't have yet no longer leaves a gap between the icons. The PHONE screen's frame and the RADIO's tuning dial moved over to make room for all five.
 
 ### Pokémon
+- **Revived fossils scale with your badges**: the Ruins of Alph research center gives Kabuto, Omanyte and Aerodactyl back at level 4 with no badges, 9 with one, 15 with two, up to 30 from six badges on. The Older Amber's Red/Blue Aerodactyl is still level 50.
 - **Change a Pokémon's ball**: USE a ball from the Bag outside battle and pick a party Pokémon to place it in that ball. The ball is used up and the old one is gone; a Pokémon already in that ball, or an Egg, can't.
 - **Each ball has its own picture** on the stats screen, in two colours.
 
