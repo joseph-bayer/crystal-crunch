@@ -2,10 +2,15 @@
 
 ## 2.1.1
 
+> **Back up your ROM and save before updating.** 2.0 saves carry straight over.
+
 ### Crane Game
 - **Win plushes to decorate your room and vitamins to beef up you team in the Crane Game!**
 - **Collect a plush of every Pokémon**
 - **The restock guy** visits the Pokémon Centers on Tuesdays. Help him pick a plush to restock for Wednesday.
+
+### New Pokégear Minigame
+- **Game & Watch BALL**: a new Pokégear tab between PHONE and RADIO, a Pokemon themed version of Game & Watch Ball. Juggler Jean in the Olivine Café installs it after a battle.
 
 ### Swarms and Forms
 - **New Red/Blue forms**: Rhyhorn, Rhydon, Kangaskhan, Venonat, Venomoth, Lapras, Farfetch'd, Cubone, Marowak, Exeggcute, Exeggutor, Dratini, Dragonair and Dragonite.
@@ -17,18 +22,15 @@
 - **Jugglers have their own overworld sprite**, by FrenchOrange.
 - **The Kimono Girls join the Open League**: all five take on the Indigo Plateau as one trainer.
 
-### Pokégear
-- **Game & Watch BALL**: a new Pokégear tab between PHONE and RADIO, a Pokemon themed version of Game & Watch Ball. Juggler Jean in the Olivine Café installs it after a battle.
-
 ### Pokémon
 - **Revived fossils scale with your badges**: the Ruins of Alph research center gives Kabuto, Omanyte and Aerodactyl back at level 4 with no badges, 9 with one, 15 with two, up to 30 from six badges on. The Older Amber's Red/Blue Aerodactyl is still level 50.
 - **Change a Pokémon's ball**: USE a ball from the Bag outside battle and pick a party Pokémon to place it in that ball. The ball is used up and the old one is gone; a Pokémon already in that ball, or an Egg, can't.
 - **Each ball has its own picture** on the stats screen.
 
-### Battles
+### Battle QoL
 - **Stat changes have an animation**, modified from Polished Crystal. Instead of color-coded by stat, red is for buffs, blue is for debuffs. Arrow graphic modified to look less like gen 3+.
 
-### Blackjack
+### Blackjack Upgrades
 - **Pick the music** on Blackjack's title screen: Ronald's theme, the Game Corner's music, or the Pokémon TCG's duel theme. Up and Down move between DECK and MUSIC, the one you're on in white, and the game remembers your pick. Press START to play: A no longer starts the game, so it can't be pressed by mistake while picking.
 - **The dealer's hole card has a flip animation** when she turns it.
 
