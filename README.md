@@ -47,6 +47,10 @@ Want to choose any starter or create your own custom one? Try the [Starter Injec
 <img src="screenshots/28-dex-ditto-locations.png">
 <img src="screenshots/29-moped.png">
 <img src="screenshots/30-trainer-color.png">
+<img src="screenshots/31-mystery-island.png">
+<img src="screenshots/32-crane-game-pokecenter.png">
+<img src="screenshots/33-crane-game-carrying.png">
+<img src="screenshots/34-pokegear-ball.png">
 </p>
 
 ## Features
@@ -241,6 +245,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 
 <img src="screenshots/9-rematches-on-map.png">
 <img src="screenshots/10-gifts-on-map.png">
+<img src="screenshots/34-pokegear-ball.png">
 
 - Press **Select** on the Pokégear map or the Fly map to switch what the map shows:
 
@@ -253,6 +258,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 - When there are more trainers than fit on screen, they take turns showing.
 - Press **Start** to slide over to the other region's map, once you've visited Indigo Plateau. On the Fly map, **Left** and **Right** still work too.
 - The clock card shows the time of day, where you are, and the fishing group.
+- New unlockable BALL card that lets you play a Pokemon themed version of the Game & Watch classic
 
 </details>
 
