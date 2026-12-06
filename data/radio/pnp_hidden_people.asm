@@ -6,6 +6,7 @@ PnP_HiddenPeople:
 	db KAREN
 	db KOGA
 	db CHAMPION
+	db KIMONO ; the Kimono Girls' Open League class: "KIMONO" alone
 	; fallthrough
 PnP_HiddenPeople_BeatE4:
 	db BROCK

@@ -65,6 +65,7 @@ EliteFourRoster:
 	e4_roster .Giovanni, GIOVANNI, GIOVANNI_ELITE_FOUR, 0,                 0, SPRITE_GIOVANNI,      PAL_OW_GRAY,   E4_LAYOUT_KAREN, PERSIAN,    PLAIN_FORM,         GiovanniEliteFourBeforeText,   GiovanniEliteFourBeatenText,   GiovanniEliteFourAfterText,    GiovanniEliteFourHallOfFameText, -1
 	e4_roster .Toru,     TORU,     TORU_ELITE_FOUR,     0,                 0, SPRITE_COOLTRAINER_M, PAL_NPC_BLUE,  E4_LAYOUT_WILL,  KANGASKHAN, KANGASKHAN_RB_FORM, ToruEliteFourBeforeText,       ToruEliteFourBeatenText,       ToruEliteFourAfterText,        0, -1
 	e4_roster .Eusine,   MYSTICALMAN, EUSINE_ELITE_FOUR, .EusineNicknames, 0, SPRITE_SUPER_NERD,    PAL_NPC_BLUE,  E4_LAYOUT_WILL,  SUICUNE,    SUICUNE_DITTO_FORM, EusineEliteFourBeforeText,     EusineEliteFourBeatenText,     EusineEliteFourAfterText,      0, EVENT_EUSINE_JOINED_OPEN_LEAGUE
+	e4_roster .KimonoGirls, KIMONO, KIMONO_GIRLS_ELITE_FOUR, 0,              0, SPRITE_KIMONO_GIRL,   PAL_NPC_RED,   E4_LAYOUT_KOGA,  ESPEON,     PLAIN_FORM,         KimonoGirlsEliteFourBeforeText, KimonoGirlsEliteFourBeatenText, KimonoGirlsEliteFourAfterText, KimonoGirlsEliteFourHallOfFameText, -1
 	assert_table_length NUM_E4_ROSTER
 
 .Will:  db "WILL@"
@@ -93,6 +94,7 @@ EliteFourRoster:
 .Giovanni: db "???@"
 .Toru: db "TORU@"
 .Eusine: db "EUSINE@"
+.KimonoGirls: db "KIMONO GIRLS@"
 
 ; Nickname lists: db party slot (0-5), then the name, up to MON_NAME_LENGTH - 1 characters and
 ; "@"; db -1 ends the list. A slot past the team's size is skipped.

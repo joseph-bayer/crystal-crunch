@@ -72,5 +72,6 @@ TrainerClassNames::
 	li "ELITE FOUR"
 	li "LEADER"
 	li "TRAINER"
+	li "KIMONO"
 	li "<PKMN> TRAINER"
 	assert_list_length NUM_TRAINER_CLASSES

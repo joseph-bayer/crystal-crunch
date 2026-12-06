@@ -80,6 +80,7 @@ INCBIN "gfx/trainers/lorelei.gbcpal", middle_colors
 INCBIN "gfx/trainers/agatha.gbcpal", middle_colors
 INCBIN "gfx/trainers/giovanni.gbcpal", middle_colors
 INCBIN "gfx/trainers/cooltrainer_m.gbcpal", middle_colors ; TORU: Cooltrainer M's
+INCBIN "gfx/trainers/kimono_girls.gbcpal", middle_colors
 INCBIN "gfx/trainers/falkner.gbcpal", middle_colors
 
 	assert_table_length NUM_TRAINER_CLASSES + 1

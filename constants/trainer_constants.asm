@@ -798,6 +798,9 @@ DEF KRIS EQU __trainer_class__
 	trainerclass TORU
 	const TORU_ELITE_FOUR ; the Open League (data/events/elite_four_roster.asm)
 
+	trainerclass KIMONO ; the five Kimono Girls together, as "KIMONO GIRLS"
+	const KIMONO_GIRLS_ELITE_FOUR ; the Open League (data/events/elite_four_roster.asm)
+
 	trainerclass LINK_KRIS ; 44
 	const LINK_KRIS1
 

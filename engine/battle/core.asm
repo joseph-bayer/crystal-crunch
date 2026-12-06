@@ -2358,6 +2358,8 @@ WinTrainerBattle:
 	call z, PlayVictoryMusic
 	farcall Battle_GetTrainerName
 	ld hl, BattleText_EnemyWasDefeated
+	ld de, BattleText_EnemiesWereDefeated
+	call PluralTrainerText
 	call StdBattleTextbox
 
 	ld a, [wLinkMode]
@@ -3429,11 +3431,40 @@ CheckWhetherToAskSwitch:
 	and a
 	ret
 
+PluralTrainerText:
+; in: hl = a battle text naming the enemy trainer, de = the same text for several trainers
+; out: hl = de's text if the trainer is several people (a class in PluralTrainerClasses).
+; A link battle's enemy is the other player, never several. Preserves bc and de.
+	ld a, [wLinkMode]
+	and a
+	ret nz
+	push hl
+	push de
+	push bc
+	ld a, [wOtherTrainerClass]
+	ld hl, PluralTrainerClasses
+	ld de, 1
+	call IsInArray
+	pop bc
+	pop de
+	pop hl
+	ret nc
+	ld h, d
+	ld l, e
+	ret
+
+PluralTrainerClasses:
+	db TWINS
+	db KIMONO ; the Kimono Girls together
+	db -1
+
 OfferSwitch:
 	ld a, [wCurPartyMon]
 	push af
 	farcall Battle_GetTrainerName
 	ld hl, BattleText_EnemyIsAboutToUseWillPlayerChangeMon
+	ld de, BattleText_EnemiesAreAboutToUseWillPlayerChangeMon
+	call PluralTrainerText
 	call StdBattleTextbox
 	lb bc, 1, 7
 	call PlaceYesNoBox
@@ -9325,6 +9356,8 @@ BattleStartMessage:
 	farcall Battle_GetTrainerName
 
 	ld hl, WantsToBattleText
+	ld de, WantToBattleText
+	call PluralTrainerText
 	jr .PrintBattleStartText
 
 .wild

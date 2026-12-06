@@ -74,5 +74,6 @@ TrainerPicPointers::
 	dba AgathaPic
 	dba GiovanniPic
 	dba CooltrainermPic ; TORU: Cooltrainer M's
+	dba KimonoGirlsPic
 	dba KrisTrainerPic
 	assert_table_length NUM_TRAINER_CLASSES

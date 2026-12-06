@@ -17,6 +17,7 @@
 - **Kanto's trainers use Red/Blue forms**: the Kanto gym leaders, their gyms, the rival at Mt. Moon and the trainers on Kanto's routes send out Red/Blue forms (and beta Crobat and Kingdra) of the Pokémon that have one. So do the Open League's Kanto and Gen 1 seats (Brock, Misty, Lt. Surge, Erika, Janine, Blue, Lorelei, Agatha, Giovanni and Toru), and their partners in the rooms match.
 - **Juggler Jean** in the Olivine Café, with three Electrode, Mr. Mime and a bear in its new circus form: Teddiursa, or Ursaring once he's strong enough.
 - **Jugglers have their own overworld sprite**, by FrenchOrange.
+- **The Kimono Girls join the Open League**: all five take on the Indigo Plateau as one trainer.
 
 ### Pokégear
 - **BALL**: a new Pokégear tab between PHONE and RADIO, a Pokemon themed version of Game & Watch Ball. Juggler Jean in the Olivine Café installs it after a battle.

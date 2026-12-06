@@ -525,3 +525,49 @@ EusineEliteFourAfterText:
 	line "to become a famous"
 	cont "#MANIAC!"
 	done
+
+KimonoGirlsEliteFourBeforeText:
+	text "Not only can we"
+	line "dance in sync,"
+
+	para "but we can battle"
+	line "in sync too!"
+	done
+
+KimonoGirlsEliteFourBeatenText:
+	text "Your sense of"
+	line "Rhythm is"
+	cont "exceptional!"
+	done
+
+KimonoGirlsEliteFourAfterText:
+	text "#MON battles"
+	line "are a kind of"
+	cont "dance in"
+	cont "themselves."
+	done
+
+KimonoGirlsEliteFourHallOfFameText:
+; The usual Open League speech, said by all five
+	text "This is where we"
+	line "honor the LEAGUE"
+
+	para "CHAMPIONS for all"
+	line "eternity."
+
+	para "Their courageous"
+	line "#MON are also"
+	cont "inducted."
+
+	para "Here today, we"
+	line "witnessed the rise"
+
+	para "of a new LEAGUE"
+	line "CHAMPION!"
+
+	para "<PLAY_G>, allow us"
+	line "to register you"
+
+	para "and your partners"
+	line "as CHAMPIONS!"
+	done

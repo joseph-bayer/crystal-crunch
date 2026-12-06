@@ -73,5 +73,6 @@ TrainerClassDVs:
 	dn 13, 12, 13, 13 ; AGATHA
 	dn 13, 12, 13, 13 ; GIOVANNI
 	dn 13, 12, 13, 13 ; TORU
+	dn 13, 12, 13, 13 ; KIMONO: Kimono Girl's open league class
 	dn 13, 12, 13, 13 ; KRIS
 	assert_table_length NUM_TRAINER_CLASSES

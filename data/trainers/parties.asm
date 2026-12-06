@@ -7382,6 +7382,40 @@ ToruGroup:
 
 	end_list_items
 
+SECTION "Kimono Trainer Party", ROMX
+
+KimonoGroup:
+	next_list_item ; KIMONO_GIRLS_ELITE_FOUR (1): the Open League. Levels are set by the seat;
+	; an Elite Four seat uses the first five, the champion all six
+	db "GIRLS@", TRAINERTYPE_ITEM | TRAINERTYPE_MOVES
+	db 50
+	dw JOLTEON
+	dw MAGNET
+	dw THUNDERBOLT, THUNDER_WAVE, SHADOW_BALL, PIN_MISSILE
+	db 50
+	dw FLAREON
+	dw CHARCOAL
+	dw FLAMETHROWER, FIRE_BLAST, SHADOW_BALL, SUNNY_DAY
+	db 50
+	dw VAPOREON
+	dw MYSTIC_WATER
+	dw SURF, ICE_BEAM, ACID_ARMOR, REST
+	db 50
+	dw UMBREON
+	dw LEFTOVERS
+	dw FAINT_ATTACK, MEAN_LOOK, CONFUSE_RAY, MOONLIGHT
+	db 50
+	dw ESPEON
+	dw TWISTEDSPOON
+	dw PSYCHIC_M, BITE, MORNING_SUN, REFLECT
+	db 50
+	dw EEVEE
+	dw FOCUS_BAND
+	dw PSYCHIC_M, THUNDERBOLT, FLAMETHROWER, SURF
+	db -1 ; end
+
+	end_list_items
+
 SECTION "Kris Trainer Party", ROMX
 
 KrisGroup:

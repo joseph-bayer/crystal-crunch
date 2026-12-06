@@ -75,6 +75,7 @@ TrainerEncounterMusic::
 	db MUSIC_SAGE_ENCOUNTER        ; agatha
 	db MUSIC_ROCKET_ENCOUNTER      ; giovanni
 	db MUSIC_HIKER_ENCOUNTER       ; toru
+	db MUSIC_KIMONO_ENCOUNTER      ; kimono
 	db MUSIC_HIKER_ENCOUNTER       ; kris
 	assert_table_length NUM_TRAINER_CLASSES + 1
 	db MUSIC_HIKER_ENCOUNTER       ; unused

@@ -71,5 +71,6 @@ BTTrainerClassSprites:
 	db SPRITE_AGATHA
 	db SPRITE_GIOVANNI
 	db SPRITE_COOLTRAINER_M ; TORU: Cooltrainer M's
+	db SPRITE_KIMONO_GIRL
 	db SPRITE_KRIS
 	assert_table_length NUM_TRAINER_CLASSES - 1 ; exclude MYSTICALMAN

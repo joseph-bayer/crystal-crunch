@@ -80,6 +80,7 @@ INCBIN "gfx/trainers/lorelei.palx"
 INCBIN "gfx/trainers/agatha.palx"
 INCBIN "gfx/trainers/giovanni.palx"
 INCBIN "gfx/trainers/cooltrainer_m.palx" ; TORU: Cooltrainer M's
+INCBIN "gfx/trainers/kimono_girls.palx"
 INCBIN "gfx/trainers/falkner.palx"
 
 	assert_table_length NUM_TRAINER_CLASSES + 1

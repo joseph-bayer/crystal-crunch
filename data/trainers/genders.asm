@@ -73,5 +73,6 @@ BTTrainerClassGenders:
 	db FEMALE ; AGATHA
 	db MALE   ; GIOVANNI
 	db MALE   ; TORU
+	db FEMALE ; KIMONO
 	db FEMALE ; KRIS
 	assert_table_length NUM_TRAINER_CLASSES - 1 ; exclude MYSTICALMAN

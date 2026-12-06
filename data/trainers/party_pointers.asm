@@ -74,5 +74,6 @@ TrainerGroups:
 	dba AgathaGroup
 	dba GiovanniGroup
 	dba ToruGroup
+	dba KimonoGroup
 	dba KrisGroup
 	assert_table_length NUM_TRAINER_CLASSES
