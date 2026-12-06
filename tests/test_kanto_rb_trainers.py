@@ -2,7 +2,8 @@
 
 Every trainer fought in Kanto proper (not the Indigo Plateau, Routes 26 and 27, Tohjo Falls or
 Victory Road) whose party holds a species with a Red/Blue or beta form uses that form for it; the
-rest of the party stays plain. The Route 24 Rocket Grunt keeps his Rocket forms.
+rest of the party stays plain. The Route 24 Rocket Grunt keeps his Rocket forms, and the rival at
+Mt. Moon keeps his whole team plain.
 
 So do the Open League's Kanto and Gen 1 seats, and their room partners take the form too. The
 Johto leaders' Open League parties stay plain, and so does the first-round Elite Four, whose
@@ -34,8 +35,6 @@ KANTO_RB_TRAINERS = {
 	"FuchsiaGym": [("CAMPER", "BARRY"), ("JANINE", "JANINE1"), ("PICNICKER", "CINDY")],
 	"SaffronGym": [("PSYCHIC_T", "JARED")],
 	"ViridianGym": [("BLUE", "BLUE1")],
-	"MountMoon": [("RIVAL2", "RIVAL2_1_CHIKORITA"), ("RIVAL2", "RIVAL2_1_CYNDAQUIL"),
-		("RIVAL2", "RIVAL2_1_TOTODILE")],
 	"ViridianForest": [("BUG_CATCHER", "ABNER")],
 	"Route1": [("COOLTRAINERF", "QUINN")],
 	"Route3": [("BLACKBELT_T", "ANDER"), ("FIREBREATHER", "BURT"), ("FIREBREATHER", "OTIS"),
@@ -96,8 +95,8 @@ def all_parties():
 	return found
 
 
-def test_the_lists_are_57_and_10_parties():
-	assert len(KANTO_RB_PARTIES) == len(set(KANTO_RB_PARTIES)) == 57
+def test_the_lists_are_54_and_10_parties():
+	assert len(KANTO_RB_PARTIES) == len(set(KANTO_RB_PARTIES)) == 54
 	assert len(OPEN_LEAGUE_RB_PARTIES) == len(set(OPEN_LEAGUE_RB_PARTIES)) == 10
 
 
@@ -128,6 +127,13 @@ def test_the_route_24_grunt_keeps_his_rocket_forms():
 	party = data.party(data.parties(), "GRUNTM", "GRUNTM_31")
 	assert [mon["form"] for mon in party["mons"] if mon["form"] != "PLAIN_FORM"] == \
 		["CROBAT_ROCKET_FORM", "WEEZING_ROCKET_FORM"]
+
+
+@pytest.mark.parametrize("trainer", ["RIVAL2_1_CHIKORITA", "RIVAL2_1_CYNDAQUIL", "RIVAL2_1_TOTODILE"])
+def test_the_mt_moon_rival_has_no_rb_or_beta_pokemon(trainer):
+	"""The rival at Mt. Moon is fought in Kanto, but his teams stay plain: his Crobat isn't the beta."""
+	party = data.party(data.parties(), "RIVAL2", trainer)
+	assert [mon["form"] for mon in party["mons"]] == ["PLAIN_FORM"] * len(party["mons"])
 
 
 def test_each_listed_party_is_fought_on_its_map():

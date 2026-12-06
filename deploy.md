@@ -74,6 +74,10 @@ injection map of the release ROM, and the game's art for its previews. All three
        --rom pokecrystal.gbc --rgbasm "$(which rgbasm)"
    ```
    This writes `game.json`, `inject.json` and `art/`, replacing whatever art the folder had.
+   `art/` only gets the files that are new or changed since the previous release (the highest
+   `data/<release>/` below this one); `game.json` points at the earlier release's folder for the
+   rest. It prints how many files it copied and how many it took from that release. Pass
+   `--previous <release>` to compare against a different one, or `--previous none` to copy all.
 2. **Check that the map matches the ROM.** The `sha1` in `inject.json` must equal the release
    ROM's:
    ```sh
@@ -90,7 +94,9 @@ injection map of the release ROM, and the game's art for its previews. All three
    - `PATCH_URL` in `web/src/App.tsx`, if the releases page moved.
 
    The page works with one release at a time: a ROM patched with an older release is refused,
-   with a message to patch a fresh copy. An older `data/<release>/` can stay, but goes unused.
+   with a message to patch a fresh copy. **Never delete an older `data/<release>/`:** later
+   releases take their unchanged art from it. The injector's `test/data.test.ts` fails if a file
+   any release points at is missing.
 4. **A change to the data's shape.** If the export's or the map's format changed, raise
    `FORMAT` in `utils/export_injector_data.py` or `utils/injection_map.py`. Then raise
    `GAME_FORMAT`, or change the map reader, in the injector's `src/core/` to match. The page

@@ -1,13 +1,13 @@
 """What the starter injector's page shows of the game's own species: base stats, the moves each learns
 (by level, by TM/HM/tutor and as egg moves) for its move marks, its icon colors, and its art for the
-previews, copied beside the data. Used by utils/export_injector_data.py.
+previews, stored beside the data (only what's new since the previous release: utils/injector_art.py).
+Used by utils/export_injector_data.py.
 
 Art per form: a form with its own folder (gfx/pokemon/<species>_<form>/) uses its pics if it has them,
 and its normal.pal / shiny.pal if it has them; otherwise its species' art and colors.
 """
 
 import re
-import shutil
 
 from export_injector_data import ROOT, read
 
@@ -91,8 +91,8 @@ def form_palettes():
 	return out
 
 
-def details(species, forms, form_values, base_files, evos_labels, new_slots, out):
-	"""{species: its details}; copies each species' and form's art to out/art/<folder>/."""
+def details(species, forms, form_values, base_files, evos_labels, new_slots, store):
+	"""{species: its details}; stores each species' and form's art through store (an ArtStore)."""
 	evos = blocks(read("data/pokemon/evos_attacks_kanto.asm") + read("data/pokemon/evos_attacks_johto.asm"), "EvosAttacks")
 	egg_text = read("data/pokemon/egg_moves_kanto.asm") + read("data/pokemon/egg_moves_johto.asm")
 	egg_labels = re.findall(r"^\tdw (\w+EggMoves\d?)\s*(?:;.*)?$", egg_text, re.M)
@@ -100,25 +100,20 @@ def details(species, forms, form_values, base_files, evos_labels, new_slots, out
 	orders = [g[0] for g in table_rows(read("data/pokemon/icon_palette_order.asm"), "IconPaletteOrders", r"^\tdb ([\w |]+?)\s*(?:;.*)?$")]
 	alt = {m.group(1): m.group(2) for m in re.finditer(r'^\tdw (\w+)[^\n]*\nINCLUDE "([^"]+)"', read("data/pokemon/alt_shiny_palettes.asm"), re.M)}
 	# Written afresh, so art an earlier export copied (a form no longer offered) doesn't linger
-	art_out = out / "art"
-	shutil.rmtree(art_out, ignore_errors=True)
+	store.wipe()
 	icons = icon_names()
 	palettes = form_palettes()
 
 	def copy_art(folder, icon_name):
-		"""Copy a folder's pics and an icon; which of them were there."""
+		"""Store a folder's pics and an icon; for each that was there, the release that holds it."""
 		src = ROOT / "gfx/pokemon" / folder
 		have = {}
 		for name in ("front.png", "back.png"):
 			if (src / name).exists():
-				(art_out / folder).mkdir(parents=True, exist_ok=True)
-				shutil.copyfile(src / name, art_out / folder / name)
-				have[name.removesuffix(".png")] = True
+				have[name.removesuffix(".png")] = store.place_file(folder, name, src / name)
 		icon = ROOT / "gfx/icons" / (icon_name + ".png")
 		if icon.exists():
-			(art_out / folder).mkdir(parents=True, exist_ok=True)
-			shutil.copyfile(icon, art_out / folder / "icon.png")
-			have["icon"] = True
+			have["icon"] = store.place_file(folder, "icon.png", icon)
 		return have
 
 	result = {}

@@ -1,41 +1,36 @@
 # Changelog
 
-## Unreleased
+## 2.1.1
 
 ### Crane Game
-- **A crane game in every Pokémon Center**: 20 coins buys two tries to grab a plush off the conveyor belt, with Clefairy cheering you on. Two plushes ride the belt each day, along with an item ball holding a vitamin, and each can be won once a day. Once every plush is won, the belt carries vitamins instead. It plays Pikachu's theme from Pokémon Puzzle Challenge.
-- **Collect a plush of every Pokémon** that doesn't already have a doll, and set them up in your bedroom from your PC's DECORATION > ORNAMENT menu.
-- **The restock guy** visits the Pokémon Centers on Tuesdays. Help him pick tomorrow's plush.
-- **A girl in Cherrygrove's Pokémon Center** tells you where to get a COIN CASE.
+- **Win plushes to decorate your room and vitamins to beef up you team in the Crane Game!**
+- **Collect a plush of every Pokémon**
+- **The restock guy** visits the Pokémon Centers on Tuesdays. Help him pick a plush to restock for Wednesday.
 
-### Shinies and swarms
+### Swarms and Forms
 - **New Red/Blue forms**: Rhyhorn, Rhydon, Kangaskhan, Venonat, Venomoth, Lapras, Farfetch'd, Cubone, Marowak, Exeggcute, Exeggutor, Dratini, Dragonair and Dragonite.
-- **RB Dratini** is a new prize at the Celadon Game Corner: 9900 coins for a Lv 25 one. The prize menu shows your coins at its top.
+- **RB Dratini** is a new prize at the Celadon Game Corner: 9900 coins.
 - **New swarms** after the Elite Four, one for each new line: RB Rhyhorn on Route 15, Kangaskhan in Rock Tunnel B1F, Venonat on Route 14, Farfetch'd on Route 6, Cubone on Route 8, Exeggcute on Route 18, and Lapras on Route 21's water, once you've met the Lapras in Union Cave.
 
 ### Trainers
-- **Kanto's trainers use Red/Blue forms**: the Kanto gym leaders, their gyms, the rival at Mt. Moon and the trainers on Kanto's routes send out Red/Blue forms (and beta Crobat and Kingdra) of the Pokémon that have one. So do the Open League's Kanto and Gen 1 seats (Brock, Misty, Lt. Surge, Erika, Janine, Blue, Lorelei, Agatha, Giovanni and Toru), and their partners in the rooms match.
-- **Juggler Jean** in the Olivine Café, with three Electrode, Mr. Mime and a bear in its new circus form: Teddiursa, or Ursaring once he's strong enough.
+- **Kanto's trainers use Red/Blue forms**: the Kanto gym leaders, their gyms, and the trainers on Kanto's routes send out Red/Blue forms  of the Pokémon that have one (so far).
 - **Jugglers have their own overworld sprite**, by FrenchOrange.
 - **The Kimono Girls join the Open League**: all five take on the Indigo Plateau as one trainer.
 
 ### Pokégear
-- **BALL**: a new Pokégear tab between PHONE and RADIO, a Pokemon themed version of Game & Watch Ball. Juggler Jean in the Olivine Café installs it after a battle.
-- **The map card's place names** are in a smaller font, so long names fit beside the new tab.
-- **The tabs close up**: a card you don't have yet no longer leaves a gap between the icons. The PHONE screen's frame and the RADIO's tuning dial moved over to make room for all five.
+- **Game & Watch BALL**: a new Pokégear tab between PHONE and RADIO, a Pokemon themed version of Game & Watch Ball. Juggler Jean in the Olivine Café installs it after a battle.
 
 ### Pokémon
 - **Revived fossils scale with your badges**: the Ruins of Alph research center gives Kabuto, Omanyte and Aerodactyl back at level 4 with no badges, 9 with one, 15 with two, up to 30 from six badges on. The Older Amber's Red/Blue Aerodactyl is still level 50.
 - **Change a Pokémon's ball**: USE a ball from the Bag outside battle and pick a party Pokémon to place it in that ball. The ball is used up and the old one is gone; a Pokémon already in that ball, or an Egg, can't.
-- **Each ball has its own picture** on the stats screen, in two colours.
+- **Each ball has its own picture** on the stats screen.
 
 ### Battles
 - **Stat changes have an animation**, modified from Polished Crystal. Instead of color-coded by stat, red is for buffs, blue is for debuffs. Arrow graphic modified to look less like gen 3+.
 
 ### Blackjack
 - **Pick the music** on Blackjack's title screen: Ronald's theme, the Game Corner's music, or the Pokémon TCG's duel theme. Up and Down move between DECK and MUSIC, the one you're on in white, and the game remembers your pick. Press START to play: A no longer starts the game, so it can't be pressed by mistake while picking.
-- **Sounds** as you move through the options, change them and sit down at the table.
-- **The dealer's hole card flips over** when she turns it.
+- **The dealer's hole card has a flip animation** when she turns it.
 
 ## 2.0
 

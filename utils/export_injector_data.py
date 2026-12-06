@@ -2,12 +2,15 @@
 """Export the game data the Crystal Crunch Starter Injector checks a pack against.
 
 usage: python utils/export_injector_data.py --release 2.0 --out <dir> [--rom pokecrystal.gbc] [--rgbasm <path>]
+                                           [--previous <release>|none]
 
 Writes <dir>/game.json: the release's types, moves, TMs/HMs/tutor moves, items, growth rates,
 gender ratios, egg groups, evolution methods, cries, the name characters and every species with
 its forms (and which are genderless), what it evolves into and whether it has an alternate
 shiny, with its base stats, moves and icon colors, and its art under <dir>/art/ for the page's
-previews. With --rom, also <dir>/inject.json: that built ROM's injection map (utils/injection_map.py).
+previews. Only art that is new or changed since the previous release (the highest one below
+--release beside <dir>, or --previous) is copied; game.json says which release's folder holds
+each file. With --rom, also <dir>/inject.json: that built ROM's injection map (utils/injection_map.py).
 Names come from the source files; every number
 comes from rgbasm itself, so the export can't drift from what the build assembles.
 """
@@ -23,7 +26,7 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMAT = 1
+FORMAT = 2
 
 # Species whose forms the injector never offers.
 UNOFFERED_FORM_SPECIES = ["SHUCKLE"]
@@ -122,6 +125,7 @@ def main():
 	ap.add_argument("--release", required=True)
 	ap.add_argument("--out", required=True)
 	ap.add_argument("--rgbasm", default="rgbasm")
+	ap.add_argument("--previous", help="the release to take unchanged art from (default: the highest below --release beside --out; none: copy it all)")
 	ap.add_argument("--rom", help="also write inject.json, the injection map of this built ROM (its .sym beside it)")
 	args = ap.parse_args()
 
@@ -245,11 +249,13 @@ def main():
 	# What the page shows of each: stats, moves, icon colors, and its art copied beside the data
 	out = Path(args.out)
 	out.mkdir(parents=True, exist_ok=True)
+	from injector_art import ArtStore
 	from injector_species import details
-	shown = details(species, forms, {f: v[f] for fs in forms.values() for f in fs}, base_files, evos_labels, set(new_slots), out)
+	store = ArtStore(out, args.release, args.previous)
+	shown = details(species, forms, {f: v[f] for fs in forms.values() for f in fs}, base_files, evos_labels, set(new_slots), store)
 	# A new custom species starts with a blank footprint
-	(out / "art/default").mkdir(parents=True, exist_ok=True)
-	(out / "art/default/footprint.png").write_bytes(blank_png(16, 16))
+	footprint = store.place("default", "footprint.png", blank_png(16, 16))
+	print(f"art: {store.copied} files copied, {store.reused} taken from {store.previous or 'nothing'}")
 	for m in mons:
 		m.update(shown[m["id"]])
 	known = {m["id"] for m in mons}
@@ -290,8 +296,8 @@ def main():
 		"iconPaletteOrderFlags": enum(icon_orders),
 		"species": mons,
 		"newSpecies": enum(new_slots),
-		# Art a new custom species starts with, beside the data
-		"defaultArt": {"footprint": "art/default/footprint.png"},
+		# Art a new custom species starts with, relative to the injector's data/ folder
+		"defaultArt": {"footprint": f"{footprint}/art/default/footprint.png"},
 	}
 	missing = sorted(name_chars - set(game["nameChars"]))
 	assert not missing, missing
