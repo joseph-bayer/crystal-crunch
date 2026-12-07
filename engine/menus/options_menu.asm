@@ -3,12 +3,18 @@
 	const OPT_TEXT_SPEED    ; 0
 	const OPT_BATTLE_SCENE  ; 1
 	const OPT_BATTLE_STYLE  ; 2
-	const OPT_SOUND         ; 3
-	const OPT_PRINT         ; 4
-	const OPT_MENU_ACCOUNT  ; 5
-	const OPT_FRAME         ; 6
-	const OPT_CANCEL        ; 7
-DEF NUM_OPTIONS EQU const_value ; 8
+	const OPT_AUTO_RUN      ; 3
+	const OPT_SOUND         ; 4
+	const OPT_PRINT         ; 5
+	const OPT_MENU_ACCOUNT  ; 6
+	const OPT_FRAME         ; 7
+	const OPT_CANCEL        ; 8
+DEF NUM_OPTIONS EQU const_value ; 9
+
+; The box shows this many options at once and scrolls through the rest. Each takes two lines, its
+; label and then its value, starting on this line.
+DEF OPTIONS_ROWS_SHOWN EQU 7
+DEF OPTIONS_FIRST_ROW  EQU 2
 
 _Option:
 	call ClearJoypad
@@ -17,32 +23,13 @@ _Option:
 	push af
 	ld [hl], TRUE
 	call ClearBGPalettes
-	hlcoord 0, 0
-	lb bc, SCREEN_HEIGHT - 2, SCREEN_WIDTH - 2
-	call Textbox
-	hlcoord 2, 2
-	ld de, StringOptions
-	rst PlaceString
 	xor a
 	ld [wJumptableIndex], a
+	ld [wOptionsMenuScroll], a
+	call Options_DrawRows
+	call LoadFontsExtra ; the frame type's tiles
 
-; display the settings of each option when the menu is opened
-	ld c, NUM_OPTIONS - 2 ; omit frame type, the last option
-.print_text_loop
-	push bc
-	xor a
-	ldh [hJoyLast], a
-	call GetOptionPointer
-	pop bc
-	ld hl, wJumptableIndex
-	inc [hl]
-	dec c
-	jr nz, .print_text_loop
-	call UpdateFrame ; display the frame type
-
-	xor a
-	ld [wJumptableIndex], a
-	inc a
+	ld a, 1
 	ldh [hBGMapMode], a
 	call WaitBGMap
 	ld b, SCGB_DIPLOMA
@@ -73,36 +60,121 @@ _Option:
 	ldh [hInMenu], a
 	ret
 
-StringOptions:
-	db "TEXT SPEED<LF>"
-	db "        :<LF>"
-	db "BATTLE SCENE<LF>"
-	db "        :<LF>"
-	db "BATTLE STYLE<LF>"
-	db "        :<LF>"
-	db "SOUND<LF>"
-	db "        :<LF>"
-	db "PRINT<LF>"
-	db "        :<LF>"
-	db "MENU ACCOUNT<LF>"
-	db "        :<LF>"
-	db "FRAME<LF>"
-	db "        :TYPE<LF>"
-	db "CANCEL@"
+Options_DrawRows:
+; Draws the box and the options it shows, from wOptionsMenuScroll down, with an arrow at the top or
+; bottom when there are more that way.
+	hlcoord 0, 0
+	lb bc, SCREEN_HEIGHT - 2, SCREEN_WIDTH - 2
+	call Textbox
+	ld a, [wJumptableIndex]
+	push af
+	ldh a, [hJoyPressed]
+	push af
+	xor a ; each option's routine only draws its value when nothing is pressed
+	ldh [hJoyPressed], a
+	ld a, [wOptionsMenuScroll]
+	ld [wJumptableIndex], a
+	ld c, OPTIONS_ROWS_SHOWN
+.loop
+	push bc
+	call Options_DrawLabel
+	call GetOptionPointer
+	ld a, [wJumptableIndex]
+	cp OPT_FRAME
+	call z, UpdateFrame ; Options_Frame draws nothing unless its setting changes
+	pop bc
+	ld hl, wJumptableIndex
+	inc [hl]
+	dec c
+	jr nz, .loop
+	pop af
+	ldh [hJoyPressed], a
+	pop af
+	ld [wJumptableIndex], a
+
+	ld a, [wOptionsMenuScroll]
+	and a
+	jr z, .top_shown
+	hlcoord SCREEN_WIDTH - 2, 1
+	ld [hl], "▲"
+.top_shown
+	cp NUM_OPTIONS - OPTIONS_ROWS_SHOWN
+	ret nc
+	hlcoord SCREEN_WIDTH - 2, SCREEN_HEIGHT - 2
+	ld [hl], "▼"
+	ret
+
+Options_DrawLabel:
+; Draws the label of option [wJumptableIndex], with the colon on the line under it.
+	ld a, [wJumptableIndex]
+	ld e, a
+	ld d, 0
+	ld hl, OptionLabels
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	call Options_ValueCoord
+	ld bc, -SCREEN_WIDTH - 9 ; column 2, on the label's line
+	add hl, bc
+	rst PlaceString
+	ret
+
+Options_ValueCoord:
+; hl = where option [wJumptableIndex]'s value goes: column 11, on the line under its label.
+; Preserves de.
+	ld a, [wOptionsMenuScroll]
+	ld c, a
+	ld a, [wJumptableIndex]
+	sub c
+	add a
+	add OPTIONS_FIRST_ROW + 1
+	hlcoord 11, 0
+	ld bc, SCREEN_WIDTH
+	rst AddNTimes
+	ret
+
+OptionLabels:
+; entries correspond to OPT_* constants
+	table_width 2
+	dw .TextSpeed
+	dw .BattleScene
+	dw .BattleStyle
+	dw .AutoRun
+	dw .Sound
+	dw .Print
+	dw .MenuAccount
+	dw .Frame
+	dw .Cancel
+	assert_table_length NUM_OPTIONS
+
+.TextSpeed:   db "TEXT SPEED<LF>        :@"
+.BattleScene: db "BATTLE SCENE<LF>        :@"
+.BattleStyle: db "BATTLE STYLE<LF>        :@"
+.AutoRun:     db "AUTO RUN<LF>        :@"
+.Sound:       db "SOUND<LF>        :@"
+.Print:       db "PRINT<LF>        :@"
+.MenuAccount: db "MENU ACCOUNT<LF>        :@"
+.Frame:       db "FRAME<LF>        :TYPE@"
+.Cancel:      db "CANCEL@"
 
 GetOptionPointer:
 	jumptable .Pointers, wJumptableIndex
 
 .Pointers:
 ; entries correspond to OPT_* constants
+	table_width 2
 	dw Options_TextSpeed
 	dw Options_BattleScene
 	dw Options_BattleStyle
+	dw Options_AutoRun
 	dw Options_Sound
 	dw Options_Print
 	dw Options_MenuAccount
 	dw Options_Frame
 	dw Options_Cancel
+	assert_table_length NUM_OPTIONS
 
 	const_def
 	const OPT_TEXT_SPEED_INSTANT ; 0
@@ -154,7 +226,7 @@ Options_TextSpeed:
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	hlcoord 11, 3
+	call Options_ValueCoord
 	rst PlaceString
 	and a
 	ret
@@ -232,7 +304,7 @@ Options_BattleScene:
 	ld de, .Off
 
 .Display:
-	hlcoord 11, 5
+	call Options_ValueCoord
 	rst PlaceString
 	and a
 	ret
@@ -270,13 +342,51 @@ Options_BattleStyle:
 	ld de, .Set
 
 .Display:
-	hlcoord 11, 7
+	call Options_ValueCoord
 	rst PlaceString
 	and a
 	ret
 
 .Shift: db "SHIFT@"
 .Set:   db "SET  @"
+
+Options_AutoRun:
+	ld hl, wOptions2
+	ldh a, [hJoyPressed]
+	bit B_PAD_LEFT, a
+	jr nz, .LeftPressed
+	bit B_PAD_RIGHT, a
+	jr z, .NonePressed
+	bit AUTO_RUN, [hl]
+	jr nz, .ToggleOff
+	jr .ToggleOn
+
+.LeftPressed:
+	bit AUTO_RUN, [hl]
+	jr z, .ToggleOn
+	jr .ToggleOff
+
+.NonePressed:
+	bit AUTO_RUN, [hl]
+	jr nz, .ToggleOn
+
+.ToggleOff:
+	res AUTO_RUN, [hl]
+	ld de, .Off
+	jr .Display
+
+.ToggleOn:
+	set AUTO_RUN, [hl]
+	ld de, .On
+
+.Display:
+	call Options_ValueCoord
+	rst PlaceString
+	and a
+	ret
+
+.Off: db "OFF@"
+.On:  db "ON @"
 
 Options_Sound:
 	ld hl, wOptions
@@ -315,7 +425,7 @@ Options_Sound:
 	ld de, .Stereo
 
 .Display:
-	hlcoord 11, 9
+	call Options_ValueCoord
 	rst PlaceString
 	and a
 	ret
@@ -369,7 +479,7 @@ Options_Print:
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	hlcoord 11, 11
+	call Options_ValueCoord
 	rst PlaceString
 	and a
 	ret
@@ -455,7 +565,7 @@ Options_MenuAccount:
 	ld de, .On
 
 .Display:
-	hlcoord 11, 13
+	call Options_ValueCoord
 	rst PlaceString
 	and a
 	ret
@@ -486,8 +596,10 @@ Options_Frame:
 	maskbits NUM_FRAMES
 	ld [hl], a
 UpdateFrame:
+	call Options_ValueCoord
+	ld bc, 5 ; the number goes after ":TYPE"
+	add hl, bc
 	ld a, [wTextboxFrame]
-	hlcoord 16, 15 ; where on the screen the number is drawn
 	add "1"
 	ld [hl], a
 	call LoadFontsExtra
@@ -517,40 +629,45 @@ OptionsControl:
 
 .DownPressed:
 	ld a, [hl]
-	cp OPT_CANCEL ; maximum option index
-	jr nz, .CheckMenuAccount
-	ld [hl], OPT_TEXT_SPEED ; first option
-	scf
-	ret
-
-.CheckMenuAccount: ; I have no idea why this exists...
-	cp OPT_MENU_ACCOUNT
-	jr nz, .Increase
-	ld [hl], OPT_MENU_ACCOUNT
-
-.Increase:
-	inc [hl]
-	scf
-	ret
+	inc a
+	cp NUM_OPTIONS
+	jr c, .Moved
+	xor a ; from the last option back to the first
+	jr .Moved
 
 .UpPressed:
 	ld a, [hl]
-
-; Another thing where I'm not sure why it exists
-	cp OPT_FRAME
-	jr nz, .NotFrame
-	ld [hl], OPT_MENU_ACCOUNT
+	and a
+	jr nz, .Up
+	ld a, NUM_OPTIONS ; from the first option to the last
+.Up:
+	dec a
+.Moved:
+	ld [hl], a
+	call Options_ScrollToCursor
 	scf
 	ret
 
-.NotFrame:
-	and a ; OPT_TEXT_SPEED, minimum option index
-	jr nz, .Decrease
-	ld [hl], NUM_OPTIONS ; decrements to OPT_CANCEL, maximum option index
-
-.Decrease:
-	dec [hl]
-	scf
+Options_ScrollToCursor:
+; Scrolls the box so option [wJumptableIndex] shows, and redraws it if it scrolled.
+	ld a, [wOptionsMenuScroll]
+	ld c, a
+	ld a, [wJumptableIndex]
+	cp c
+	jr c, .scroll ; above the box: it becomes the top row
+	sub OPTIONS_ROWS_SHOWN - 1
+	ret c
+	cp c
+	ret c
+	ret z
+; below the box: it becomes the bottom row
+.scroll
+	ld [wOptionsMenuScroll], a
+	xor a
+	ldh [hBGMapMode], a
+	call Options_DrawRows
+	ld a, 1
+	ldh [hBGMapMode], a
 	ret
 
 Options_UpdateCursorPosition:
@@ -562,9 +679,8 @@ Options_UpdateCursorPosition:
 	add hl, de
 	dec c
 	jr nz, .loop
-	hlcoord 1, 2
-	ld bc, 2 * SCREEN_WIDTH
-	ld a, [wJumptableIndex]
-	rst AddNTimes
+	call Options_ValueCoord
+	ld bc, -SCREEN_WIDTH - 10 ; column 1, on the label's line
+	add hl, bc
 	ld [hl], "▶"
 	ret

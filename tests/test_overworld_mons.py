@@ -6,9 +6,12 @@
 * ecd6fd4f6: a wanderer that starts on a side-wall tile (such as the UP_WALL row along a cave's
   back wall) never moved. CanObjectLeaveTile looked up its wall mask instead of its direction.
 * Facing a wanderer and pressing A started the battle too, so a water wanderer by the shore could
-  be fought from land before Surf. Now only walking onto one does."""
+  be fought from land before Surf. Now only walking onto one does.
+* Pressing A on a wanderer still played the talk click, though nothing else happened. A Pokémon
+  NPC, which does talk, keeps it."""
 
 from harness import followers, overworld
+from test_blackjack import record_sounds, sfx_constants
 
 # Kurt's front room: the Sunkern at (2, 2) stands left of Kurt until the Slowpoke Well is cleared.
 KURTS_HOUSE_SUNKERN = ("KurtsHouse", "KURTSHOUSE_SUNKERN1", (2, 2))
@@ -56,6 +59,7 @@ def test_wanderer_leaves_a_back_wall_tile(game):
 
 # Burned Tower 1F, where the follower tests also meet a wanderer; the scene ID skips Eusine.
 BURNED_TOWER_STAND = (10, 12)
+OW_UP = 1 << 2
 OW_RIGHT = 3 << 2
 OBJECT_LAST_MAP_X = 0x12
 OBJECT_LAST_MAP_Y = 0x13
@@ -94,6 +98,33 @@ def test_pressing_a_on_a_wanderer_does_nothing(game):
 		assert not game.peek("wBattleMode"), "pressing A on a wanderer started a battle"
 		assert not game.peek("wScriptRunning"), "pressing A on a wanderer started a script"
 	assert game.position() == (x, y)
+
+
+def test_pressing_a_on_a_wanderer_makes_no_sound(game):
+	game.poke("wBurnedTower1FSceneID", 2)
+	game.warp("BURNED_TOWER_1F", *BURNED_TOWER_STAND)
+	x, y = game.position()
+	pin_wanderer(game, find_wanderer(game), (x + 1, y))
+	game.poke("wPlayerDirection", OW_RIGHT)
+	game.wait(2)
+
+	sounds = record_sounds(game)
+	game.press("a")
+	game.wait(30)
+	assert sfx_constants()["SFX_READ_TEXT_2"] not in sounds, sounds
+
+
+def test_pressing_a_on_a_pokemon_npc_still_clicks(game):
+	map_file, const, (x, y) = KURTS_HOUSE_SUNKERN
+	game.warp("KURTS_HOUSE", x, y + 1)
+	assert game.object_shown(map_file, const), "the Sunkern should be standing in the front room"
+	game.poke("wPlayerDirection", OW_UP)
+	game.wait(2)
+
+	sounds = record_sounds(game)
+	game.press("a")
+	game.wait(30)
+	assert sfx_constants()["SFX_READ_TEXT_2"] in sounds, sounds
 
 
 # Route 30's south pond, and its water wanderer (the map's fourth slot)

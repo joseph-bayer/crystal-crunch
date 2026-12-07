@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Options
+- **Auto-run**: a new AUTO RUN setting, under BATTLE STYLE. While it's on you run without holding B, and holding B walks. It's off unless you turn it on.
+- **The Options box scrolls** to fit the new setting, with ▲ and ▼ at its right edge when there are more settings above or below.
+
+### Fixes
+- **The Guide Gent's music starts with his "!"** in Cherrygrove, the way a trainer's does. If you turn his tour down, the town's music comes back.
+- **Pressing A on a wild Pokémon in the overworld makes no sound**, since nothing happens. Pokémon that talk still do.
+- **Prof. Oak no longer turns into garbage when he walks** at Mr. Pokémon's house.
+
 ## 2.1.1
 
 > **Back up your ROM and save before updating.** 2.0 saves carry straight over.

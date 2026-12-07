@@ -327,7 +327,13 @@ endc
 	ret
 
 .walk
+; Holding B runs. With the AUTO RUN option on it's the other way round: holding B walks.
+	ld a, [wOptions2]
+	bit AUTO_RUN, a
 	ld a, [wCurInput]
+	jr z, .run_if_b
+	cpl
+.run_if_b
 	and B_BUTTON
 	jr nz, .run
 	ld a, STEP_WALK

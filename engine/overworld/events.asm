@@ -540,7 +540,6 @@ TryObjectEvent:
 	ret
 
 .talk
-	call PlayTalkObject
 	ldh a, [hObjectStructIndex]
 	call GetObjectStruct
 	ld hl, OBJECT_MAP_OBJECT_INDEX
@@ -551,6 +550,9 @@ TryObjectEvent:
 	ld hl, MAPOBJECT_TYPE
 	add hl, bc
 	ld a, [hl]
+; A wandering wild mon has nothing to say (.wildmon), so it doesn't click either.
+	cp OBJECTTYPE_WILDMON
+	call nz, PlayTalkObject ; preserves a
 
 	push bc
 	ld de, 3

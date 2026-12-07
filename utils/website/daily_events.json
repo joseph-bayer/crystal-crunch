@@ -1,0 +1,303 @@
+{
+	"_about": [
+		"The daily and weekly events the website's checklist shows, kept by hand.",
+		"utils/export_website_data.py writes them out for the site, with the hours and rematch days it reads from the source.",
+		"tests/test_website_events.py checks each event against its script: `days` against the label's VAR_WEEKDAY checks",
+		"(weekdays \"on\": the days its ifequal lines name; \"off\": the days they don't; an ifnotequal names the day itself),",
+		"and every `contains` string inside the label's block (or the file, without a label).",
+		"An event without `days` happens every day. `time` hours are numbers or constants from constants/misc_constants.asm;",
+		"a window may wrap past midnight. `once`: it can only be done once, on that day.",
+		"`group`: events listed one after another with the same group show as one item, with a box for each.",
+		"`needs`: the game progress milestone (from `milestones`, in story order) the event waits on; the page collapses it until the player ticks that milestone."
+	],
+	"milestones": [
+		{ "id": "radio-and-coin-case", "name": "Radio card and Coin Case" },
+		{ "id": "surf", "name": "Surf" },
+		{ "id": "radio-tower", "name": "Radio Tower freed" },
+		{ "id": "elite-four", "name": "Elite Four beaten" }
+	],
+	"events": [
+		{
+			"id": "day-swarm",
+			"group": "Radio events",
+			"needs": "radio-and-coin-case",
+			"name": "Day swarm",
+			"what": "Tune in to station 6.0 to start the day's swarm. It runs until midnight.",
+			"where": "Station 6.0",
+			"time": { "from": 0, "to": "EVE_HOUR" },
+			"check": { "file": "engine/pokegear/radio.asm", "contains": ["cp EVE_HOUR"] }
+		},
+		{
+			"id": "evening-swarm",
+			"group": "Radio events",
+			"needs": "radio-and-coin-case",
+			"name": "Evening swarm",
+			"what": "Tune in to station 6.0 again from 5 PM for the evening's swarm.",
+			"where": "Station 6.0",
+			"time": { "from": "EVE_HOUR", "to": "MAX_HOUR" },
+			"check": { "file": "engine/pokegear/radio.asm", "contains": ["cp EVE_HOUR"] }
+		},
+		{
+			"id": "buena",
+			"group": "Radio events",
+			"needs": "radio-and-coin-case",
+			"name": "Buena's Password",
+			"what": "Tell Buena the day's password from her radio show.",
+			"where": "Station 10.5; tell her at Radio Tower 2F, Goldenrod City",
+			"time": { "from": "EVE_HOUR", "to": "MAX_HOUR" },
+			"check": { "file": "maps/RadioTower2F.asm", "contains": ["checkflag ENGINE_BUENAS_PASSWORD", "ifless EVE_HOUR, .TooEarly"] }
+		},
+		{
+			"id": "crane-game",
+			"needs": "radio-and-coin-case",
+			"name": "Crane game",
+			"what": "Two plushes and a vitamin ball ride the belt; each can be won once a day.",
+			"where": "Any Pokémon Center (needs a COIN CASE)",
+			"check": { "file": "maps/AzaleaPokecenter1F.asm", "contains": ["special CraneGame"] }
+		},
+		{
+			"id": "mystery-island",
+			"needs": "surf",
+			"name": "Mystery Island",
+			"what": "Sail to a mystery island, once a day.",
+			"where": "Cianwood City, the sailor",
+			"check": { "file": "maps/CianwoodCity.asm", "label": "CianwoodCityMysteryIslandSailorScript", "contains": ["checkflag ENGINE_MYSTERY_ISLAND"] }
+		},
+		{
+			"id": "mystery-gift-carrie",
+			"group": "Mystery Gifts",
+			"name": "Carrie",
+			"what": "A Mystery Gift, once a day.",
+			"where": "Goldenrod Dept. Store 5F",
+			"check": { "file": "maps/GoldenrodDeptStore5F.asm", "contains": ["special CheckNPCMysteryGiftToday"] }
+		},
+		{
+			"id": "mystery-gift-kim",
+			"needs": "radio-tower",
+			"group": "Mystery Gifts",
+			"name": "Kim",
+			"what": "A Mystery Gift, once a day.",
+			"where": "Blackthorn City",
+			"check": { "file": "maps/BlackthornCity.asm", "contains": ["special CheckNPCMysteryGiftToday"] }
+		},
+		{
+			"id": "mystery-gift-charlie",
+			"needs": "elite-four",
+			"group": "Mystery Gifts",
+			"name": "Charlie",
+			"what": "A Mystery Gift, once a day.",
+			"where": "Silph Co. 1F, Saffron City",
+			"check": { "file": "maps/SilphCo1F.asm", "contains": ["MysteryGift"] }
+		},
+		{
+			"id": "stylist",
+			"name": "Stylist's colors",
+			"what": "Three trainer colors for sale, new each day.",
+			"where": "Goldenrod Underground",
+			"check": { "file": "engine/events/player_color.asm", "contains": ["NUM_STYLIST_COLORS_A_DAY"] }
+		},
+		{
+			"id": "daisy",
+			"needs": "elite-four",
+			"name": "Daisy's grooming",
+			"what": "Daisy grooms a Pokémon, making it happier.",
+			"where": "Blue's house, Pallet Town",
+			"time": { "from": 15, "to": 16 },
+			"check": { "file": "maps/BluesHouse.asm", "label": "DaisyScript", "contains": ["ifequal 15, .ThreePM", "checkflag ENGINE_DAISYS_GROOMING"] }
+		},
+		{
+			"id": "haircut-older",
+			"name": "Haircut (older brother)",
+			"what": "A haircut makes a Pokémon happier. One haircut a day between the two brothers.",
+			"where": "Goldenrod Underground",
+			"days": ["TUESDAY", "THURSDAY", "SATURDAY"],
+			"check": { "file": "maps/GoldenrodUnderground.asm", "label": "OlderHaircutBrotherScript", "weekdays": "on" }
+		},
+		{
+			"id": "haircut-younger",
+			"name": "Haircut (younger brother)",
+			"what": "A haircut makes a Pokémon happier. One haircut a day between the two brothers.",
+			"where": "Goldenrod Underground",
+			"days": ["SUNDAY", "WEDNESDAY", "FRIDAY"],
+			"check": { "file": "maps/GoldenrodUnderground.asm", "label": "YoungerHaircutBrotherScript", "weekdays": "on" }
+		},
+		{
+			"id": "bargain-shop",
+			"name": "Bargain shop",
+			"what": "Nuggets, Pearls, Big Pearls, Stardust and Star Pieces at a discount, Monday mornings until he sells out.",
+			"where": "Goldenrod Underground",
+			"days": ["MONDAY"],
+			"time": { "from": "MORN_HOUR", "to": "DAY_HOUR" },
+			"check": { "file": "maps/GoldenrodUnderground.asm", "label": "BargainMerchantScript", "weekdays": "on", "contains": ["checktime MORN"] }
+		},
+		{
+			"id": "bitter-herbs",
+			"name": "Herb shop",
+			"what": "Medicinal herbs: cheap, but bitter for your Pokémon.",
+			"where": "Goldenrod Underground",
+			"days": ["SATURDAY", "SUNDAY"],
+			"check": { "file": "maps/GoldenrodUnderground.asm", "label": "BitterMerchantScript", "weekdays": "on" }
+		},
+		{
+			"id": "lucky-number",
+			"name": "Lucky Number Show",
+			"what": "A new lucky number is drawn each Friday; check your Pokémon's ID numbers for a prize.",
+			"where": "Radio Tower 1F, Goldenrod City",
+			"days": ["FRIDAY"],
+			"check": { "file": "engine/overworld/time.asm", "label": "RestartLuckyNumberCountdown", "contains": [".GetDaysUntilNextFriday"] }
+		},
+		{
+			"id": "move-tutor",
+			"needs": "elite-four",
+			"name": "Move tutor",
+			"what": "Teaches Flamethrower, Thunderbolt or Ice Beam for coins.",
+			"where": "Goldenrod City (after the Elite Four, with a COIN CASE)",
+			"days": ["WEDNESDAY", "SATURDAY"],
+			"check": { "file": "maps/GoldenrodCity.asm", "label": "GoldenrodCityMoveTutorCallback", "weekdays": "on" }
+		},
+		{
+			"id": "tm-return",
+			"name": "TM Return",
+			"what": "Show a very happy lead Pokémon for TM27 Return.",
+			"where": "Goldenrod Dept. Store 5F",
+			"days": ["SUNDAY"],
+			"check": { "file": "maps/GoldenrodDeptStore5F.asm", "label": "GoldenrodDeptStore5FReceptionistScript", "weekdays": "on" }
+		},
+		{
+			"id": "clefairy-dance",
+			"needs": "elite-four",
+			"name": "Clefairy dance",
+			"what": "Watch the Clefairy dance; a Moon Stone turns up behind the rock.",
+			"where": "Mt. Moon Square",
+			"days": ["MONDAY"],
+			"time": { "from": "NITE_HOUR", "to": "MORN_HOUR" },
+			"check": { "file": "maps/MountMoonSquare.asm", "label": "ClefairyDance", "weekdays": "on", "contains": ["checktime NITE"] }
+		},
+		{
+			"id": "crane-restock",
+			"needs": "radio-and-coin-case",
+			"name": "Crane restock man",
+			"what": "Help him pick which plush goes in the crane game tomorrow.",
+			"where": "Any Pokémon Center",
+			"days": ["TUESDAY"],
+			"check": { "file": "engine/games/crane_game.asm", "label": "CraneRestockDay", "contains": ["cp TUESDAY"] }
+		},
+		{
+			"id": "lapras",
+			"needs": "surf",
+			"name": "Lapras",
+			"what": "A Lapras waits at the bottom of Union Cave on Fridays.",
+			"where": "Union Cave B2F (needs Surf)",
+			"days": ["FRIDAY"],
+			"check": { "file": "maps/UnionCaveB2F.asm", "label": "UnionCaveB2FLaprasCallback", "weekdays": "on" }
+		},
+		{
+			"id": "bug-contest",
+			"name": "Bug Catching Contest",
+			"what": "Catch the best bug Pokémon in the park for a prize.",
+			"where": "National Park",
+			"days": ["TUESDAY", "THURSDAY", "SATURDAY", "SUNDAY"],
+			"check": { "file": "maps/Route35NationalParkGate.asm", "label": "Route35NationalParkGateCheckIfContestAvailableCallback", "weekdays": "on" }
+		},
+		{
+			"id": "rival-indigo",
+			"needs": "elite-four",
+			"name": "Rival at Indigo Plateau",
+			"what": "Your rival is waiting for a rematch.",
+			"where": "Indigo Plateau Pokémon Center",
+			"days": ["MONDAY", "WEDNESDAY"],
+			"check": { "file": "maps/IndigoPlateauPokecenter1F.asm", "label": "PlateauRivalBattle1", "weekdays": "off" }
+		},
+		{
+			"id": "rival-dragons-den",
+			"needs": "elite-four",
+			"name": "Rival in Dragon's Den",
+			"what": "Your rival is training in the Dragon's Den.",
+			"where": "Dragon's Den B1F",
+			"days": ["TUESDAY", "THURSDAY"],
+			"check": { "file": "maps/DragonsDenB1F.asm", "label": "DragonsDenB1FCheckRivalCallback", "weekdays": "on" }
+		},
+		{
+			"id": "ship-from-olivine",
+			"needs": "elite-four",
+			"name": "S.S. Aqua to Vermilion",
+			"what": "The ship sails from Olivine to Vermilion.",
+			"where": "Olivine Port",
+			"days": ["MONDAY", "FRIDAY"],
+			"check": { "file": "maps/OlivinePort.asm", "label": "OlivinePortWalkUpToShipScript", "weekdays": "off" }
+		},
+		{
+			"id": "ship-from-vermilion",
+			"needs": "elite-four",
+			"name": "S.S. Aqua to Olivine",
+			"what": "The ship sails from Vermilion to Olivine.",
+			"where": "Vermilion Port",
+			"days": ["WEDNESDAY", "SUNDAY"],
+			"check": { "file": "maps/VermilionPort.asm", "label": "VermilionPortWalkUpToShipScript", "weekdays": "off" }
+		},
+		{
+			"id": "monica",
+			"name": "Monica of Monday",
+			"what": "Gives a Sharp Beak, once.",
+			"where": "Route 40",
+			"days": ["MONDAY"],
+			"once": true,
+			"check": { "file": "maps/Route40.asm", "label": "Route40MonicaCallback", "weekdays": "on" }
+		},
+		{
+			"id": "tuscany",
+			"name": "Tuscany of Tuesday",
+			"what": "Gives a Pink Bow, once.",
+			"where": "Route 29",
+			"days": ["TUESDAY"],
+			"once": true,
+			"check": { "file": "maps/Route29.asm", "label": "Route29TuscanyCallback", "weekdays": "on" }
+		},
+		{
+			"id": "wesley",
+			"name": "Wesley of Wednesday",
+			"what": "Gives a BlackBelt, once.",
+			"where": "Lake of Rage",
+			"days": ["WEDNESDAY"],
+			"once": true,
+			"check": { "file": "maps/LakeOfRage.asm", "label": "LakeOfRageWesleyCallback", "weekdays": "on" }
+		},
+		{
+			"id": "arthur",
+			"name": "Arthur of Thursday",
+			"what": "Gives a Hard Stone, once.",
+			"where": "Route 36",
+			"days": ["THURSDAY"],
+			"once": true,
+			"check": { "file": "maps/Route36.asm", "label": "Route36ArthurCallback", "weekdays": "on" }
+		},
+		{
+			"id": "frieda",
+			"name": "Frieda of Friday",
+			"what": "Gives a Poison Barb, once.",
+			"where": "Route 32",
+			"days": ["FRIDAY"],
+			"once": true,
+			"check": { "file": "maps/Route32.asm", "label": "Route32FriedaCallback", "weekdays": "on" }
+		},
+		{
+			"id": "santos",
+			"needs": "radio-tower",
+			"name": "Santos of Saturday",
+			"what": "Gives a Spell Tag, once.",
+			"where": "Blackthorn City",
+			"days": ["SATURDAY"],
+			"once": true,
+			"check": { "file": "maps/BlackthornCity.asm", "label": "BlackthornCitySantosCallback", "weekdays": "on" }
+		},
+		{
+			"id": "sunny",
+			"name": "Sunny of Sunday",
+			"what": "Gives a Magnet, once.",
+			"where": "Route 37",
+			"days": ["SUNDAY"],
+			"once": true,
+			"check": { "file": "maps/Route37.asm", "label": "Route37SunnyCallback", "weekdays": "on" }
+		}
+	]
+}

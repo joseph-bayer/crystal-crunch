@@ -88,12 +88,16 @@ MrPokemonsHouse_OakScript:
 	turnobject PLAYER, RIGHT
 	opentext
 	writetext MrPokemonsHouse_OakText1
-	promptbutton
+	waitbutton
+	closetext ; an open box's font takes the tiles of Oak's walking frames
 	applymovement MRPOKEMONSHOUSE_OAK, MrPokemonsHouse_OakWalksToPokemon
 	turnobject FOLLOWER, RIGHT
+	opentext
 	writetext MrPokemonsHouse_OakText1_Part2
-	promptbutton
+	waitbutton
+	closetext
 	applymovement MRPOKEMONSHOUSE_OAK, MrPokemonsHouse_OakWalksToPlayer_2
+	opentext
 	writetext MrPokemonsHouse_OakText1_Part3
 	promptbutton
 	waitsfx

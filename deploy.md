@@ -9,8 +9,11 @@ The project is two repositories:
   and the data the starter injector needs.
 - **crystal-crunch-starter-injector**: a web page, hosted on GitHub Pages, that puts a starter of
   the player's choice into their patched ROM.
+- **crystal-crunch-website**: the home page, hosted on GitHub Pages, with the links and a daily
+  event checklist (part 3).
 
-Below, `<crystal-crunch>` and `<starter-injector>` stand for wherever you cloned each one.
+Below, `<crystal-crunch>`, `<starter-injector>` and `<website>` stand for wherever you cloned each
+one.
 
 Do the two parts in this order, from the same build. The injector only accepts a ROM whose SHA1
 matches the data it was given, so its data has to come from the exact ROM players will patch to.
@@ -127,6 +130,22 @@ injection map of the release ROM, and the game's art for its previews. All three
 
    The first time only: in the injector repository's Settings > Pages, set the source to
    "GitHub Actions".
+
+## 3. The website
+
+The website's daily checklist comes from `utils/website/daily_events.json` in `<crystal-crunch>`.
+It's kept by hand, and `tests/test_website_events.py` checks each event's days and times against
+the game's scripts. Unlike the injector, it doesn't depend on the ROM's SHA1, so any build of the
+release's commit will do.
+
+1. **Export the release's checklist.** In `<crystal-crunch>`:
+   ```sh
+   python utils/export_website_data.py --release 2.1.1 --out <website>/public/data/2.1.1
+   ```
+2. **A new release number** also needs `RELEASE` in `<website>/src/links.ts`, and
+   `softwareVersion` in the JSON-LD in `<website>/index.html`.
+3. **Test and publish.** In `<website>`, run `npm test`, `npm run typecheck` and `npm run build`.
+   Then commit and push to `main`; its Pages workflow publishes the site.
 
 ## After a release
 

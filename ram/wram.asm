@@ -1593,6 +1593,10 @@ wUnusedSGB1eColorOffset::
 wUnusedTradeAnimPlayEvolutionMusic:: db
 
 NEXTU
+; options menu
+wOptionsMenuScroll:: db ; the option in the box's top row
+
+NEXTU
 ; mobile
 wcf64:: db
 wcf65:: db
@@ -1772,7 +1776,8 @@ wGBPrinterBrightness::
 ;   darkest:  $7F
 	db
 wOptions2::
-; bit 1: menu account off/on
+; bit 0: menu account off/on
+; bit 1: auto-run off/on
 	db
 wPokedexShinyToggle::
 ; bit 0: set if displaying shiny palettes

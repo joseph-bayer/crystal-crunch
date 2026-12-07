@@ -41,6 +41,7 @@ CherrygroveGuideGentScene:
 
 CherrygroveCityGuideGent:
 	faceplayer
+	playmusic MUSIC_SHOW_ME_AROUND ; with the "!", the way a trainer's music starts
 	showemote EMOTE_SHOCK, CHERRYGROVECITY_GRAMPS, 30 ; before opentext, whose font would overwrite it
 	opentext
 	writetext GuideGentIntroText
@@ -51,7 +52,6 @@ CherrygroveCityGuideGent:
 	writetext GuideGentTourText1
 	waitbutton
 	closetext
-	playmusic MUSIC_SHOW_ME_AROUND
 	readvar VAR_FACING
 	ifequal RIGHT, .PlayerMove
 .Return
@@ -139,12 +139,14 @@ CherrygroveCityGuideGent:
 	promptbutton
 	scall .GiveMapCard
 	closetext
+	special RestartMapMusic
 	end
 
 .NoAgain:
 	writetext GuideGentComeSeeMeText
 	waitbutton
 	closetext
+	special RestartMapMusic
 	end
 
 CherrygroveRivalSceneSouth:
