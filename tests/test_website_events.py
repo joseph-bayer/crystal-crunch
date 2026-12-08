@@ -160,7 +160,7 @@ def test_every_rematch_trainer_has_a_place():
 	assert places["Huey"] == "Olivine Lighthouse 2F"
 
 
-def test_the_radio_group_names_each_shows_station():
+def test_the_radio_events_name_their_stations():
 	assert [e["id"] for e in ALL_EVENTS if e.get("group") == "Radio events"] == ["day-swarm", "evening-swarm", "buena"]
 	# RadioChannels' comments give each station's number
 	text = (ROOT / "engine/pokegear/pokegear.asm").read_text(encoding="utf-8")
@@ -169,6 +169,8 @@ def test_the_radio_group_names_each_shows_station():
 	assert where["day-swarm"].startswith("Station " + stations["LoadStation_SwarmRadio"])
 	assert where["evening-swarm"].startswith("Station " + stations["LoadStation_SwarmRadio"])
 	assert where["buena"].startswith("Station " + stations["BuenasPassword"])
+	# The Lucky Number Show isn't in the group (it's Fridays only), but gives its station too
+	assert where["lucky-number"].startswith("Station " + stations["LuckyChannel"] + ";")
 
 
 def test_weekday_events_keep_goldenrod_together_and_once_events_last():

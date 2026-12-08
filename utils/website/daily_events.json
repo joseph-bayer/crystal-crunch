@@ -142,7 +142,7 @@
 			"id": "lucky-number",
 			"name": "Lucky Number Show",
 			"what": "A new lucky number is drawn each Friday; check your Pokémon's ID numbers for a prize.",
-			"where": "Radio Tower 1F, Goldenrod City",
+			"where": "Station 8.5; claim prizes at Radio Tower 1F, Goldenrod City",
 			"days": ["FRIDAY"],
 			"check": { "file": "engine/overworld/time.asm", "label": "RestartLuckyNumberCountdown", "contains": [".GetDaysUntilNextFriday"] }
 		},
