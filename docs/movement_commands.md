@@ -121,3 +121,25 @@ Defined in [macros/scripts/movement.asm](https://github.com/pret/pokecrystal/blo
 
 
 ## `$59`: `skyfall_top`
+
+
+## `$5A`−`$5D`: <code>bike_step <i>direction</i></code>
+
+
+## `$5E`: `jump_in_place`
+
+Hops on the spot: 16 frames, rising 12 pixels and coming back down, with a shadow.
+
+## `$5F`−`$62`: <code>moped_step <i>direction</i></code>
+
+
+## `$63`−`$66`: <code>diagonal_step <i>vertical</i>, <i>horizontal</i></code>
+
+One step to a diagonal tile, at walking pace: *vertical* is `UP` or `DOWN`, *horizontal* `LEFT` or
+`RIGHT`. The object faces up or down. Not for the player: the camera follows one axis at a time.
+
+
+## `$67`−`$6A`: <code>diagonal_hop <i>vertical</i>, <i>horizontal</i></code>
+
+A one-tile hop with a shadow, to a diagonal tile, where `jump_step` clears two tiles. It's how the
+follower hops onto the Pokémon Center counter, as Pikachu does in Yellow. Not for the player.

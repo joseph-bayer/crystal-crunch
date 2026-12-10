@@ -434,6 +434,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 - When a Repel wears off and you have another of the same kind, you're asked whether to use another.
 - Legendaries and one-of-a-kind Pokémon you knock out or run from come back after you beat the Elite Four. One you catch never comes back.
 - Turn around after healing in the Pokémon Center so you don't accidentally heal again.
+- Healing at a Pokémon Center is faster: shorter pauses, and the balls go onto the machine three times as fast.
 - Minor update to Goldenrod's layout so it's easier to get to the underground and the bike shop.
 - The Bug Catching Contest is rebalanced, and includes overworld encounters.
 - Happiness

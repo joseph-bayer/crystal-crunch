@@ -49,22 +49,9 @@ def sprites():
 
 
 def take_radio_items(game):
-	"""Read the debug radio, saying NO to every nickname."""
-	game.warp("PLAYERS_HOUSE_2F", *RADIO_SPOT)
-	game.press("up")
-	game.press("a")
-	text = ""
-	for _ in range(300):
-		text = game.screen_text()
-		if "NICKNAME?" in text and "lower" in text:
-			game.press("start")
-		elif "YES" in text and "NO" in text:
-			game.choose("NO")
-		elif game.peek("wScriptRunning") == 0 and game.peek("wWindowStackSize") == 0:
-			return
-		else:
-			game.press("a")
-	raise AssertionError("the radio's script never finished. The screen:\n" + text)
+	"""Read the debug radio, saying NO to every nickname: forms.take_radio_items."""
+	from .forms import take_radio_items as take
+	take(game)
 
 
 def start_warp(game, map_name, x, y):

@@ -41,7 +41,6 @@ ROMX $02
 ROMX $03
 	"bank3"
 	"VWF"
-	"mobile5C"
 ROMX $04
 	"bank4"
 	"Tileset Data 11"
@@ -271,6 +270,7 @@ ROMX $5e
 	"Crystal Sound Effects"
 ROMX $5f
 	"mobile5F"
+	"mobile5C" ; the Battle Tower, out of bank 3 to make room there
 ROMX $60
 	"Map Scripts 13"
 	"Pokedex Entries 001-064"

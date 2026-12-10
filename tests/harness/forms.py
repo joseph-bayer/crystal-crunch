@@ -40,6 +40,12 @@ def take_radio_items(game):
 		elif "YES" in text and "NO" in text:
 			game.choose("NO")
 		elif game.peek("wScriptRunning") == 0 and game.peek("wWindowStackSize") == 0:
+			# The first of them follows, waiting in its ball until a step: take one and come back
+			if game.peek("wFollowerFlags") & 1 << 3: # FOLLOWER_IN_POKEBALL_F
+				game.step("down")
+				game.wait(30)
+				game.step("up")
+				game.wait(30)
 			return
 		else:
 			game.press("a")

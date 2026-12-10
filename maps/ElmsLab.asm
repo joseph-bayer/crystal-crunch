@@ -356,10 +356,11 @@ endc
 	end
 
 ElmsLabStarterHopsOff:
-; The starter becomes the follower on the tile it waited on, and steps off the table behind the
+; The starter becomes the follower on the tile it waited on, and hops off the table behind the
 ; player. It was never in a ball, so none opens: appear rather than appearfollower.
 	appear FOLLOWER
 	callasm RefreshFollowingCoords
+	callasm FollowerHopsOffTable
 	end
 
 ElmDescribesMrPokemonScript:

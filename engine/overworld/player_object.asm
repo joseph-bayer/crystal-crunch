@@ -114,9 +114,15 @@ SpawnFollowerObject::
 	dec b
 	ld a, FOLLOWER
 	call MoveToCoord
+; kept set so the map setup's PlaceFollowerAfterWarp leaves it there, and clears it
+	ld hl, wFollowerFlags
+	set FOLLOWER_BESIDE_F, [hl]
 .placed
 	ld a, FOLLOWER
 	ldh [hMapObjectIndex], a
+; A map loaded with nobody to follow (a fainted follower, say) masks the follower's map object,
+; and CopyObjectStruct builds nothing for a masked one: a follower healed on that map never came out
+	call UnmaskObject
 	ld bc, wMap1Object
 	call CopyObjectStruct
 ; picked while riding: it waits in its ball until getting off
@@ -127,6 +133,42 @@ SpawnFollowerObject::
 	ret nz
 .riding
 	farjp HideFollowerForRide
+
+PlaceFollowerAt::
+; Stands the follower's object on map tile b, c, out of its ball and in sight, standing. The object
+; struct must exist; it keeps its facing.
+	push bc
+	ld a, FOLLOWER
+	call MoveToCoord
+	pop bc
+	ld de, wObject1Struct
+	ld a, b
+	call CopyTempObjectToObjectStruct.InitXCoord
+	ld a, c
+	call CopyTempObjectToObjectStruct.InitYCoord
+	ld a, b
+	ld [wObject1LastMapX], a
+	ld d, a
+	ld a, c
+	ld [wObject1LastMapY], a
+	ld e, a
+	call GetCoordTileCollision
+	ld [wObject1TileCollision], a
+	ld [wObject1LastTile], a
+	ld a, STANDING
+	ld [wObject1Walking], a
+	xor a
+	ld [wObject1SpriteXOffset], a
+	ld [wObject1SpriteYOffset], a
+	ld hl, wObject1Flags
+	res INVISIBLE_F, [hl]
+	ld hl, wFollowerFlags
+	res FOLLOWER_INVISIBLE_F, [hl]
+	res FOLLOWER_INVISIBLE_ONE_STEP_F, [hl]
+	res FOLLOWER_IN_POKEBALL_F, [hl]
+	res FOLLOWER_ENTERING_BALL_F, [hl]
+	res FOLLOWER_EXITING_BALL_F, [hl]
+	ret
 
 DespawnFollowerObject::
 ; Leaves exactly what SpawnPlayer's own .skip_follower path leaves behind: no object struct, and

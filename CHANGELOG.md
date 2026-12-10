@@ -6,6 +6,23 @@
 - **Auto-run**: a new AUTO RUN setting, under BATTLE STYLE. While it's on you run without holding B, and holding B walks. It's off unless you turn it on.
 - **The Options box scrolls** to fit the new setting, with ▲ and ▼ at its right edge when there are more settings above or below.
 
+### Pokémon Centers
+- **Healing is faster**: the nurse and you wait less between turns, and the balls go onto the machine three times as fast. The jingle still plays to its end.
+- **Your follower hops onto the counter**, going round the other side when someone stands in its way, and disappears while the nurse heals your team, like Pikachu in Yellow, then reappears and hops back down after you, keeping up even if you run. With no follower out, she doesn't wait for one.
+- **A fainted follower comes back** on the counter once it's healed, and after the Pokérus news too.
+
+### Following Pokémon
+- **No more Poké Ball after a door**: going through a door, your follower is already standing beside you as the room appears, like Pikachu in Yellow. After Fly, Teleport, an Escape Rope or Dig it pops out of its ball on your first step, and the bike and Surf still keep it in its ball.
+- **A revived follower comes back**, popping out of its ball on your first step, as does one you pick from the party with nobody following.
+- **Your starter hops down off Elm's table** after you, instead of stepping off it, and the other starters keep their colors as it comes out.
+- **Your follower no longer flashes white** now and then as you cross from one route or town into the next.
+- **Falling through a hole or taking a warp pad, your follower drops from the ceiling** beside you, just after you (in the Ruins of Alph, Burned Tower, Ice Path, Saffron Gym and the rest).
+- **Surfing straight off the bike** no longer plays a Poké Ball on the water behind you.
+- **Your follower walks without bobbing**, so its two frames show as they should.
+- **Your follower sits on top of the Pokémon Center counter**, a little higher than before, and **holds still in the air** when it jumps instead of flicking between its frames.
+- **Your follower's happy hops and its jumps down ledges are slower**, matching Pikachu's in Yellow. Its ledge jump used to be four times as fast as yours; running, it still keeps up.
+- **Pokémon in the overworld no longer flick to another frame when a text box opens**, as a gym leader's Pokémon did when you talked to it.
+
 ### Fixes
 - **The Guide Gent's music starts with his "!"** in Cherrygrove, the way a trainer's does. If you turn his tour down, the town's music comes back.
 - **Pressing A on a wild Pokémon in the overworld makes no sound**, since nothing happens. Pokémon that talk still do.

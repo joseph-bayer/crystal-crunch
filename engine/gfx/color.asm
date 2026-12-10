@@ -1411,20 +1411,10 @@ LoadMapPals:
 	ldh [rWBK], a
 
 .got_pals
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld hl, wOBPals1
-	ld bc, 8 palettes
-	ld a, $ff
-	rst ByteFill
-	ld hl, wOBPals2
-	ld bc, 8 palettes
-	ld a, $ff
-	rst ByteFill
-	pop af
-	ldh [rSVBK], a
+; Free the object palette slots so the next CheckForUsedObjPals (EnableDynPalUpdates) fetches every
+; object's colors again, for this map's time of day and darkness. Their colors stay as they were
+; until then: filled white, a palette push between the player's colors coming back and the next
+; object's (a map connection's, say) showed the follower or an NPC white for a frame.
 	farcall ClearSavedObjPals
 
 	farcall LoadGameCornerTablePalette

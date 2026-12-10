@@ -956,6 +956,7 @@ EscapeRopeOrDig:
 .UsedDigOrEscapeRopeScript:
 	waitbutton
 	closetext
+	silentstowfollower ; as for Fly: it comes out of its ball on the first step there
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .DigOut
 	farscall Script_AbortBugContest
@@ -1038,6 +1039,7 @@ TeleportFunction:
 	pause 60
 	refreshmap
 	closetext
+	silentstowfollower ; as for Fly: it comes out of its ball on the first step there
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .TeleportFrom
 	farscall Script_AbortBugContest

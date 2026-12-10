@@ -226,7 +226,12 @@ DEF NUM_SPRITEMOVEFN EQU const_value
 	const STEP_TYPE_POKEBALL_OPENING ; 1a
 	const STEP_TYPE_POKEBALL_CLOSING ; 1b
 	const STEP_TYPE_NPC_JUMP_INPLACE ; 1c
+	const STEP_TYPE_NPC_HOP          ; 1d
 DEF NUM_STEP_TYPES EQU const_value
+
+DEF FOLLOWER_ON_COUNTER_Y_OFFSET EQU -3 ; pixels: the follower sits on a counter's top
+DEF FOLLOWER_SKYFALL_DELAY EQU 8 ; frames the follower drops behind the player into the Ruins of Alph
+DEF JUMP_IN_PLACE_HALF_FRAMES EQU 8 ; each half of a jump_in_place hop, up then down
 
 ; ObjectActionPairPointers indexes (see engine/overworld/map_object_action.asm)
 	const_def
@@ -251,6 +256,7 @@ DEF NUM_STEP_TYPES EQU const_value
 	const OBJECT_ACTION_FOLLOWER_STEP ; 12
 	const OBJECT_ACTION_FOLLOWER_RUN  ; 13
 	const OBJECT_ACTION_FOLLOWER_IDLE ; 14
+	const OBJECT_ACTION_MON_JUMP      ; 15 ; a Pokémon in the air: its standing frame, held
 DEF NUM_OBJECT_ACTIONS EQU const_value
 
 ; Facings indexes (see data/sprites/facings.asm)
@@ -307,7 +313,10 @@ DEF NUM_STEPS EQU const_value
 ; StepVectors speeds (see engine/overworld/map_objects.asm). OBJECT_WALKING holds speed << 2 | direction;
 ; STEP_SLOW to STEP_BIKE double as the first four speeds.
 DEF MOPED_SPEED EQU STEP_BIKE + 1
-DEF NUM_STEP_SPEEDS EQU MOPED_SPEED + 1
+; The diagonal steps walk at the normal speed, leaning one way; the direction bits give up or down
+DEF DIAGONAL_LEFT_SPEED EQU MOPED_SPEED + 1
+DEF DIAGONAL_RIGHT_SPEED EQU DIAGONAL_LEFT_SPEED + 1
+DEF NUM_STEP_SPEEDS EQU DIAGONAL_RIGHT_SPEED + 1
 ; The moped rides this many tiles at the running shoes' speed, as many at the bike's, then at its own.
 DEF MOPED_TILES_PER_SPEED EQU 2
 ; Letting go of B at full speed, the moped rides this many more tiles at it before the bike's speed.
@@ -322,4 +331,13 @@ assert (NUM_STEP_SPEEDS - 1) << 2 & ~WALKING_SPEED_MASK == 0, "WALKING_SPEED_MAS
 	const FOLLOWERMOVE_BIG_STEP     ; 2
 	const FOLLOWERMOVE_STILL        ; 3
 	const FOLLOWERMOVE_PREPARE_JUMP ; 4
+	const FOLLOWERMOVE_HOP          ; 5 ; a one-tile hop, as off the Pokémon Center counter
 DEF FOLLOWERMOVE_NUM_TYPES EQU const_value
+
+; GetFollowerNursePath results: how the follower gets onto the counter in front of the player
+	const_def 1
+	const FOLLOWER_NURSE_FROM_BEHIND ; 1
+	const FOLLOWER_NURSE_FROM_LEFT   ; 2
+	const FOLLOWER_NURSE_FROM_RIGHT  ; 3
+	const FOLLOWER_NURSE_ELSEWHERE   ; 4
+	const FOLLOWER_NURSE_FROM_BEHIND_RIGHT ; 5 ; from behind with someone on the player's left

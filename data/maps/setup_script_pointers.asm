@@ -67,3 +67,4 @@ MapSetupCommands:
 	add_mapsetup MapPlayerCoordConnected ; 34
 	add_mapsetup RollOverworldMonsOnContinue ; 35
 	add_mapsetup PlacePopulationAndSpawn ; 36
+	add_mapsetup PlaceFollowerAfterWarp ; 37

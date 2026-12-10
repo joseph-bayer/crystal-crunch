@@ -123,24 +123,51 @@ PokecenterNurseScript:
 
 	farwritetext NurseTakePokemonText
 	closetext
-	faceobject PLAYER, FOLLOWER
-	pause 10
-	faceobject FOLLOWER, PLAYER
-	pause 10
-	stowfollower
-	pause 10
+	; Like Yellow's Pikachu, the follower hops onto the counter in front of the player, and the
+	; nurse takes it as she turns to the machine. No follower out, no wait.
+	callasm GetFollowerNursePath
+	iffalse .follower_ready
+	ifequal FOLLOWER_NURSE_FROM_BEHIND, .follower_from_behind
+	ifequal FOLLOWER_NURSE_FROM_LEFT, .follower_from_left
+	ifequal FOLLOWER_NURSE_FROM_RIGHT, .follower_from_right
+	ifequal FOLLOWER_NURSE_FROM_BEHIND_RIGHT, .follower_from_behind_right
+	sjump .follower_ready
+
+.follower_from_behind_right
+	applymovement FOLLOWER, PokecenterFollowerFromBehindRightMovement
+	sjump .follower_moved
+
+.follower_from_behind
+	applymovement FOLLOWER, PokecenterFollowerFromBehindMovement
+	sjump .follower_moved
+
+.follower_from_left
+	applymovement FOLLOWER, PokecenterFollowerFromLeftMovement
+	sjump .follower_moved
+
+.follower_from_right
+	applymovement FOLLOWER, PokecenterFollowerFromRightMovement
+.follower_moved
+	callasm RestoreFollowerAfterMovement
+.follower_ready
+	; Each pause is just long enough for the turn before it to show
 	turnobject PLAYER, UP
-	pause 20
+	pause 6
 	turnobject LAST_TALKED, LEFT
-	pause 10
+	callasm HideFollowerForHeal
+	pause 4
 	special HealParty
 	playmusic MUSIC_NONE
 	setval HEALMACHINE_POKECENTER
 	special HealMachineAnim
-	pause 30
+	; The heal jingle (about 135 frames) started with the machine's flashes (80 frames): wait out
+	; the rest of it, so the map music comes back as it ends
+	pause 14
 	special RestartMapMusic
+	; Back on the counter, a follower that had fainted too
+	callasm FollowerToCounter
 	turnobject LAST_TALKED, DOWN
-	pause 10
+	pause 4
 	opentext
 	checkphonecall ; elm already called about pokerus
 	iftrue .no
@@ -151,24 +178,19 @@ PokecenterNurseScript:
 .no
 
 	farwritetext NurseReturnPokemonText
-	pause 20
+	pause 6
 
 .done
 	farwritetext NurseGoodbyeText
 
 	turnobject LAST_TALKED, UP
-	pause 10
+	pause 4
 	turnobject LAST_TALKED, DOWN
-	pause 10
-  turnobject PLAYER, DOWN
+	pause 4
+	turnobject PLAYER, DOWN
 
 	waitbutton
 	closetext
-	faceobject PLAYER, FOLLOWER
-	faceobject FOLLOWER, PLAYER
-	pause 10
-	savefollowercoords
-	appearfollower
 	end
 
 .pokerus
@@ -189,6 +211,31 @@ PokecenterNurseScript:
 	setflag ENGINE_CAUGHT_POKERUS
 	specialphonecall SPECIALCALL_POKERUS
 	end
+
+; Yellow's Pikachu's way onto the counter (PikachuWalksToNurseJoy): to the player's side, then a hop
+; onto the counter tile in front of them
+PokecenterFollowerFromBehindMovement:
+	turn_head UP
+	diagonal_step UP, LEFT
+	diagonal_hop UP, RIGHT
+	step_end
+
+PokecenterFollowerFromBehindRightMovement:
+; someone stands at the player's left: the mirror of the usual path
+	turn_head UP
+	diagonal_step UP, RIGHT
+	diagonal_hop UP, LEFT
+	step_end
+
+PokecenterFollowerFromLeftMovement:
+	turn_head UP
+	diagonal_hop UP, RIGHT
+	step_end
+
+PokecenterFollowerFromRightMovement:
+	turn_head UP
+	diagonal_hop UP, LEFT
+	step_end
 
 DifficultBookshelfScript:
 	farjumptext DifficultBookshelfText

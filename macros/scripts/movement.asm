@@ -238,4 +238,27 @@ ENDM
 
 	const_skip 3
 
+; Diagonal moves, one tile up or down and one left or right at once: \1 is UP or DOWN, \2 LEFT or
+; RIGHT. The object faces up or down. Not for the player: the camera follows one axis at a time.
+MACRO _diagonal_movement
+	assert \2 == DOWN || \2 == UP, "the first direction must be UP or DOWN"
+	assert \3 == LEFT || \3 == RIGHT, "the second direction must be LEFT or RIGHT"
+	db \1 + \2 * 2 + \3 - LEFT
+ENDM
+
+	const movement_diagonal_step ; $63
+MACRO diagonal_step
+	_diagonal_movement movement_diagonal_step, \1, \2
+ENDM
+
+	const_skip 3
+
+; A one-tile hop with a shadow, like Yellow's Pikachu hopping onto the Pokémon Center counter
+	const movement_diagonal_hop ; $67
+MACRO diagonal_hop
+	_diagonal_movement movement_diagonal_hop, \1, \2
+ENDM
+
+	const_skip 3
+
 DEF NUM_MOVEMENT_CMDS EQU const_value

@@ -260,6 +260,93 @@ def test_starter_follows_when_nobody_was_set(game):
 	extra = sorted(changed - as_a_new_game)
 	assert not extra, "the scene changed other sprites' tiles (bank, tile): %s" % extra[:20]
 
+def test_elms_starter_hops_off_the_table_after_you(game):
+	"""Picked, the starter is the follower on the table where it waited, in sight, and its first
+	step after the player is a hop down, not a step, and with no Poké Ball (a follower that comes
+	out after a menu waits in one)."""
+	from harness import data
+	hop = data.global_constants().values["STEP_TYPE_NPC_HOP"]
+	game.poke("wElmsLabSceneID", 1) # SCENE_ELMSLAB_CANT_LEAVE: met Elm, the starters are out
+	game.set_event_flag("EVENT_COP_IN_ELMS_LAB", True)
+	game.set_event_flag("EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB", False)
+	game.poke("wFollowerPartySlot", 1)
+	game.warp("ELMS_LAB", 8, 4) # below Chikorita
+	balls = []
+	bank, address = game.pyboy.symbol_lookup("SpawnPokeballOpening")
+	game.pyboy.hook_register(bank, address, lambda opened: opened.append(True), balls)
+	game.press("up")
+	game.press("a")
+	hopped_from_the_table = False
+	for frame in range(3000):
+		game.wait(1)
+		if F.object_field(game, F.FOLLOWER_STRUCT, F.OBJECT_SPRITE):
+			at = (F.object_field(game, F.FOLLOWER_STRUCT, F.OBJECT_MAP_X) - MAP_BORDER,
+				F.object_field(game, F.FOLLOWER_STRUCT, F.OBJECT_MAP_Y) - MAP_BORDER)
+			if game.peek("wObject1StepType") == hop and at == (8, 4):
+				hopped_from_the_table = True
+		if frame % 10:
+			continue
+		if F.script_done(game):
+			break
+		text = game.screen_text()
+		if "YES" in text and "NO" in text:
+			game.choose("NO" if "received?" in text else "YES") # no nickname
+		elif "│" in text: # a text box is up
+			game.press("a")
+	assert hopped_from_the_table, "it should hop down off the table"
+	game.pyboy.hook_deregister(bank, address)
+	assert not balls, "no Poké Ball should open"
+	assert not game.peek("wFollowerFlags") & (FOLLOWER_INVISIBLE | 1 << 3), bin(game.peek("wFollowerFlags"))
+
+def table_row_colors(game):
+	"""The colors each sprite drawn on Elm's table row shows, by its screen x: its OAM entry's
+	palette slot, looked up in the object palettes."""
+	pals = game.peek("wOBPals2", 0, 64)
+	raw = game.peek("wShadowOAM", 0, 160)
+	colors = {}
+	for i in range(0, 160, 4):
+		y, x, _, attributes = raw[i:i + 4]
+		if 56 <= y <= 70: # the table, a row above the player
+			slot = attributes & 7
+			colors[x] = bytes(pals[slot * 8:slot * 8 + 8])
+	return colors
+
+
+def player_tile(game):
+	"""The player object's tile, which changes as a step starts."""
+	return F.object_field(game, 0, F.OBJECT_MAP_X), F.object_field(game, 0, F.OBJECT_MAP_Y)
+
+
+def test_the_other_starters_keep_their_colors_as_yours_comes_out(game):
+	"""The follower's new colors freed every Pokémon's palette slot, and the allocator handed them
+	out again follower first, so the starters left on the table showed each other's colors until
+	the sprites were next drawn: through the starter's cry."""
+	game.poke("wElmsLabSceneID", 1) # SCENE_ELMSLAB_CANT_LEAVE: met Elm, the starters are out
+	game.set_event_flag("EVENT_COP_IN_ELMS_LAB", True)
+	game.set_event_flag("EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB", False)
+	game.poke("wFollowerPartySlot", 1)
+	game.warp("ELMS_LAB", 8, 4) # below Chikorita
+	start = player_tile(game)
+	before = table_row_colors(game)
+	game.press("up")
+	game.press("a")
+	checked = 0
+	for frame in range(3000):
+		game.wait(1)
+		if player_tile(game) != start:
+			break # the player walks off and the screen scrolls
+		if not game.peek("hOAMUpdate"):
+			for x, colors in table_row_colors(game).items():
+				assert before.get(x, colors) == colors, "frame %d: the sprite at x %d changed colors" % (frame, x)
+			checked += 1
+		if frame % 10 == 0:
+			text = game.screen_text()
+			if "YES" in text and "NO" in text:
+				game.choose("NO" if "received?" in text else "YES") # no nickname
+			elif "│" in text: # a text box is up
+				game.press("a")
+	assert game.peek("wPartyCount") == 1 and checked > 50, (game.peek("wPartyCount"), checked)
+
 
 def well_scene_changed_tiles(game):
 	"""Talk to the beaten grunt in Slowpoke Well B1F, whose scene hides the follower, moves it and

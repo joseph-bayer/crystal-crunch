@@ -158,7 +158,8 @@ def test_follower_never_draws_font_tiles_while_text_is_up(game):
 def test_follower_comes_out_after_a_fall(game):
 	"""B4: falling into a map (the Ruins of Alph puzzle, Burned Tower's hole), the follower
 	appeared on the landing tile, the player landed on it, and from then on it trailed along
-	invisible in its ball."""
+	invisible in its ball. Since December 2026 it waits beside the landing tile, out of any ball,
+	as after any warp."""
 	F.take_radio_items(game)
 	game.poke("wBurnedTower1FSceneID", 2)
 	game.set_event_flag("EVENT_HOLE_IN_BURNED_TOWER")
@@ -178,14 +179,16 @@ def test_follower_comes_out_after_a_fall(game):
 		if F.script_done(game):
 			break
 	assert landed, "the hole should drop the player to B1F"
-	flags = game.peek("wFollowerFlags")
-	assert flags & FOLLOWER_IN_POKEBALL, "the follower should be recalled through the fall"
-	assert flags & FOLLOWER_INVISIBLE_ONE_STEP, "the follower should be set to come out on the first step"
-
+	assert game.peek("wFollowerFlags") == 0, "no ball through the fall: the follower should be out"
+	assert not follower_invisible(game)
 	landing = game.position()
+	x, y = follower_position(game)
+	assert abs(x - landing[0]) + abs(y - landing[1]) == 1, (
+		"the follower should stand beside the landing tile, not at %s" % ((x, y),))
+
 	game.step("down")
 	game.wait(20)
-	assert game.peek("wFollowerFlags") == 0, "the follower should be out after one step"
+	assert game.peek("wFollowerFlags") == 0
 	assert not follower_invisible(game)
 	assert follower_position(game) == landing, "the follower should stand where the player was"
 	previous = game.position()

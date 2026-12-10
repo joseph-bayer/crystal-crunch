@@ -70,7 +70,8 @@ changed files.
 | `engine/events/follower.asm` | The follower's interaction table and all its dialogue scripts |
 | `engine/overworld/overworld.asm` | `GetFollowingSprite` / `GetFollowerIconSprite` (builds the sprite), `_GetSpritePalette` (colors) |
 | `engine/overworld/map_objects.asm` | `MovementFunction_FollowerObj` (the movement state machine), Poké Ball animation |
-| `engine/overworld/player_object.asm` | `FollowObjTemplate`, `RefreshFollowingCoords`, warp/connection handling |
+| `engine/overworld/player_object.asm` | `FollowObjTemplate`, `RefreshFollowingCoords`, `PlaceFollowerAt`, warp/connection handling |
+| `engine/overworld/map_objects.asm` | `PlaceFollowerAfterWarp` (beside the player after a warp); `GetFollowerNursePath`, `HideFollowerForHeal`, `FollowerToCounter` (the Pokémon Center counter) |
 | `gfx/icons/*.png` | The party menu icons the follower is drawn from, 16×32 px = 8 tiles |
 | `engine/overworld/map_object_action.asm` | `SetFacingFollowerStep` / `Run` / `Idle`, the two-frame cycle and the hop |
 | `engine/gfx/color.asm` | `GetArrangedMonIconColors`, `LoadMonIconOBPal`, `WriteIconPalette` -- every icon surface resolves colors here |
@@ -205,11 +206,65 @@ covers four of the rules.
   (`stowfollower`), getting off opens it (`appearfolloweronestep`). In between it keeps following,
   invisible, exactly as it does on water while surfing; `FOLLOWER_RIDING_F` in `wFollowerFlags`
   marks why it is away, and the step after a warp and the water-to-land opening leave it shut while
-  `wPlayerState` is the bike or moped. `SyncFollowerWithRide` runs on every map load, so warps, map
+  `wPlayerState` is the bike or moped. Surfing straight off the bike, it stays in its ball: the
+  water clears `FOLLOWER_RIDING_F` without closing a ball again, and the first surfing step after a
+  warp doesn't open it. `SyncFollowerWithRide` runs on every map load, so warps, map
   edges, the Cycling Road and continuing a save keep it away; being made to get off (a building, the
-  Cycling Road's gate) brings it back on the first step, as after any door. Code:
+  Cycling Road's gate) brings it back. Code:
   `FollowerJoinsRide`, `FollowerLeavesRide`, `SyncFollowerWithRide`, `HideFollowerForRide`
   (`engine/overworld/map_objects.asm`), `FollowerJoinsRideScript` (`engine/events/overworld.asm`).
+- **No Poké Ball after a door, as with Pikachu in Yellow.** After a door or a whiteout,
+  `PlaceFollowerAfterWarp` stands the follower
+  beside the player while the map fades in: on the first tile to their right, left, below or above
+  that it could stand on (walkable land, no ledge or pit, no warp other than a warp carpet, nobody
+  standing there). When the player arrives on a door, staircase or cave entrance, it is left on the
+  player's tile instead, so it comes out of the door behind them as they are walked off. Riding and
+  surfing still keep it in its ball. It is a map setup command, run after `RefreshMapSprites` in the
+  warp, bad-warp and door setup scripts; `PlaceFollowerAt` (`engine/overworld/player_object.asm`)
+  does the placing. Through a pit or a hole (`MAPSETUP_FALL`), or arriving on a warp pad
+  (`COLL_WARP_PANEL`), it drops from the ceiling onto that
+  same tile instead, a beat after the player: placed unseen and held there, then given the player's
+  skyfall by `DropFollowerFromCeiling` from `FallIntoMapScript`, or by `DropFollowerOntoWarpPad`
+  from `WarpPadScript`, timed to the player's spin down (the map's entry resets the follower's step
+  after the setup, so it can't start there). With no tile beside the player free it comes out of
+  its ball on the first step. It redraws the sprites itself: the fade-in runs no objects, so without that the
+  follower came in several frames after the player.
+- **Fly, Teleport, Escape Rope and Dig use the ball.** Their scripts (`engine/events/overworld.asm`)
+  put it away with `silentstowfollower` as the player leaves, `PlaceFollowerAfterWarp` leaves a
+  follower in its ball alone, and the ball opens on the first step there.
+- **At a Pokémon Center nurse it hops onto the counter, as Pikachu does.** After the nurse's first
+  line, a follower standing behind the player steps up-left and hops up-right onto the counter (with
+  someone standing at the player's left, as in a few Centers, it goes up-right and hops up-left;
+  with both sides taken it vanishes where it is); one
+  to their left hops up-right onto it, one to their right up-left. It hides while the machine runs
+  and reappears on the counter afterwards, then hops down after the player on their next step, in
+  the time of that step (16 frames walking, 8 running, so it keeps up). `HideFollowerForHeal`
+  redraws the sprites itself, since the script's pauses and the machine run no objects. With
+  no follower out, or a fainted one, the nurse doesn't wait for it; a fainted follower healed there comes back on the
+  counter. Code: `GetFollowerNursePath`, `HideFollowerForHeal`, `FollowerToCounter`
+  (`engine/overworld/map_objects.asm`), called from `PokecenterNurseScript`
+  (`engine/events/std_scripts.asm`). The hops use the movement commands `diagonal_step` and
+  `diagonal_hop`.
+- **A follower that comes out after a menu waits in its ball for the first step.** Revived, or
+  picked in the party menu with nobody following before: `UpdateFollowerPresence`
+  (`engine/overworld/overworld.asm`) spawns it hidden in its ball, and the ball opens on the
+  player's first step. A map loaded while it had fainted masks its object; `SpawnFollowerObject`
+  unmasks it, so a revive works away from the map it fainted on too. A new game's injected starter
+  and a follower put away for a ride are left as they are.
+- **On the counter it sits 3 pixels higher** (`FOLLOWER_ON_COUNTER_Y_OFFSET`, set by
+  `SetMonGroundYOffset` on a `COLL_COUNTER` tile): the hop's last frame, `FollowerToCounter` and the
+  idle action all use it, so it is at that height from landing on, even while the nurse's text box
+  stops objects from running.
+- **In the air it holds its standing frame.** Ledge jumps, the counter hops and the happy hops give a
+  Pokémon (a mon-icon sprite or the follower) `OBJECT_ACTION_MON_JUMP` (`SetJumpAction`,
+  `engine/overworld/movement.asm`) instead of the ordinary step action, whose four-frame walk cycle
+  mirrors an icon on its fourth frame.
+- **A new follower's colors free only its own palette slot** (`StoreFollowerPalette`). Freeing
+  every Pokémon's, as a time-of-day change does (`InvalidateFollowerPalette`), reassigns them in
+  object order, and until the sprites are next drawn each shows another's colors.
+- **Elm's starter hops off the table.** It becomes the follower on the table tile it waited on, in
+  sight and never in a ball, and its first step after the player is a hop down
+  (`ElmsLabStarterHopsOff` in `maps/ElmsLab.asm`, `FollowerHopsOffTable`).
 
 ### The marker
 
@@ -306,13 +361,20 @@ icon does. The follower's movement function used to simply return when it had no
 leaving whatever action was last set and freezing the icon on one frame. A follower frozen by a
 script still uses `OBJECT_ACTION_STAND` and stays genuinely still.
 
-While walking, `OBJECT_SPRITE_Y_OFFSET` lifts the sprite a pixel to turn the frame swap into a
-hop. It has to lift the **standing** frame, not the walking one: an icon's second frame is a
-squash with the feet planted -- both frames end on the same bottom row and the second begins one
-or two rows lower -- so lifting the squashed frame merely cancels the squash, leaving the top
-still while the bottom rises. Lifting the extended frame instead reads as squash, then spring.
-Actions run after step functions and a normal step never touches the sprite offset (only jumps do,
-and they use their own actions), so the two never fight; the idle action clears the offset.
+While text is up the font sits in VRAM over the walking frames, so the idle action holds the
+standing frame until the text closes. So that an idling Pokémon object (the follower, a gym leader's
+Pokémon) showing its second frame doesn't snap back to its first, `HoldMonObjectFrames`
+(`engine/overworld/init_map.asm`) copies that frame over the standing one just before the text
+opens; closing the text reloads the sprites.
+
+Over a ledge the follower jumps after the player lands, crossing the two tiles in the time of the
+player's next step, as Yellow's Pikachu does: 16 frames behind a walking player, 8 behind a running
+one. Any slower and it falls behind running down ledges in a row. Its
+happy hops (`jump_in_place`) are 16 frames each, Yellow's length too.
+
+Walking, it shows its icon's two frames and nothing more: no lift. The follow-mons port lifted
+the extended frame a pixel on every other walking frame for a hop, and that bob hid the frames'
+own movement.
 
 ## Follower palettes
 

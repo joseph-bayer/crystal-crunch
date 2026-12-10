@@ -489,8 +489,11 @@ UpdateFollowerSprite:
 	add hl, bc
 	set INVISIBLE_F, [hl]
 	ld hl, wFollowerFlags
+	res FOLLOWER_RIDING_F, [hl] ; off the bike onto the water: the surf rules keep it in its ball now
+	bit FOLLOWER_IN_POKEBALL_F, [hl]
 	set FOLLOWER_INVISIBLE_F, [hl]
 	set FOLLOWER_IN_POKEBALL_F, [hl]
+	ret nz ; already in its ball (put away for the bike): nothing to close
 	jmp SpawnPokeballClosing
 
 CheckFollowerInvisOneStep:
@@ -507,8 +510,12 @@ CheckFollowerInvisOneStep:
 	jr z, .riding
 	cp PLAYER_MOPED
 	jr z, .riding
-	xor a ; PLAYER, which the caller still reads
 	res FOLLOWER_INVISIBLE_ONE_STEP_F, [hl]
+	cp PLAYER_SURF
+	jr z, .riding ; straight off the bike onto the water: it stays in its ball
+	cp PLAYER_SURF_PIKA
+	jr z, .riding
+	xor a ; PLAYER, which the caller still reads
 	bit FOLLOWER_IN_POKEBALL_F, [hl]
 	push bc
 	ld bc, wObject1Struct
@@ -526,7 +533,7 @@ CheckFollowerInvisOneStep:
 	ret
 
 .riding
-; put away for the ride: the first step after a warp doesn't bring it out
+; put away for the ride or on the water: the first step after a warp doesn't bring it out
 	xor a ; PLAYER
 	ret
 
@@ -615,6 +622,16 @@ StepVectors:
 	db  0, -8,  2, 16
 	db -8,  0,  2, 16
 	db  8,  0,  2, 16
+	; diagonal, leaning left: down-left, up-left (left and right are plain steps)
+	db -1,  1, 16, 2
+	db -1, -1, 16, 2
+	db -1,  0, 16, 2
+	db  1,  0, 16, 2
+	; diagonal, leaning right: down-right, up-right
+	db  1,  1, 16, 2
+	db  1, -1, 16, 2
+	db -1,  0, 16, 2
+	db  1,  0, 16, 2
 	assert_table_length NUM_STEP_SPEEDS * NUM_DIRECTIONS
 
 GetStepVectorSign:
@@ -978,11 +995,29 @@ MovementFunction_FollowerObj:
 	jp hl
 
 .step_functions
+	table_width 3
 	dbw FOLLOWERMOVE_NORMAL,   NormalStep ; FOLLOWERMOVE_NORMAL
 	dbw FOLLOWERMOVE_NORMAL,   SlideStep  ; FOLLOWERMOVE_SLIDE
 	dbw FOLLOWERMOVE_NORMAL,   .BigStep   ; FOLLOWERMOVE_BIG_STEP
 	dbw FOLLOWERMOVE_STILL,    .TurnHead  ; FOLLOWERMOVE_STILL
 	dbw FOLLOWERMOVE_BIG_STEP, .TurnHead  ; FOLLOWERMOVE_PREPARE_JUMP
+	dbw FOLLOWERMOVE_NORMAL,   .Hop       ; FOLLOWERMOVE_HOP
+	assert_table_length FOLLOWERMOVE_NUM_TYPES
+
+.Hop
+; Off the Pokémon Center counter: one tile, with a hop, in the time of the player's step, so it
+; keeps up with a running player too
+	push af
+	and WALKING_SPEED_MASK
+	cp STEP_RUN << 2
+	ld d, STEP_RUN << 2
+	jr z, .got_hop_speed
+	ld d, STEP_WALK << 2
+.got_hop_speed
+	pop af
+	and %11
+	or d
+	jmp HopStep
 
 .BigStep
 ; need to modify the speed parameter
@@ -999,9 +1034,20 @@ MovementFunction_FollowerObj:
 	cp COLL_ICE
 	jr z, .biking
 .regular
+; Over a ledge after the player lands, in the time of the player's next step, as Yellow's Pikachu
+; does: two tiles in 16 frames behind a walking player, in 8 behind a running one. Always 8, it was
+; four times a walking player's own 32-frame jump; always 16, a run down ledges in a row left it
+; stranded behind, its jump overlapping the next 8-frame step.
 	ld a, e
-	and $3
-	or STEP_BIKE << 2
+	and WALKING_SPEED_MASK
+	cp STEP_RUN << 2
+	ld d, STEP_RUN << 2 ; the 8 + 8-frame row
+	jr nz, .got_jump_speed
+	ld d, STEP_BIKE << 2 ; the 4 + 4-frame row
+.got_jump_speed
+	ld a, e
+	and %11
+	or d
 	jp JumpStep
 
 .biking
@@ -1185,12 +1231,25 @@ MovementFunction_Shadow:
 	ld hl, OBJECT_ACTION
 	add hl, bc
 	ld [hl], OBJECT_ACTION_SHADOW
+; It lasts as long as its object is in the air: a jump spans two tiles, a hop one
 	ld hl, OBJECT_STEP_DURATION
 	add hl, de
 	ld a, [hl]
 	inc a
 	add a
+	push af
+	ld hl, OBJECT_STEP_TYPE
+	add hl, de
+	ld a, [hl]
+	cp STEP_TYPE_NPC_HOP
+	jr z, .hop
+	pop af
 	add a
+	jr .got_duration
+
+.hop
+	pop af
+.got_duration
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a
@@ -1475,7 +1534,8 @@ StepTypesJumptable:
 	dw StepFunction_SkyfallTop      ; 19
 	dw StepFunction_PokeballOpening ; 1b
 	dw StepFunction_PokeballClosing ; 1a
-	dw StepFunction_NPCJumpInPlace  ; 1b
+	dw StepFunction_NPCJumpInPlace  ; 1c
+	dw StepFunction_NPCHop          ; 1d
 	assert_table_length NUM_STEP_TYPES
 
 WaitStep_InPlace:
@@ -1628,7 +1688,7 @@ StepFunction_NPCJumpInPlace:
 	res OVERHEAD_F, [hl]
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
-	ld [hl], 4
+	ld [hl], JUMP_IN_PLACE_HALF_FRAMES
 	jp ObjectStep_IncAnonJumptableIndex
 
 .Land:
@@ -1911,9 +1971,7 @@ StepFunction_Skyfall:
 	add hl, bc
 	dec [hl]
 	ret nz
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STEP
+	call SetJumpAction ; a Pokémon holds its standing frame as it falls
 	ld hl, OBJECT_STEP_FRAME
 	add hl, bc
 	ld [hl], 0
@@ -2071,8 +2129,31 @@ StepFunction_Standing:
 	ld [hl], STANDING
 	ret
 
+StepFunction_NPCHop:
+; HopStep's one tile: the arc runs twice as fast as a jump_step's, which spans two tiles, and twice
+; as fast again for a running step's 8 frames
+	call AddStepVector
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld a, [hl]
+	and WALKING_SPEED_MASK
+	cp STEP_RUN << 2
+	ld h, 4
+	jr nz, .got_rise
+	ld h, 8
+.got_rise
+	call UpdateJumpPositionInPlace
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	ld a, [hl]
+	dec a
+; the last frame lands it: on the ground, or on the counter's top
+	call z, SetMonGroundYOffset
+	jr StepFunction_NPCWalk.count
+
 StepFunction_NPCWalk:
 	call AddStepVector
+.count
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	dec [hl]
@@ -3312,6 +3393,318 @@ IsPlayerRiding:
 	cp PLAYER_BIKE
 	ret z
 	cp PLAYER_MOPED
+	ret
+
+PlaceFollowerAfterWarp::
+; No Poké Ball through a door: like Yellow's Pikachu, the follower stands beside the player at once,
+; on the first tile it could stand on to their right, left, below or above. Arriving on a door,
+; staircase or cave entrance, the player is walked straight off it, and the follower comes out of it
+; behind them on that step, as it does with nowhere beside them free. Through a pit or a hole, or
+; off a warp pad, it drops from the ceiling onto that tile instead. Fly, Teleport, Escape Rope and
+; Dig put it in its ball first, and it comes out on the first step.
+	ld bc, wObject1Struct
+	call DoesObjectHaveASprite
+	ret z ; nobody follows
+	ld hl, wFollowerFlags
+	bit FOLLOWER_BESIDE_F, [hl]
+	jr z, .not_placed
+; a new game's injected starter, already put at the player's left as the map loaded
+	res FOLLOWER_BESIDE_F, [hl]
+	ret
+
+.not_placed
+	bit FOLLOWER_RIDING_F, [hl]
+	ret nz ; put away for the ride
+	ld a, [wPlayerState]
+	cp PLAYER_SURF
+	ret z ; on the water it stays in its ball
+	cp PLAYER_SURF_PIKA
+	ret z
+	bit FOLLOWER_IN_POKEBALL_F, [hl]
+	ret nz ; put in its ball to travel (Fly, Teleport, Escape Rope, Dig): out on the first step
+
+	ld a, [wPlayerMapX]
+	ld d, a
+	ld a, [wPlayerMapY]
+	ld e, a
+	push de
+	call GetCoordTileCollision
+	pop de
+	cp COLL_DOOR
+	ret z
+	cp COLL_DOOR_79
+	ret z
+	cp COLL_STAIRCASE
+	ret z
+	cp COLL_CAVE
+	ret z
+	cp COLL_WARP_PANEL
+	jr z, .fall ; a warp pad lands the player on another
+
+	ldh a, [hMapEntryMethod]
+	cp MAPSETUP_FALL
+	jr z, .fall
+
+	call .FindTileBeside
+	ret c
+	ld b, d
+	ld c, e
+	farcall PlaceFollowerAt
+	ld a, [wPlayerDirection]
+	ld [wObject1Direction], a
+	ld a, [wPlayerFacing]
+	ld [wObject1Facing], a
+; Into the sprites now: the fade-in runs no objects, so it would come in a few frames after the player
+	jmp UpdateSprites
+
+.fall
+; Through a pit or a hole, or off a warp pad, it drops from the ceiling beside the player, a beat
+; after them: it waits there, unseen and held, until FallIntoMapScript or WarpPadScript drops it
+; (DropFollowerFromCeiling, DropFollowerOntoWarpPad). With nowhere
+; beside them free it travels in its ball instead, and comes out on the first step.
+	call .FindTileBeside
+	jr c, .in_ball
+	ld b, d
+	ld c, e
+	farcall PlaceFollowerAt
+	ld a, [wPlayerDirection]
+	ld [wObject1Direction], a
+	ld bc, wObject1Struct
+	ld hl, OBJECT_ACTION
+	add hl, bc
+	ld [hl], OBJECT_ACTION_00 ; not drawn
+	ld hl, OBJECT_FACING
+	add hl, bc
+	ld [hl], STANDING
+	jmp _FreezeFollower
+
+.in_ball
+	ld hl, wFollowerFlags
+	ld a, [hl]
+	or FOLLOWER_INVISIBLE | (1 << FOLLOWER_INVISIBLE_ONE_STEP_F) | (1 << FOLLOWER_IN_POKEBALL_F)
+	ld [hl], a
+	ld hl, wObject1Flags
+	set INVISIBLE_F, [hl]
+	ld a, STANDING
+	ld [wObject1Facing], a
+	ret
+
+.FindTileBeside:
+; nc and de = the first tile beside player tile de that the follower could stand on, or carry
+	ld hl, .beside
+.loop
+	ld a, [hli]
+	cp -1 << 7 ; past the last offset
+	jr z, .none
+	push hl
+	push de
+	add d
+	ld d, a
+	ld a, [hl]
+	add e
+	ld e, a
+	call CanFollowerStandAt
+	jr nc, .found
+	pop de
+	pop hl
+	inc hl
+	jr .loop
+
+.found
+	pop hl
+	pop hl
+	ret
+
+.none
+	scf
+	ret
+
+.beside
+	; x, y from the player
+	db  1,  0 ; right
+	db -1,  0 ; left
+	db  0,  1 ; below
+	db  0, -1 ; above
+	db -1 << 7 ; end: no offset is -128
+
+DropFollowerOntoWarpPad::
+; As DropFollowerFromCeiling, timed to the player's spin down off a warp pad (teleport_to)
+	ld e, 32 + 2 + FOLLOWER_SKYFALL_DELAY ; the player's wait and its setup before spinning down, and the beat
+	jr _DropFollowerFromCeiling
+
+DropFollowerFromCeiling::
+; Drops a follower PlaceFollowerAfterWarp left waiting, unseen and held, after a fall: the player's
+; skyfall, a beat behind theirs. Set here rather than there, because the map's entry
+; (RefreshFollowingCoords) resets the follower's step after the map setup.
+	ld e, 16 + FOLLOWER_SKYFALL_DELAY ; the player's wait before falling, and the beat
+_DropFollowerFromCeiling:
+	ld a, [wFollowerFlags]
+	bit FOLLOWER_FROZEN_F, a
+	ret z
+	ld bc, wObject1Struct
+	call DoesObjectHaveASprite
+	ret z
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_SKYFALL
+	ld hl, OBJECT_STEP_INDEX
+	add hl, bc
+	ld [hl], 1 ; past the skyfall's start, which sets the player's wait
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	ld [hl], e
+	jmp _UnfreezeFollower
+
+CanFollowerStandAt:
+; nc if the follower could stand on map tile d, e: ground, not a door, ladder, ledge or pit (a warp
+; carpet will do), and nobody on it. Preserves de.
+	push de
+	call GetCoordTileCollision
+	ld b, a
+	call GetTilePermission
+	and a ; LAND_TILE
+	jr nz, .no
+	ld a, b
+	and $f0
+	cp COLL_PIT & $f0
+	jr z, .no
+	cp COLL_HOP_RIGHT & $f0
+	jr z, .no
+	cp COLL_WARP_CARPET_DOWN & $f0
+	jr nz, .ground
+	ld a, b
+	cp COLL_WARP_CARPET_DOWN
+	jr z, .ground
+	cp COLL_WARP_CARPET_LEFT
+	jr z, .ground
+	cp COLL_WARP_CARPET_UP
+	jr z, .ground
+	cp COLL_WARP_CARPET_RIGHT
+	jr nz, .no
+.ground
+	pop de
+	push de
+	call IsNPCAtCoord ; carry if someone is there
+	pop de
+	ret
+
+.no
+	pop de
+	scf
+	ret
+
+GetFollowerNursePath::
+; For the nurse: wScriptVar = how the follower gets onto the counter in front of the player
+; (FOLLOWER_NURSE_* from behind, left, right or anywhere else), or FALSE with no follower out.
+	xor a
+	ld [wScriptVar], a
+	ld bc, wObject1Struct
+	call DoesObjectHaveASprite
+	ret z
+	ld a, [wFollowerFlags]
+	and FOLLOWER_INVISIBLE | 1 << FOLLOWER_IN_POKEBALL_F
+	ret nz
+	ld a, [wPlayerMapX]
+	ld d, a
+	ld a, [wPlayerMapY]
+	ld e, a
+	ld a, FOLLOWER_NURSE_FROM_BEHIND
+	inc e
+	call .is_at
+	jr z, .behind
+	dec e
+	ld a, FOLLOWER_NURSE_FROM_LEFT
+	dec d
+	call .is_at
+	jr z, .got_path
+	ld a, FOLLOWER_NURSE_FROM_RIGHT
+	inc d
+	inc d
+	call .is_at
+	jr z, .got_path
+	ld a, FOLLOWER_NURSE_ELSEWHERE
+.got_path
+	ld [wScriptVar], a
+	ret
+
+.behind
+; Its path runs through the tile at the player's left, or the right with someone standing on the
+; left, as in some Centers; with both taken it vanishes where it is
+	dec e
+	dec d
+	call CanFollowerStandAt
+	ld a, FOLLOWER_NURSE_FROM_BEHIND
+	jr nc, .got_path
+	inc d
+	inc d
+	call CanFollowerStandAt
+	ld a, FOLLOWER_NURSE_FROM_BEHIND_RIGHT
+	jr nc, .got_path
+	ld a, FOLLOWER_NURSE_ELSEWHERE
+	jr .got_path
+
+.is_at
+; z if the follower stands on tile d, e. Preserves a.
+	ld b, a
+	ld a, [wObject1MapX]
+	cp d
+	jr nz, .not_at
+	ld a, [wObject1MapY]
+	cp e
+.not_at
+	ld a, b
+	ret
+
+HideFollowerForHeal::
+; The nurse has it: hidden on the counter, where it hopped, not in a ball
+	ld bc, wObject1Struct
+	call DoesObjectHaveASprite
+	ret z
+	ld hl, wObject1Flags
+	set INVISIBLE_F, [hl]
+	ld hl, wFollowerFlags
+	set FOLLOWER_INVISIBLE_F, [hl]
+; The script's pauses and the machine don't run the objects, so the flag alone would leave it drawn
+; through the heal: redraw now
+	jmp UpdateSprites
+
+FollowerToCounter::
+; After the heal, whoever should be out stands on the counter in front of the player, facing down,
+; and hops down after them: the follower that was out, or one that had fainted and is healed now.
+	ld bc, wObject1Struct
+	call DoesObjectHaveASprite
+	jr nz, .out
+	farcall GetFollowerMon
+	and a
+	ret z ; nobody follows
+	farcall SpawnFollowerObject ; one that had fainted, healed now
+.out
+	ld a, [wPlayerMapX]
+	ld b, a
+	ld a, [wPlayerMapY]
+	dec a
+	ld c, a
+	farcall PlaceFollowerAt
+	ld bc, wObject1Struct
+	ld a, OW_DOWN
+	call SetSpriteDirection
+	call SetMonGroundYOffset ; up on the counter's top while the nurse talks
+	ld a, FOLLOWERMOVE_HOP
+	ld [wFollowerNextMovement], a
+; Its graphics and colors, for one that just came out. Placed first: this takes a few frames.
+	farjp RefreshSprites
+
+FollowerHopsOffTable::
+; Elm's starter, the follower now on the table where it waited: out in sight at once, not waiting in
+; a ball as a newly chosen follower does, and its first step after the player is a hop down
+	ld hl, wFollowerFlags
+	ld a, [hl]
+	and ~(FOLLOWER_INVISIBLE | 1 << FOLLOWER_INVISIBLE_ONE_STEP_F | 1 << FOLLOWER_IN_POKEBALL_F)
+	ld [hl], a
+	ld hl, wObject1Flags
+	res INVISIBLE_F, [hl]
+	ld a, FOLLOWERMOVE_HOP
+	ld [wFollowerNextMovement], a
 	ret
 
 _AppearFollower::

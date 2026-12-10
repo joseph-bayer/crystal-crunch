@@ -100,6 +100,14 @@ MovementPointers:
 	dw Movement_moped_step_up         ; 60
 	dw Movement_moped_step_left       ; 61
 	dw Movement_moped_step_right      ; 62
+	dw Movement_diagonal_step_down_left  ; 63
+	dw Movement_diagonal_step_down_right ; 64
+	dw Movement_diagonal_step_up_left    ; 65
+	dw Movement_diagonal_step_up_right   ; 66
+	dw Movement_diagonal_hop_down_left   ; 67
+	dw Movement_diagonal_hop_down_right  ; 68
+	dw Movement_diagonal_hop_up_left     ; 69
+	dw Movement_diagonal_hop_up_right    ; 6a
 	assert_table_length NUM_MOVEMENT_CMDS
 
 Movement_teleport_from:
@@ -494,6 +502,22 @@ Movement_moped_step_right:
 	ld a, MOPED_SPEED << 2 | RIGHT
 	jr Movement_do_step
 
+Movement_diagonal_step_down_left:
+	ld a, DIAGONAL_LEFT_SPEED << 2 | DOWN
+	jr Movement_do_step
+
+Movement_diagonal_step_down_right:
+	ld a, DIAGONAL_RIGHT_SPEED << 2 | DOWN
+	jr Movement_do_step
+
+Movement_diagonal_step_up_left:
+	ld a, DIAGONAL_LEFT_SPEED << 2 | UP
+	jr Movement_do_step
+
+Movement_diagonal_step_up_right:
+	ld a, DIAGONAL_RIGHT_SPEED << 2 | UP
+	jr Movement_do_step
+
 Movement_step_down:
 	ld a, STEP_WALK << 2 | DOWN
 	jr Movement_do_step
@@ -811,9 +835,7 @@ JumpStep:
 	add hl, bc
 	res OVERHEAD_F, [hl]
 
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STEP
+	call SetJumpAction
 
 ; A hidden object casts no shadow: the follower in its ball still hops the ledges behind a rider.
 	ld hl, OBJECT_FLAGS1
@@ -837,15 +859,71 @@ JumpStep:
 	ld [hl], STEP_TYPE_PLAYER_JUMP
 	ret
 
+Movement_diagonal_hop_down_left:
+	ld a, DIAGONAL_LEFT_SPEED << 2 | DOWN
+	jr HopStep
+
+Movement_diagonal_hop_down_right:
+	ld a, DIAGONAL_RIGHT_SPEED << 2 | DOWN
+	jr HopStep
+
+Movement_diagonal_hop_up_left:
+	ld a, DIAGONAL_LEFT_SPEED << 2 | UP
+	jr HopStep
+
+Movement_diagonal_hop_up_right:
+	ld a, DIAGONAL_RIGHT_SPEED << 2 | UP
+; fallthrough
+HopStep::
+; One tile with a hop, where a jump_step clears two: the whole arc in one tile's step.
+; in: a = OBJECT_WALKING (speed << 2 | direction). Not for the player.
+	call InitStep
+	ld hl, OBJECT_JUMP_HEIGHT
+	add hl, bc
+	ld [hl], 0
+
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	res OVERHEAD_F, [hl]
+
+	call SetJumpAction
+
+; The step type first: the shadow reads it to last one tile, not a jump's two
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_NPC_HOP
+	jmp SpawnShadow
+
+SetJumpAction:
+; The ordinary step action cycles the walk frames, and on a Pokémon's two-frame icon one of them is
+; the other mirrored: a Pokémon holds its standing frame in the air instead.
+	call IsMonIconSprite
+	jr c, .mon
+	ld hl, OBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITE_FOLLOWER
+	ld a, OBJECT_ACTION_STEP
+	jr nz, .got_action
+.mon
+	ld a, OBJECT_ACTION_MON_JUMP
+.got_action
+	ld hl, OBJECT_ACTION
+	add hl, bc
+	ld [hl], a
+	ret
+
 Movement_jump_in_place:
 JumpInPlace:
 	ld hl, OBJECT_FLAGS2
 	add hl, bc
 	set HIGH_PRIORITY_F, [hl]
 
+; 8 frames up and 8 down at height step 4 walk the whole jump curve: a 16-frame hop, as long as
+; Yellow's happy Pikachu's. At 4 and 4 it rose, then snapped to the ground from the top.
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
-	ld [hl], 4
+	ld [hl], JUMP_IN_PLACE_HALF_FRAMES
 
 	ld hl, OBJECT_JUMP_HEIGHT
 	add hl, bc
@@ -855,9 +933,7 @@ JumpInPlace:
 	add hl, bc
 	res OVERHEAD_F, [hl]
 
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STEP
+	call SetJumpAction
 
 	call SpawnShadow
 

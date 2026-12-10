@@ -105,7 +105,13 @@ ENDM
 	ld de, SFX_SECOND_PART_OF_ITEMFINDER
 	call PlaySFX
 	pop de
+	; A ball every 10 frames at the Pokémon Center and Elm's Lab; the Hall of Fame takes its time
+	ld c, 10
+	ld a, [wHealMachineAnimType]
+	cp HEALMACHINE_HALL_OF_FAME
+	jr nz, .delay
 	ld c, 30
+.delay
 	call DelayFrames
 	dec b
 	jr nz, .party_loop

@@ -188,11 +188,15 @@ def test_it_starts_beside_you_in_sight_and_follows(injected):
 	assert (qx, qy) == (px + 1, py) and follower == (px, py)
 
 
-def test_a_later_warp_hides_it_under_you_as_before(injected):
+def test_a_later_warp_puts_it_beside_you_like_any_follower(injected):
+	"""After a warp every follower stands beside the player (test_follower_warps.py covers which side);
+	the injector's left-hand placement is for the new game only."""
 	game = injected
 	game.warp("PLAYERS_HOUSE_1F", 4, 4)
-	player, follower = player_and_follower(game)
-	assert follower == player
+	(px, py), (fx, fy) = player_and_follower(game)
+	assert abs(fx - px) + abs(fy - py) == 1, ((px, py), (fx, fy))
+	assert game.peek("wFollowerFlags") & FOLLOWER_BESIDE == 0
+	assert not object_field(game, FOLLOWER_STRUCT, OBJECT_FLAGS1) & INVISIBLE
 
 
 LAB_STARTER_SPRITES = {"CYNDAQUIL": "SPRITE_OW_MON_1", "TOTODILE": "SPRITE_OW_MON_2", "CHIKORITA": "SPRITE_OW_MON_3"}

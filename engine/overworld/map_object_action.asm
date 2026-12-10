@@ -23,6 +23,7 @@ ObjectActionPairPointers:
 	dw SetFacingFollowerStep,          SetFacingCurrent
 	dw SetFacingFollowerRun,           SetFacingCurrent
 	dw SetFacingFollowerIdle,          SetFacingCurrent
+	dw SetFacingCurrent,               SetFacingCurrent ; OBJECT_ACTION_MON_JUMP
 	assert_table_length NUM_OBJECT_ACTIONS
 
 SetFacingStanding:
@@ -127,7 +128,7 @@ SetFacingBumpAction:
 	ld hl, OBJECT_FLAGS1
 	add hl, bc
 	bit SLIDING_F, [hl]
-	jmp nz, SetFacingCurrent
+	jr nz, SetFacingCurrent
 
 	ld hl, OBJECT_STEP_FRAME
 	add hl, bc
@@ -269,6 +270,24 @@ SetBounceFacing:
 	ld [hl], a
 	ret
 
+SetMonGroundYOffset:
+; The sprite's height standing still: on the ground, or a little higher on the Pokémon Center
+; counter, where the follower hops for the nurse, sitting on its top rather than its front.
+; Set where the follower lands or is put there too: in the script's pauses and while text is up no
+; objects run, and it would stand at the front until they did.
+	ld hl, OBJECT_TILE_COLLISION
+	add hl, bc
+	ld a, [hl]
+	cp COLL_COUNTER
+	ld a, 0 ; no-optimize a = 0
+	jr nz, .got_offset
+	ld a, FOLLOWER_ON_COUNTER_Y_OFFSET
+.got_offset
+	ld hl, OBJECT_SPRITE_Y_OFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
 IsMonIconSprite:
 ; carry if the object's sprite is a Pokemon drawn from its party icon (SPRITE_POKEMON up to the
 ; variable sprites: SpriteMons, the SPRITE_OW_MON_* slots, the day-care mons and the plushes)
@@ -373,9 +392,7 @@ SetFacingFollowerIdle:
 ; Standing still, the follower keeps flipping between its two icon frames, the way a hovered
 ; party menu icon does. Nothing else drives this -- the step actions only run while the player is
 ; moving -- so cycle on the object's own frame counter, one flip every 16 frames.
-	ld hl, OBJECT_SPRITE_Y_OFFSET
-	add hl, bc
-	ld [hl], 0 ; a step may have left the hop behind
+	call SetMonGroundYOffset ; a step may have left the hop behind
 
 ; While text is up the font sits in VRAM where the second frame lives (OpenText and reanchormap
 ; load it over the walking frames, and CloseText reloads the sprites), so hold the standing frame
@@ -417,7 +434,7 @@ SetFacingFollowerStep:
 	rrca
 	rrca
 	and %1
-	jr _SetFacingFollowerFrame
+	jr _SetFacingFollowerIdleFrame
 
 SetFacingFollowerRun:
 ; As above, but cycling at the faster cadence SetFacingRunAction uses.
@@ -433,25 +450,9 @@ SetFacingFollowerRun:
 	rrca
 	rrca
 	and %1
-_SetFacingFollowerFrame:
-; in: a = 0 for the standing frame, 1 for the walking one
-	ld d, a
-; Lift the standing frame a pixel so the follower hops along rather than sliding.
-; It has to be that frame rather than the walking one. An icon's second frame is a squash with
-; the feet planted -- both frames end on the same bottom row, and the second starts one or two
-; rows lower -- so lifting the squashed frame just cancels the squash, leaving the top still and
-; the bottom rising. Lifting the extended frame instead reads as squash, then spring.
-; Actions run after step functions, and a normal step never touches the sprite offset -- only
-; jumps do, and those use their own actions -- so the two do not fight. The idle action clears it.
-	ld hl, OBJECT_SPRITE_Y_OFFSET
-	add hl, bc
-	ld a, d
-	dec a ; the extended frame lifts to -1, the squashed one stays at 0
-	ld [hl], a
-	ld a, d
-
 _SetFacingFollowerIdleFrame:
-; As above but leaving the sprite offset alone, so a standing follower animates without bobbing.
+; in: a = 0 for the standing frame, 1 for the walking one. Walking or standing, the sprite offset
+; is left alone: no bob, just the icon's two frames.
 	ld d, a
 	call GetSpriteDirection
 	or d

@@ -1079,10 +1079,9 @@ WarpToNewMapScript:
 
 FallIntoMapScript:
 	newloadmap MAPSETUP_FALL
-	; Recall the follower before the fall, not after: while it is only hidden for the warp,
-	; TryRestoreHiddenFollower sees its tile free (the player is still in the air) and shows it
-	; there, so the player lands on it.
-	callasm FollowerInBall
+	; The follower waits, unseen, beside where the player lands (PlaceFollowerAfterWarp), to drop
+	; after them
+	callasm DropFollowerFromCeiling
 	playsound SFX_KINESIS
 	applymovement PLAYER, .SkyfallMovement
 	playsound SFX_STRENGTH
@@ -1101,8 +1100,8 @@ WarpPadScript:
 ; A warp taken from a COLL_WARP_PANEL tile: Saffron Gym, Tin Tower's upper floors, the Rocket
 ; base, the Apricorn clearing. The warp itself is the ordinary one; this wraps it in the Teleport
 ; move's animation the way Yellow's pads do -- spin up and away before the fade, spin back down
-; after it. The follower rides in its ball across the load, as it does through a pit fall, and
-; steps out on the first step.
+; after it. On the other side the follower waits, unseen, beside the player (PlaceFollowerAfterWarp),
+; and drops from the ceiling as they spin down.
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .Rise
 ; The follower goes the same way, a beat behind, when there is one out to go.
@@ -1112,7 +1111,7 @@ WarpPadScript:
 	callasm RestoreFollowerAfterMovement
 .NoFollower:
 	newloadmap MAPSETUP_DOOR
-	callasm FollowerInBall
+	callasm DropFollowerOntoWarpPad
 	playsound SFX_WARP_FROM
 	applymovement PLAYER, .Descend
 	end
@@ -1168,19 +1167,6 @@ FollowerIsOut:
 .hidden
 	xor a
 	jr .done
-
-FollowerInBall:
-	push bc
-	ld bc, wObject1Struct
-	ld hl, OBJECT_FLAGS1
-	add hl, bc
-	set INVISIBLE_F, [hl]
-	ld hl, wFollowerFlags
-	set FOLLOWER_INVISIBLE_F, [hl]
-	set FOLLOWER_IN_POKEBALL_F, [hl]
-	set FOLLOWER_INVISIBLE_ONE_STEP_F, [hl] ; so the player's next step brings it back out
-	pop bc
-	ret
 
 INCLUDE "engine/overworld/scripting.asm"
 

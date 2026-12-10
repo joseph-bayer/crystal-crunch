@@ -373,7 +373,20 @@ UpdateFollowerPresence::
 	jr z, .nobody
 	cp SPRITE_FOLLOWER
 	ret z ; already out
-	farjp SpawnFollowerObject
+	farcall SpawnFollowerObject
+; Revived, or picked with nobody following: it waits in its ball and comes out on the first step
+	ld hl, wFollowerFlags
+	ld a, [hl]
+	and 1 << FOLLOWER_RIDING_F | 1 << FOLLOWER_BESIDE_F
+	ret nz ; put away for the ride already, or a new game's injected starter, out in sight
+	ld a, [hl]
+	or FOLLOWER_INVISIBLE | 1 << FOLLOWER_INVISIBLE_ONE_STEP_F | 1 << FOLLOWER_IN_POKEBALL_F
+	ld [hl], a
+	ld hl, wObject1Flags
+	set INVISIBLE_F, [hl]
+	ld a, STANDING ; not drawn until then
+	ld [wObject1Facing], a
+	ret
 
 .nobody
 	cp SPRITE_FOLLOWER
@@ -682,7 +695,7 @@ _GetSpritePalette::
 	ret z
 	ld bc, wForm
 	farcall GetArrangedOverworldMonColors ; bc = the light color, de = the dark one
-	jr ClaimOverworldMonPalette
+	jmp ClaimOverworldMonPalette
 
 .GetBeast:
 ; The legendary beasts' sprites are colored from the beast itself, by its stored form, so a shiny
@@ -783,7 +796,21 @@ StoreFollowerPalette:
 	ld [hli], a
 	ld a, d
 	ld [hl], a
-	jr InvalidateFollowerPalette
+; Free the follower's own slot only. Freeing every mon's, as a time-of-day change must, let the
+; allocator hand the slots out again in object order, the follower first: every other Pokémon on
+; screen moved to another slot, and showed another's colors until the sprites were next drawn.
+	ld hl, wLoadedObjPal0
+	ld c, 8
+.free_loop
+	ld a, [hl]
+	cp PAL_OW_FOLLOWER
+	jr nz, .free_next
+	ld [hl], -1 ; free the slot, the way ClearSavedObjPals marks an empty one
+.free_next
+	inc hl
+	dec c
+	jr nz, .free_loop
+	ret
 
 ClaimOverworldMonPalette::
 ; Hand back the PAL_OW_MON_* index carrying these two colors on this map, claiming a fresh one if

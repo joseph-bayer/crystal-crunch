@@ -50,6 +50,7 @@ MapSetupScript_Warp:
 	mapsetup SpawnInFacingDown
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup PlaceFollowerAfterWarp ; beside the player, after RefreshMapSprites has synced the ride
 	mapsetup PlayMapMusicBike
 	mapsetup FadeInToMusic
 	mapsetup FadeInPalettes
@@ -78,6 +79,7 @@ MapSetupScript_BadWarp:
 	mapsetup SpawnInFacingDown
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup PlaceFollowerAfterWarp ; beside the player, after RefreshMapSprites has synced the ride
 	mapsetup FadeToMapMusic
 	mapsetup FadeInPalettes
 	mapsetup ActivateMapAnims
@@ -130,6 +132,7 @@ MapSetupScript_Train:
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup PlaceFollowerAfterWarp ; beside the player, after RefreshMapSprites has synced the ride
 	mapsetup FadeToMapMusic
 	mapsetup FadeInPalettes
 	mapsetup ActivateMapAnims
