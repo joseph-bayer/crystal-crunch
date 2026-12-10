@@ -1778,6 +1778,7 @@ wGBPrinterBrightness::
 wOptions2::
 ; bit 0: menu account off/on
 ; bit 1: auto-run off/on
+; bit 2: EXP. ALL off/on (the whole team shares battle experience)
 	db
 wPokedexShinyToggle::
 ; bit 0: set if displaying shiny palettes

@@ -3,13 +3,14 @@
 	const OPT_TEXT_SPEED    ; 0
 	const OPT_BATTLE_SCENE  ; 1
 	const OPT_BATTLE_STYLE  ; 2
-	const OPT_AUTO_RUN      ; 3
-	const OPT_SOUND         ; 4
-	const OPT_PRINT         ; 5
-	const OPT_MENU_ACCOUNT  ; 6
-	const OPT_FRAME         ; 7
-	const OPT_CANCEL        ; 8
-DEF NUM_OPTIONS EQU const_value ; 9
+	const OPT_EXP_ALL       ; 3
+	const OPT_AUTO_RUN      ; 4
+	const OPT_SOUND         ; 5
+	const OPT_PRINT         ; 6
+	const OPT_MENU_ACCOUNT  ; 7
+	const OPT_FRAME         ; 8
+	const OPT_CANCEL        ; 9
+DEF NUM_OPTIONS EQU const_value ; 10
 
 ; The box shows this many options at once and scrolls through the rest. Each takes two lines, its
 ; label and then its value, starting on this line.
@@ -141,6 +142,7 @@ OptionLabels:
 	dw .TextSpeed
 	dw .BattleScene
 	dw .BattleStyle
+	dw .ExpAll
 	dw .AutoRun
 	dw .Sound
 	dw .Print
@@ -152,6 +154,7 @@ OptionLabels:
 .TextSpeed:   db "TEXT SPEED<LF>        :@"
 .BattleScene: db "BATTLE SCENE<LF>        :@"
 .BattleStyle: db "BATTLE STYLE<LF>        :@"
+.ExpAll:      db "EXP. ALL<LF>        :@"
 .AutoRun:     db "AUTO RUN<LF>        :@"
 .Sound:       db "SOUND<LF>        :@"
 .Print:       db "PRINT<LF>        :@"
@@ -168,6 +171,7 @@ GetOptionPointer:
 	dw Options_TextSpeed
 	dw Options_BattleScene
 	dw Options_BattleStyle
+	dw Options_ExpAll
 	dw Options_AutoRun
 	dw Options_Sound
 	dw Options_Print
@@ -349,6 +353,45 @@ Options_BattleStyle:
 
 .Shift: db "SHIFT@"
 .Set:   db "SET  @"
+
+Options_ExpAll:
+; EXP. ALL: when on, every healthy party member shares each battle's experience
+	ld hl, wOptions2
+	ldh a, [hJoyPressed]
+	bit B_PAD_LEFT, a
+	jr nz, .LeftPressed
+	bit B_PAD_RIGHT, a
+	jr z, .NonePressed
+	bit EXP_ALL, [hl]
+	jr nz, .ToggleOff
+	jr .ToggleOn
+
+.LeftPressed:
+	bit EXP_ALL, [hl]
+	jr z, .ToggleOn
+	jr .ToggleOff
+
+.NonePressed:
+	bit EXP_ALL, [hl]
+	jr nz, .ToggleOn
+
+.ToggleOff:
+	res EXP_ALL, [hl]
+	ld de, .Off
+	jr .Display
+
+.ToggleOn:
+	set EXP_ALL, [hl]
+	ld de, .On
+
+.Display:
+	call Options_ValueCoord
+	rst PlaceString
+	and a
+	ret
+
+.Off: db "OFF@"
+.On:  db "ON @"
 
 Options_AutoRun:
 	ld hl, wOptions2

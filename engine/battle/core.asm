@@ -2150,6 +2150,9 @@ UpdateBattleStateAndExperienceAfterEnemyFaint:
 	ld a, [wBattleResult]
 	and BATTLERESULT_BITMASK
 	ld [wBattleResult], a ; WIN
+	ld a, [wOptions2]
+	bit EXP_ALL, a
+	jr nz, GiveExperienceToWholeParty
 	call IsAnyMonHoldingExpShare
 	jr z, .skip_exp
 	ld hl, wEnemyMonBaseStats
@@ -2185,6 +2188,123 @@ UpdateBattleStateAndExperienceAfterEnemyFaint:
 	pop af
 	ld [wBattleParticipantsNotFainted], a
 	ret
+
+GiveExperienceToWholeParty:
+; EXP. ALL: the Pokémon that fought split the experience as usual, and each healthy Pokémon on the
+; bench holding an Exp. Share gains what each of them did. The rest of the healthy bench splits the
+; full amount between them under one message; a level-100 Pokémon there takes no share, but still
+; gains EVs.
+	ld hl, wEnemyMonBaseStats
+	ld de, wBackupEnemyMonBaseStats
+	ld bc, wEnemyMonEnd - wEnemyMonBaseStats
+	rst CopyBytes
+	call GetHealthyBench ; before GiveExperiencePoints resets the fighters
+	push bc
+	push de
+	ld hl, wBattleParticipantsNotFainted
+	ld b, 1
+	call CountSetBits
+	call DivideEnemyBaseExp
+	pop de
+	push de
+	ld a, [wBattleParticipantsNotFainted]
+	or d
+	ld [wBattleParticipantsNotFainted], a
+	xor a
+	ld [wGivingExperienceToExpShareHolders], a
+	call GiveExperiencePoints
+	pop de
+	pop bc
+	ld a, e
+	and a
+	ret z ; nobody else on the bench
+
+	ld a, [wBattleParticipantsNotFainted]
+	push af
+	ld a, e
+	ld [wBattleParticipantsNotFainted], a
+	push bc
+	ld hl, wBackupEnemyMonBaseStats
+	ld de, wEnemyMonBaseStats
+	ld bc, wEnemyMonEnd - wEnemyMonBaseStats
+	rst CopyBytes
+	pop bc
+	ld a, b
+	and a
+	jr z, .no_shares ; they're all level 100
+	call DivideEnemyBaseExp
+	ld hl, Text_RestOfTeamGainedExp
+	call BattleTextbox
+.no_shares
+	ld a, TRUE
+	ld [wGivingExperienceToExpShareHolders], a
+	call GiveExperiencePoints
+	pop af
+	ld [wBattleParticipantsNotFainted], a
+	ret
+
+Text_RestOfTeamGainedExp:
+	text_far _RestOfTeamGainedExpText
+	text_end
+
+GetHealthyBench:
+; For each party member that didn't fight, isn't an Egg and hasn't fainted, set its bit in d if it
+; holds an Exp. Share, or in e if not. b = how many of those in e are below level 100.
+	ld de, 0
+	lb bc, 0, 1 ; c: this party member's bit
+	xor a
+.loop
+	ld [wCurPartyMon], a
+	ld hl, wPartyCount
+	cp [hl]
+	ret nc
+	ld a, [wBattleParticipantsNotFainted]
+	and c
+	jr nz, .next ; it fought
+
+	push bc
+	ld a, [wCurPartyMon]
+	ld c, a
+	ld b, 0
+	ld hl, wPartySpecies
+	add hl, bc
+	pop bc
+	ld a, [hl]
+	cp EGG
+	jr z, .next
+
+	ld a, MON_HP
+	call GetPartyParamLocation
+	ld a, [hli]
+	or [hl]
+	jr z, .next ; fainted
+
+	ld a, MON_ITEM
+	call GetPartyParamLocation
+	ld a, [hl]
+	call GetItemIndexFromID
+	cphl16 EXP_SHARE
+	jr nz, .no_exp_share
+	ld a, d
+	or c
+	ld d, a
+	jr .next
+
+.no_exp_share
+	ld a, e
+	or c
+	ld e, a
+	ld a, MON_LEVEL
+	call GetPartyParamLocation
+	ld a, [hl]
+	cp MAX_LEVEL
+	jr nc, .next
+	inc b
+.next
+	sla c
+	ld a, [wCurPartyMon]
+	inc a
+	jr .loop
 
 IsAnyMonHoldingExpShare:
 	ld a, [wPartyCount]
@@ -7493,8 +7613,17 @@ GiveExperiencePoints:
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
+; EXP. ALL: the rest of the bench shares one message
+	ld a, [wGivingExperienceToExpShareHolders]
+	and a
+	jr z, .announce
+	ld a, [wOptions2]
+	bit EXP_ALL, a
+	jr nz, .announced
+.announce
 	ld hl, Text_MonGainedExpPoint
 	call BattleTextbox
+.announced
 	ld a, [wStringBuffer2 + 1]
 	ldh [hQuotient + 3], a
 	ld a, [wStringBuffer2]
@@ -7735,6 +7864,10 @@ GiveExperiencePoints:
 	jmp ResetBattleParticipants
 
 .EvenlyDivideExpAmongParticipants:
+; With EXP. ALL on, GiveExperienceToWholeParty has divided it already
+	ld a, [wOptions2]
+	bit EXP_ALL, a
+	ret nz
 ; count number of battle participants
 	ld a, [wBattleParticipantsNotFainted]
 	ld b, a
@@ -7747,6 +7880,10 @@ GiveExperiencePoints:
 	ld d, a
 	dec c
 	jr nz, .count_loop
+	; fallthrough
+
+DivideEnemyBaseExp:
+; Divide the enemy's base experience between a Pokémon (fewer than 2 leaves it whole)
 	cp 2
 	ret c
 

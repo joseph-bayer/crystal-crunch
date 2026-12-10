@@ -109,6 +109,7 @@ DEF GBPRINTER_DARKEST  EQU $7f
 	const_def
 	const MENU_ACCOUNT ; 0
 	const AUTO_RUN     ; 1
+	const EXP_ALL      ; 2
 
 ; wDST::
 DEF DST_F EQU 7

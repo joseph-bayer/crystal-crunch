@@ -146,3 +146,13 @@ def test_starter_from_a_save_made_before_it(close_after):
 	assert F.object_field(game, F.FOLLOWER_STRUCT, F.OBJECT_SPRITE), "the starter isn't out"
 	extra = sorted(changed - as_a_new_game)
 	assert not extra, "the scene changed other sprites' tiles (bank, tile): %s" % extra[:20]
+
+
+@pytest.mark.parametrize("name", CHERRYGROVE)
+def test_an_old_save_has_exp_all_off(name, close_after):
+	"""EXP. ALL is a bit those releases never set, so their saves load with it off."""
+	from test_exp_all import exp_all_bit
+	game, _ = load(name)
+	close_after(game)
+	continue_game(game)
+	assert not game.peek("wOptions2") & exp_all_bit()

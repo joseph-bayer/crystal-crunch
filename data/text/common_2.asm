@@ -114,6 +114,12 @@ _ExpPointsText::
 	text " EXP. Points!"
 	prompt
 
+_RestOfTeamGainedExpText::
+	text "The rest of your"
+	line "team gained EXP."
+	cont "Points!"
+	prompt
+
 _GoMonText::
 	text "Go! @"
 	text_end

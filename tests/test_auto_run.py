@@ -67,10 +67,10 @@ def arrows(game):
 	return lines[1][18], lines[16][18]
 
 
-def test_auto_run_sits_under_battle_style_and_turns_on(game):
+def test_auto_run_sits_under_exp_all_and_turns_on(game):
 	open_options(game)
 	assert arrows(game) == (" ", "▼"), "the box should show it has more below, and nothing above"
-	move(game, "down", 3)
+	move(game, "down", 4)
 	assert cursor_label(game) == "AUTO RUN"
 	lines = game.screen_lines()
 	row = next(i for i, line in enumerate(lines) if "AUTO RUN" in line)
@@ -85,7 +85,7 @@ def test_auto_run_sits_under_battle_style_and_turns_on(game):
 
 def test_the_box_scrolls_to_cancel_and_wraps(game):
 	open_options(game)
-	move(game, "down", 8)
+	move(game, "down", 9)
 	text = game.screen_text()
 	assert cursor_label(game) == "CANCEL"
 	assert "TEXT SPEED" not in text and "BATTLE SCENE" not in text, text
@@ -103,7 +103,7 @@ def test_the_box_scrolls_to_cancel_and_wraps(game):
 
 def test_the_frame_type_number_shows_once_scrolled_in(game):
 	open_options(game)
-	move(game, "down", 7)
+	move(game, "down", 8)
 	assert cursor_label(game) == "FRAME"
 	line = next(line for line in game.screen_lines() if ":TYPE" in line)
 	assert line[16] == str(game.peek("wTextboxFrame") + 1), line

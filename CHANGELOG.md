@@ -3,8 +3,9 @@
 ## Unreleased
 
 ### Options
-- **Auto-run**: a new AUTO RUN setting, under BATTLE STYLE. While it's on you run without holding B, and holding B walks. It's off unless you turn it on.
-- **The Options box scrolls** to fit the new setting, with ▲ and ▼ at its right edge when there are more settings above or below.
+- **Auto-run**: a new AUTO RUN setting, under EXP. ALL. While it's on you run without holding B, and holding B walks. It's off unless you turn it on.
+- **EXP. ALL**: a new setting, under BATTLE STYLE, that shares experience with the whole team. The Pokémon that fought split their experience as usual, and the rest of the healthy team splits the same amount again between them (a Pokémon holding an Exp. Share gets what each fighter got instead). Level-100 Pokémon don't take a share, so the rest get more. Everyone who gains gets full EVs. It's off unless you turn it on.
+- **The Options box scrolls** to fit the new settings, with ▲ and ▼ at its right edge when there are more settings above or below.
 
 ### Pokémon Centers
 - **Healing is faster**: the nurse and you wait less between turns, and the balls go onto the machine three times as fast. The jingle still plays to its end.
