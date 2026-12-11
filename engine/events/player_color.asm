@@ -428,6 +428,29 @@ StylistCheckStock:
 	ld [wScriptVar], a
 	ret
 
+StylistCheckFirstColor:
+; wScriptVar = TRUE if the player owns no store color yet, so the next one is the first.
+	ld c, 0
+.loop
+	ld a, c
+	add PLAYER_COLOR_BROWN
+	push bc
+	call IsPlayerColorOwned
+	pop bc
+	jr nz, .owned
+	inc c
+	ld a, c
+	cp NUM_STORE_PLAYER_COLORS
+	jr c, .loop
+	ld a, TRUE
+	jr .done
+
+.owned
+	xor a ; FALSE
+.done
+	ld [wScriptVar], a
+	ret
+
 OwnsEveryStoreColor:
 ; Return carry if the player owns every store color.
 	ld c, 0

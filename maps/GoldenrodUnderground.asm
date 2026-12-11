@@ -421,15 +421,31 @@ GoldenrodUndergroundStylistScript:
 	special StylistCheckStock
 	ifequal STYLIST_ALL_OWNED, .AllOwned
 	ifequal STYLIST_SOLD_OUT, .SoldOut
+	special StylistCheckFirstColor
+	iftrue .FirstSell
 	writetext GoldenrodUndergroundStylistSellText
+	sjump .PickColor
+
+.FirstSell:
+	writetext GoldenrodUndergroundStylistFirstSellText
+.PickColor:
 	special StylistColorMenu
 	iffalse .Cancel
 	writetext GoldenrodUndergroundStylistAskText
 	yesorno
 	iffalse .Cancel
+	special StylistCheckFirstColor
+	iftrue .FirstPrice
 	checkmoney YOUR_MONEY, STYLIST_PRICE
 	ifequal HAVE_LESS, .NotEnoughMoney
 	takemoney YOUR_MONEY, STYLIST_PRICE
+	sjump .Sold
+
+.FirstPrice:
+	checkmoney YOUR_MONEY, STYLIST_FIRST_PRICE
+	ifequal HAVE_LESS, .NotEnoughMoney
+	takemoney YOUR_MONEY, STYLIST_FIRST_PRICE
+.Sold:
 	special StylistSellColor
 	playsound SFX_TRANSACTION
 	waitsfx
@@ -862,7 +878,14 @@ GoldenrodUndergroundStylistIntroText:
 GoldenrodUndergroundStylistSellText:
 	text "I dye clothes in"
 	line "today's colors for"
-	cont "¥50,000 each."
+	cont "¥10,000 each."
+	done
+
+GoldenrodUndergroundStylistFirstSellText:
+	text "I dye clothes in"
+	line "today's colors for"
+	cont "¥10,000 each. Your"
+	cont "first is ¥5,000!"
 	done
 
 GoldenrodUndergroundStylistAskText:

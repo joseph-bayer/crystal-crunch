@@ -516,7 +516,8 @@ def close_after():
 STORE_COLORS = ALL_COLORS[3:]
 STYLIST_MAP = "GOLDENROD_UNDERGROUND"
 STYLIST_SPOT = (5, 20) # across the bitter stall's counter from the stylist, facing right
-PRICE = 50000
+PRICE = 10000
+FIRST_PRICE = 5000 # while no store color is owned
 
 
 def own(game, color, value=True):
@@ -650,13 +651,20 @@ def buy(game, color):
 	game.wait_for_text("YES")
 
 
+def own_one_store_color(game):
+	"""Own a store color, so the next one isn't the first; today's stock skips it."""
+	own(game, STORE_COLORS[0])
+
+
 def test_stylist_sells_three_colors(game):
+	own_one_store_color(game)
 	set_money(game, PRICE + 5)
 	open_buy_menu(game)
 	stock = on_sale(game)
 	assert len(stock) == 3
 	text = game.screen_text()
-	assert "¥50,000 each." in text, "the price"
+	assert "¥10,000 each." in text, "the price"
+	assert "first" not in text, "no first-color price once one is owned"
 	for color in stock:
 		assert color in text, "%s should be on the menu" % color
 	buy(game, stock[1])
@@ -668,6 +676,24 @@ def test_stylist_sells_three_colors(game):
 	assert on_sale(game) == [stock[0], stock[2]], "the sold color should leave today's stock"
 	assert game.peek("wPlayerGender") == 0, "NO keeps the clothes on"
 	assert_player_wears(game, "RED")
+
+
+def test_stylist_first_color_costs_less(game):
+	set_money(game, FIRST_PRICE + 5)
+	open_buy_menu(game)
+	text = game.screen_text()
+	assert "first is ¥5,000!" in text, "the first-color price"
+	stock = on_sale(game)
+	buy(game, stock[0])
+	game.choose("NO")
+	press_until(game, lambda: idle(game), "the end of the sale")
+	assert game.event_flag("EVENT_OWNS_PLAYER_COLOR_" + stock[0])
+	assert money(game) == 5
+	open_buy_menu(game)
+	assert "¥10,000 each." in game.screen_text() and "first" not in game.screen_text(), \
+		"the second color is full price"
+	game.choose("CANCEL")
+	press_until(game, lambda: idle(game), "the end")
 
 
 def test_stylist_puts_the_new_color_on(game):
@@ -706,8 +732,12 @@ def test_stylist_shows_the_money(game):
 	assert money_box(game) is None, "the money closes with her menu"
 
 
-def test_stylist_needs_the_money(game):
-	set_money(game, PRICE - 1)
+@pytest.mark.parametrize("first", [True, False])
+def test_stylist_needs_the_money(game, first):
+	if not first:
+		own_one_store_color(game)
+	price = FIRST_PRICE if first else PRICE
+	set_money(game, price - 1)
 	open_buy_menu(game)
 	stock = on_sale(game)
 	game.choose(stock[0])
@@ -716,7 +746,7 @@ def test_stylist_needs_the_money(game):
 	game.wait_for_text("enough money")
 	press_until(game, lambda: idle(game), "the end")
 	assert not game.event_flag("EVENT_OWNS_PLAYER_COLOR_" + stock[0])
-	assert money(game) == PRICE - 1
+	assert money(game) == price - 1
 	assert on_sale(game) == stock
 
 

@@ -18,6 +18,7 @@
 
 ### The stylist
 - **The Goldenrod Underground stylist compliments a new look**: "That color really suits you!" after you change color or put on one you just bought.
+- **Her colors are cheaper**: ¥10,000 each instead of ¥50,000, and your first is ¥5,000.
 
 ### Following Pokémon
 - **No more Poké Ball after a door**: going through a door, your follower is already standing beside you as the room appears, like Pikachu in Yellow. After Fly, Teleport, an Escape Rope or Dig it pops out of its ball on your first step, and the bike and Surf still keep it in its ball.

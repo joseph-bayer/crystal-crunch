@@ -162,6 +162,7 @@ SpecialsPointers::
 	add_special StylistChangeStyle
 	add_special StylistWearColor
 	add_special StylistCheckStock
+	add_special StylistCheckFirstColor
 	add_special StylistColorMenu
 	add_special StylistSellColor
 
