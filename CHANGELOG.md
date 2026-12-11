@@ -40,6 +40,7 @@
 - **Clair's Dragonite is an alternate shiny** in the Open League.
 
 ### Fixes
+- **Talking to your follower no longer freezes the game** after updating to a new version. Before, it froze until you went through a door.
 - **The restock guy only asks for your pick when he has plushes to offer.** With an order already in, or every plush won, he just says so.
 - **A text box no longer turns red** over the party menu's follower star when your follower is sixth.
 - **The Pokégear map's place names have a space** between the ▲▼ marker and the name.

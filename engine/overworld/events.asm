@@ -585,12 +585,23 @@ ObjectEventTypeArray:
 	db -1 ; end
 
 .script
+; The follower's map object comes from FollowObjTemplate, and its script pointer is saved with it.
+; A save continued on a newer build keeps the old build's pointer until a warp copies the template
+; again, so talking to the follower runs its script by name instead.
+	ldh a, [hLastTalked]
+	cp FOLLOWER
+	jr z, .follower
 	ld hl, MAPOBJECT_SCRIPT_POINTER
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
 	call GetMapScriptsBank
+	jmp CallScript
+
+.follower
+	ld a, BANK(FollowerScript)
+	ld hl, FollowerScript
 	jmp CallScript
 
 .itemball

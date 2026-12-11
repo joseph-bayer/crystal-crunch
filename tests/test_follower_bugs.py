@@ -392,3 +392,40 @@ def test_a_text_box_over_the_follower_star_gets_its_own_colors(game):
 	wrong = [(col, row) for row in range(12, 18) for col in range(20)
 		if game.pyboy.memory[1, bgmap + row * 32 + col] != attrmap[row * 20 + col]]
 	assert not wrong, "these text box cells kept the party menu's colors in VRAM: %s" % wrong
+
+
+MAPOBJECT_LENGTH = 14
+MAPOBJECT_SCRIPT_POINTER = 0x0a
+SCRIPT_END = 0x91
+
+
+def test_talking_to_the_follower_ignores_a_stale_script_pointer(game):
+	"""The follower's map object, its script pointer included, is saved. A save continued on a newer
+	build kept the old build's address for the follower's ROM0 stub until a warp, and talking to the
+	follower ran whatever was there: the game froze. Here the stored pointer is aimed at a lone
+	`end` byte, which the old code would run and do nothing with."""
+	F.take_radio_items(game)
+	game.warp("NEW_BARK_TOWN", 5, 7)
+	game.step("right")
+	game.wait(30)
+	assert follower_position(game) == (5, 7), "the follower should be just left of the player"
+	game.press("left")
+
+	rom = game.rom.read_bytes()
+	stale = next(a for a in range(0x150, 0x4000) if rom[a] == SCRIPT_END)
+	base = 1 * MAPOBJECT_LENGTH + MAPOBJECT_SCRIPT_POINTER # map object 1 is the follower's
+	game.poke("wMapObjects", stale & 0xff, base)
+	game.poke("wMapObjects", stale >> 8, base + 1)
+
+	game.press("a", after=0)
+	for _ in range(40):
+		game.wait(10)
+		text = game.screen_text()
+		if "happy" in text or "seems" in text:
+			break
+	else:
+		raise AssertionError("the follower said nothing. The screen:\n" + text)
+	for _ in range(20):
+		if F.script_done(game):
+			break
+		game.press("a")
