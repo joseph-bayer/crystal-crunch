@@ -99,13 +99,19 @@ def talk_to_violet_nurse(game, answer):
 	game.warp("VIOLET_GYM", *VIOLET_TALK_SPOT)
 	game.press("up")
 	game.press("a", after=0)
+	seen = []
 	for _ in range(60):
 		game.wait(10)
-		if "YES" in game.screen_text():
+		seen.append(game.screen_text())
+		if "YES" in seen[-1]:
 			break
 		game.press("a", after=0)
 	else:
 		raise AssertionError("the nurse never asked. The screen:\n" + game.screen_text())
+	assert "Shall we heal your" in seen[-1]
+	# The greeting already says she heals: the Pokémon Center's "We can heal your #MON to perfect
+	# health." isn't repeated
+	assert not [text for text in seen if "perfect" in text], "she said the Pokémon Center's line"
 	game.choose(answer.upper())
 	start = back = None
 	for frame in range(900):

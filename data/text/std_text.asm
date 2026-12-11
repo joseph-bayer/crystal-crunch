@@ -446,6 +446,11 @@ GymNurseNiteText:
 	line "gym challengers."
 	done
 
+GymNurseAskHealText:
+	text "Shall we heal your"
+	line "#MON?"
+	done
+
 ChanseyText:
 	text "CHANSEY: Chansey!"
 	done

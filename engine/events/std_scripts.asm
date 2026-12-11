@@ -1851,7 +1851,7 @@ GymNurseScript:
 	farwritetext GymNurseEveText
 .ask
 	promptbutton
-	farwritetext NurseAskHealText
+	farwritetext GymNurseAskHealText
 	yesorno
 	iffalse .done
 	farwritetext NurseTakePokemonText
