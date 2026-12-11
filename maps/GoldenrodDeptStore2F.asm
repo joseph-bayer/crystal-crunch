@@ -41,12 +41,20 @@ GoldenrodDeptStore2FElevatorButton:
 
 GoldenrodDeptStore2FYoungsterText:
 	text "#GEAR can store"
-	line "up to ten phone"
-	cont "numbers."
+	line "more phone numbers"
+	cont "than I can count."
 
-	para "It's hard to de-"
-	line "cide which numbers"
-	cont "to keep."
+	para "I heard if you"
+	line "press SELECT while"
+	cont "on the #GEAR"
+	cont "map, you can see"
+	cont "active swarm"
+	cont "locations"
+
+	para "and people who"
+	line "want to rematch"
+	cont "you or give you"
+	cont "gifts."
 	done
 
 GoldenrodDeptStore2FCooltrainerFText:
