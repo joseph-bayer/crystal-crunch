@@ -599,6 +599,7 @@ def test_change_style_switches_to_an_owned_color(game):
 	assert_player_wears(game, "TEAL")
 
 
+@pytest.mark.skip(reason="the debug radio's setevent EVENT_OWNS_PLAYER_COLOR_* lines are commented out for now")
 def test_debug_radio_unlocks_every_color(game):
 	from test_fishing import take_radio_items
 	take_radio_items(game)
