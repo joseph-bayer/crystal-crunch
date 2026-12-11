@@ -55,6 +55,7 @@
 - **Talking to your follower no longer freezes the game** after updating to a new version. Before, it froze until you went through a door.
 - **The restock guy only asks for your pick when he has plushes to offer.** With an order already in, or every plush won, he just says so.
 - **A text box no longer turns red** over the party menu's follower star when your follower is sixth.
+- **The Pokégear phone's text box stays white** through a call. It used to turn the Pokégear's yellow on the call's last line and on "Whom do you want to call?", and back to white in between. The contact menu and the delete question's YES/NO box are white now too.
 - **The Pokégear map's place names have a space** between the ▲▼ marker and the name.
 - **The Togepi egg no longer takes on the last Pokémon you fought**: it could come out shiny or in a form Togepi doesn't have.
 - **The Guide Gent's music starts with his "!"** in Cherrygrove, the way a trainer's does. If you turn his tour down, the town's music comes back.

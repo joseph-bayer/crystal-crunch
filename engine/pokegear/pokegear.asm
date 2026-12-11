@@ -1424,10 +1424,56 @@ PokegearPhone_PlaceRematchIcon:
 PokegearPhone_ApplyTilemap:
 ; Tiles and attributes together, so the VS icon keeps its colors when the list or a menu over it
 ; redraws. Then WaitBGMap, as before.
-	call TownMapPals
+	call PokegearPhone_Pals
 	ld b, 0 ; leave the palettes be
 	farcall _SafeCopyTilemapAtOnce
 	jmp WaitBGMap
+
+PokegearPhone_Pals:
+; The card's colors by tile (TownMapPals), which gives text tiles the card's yellow, then every box on
+; screen (the text box along the bottom, a contact's menu) white, as text boxes are elsewhere. A box
+; is found by its top left corner, and runs right to its "┐" and down to its "└".
+	call TownMapPals
+	hlcoord 0, 0
+.loop
+	ld a, [hl]
+	cp "┌"
+	call z, .Box
+	inc hl
+	ld a, l
+	cp LOW(wTilemap + SCREEN_AREA)
+	jr nz, .loop
+	ld a, h
+	cp HIGH(wTilemap + SCREEN_AREA)
+	jr nz, .loop
+	ret
+
+.Box:
+	push hl
+	ld c, 0
+.width
+	ld a, [hli]
+	inc c
+	cp "┐"
+	jr nz, .width
+	pop hl
+	push hl
+	ld b, 0
+	ld de, SCREEN_WIDTH
+.height
+	ld a, [hl]
+	add hl, de
+	inc b
+	cp "└"
+	jr nz, .height
+	pop hl
+	push hl
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	ld a, PAL_BG_TEXT
+	call FillBoxWithByte
+	pop hl
+	ret
 
 PokegearPhone_DeletePhoneNumber:
 	call PokegearPhone_GetCellNumber
@@ -1592,11 +1638,11 @@ PokegearPhoneContactSubmenu:
 	ld hl, PokegearAskDeleteText
 	call MenuTextbox
 ; The YES/NO box covers the VS icons of the lower contacts, and a menu redraws tiles alone, so it
-; would keep their colors. Its area takes the box's colors first.
-	call TownMapPals
+; would keep their colors. Its area takes the box's colors first, white as the card's other boxes.
+	call PokegearPhone_Pals
 	hlcoord SCREEN_WIDTH - 6, 7, wAttrmap
 	lb bc, 5, 6
-	xor a
+	ld a, PAL_BG_TEXT
 	call FillBoxWithByte
 	ld b, 0 ; leave the palettes be
 	farcall _SafeCopyTilemapAtOnce

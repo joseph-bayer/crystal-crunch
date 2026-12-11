@@ -5,7 +5,12 @@ Moving down reads the menu's item count through de, and the call that draws the 
 icon's colors (PokegearPhone_ApplyTilemap) clobbered it, so the cursor never left CALL.
 
 The delete question's YES/NO box covers the VS icons of the 3rd and 4th contacts, and a menu
-redraws tiles alone, so the box kept the icons' red where it covered them (reported 2026-10-31)."""
+redraws tiles alone, so the box kept the icons' red where it covered them (reported 2026-10-31).
+
+After a call the list redraws, in case the call set up a rematch, and that redraw colored the screen
+by tile, so the text box took the card's yellow for the call's last line and for "Whom do you want
+to call?", and was white again in between (reported 2026-12-11). The contact menu and the YES/NO
+box are white too, like every other text box (they were the card's yellow)."""
 
 from harness.forms import wait_until
 
@@ -132,6 +137,8 @@ def open_delete_box_over_vs_icons(game):
 def test_delete_box_covers_the_vs_icons(game):
 	icon_colors = open_delete_box_over_vs_icons(game)
 	box_color = bg_attribute(game, BOX_CELL)
+	assert box_color == 7, "the YES/NO box is white" # PAL_BG_TEXT
+	assert bg_attribute(game, (1, 14)) == 7, "and so is the question's box"
 	assert box_color not in icon_colors
 	assert [bg_attribute(game, cell) for cell in VS_CELLS] == [box_color] * 4, 		"the YES/NO box kept the VS icons' colors"
 
@@ -156,3 +163,41 @@ def test_vs_icons_get_their_colors_back(game):
 	wait_until(game, lambda: "YES" not in game.screen_text(), "the box closing", timeout=120)
 	game.wait(10)
 	assert [bg_attribute(game, cell) for cell in VS_CELLS[:2]] == icon_colors[:2]
+
+
+PAL_BG_TEXT = 7
+TEXT_BOX_CELLS = [(0, 12), (19, 17), (1, 14), (6, 15), (18, 16)] # corners and the inside
+
+
+def test_the_text_box_stays_white_through_a_call(game):
+	open_jacks_menu(game)
+	game.choose("CALL")
+	ended = False
+	for frame in range(3000):
+		game.wait(1)
+		if frame > 150 and frame % 60 == 0:
+			game.pyboy.button("a", 4)
+		colors = [bg_attribute(game, cell) for cell in TEXT_BOX_CELLS]
+		text = game.screen_lines()[14]
+		assert colors == [PAL_BG_TEXT] * len(TEXT_BOX_CELLS), 			"frame %d, %r: the box's colors %s" % (frame, text, colors)
+		ended = ended or "See you later" in text
+		if ended and "Whom do you want" in text:
+			break
+	else:
+		raise AssertionError("never back to the phone card after the call: %r" % text)
+	for _ in range(60): # and after it has settled
+		game.wait(1)
+		assert [bg_attribute(game, cell) for cell in TEXT_BOX_CELLS] == [PAL_BG_TEXT] * len(TEXT_BOX_CELLS)
+
+
+def test_the_contact_menu_is_white(game):
+	open_jacks_menu(game)
+	game.wait(10)
+	text = game.screen_lines()
+	menu = [(col, row) for row, line in enumerate(text) for col, ch in enumerate(line) if ch == "┌"]
+	assert len(menu) == 2, "the menu and the text box: %s" % menu
+	left, top = min(menu, key=lambda cell: cell[1]) # the menu is above the text box
+	right = text[top].index("┐", left)
+	for cell in ((left, top), (left + 2, top + 1), (left + 4, top + 3), (right, top + 1)):
+		assert bg_attribute(game, cell) == PAL_BG_TEXT, "menu cell %s" % (cell,)
+	assert bg_attribute(game, (left - 1, top + 1)) != PAL_BG_TEXT, "the card beside it keeps its colors"
