@@ -21,6 +21,9 @@
 - **You spin into your new look**: changing color or putting on one you just bought, you twirl twice as the color changes, with a twinkle, and your follower hops for joy.
 - **Her colors are cheaper**: ¥10,000 each instead of ¥50,000, and your first is ¥5,000.
 
+### Party menu
+- **FLY for any Pokémon that can learn it**: with HM02 in your pack, a Pokémon that can learn Fly has FLY in its party menu even if it doesn't know the move, so you don't need the Pokégear map to fly.
+
 ### Crane Game
 - **Cheaper to play**: 10 coins for two tries instead of 20.
 

@@ -137,6 +137,7 @@ GetMonSubmenuItems:
 	pop bc
 	dec c
 	jr nz, .loop
+	call AddLearnerFly
 
 .skip_moves
 	ld a, MONMENUITEM_STATS
@@ -176,6 +177,35 @@ GetMonSubmenuItems:
 	ld a, MONMENUITEM_CANCEL
 	call AddMonMenuItem
 	jr TerminateMonSubmenu
+
+AddLearnerFly:
+; FLY for a Pokémon that can learn Fly without knowing it, while HM02 is in the pack, the same rule as
+; the Pokégear map's Fly. Not when it knows Fly already, or when its four field moves fill the menu.
+	ld a, [wMonSubmenuCount]
+	cp NUM_MOVES
+	ret nc
+	and a
+	jr z, .can_learn
+	ld c, a
+	ld hl, wMonSubmenuItems
+.known
+	ld a, [hli]
+	cp MONMENUITEM_FLY
+	ret z
+	dec c
+	jr nz, .known
+.can_learn
+	ld hl, FLY
+	call GetMoveIDFromIndex
+	ld [wPutativeTMHMMove], a
+	farcall CanUseFieldMoveByLearning
+	ret c
+	predef CanLearnTMHMMove
+	ld a, c
+	and a
+	ret z
+	ld a, MONMENUITEM_FLY
+	jr AddMonMenuItem
 
 IsFieldMove:
 	call GetMoveIndexFromID
