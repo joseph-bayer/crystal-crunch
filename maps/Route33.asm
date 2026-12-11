@@ -3,6 +3,7 @@
 	const ROUTE33_LASS
 	const ROUTE33_FRUIT_TREE
 	const ROUTE33_WILD_MON_1
+	const ROUTE33_WILD_MON_2
 
 Route33_MapScripts:
 	def_scene_scripts
@@ -207,3 +208,4 @@ Route33_MapEvents:
 ; Palette 0 so they take the mon's own colors, and the event flag is -1 -- whether one is standing
 ; here is decided by whether its slot holds a rolled mon, not by a flag.
 	object_event  9, 17, SPRITE_OW_MON_1, SPRITEMOVEDATA_WANDER_NOCLIP, 2, 2, -1, -1, 0, OBJECTTYPE_WILDMON, 0, ObjectEvent, -1
+	object_event  6, 16, SPRITE_OW_MON_2, SPRITEMOVEDATA_WANDER_NOCLIP, 2, 2, -1, -1, 0, OBJECTTYPE_WILDMON, 0, ObjectEvent, -1

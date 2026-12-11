@@ -232,7 +232,9 @@ BlackthornGymClairText_YouKeptMeWaiting:
 
 BlackthornGymText_ReceivedTM24:
 	text "<PLAYER> received"
-	line "TM24."
+	line "@"
+	text_ram wStringBuffer3
+	text "."
 	done
 
 BlackthornGymClairText_DescribeTM24:

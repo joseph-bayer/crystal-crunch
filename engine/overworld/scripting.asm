@@ -447,7 +447,9 @@ Script_battletowertext:
 
 Script_verbosegiveitem:
 	call Script_giveitem
-	call CurItemName
+	ld a, [wCurItem]
+	ld [wNamedObjectIndex], a
+	farcall GetItemNameWithMove ; a TM names its move (itemnotify's line keeps it short)
 	ld de, wStringBuffer1
 	ld a, STRING_BUFFER_4
 	call CopyConvertedText
@@ -1566,7 +1568,7 @@ Script_getitemname:
 	call GetItemIDFromIndex
 .ok
 	ld [wNamedObjectIndex], a
-	call GetItemName
+	farcall GetItemNameWithMove ; a TM names its move
 	ld de, wStringBuffer1
 	jr GetStringBuffer
 .use_script_var

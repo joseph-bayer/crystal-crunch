@@ -40,7 +40,8 @@ FindItemInBallScript::
 	ld [wScriptVar], a
 	ld a, [wItemBallItemID]
 	ld [wNamedObjectIndex], a
-	call GetItemName
+	farcall GetItemNameWithMove ; a TM names its move
+	ld de, wStringBuffer1
 	ld hl, wStringBuffer3
 	call CopyName2
 	ld a, [wItemBallItemID]

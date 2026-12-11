@@ -216,7 +216,9 @@ ClairText_GiveDragonbreathDragonDen:
 
 Text_ReceivedTM24:
 	text "<PLAYER> received"
-	line "TM24."
+	line "@"
+	text_ram wStringBuffer3
+	text "."
 	done
 
 ClairText_DescribeDragonbreathDragonDen:

@@ -8,9 +8,15 @@
 * Facing a wanderer and pressing A started the battle too, so a water wanderer by the shore could
   be fought from land before Surf. Now only walking onto one does.
 * Pressing A on a wanderer still played the talk click, though nothing else happened. A Pokémon
-  NPC, which does talk, keeps it."""
+  NPC, which does talk, keeps it.
+* Slowpoke and Slowbro swam half sunk in the water like a fish. They float on it now
+  (SurfaceRidingMons).
+* Route 33 has a second grass wanderer."""
 
-from harness import followers, overworld
+import subprocess
+import sys
+
+from harness import alt_shiny, constants, followers, overworld
 from test_blackjack import record_sounds, sfx_constants
 
 # Kurt's front room: the Sunkern at (2, 2) stands left of Kurt until the Slowpoke Well is cleared.
@@ -150,3 +156,40 @@ def test_surfing_onto_a_water_wanderer_starts_a_battle(game):
 			break
 	game.pyboy.button_release("left")
 	assert game.peek("wBattleMode"), "surfing onto the water wanderer didn't start a battle"
+
+
+OW_MON_ENCOUNTER_LENGTH = 10
+
+
+def slot_species(game, slot):
+	"""The 16-bit species index rolled into a wanderer slot, 0 if the slot is empty."""
+	base = slot * OW_MON_ENCOUNTER_LENGTH
+	return game.peek("wOverworldMonEncounters", base) | game.peek("wOverworldMonEncounters", base + 1) << 8
+
+# Slowpoke Well B2F: two grass slots, then two water slots, every one filled, and the water roster
+# is all Slowpoke and Slowbro.
+SLOWPOKE_WELL_B2F_WATER_SLOTS = (2, 3)
+
+
+def test_slowpoke_and_slowbro_float(game):
+	game.warp("SLOWPOKE_WELL_B2F", 9, 11)
+	floaters = {alt_shiny.pokemon_index("SLOWPOKE"), alt_shiny.pokemon_index("SLOWBRO")}
+	on_surface = game.peek("wOverworldMonOnSurface")
+	for slot in SLOWPOKE_WELL_B2F_WATER_SLOTS:
+		assert slot_species(game, slot) in floaters, "slot %d didn't roll a Slowpoke or Slowbro" % slot
+		assert on_surface & 1 << slot, "the slot %d Slowpoke/Slowbro is drawn sunk in the water" % slot
+
+
+def test_route_33_has_two_grass_wanderers(game):
+	game.warp("ROUTE_33", 8, 14)
+	assert slot_species(game, 0) and slot_species(game, 1), "both slots should fill: the chance is 100%"
+	sprites = followers.sprites()
+	drawn = [overworld.struct_field(game, s, overworld.OBJECT_SPRITE) for s in range(overworld.NUM_OBJECT_STRUCTS)]
+	for sprite in ("SPRITE_OW_MON_1", "SPRITE_OW_MON_2"):
+		assert sprites[sprite] in drawn, "%s's wanderer isn't on the map" % sprite
+
+
+def test_route_33_passes_the_wanderer_check():
+	out = subprocess.run([sys.executable, "utils/ow_mon_check.py"], cwd=constants.ROOT,
+		capture_output=True, text=True).stdout
+	assert not [line for line in out.splitlines() if line.startswith("ROUTE_33 ")], out

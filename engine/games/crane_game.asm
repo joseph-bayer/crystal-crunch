@@ -1847,9 +1847,7 @@ CraneRestockDay::
 
 CraneRestock::
 ; The restock man: three plushes not won, kept for the day he first offers them; the one picked is
-; in the machine the next new day. One order at a time.
-	ld hl, CraneRestockHelloText
-	call PrintText
+; in the machine the next new day. One order at a time. He only asks when he has plushes to offer.
 	call UpdateTime
 	ld a, [wCurDay] ; before the bank switch: it's in another bank
 	ld e, a
@@ -1910,6 +1908,8 @@ CraneRestock::
 	and a
 	ld hl, CraneRestockNoneText
 	jmp z, PrintText
+	ld hl, CraneRestockHelloText
+	call PrintText
 	call LoadStandardMenuHeader
 	ld hl, .MenuHeader
 	call CopyMenuHeader

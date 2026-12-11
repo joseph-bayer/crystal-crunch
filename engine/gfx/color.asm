@@ -1575,3 +1575,24 @@ INCLUDE "gfx/beta_poker/beta_poker.pal"
 
 SlotMachinePals:
 INCLUDE "gfx/slots/slots.pal"
+
+ApplyTextboxAttrs::
+; For SetUpTextbox. With sprite updates off, ApplyTilemap sends tiles only, so a cell under the box
+; kept whatever colors it had (the follower star on the sixth party slot drew the box's border
+; red). Send the box's colors too: it fills the screen's bottom third, which one frame of
+; attributes covers.
+	assert TEXTBOX_X == 0 && TEXTBOX_Y == SCREEN_HEIGHT * 2 / 3 && TEXTBOX_HEIGHT == SCREEN_HEIGHT / 3
+	ldh a, [hCGB]
+	and a
+	ret z
+	ld a, [wSpriteUpdatesEnabled]
+	and a
+	ret nz
+	ld a, 2 ; the bottom third
+	ldh [hBGMapThird], a
+	ld a, 2 ; attributes
+	ldh [hBGMapMode], a
+	call DelayFrame
+	ld a, 1 ; back to tiles, which the text printing needs
+	ldh [hBGMapMode], a
+	ret

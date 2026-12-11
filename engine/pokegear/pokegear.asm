@@ -15,6 +15,9 @@ DEF POKEGEAR_JUGGLER_DIGIT_TILE EQU POKEGEAR_JUGGLER_ICON_TILE + 4
 DEF POKEGEAR_SHARED_TILE EQU POKEGEAR_JUGGLER_DIGIT_TILE + 11 ; NUM_JUGGLER_DIGIT_GLYPHS
 DEF POKEGEAR_NAME_TILE EQU POKEGEAR_SHARED_TILE ; the map card's names, 2 lines of 9
 DEF POKEGEAR_NAME_X EQU 11 ; the names' first column, after the tabs and the marker
+DEF POKEGEAR_MARKER_X EQU POKEGEAR_NAME_X - 1 ; the map card's up/down marker
+DEF POKEGEAR_MAP_NAME_X EQU POKEGEAR_NAME_X + 1 ; the map card's name, a blank tile after the marker
+DEF POKEGEAR_MAP_NAME_CELLS EQU SCREEN_WIDTH - POKEGEAR_MAP_NAME_X ; 16 letters a line, past the longest
 
 ; what JugglerCard_Frame asks of the Pokégear
 	const_def 1
@@ -1808,12 +1811,19 @@ Pokegear_BankOneAttrs:
 	jr z, .juggler
 	cp POKEGEARCARD_MAP
 	ret nz
+; the blank after the marker takes the marker's colors
+	hlcoord POKEGEAR_MARKER_X, 0, wAttrmap
+	ld a, [hli]
+	ld [hl], a
+	hlcoord POKEGEAR_MARKER_X, 1, wAttrmap
+	ld a, [hli]
+	ld [hl], a
 	ld a, OAM_BANK1
-	hlcoord POKEGEAR_NAME_X, 0, wAttrmap
-	ld bc, POKEGEAR_NAME_TILES
+	hlcoord POKEGEAR_MAP_NAME_X, 0, wAttrmap
+	ld bc, POKEGEAR_MAP_NAME_CELLS
 	rst ByteFill
-	hlcoord POKEGEAR_NAME_X, 1, wAttrmap
-	ld bc, POKEGEAR_NAME_TILES
+	hlcoord POKEGEAR_MAP_NAME_X, 1, wAttrmap
+	ld bc, POKEGEAR_MAP_NAME_CELLS
 	rst ByteFill
 	ret
 
@@ -1821,20 +1831,25 @@ Pokegear_BankOneAttrs:
 	farjp JugglerCard_Attrs
 
 PokegearMap_PlaceSmallName:
-; The map card's name for landmark a, in the small font: up to 18 letters a line in the 9 tiles
-; after the marker, its two lines split where the name breaks (<BSP> or <WBR>). The tiles are VRAM
+; The map card's name for landmark a, in the small font: up to 16 letters a line in the 8 tiles
+; after the marker and a blank, its two lines split where the name breaks (<BSP> or <WBR>). The tiles are VRAM
 ; bank 1's from POKEGEAR_NAME_TILE, redrawn for each name; Pokegear_BankOneAttrs points the cells
 ; at that bank.
 	ld e, a
 	farcall GetLandmarkName
-	hlcoord POKEGEAR_NAME_X - 1, 0
-	ld [hl], $34 ; the marker
-	hlcoord POKEGEAR_NAME_X - 1, 1
+	hlcoord POKEGEAR_MARKER_X, 0
+	ld a, $34 ; the marker
+	ld [hli], a
 	ld [hl], " "
-	hlcoord POKEGEAR_NAME_X, 0
+	hlcoord POKEGEAR_MARKER_X, 1
+	ld a, " "
+	ld [hli], a
+	ld [hl], a
+	hlcoord POKEGEAR_MAP_NAME_X, 0
 	ld a, POKEGEAR_NAME_TILE
 	call .Cells
-	hlcoord POKEGEAR_NAME_X, 1
+	hlcoord POKEGEAR_MAP_NAME_X, 1
+	ld a, POKEGEAR_NAME_TILE + POKEGEAR_NAME_TILES ; the second line's tiles
 	call .Cells
 	ldh a, [rVBK]
 	push af
@@ -1849,8 +1864,8 @@ PokegearMap_PlaceSmallName:
 	ret
 
 .Cells:
-; a line's tile ids from a, at hl; a goes on past them
-	ld b, POKEGEAR_NAME_TILES
+; a line's first tile ids from a, at hl (its last tile, past the longest name, isn't shown)
+	ld b, POKEGEAR_MAP_NAME_CELLS
 .cell
 	ld [hli], a
 	inc a

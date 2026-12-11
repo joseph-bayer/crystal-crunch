@@ -11,6 +11,8 @@ SurfaceRidingMons:
 	dw REMORAID
 	dw SEAKING
 	dw SHELLDER
+	dw SLOWBRO
+	dw SLOWPOKE
 	dw TENTACOOL
 	dw TENTACRUEL
 	dw 0 ; end

@@ -29,7 +29,20 @@
 - **It can be shiny**, at the 1/512 odds of other gift Pokémon. A shiny one shows its blue spots from the start.
 - **Togepi eggs have their own pattern**, as Elekid eggs do. Sprite by piaCRT.
 
+### TMs
+- **TMs and HMs name their move** when you find one, are given one, see one in a shop's list, or are asked to confirm a Game Corner prize: "TM08 ROCK SMASH" instead of just "TM08".
+
+### Overworld Pokémon
+- **Route 33 has two wild Pokémon in its grass**, so both Raikou and Entei can turn up there at once.
+- **Slowpoke and Slowbro float on the water** in the Slowpoke Well, instead of sinking to the waist.
+
+### Trainers
+- **Clair's Dragonite is an alternate shiny** in the Open League.
+
 ### Fixes
+- **The restock guy only asks for your pick when he has plushes to offer.** With an order already in, or every plush won, he just says so.
+- **A text box no longer turns red** over the party menu's follower star when your follower is sixth.
+- **The Pokégear map's place names have a space** between the ▲▼ marker and the name.
 - **The Togepi egg no longer takes on the last Pokémon you fought**: it could come out shiny or in a form Togepi doesn't have.
 - **The Guide Gent's music starts with his "!"** in Cherrygrove, the way a trainer's does. If you turn his tour down, the town's music comes back.
 - **Pressing A on a wild Pokémon in the overworld makes no sound**, since nothing happens. Pokémon that talk still do.

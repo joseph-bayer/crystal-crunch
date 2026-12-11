@@ -565,8 +565,8 @@ Known gaps:
 
 - On Route 42 there is only one grass slot (Suicune's sighting holds it to three wanderers, two of
   them on water), so with both beasts there only one can be met that visit. The Pokégear still
-  shows both. The same goes for Routes 33, 39 and 44, which also have one grass slot; Route 43
-  has three.
+  shows both. The same goes for Routes 39 and 44, which also have one grass slot; Route 33 has
+  two and Route 43 three.
 - `KeepSwarmClearOfPlayer` can empty a beast's slot after a swarm battle if its spawn tile is the
   player's tile, which leaves it out for the rest of the visit.
 

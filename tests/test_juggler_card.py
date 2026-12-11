@@ -324,9 +324,15 @@ def test_the_map_card_shows_names_in_the_small_font(game, landmark, name):
 	game.press("up", after=60) # the next landmark: this one
 	assert game.peek("wPokegearMapCursorLandmark") == landmark
 	assert game.peek("wTilemap", 10) == 0x34, "the marker"
-	assert list(game.peek("wTilemap", 11, 9)) == list(range(NAME_TILE, NAME_TILE + 9))
-	assert list(game.peek("wTilemap", 31, 9)) == list(range(NAME_TILE + 9, NAME_TILE + 18))
-	assert all(game.peek("wAttrmap", row * 20 + col) & BANK1 for row in (0, 1) for col in range(11, 20))
+	# a blank tile between the marker and the name, in the marker's colors (not bank 1's tiles)
+	assert game.peek("wTilemap", 11) == SPACE and game.peek("wTilemap", 31) == SPACE
+	for row in (0, 1):
+		assert game.peek("wAttrmap", row * 20 + 11) == game.peek("wAttrmap", row * 20 + 10)
+		assert not game.peek("wAttrmap", row * 20 + 11) & BANK1
+	# the name's 8 cells from column 12; each line's ninth tile, past the longest name, isn't shown
+	assert list(game.peek("wTilemap", 12, 8)) == list(range(NAME_TILE, NAME_TILE + 8))
+	assert list(game.peek("wTilemap", 32, 8)) == list(range(NAME_TILE + 9, NAME_TILE + 17))
+	assert all(game.peek("wAttrmap", row * 20 + col) & BANK1 for row in (0, 1) for col in range(12, 20))
 	for i, line in enumerate(name_lines(name)):
 		for t, want in enumerate(expected_tiles(line)):
 			tile = NAME_TILE + i * 9 + t

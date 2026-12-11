@@ -357,3 +357,38 @@ def test_nobody_still_follows_in_the_bug_contest(game):
 	game.wait(30)
 	assert follower_mon_id(game) == 0
 	assert F.object_field(game, F.FOLLOWER_STRUCT, F.OBJECT_SPRITE) == 0, "nobody should be out"
+
+
+def test_a_text_box_over_the_follower_star_gets_its_own_colors(game):
+	"""With the follower 6th, the party menu's star sits on row 12, the text box's top border. A text
+	box opened with sprite updates off sent its tiles but not its colors, so the star's red stayed
+	on the border and the text."""
+	F.take_radio_items(game)
+	game.warp("NEW_BARK_TOWN", 5, 7)
+	game.poke("wFollowerPartySlot", 6)
+	game.press("start")
+	game.wait(30)
+	game.choose("PACK")
+	game.wait(40)
+	for _ in range(6):
+		if "RARE CANDY" in game.screen_text():
+			break
+		game.press("left", after=40)
+	game.choose("RARE CANDY")
+	game.wait(20)
+	game.choose("USE")
+	game.wait(60)
+	game.choose("KINGDRA")
+	for _ in range(60):
+		game.wait(10)
+		if "grew to" in game.screen_text():
+			break
+	else:
+		raise AssertionError("the level-up text never showed. The screen:\n" + game.screen_text())
+	game.wait(10)
+
+	bgmap = game.peek("hBGMapAddress") | game.peek("hBGMapAddress", 1) << 8
+	attrmap = game.peek("wAttrmap", 0, 20 * 18)
+	wrong = [(col, row) for row in range(12, 18) for col in range(20)
+		if game.pyboy.memory[1, bgmap + row * 32 + col] != attrmap[row * 20 + col]]
+	assert not wrong, "these text box cells kept the party menu's colors in VRAM: %s" % wrong

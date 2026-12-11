@@ -259,7 +259,7 @@ CeladonPrizeRoom_AskWhichPrizeText:
 
 CeladonPrizeRoom_ConfirmPurchaseText:
 	text "OK, so you wanted"
-	line "a @"
+	line "@"
 	text_ram wStringBuffer3
 	text "?"
 	done

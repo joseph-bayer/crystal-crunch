@@ -1935,17 +1935,23 @@ def restock_shown(game, map_name="GoldenrodPokecenter1F"):
 
 # The opening words of the owner's lines: what the tests wait for
 RESTOCK_HELLO = "Hey kid"
+RESTOCK_ASK = "Could you help me"
 RESTOCK_ORDERED = "Good choice"
+RESTOCK_COMING = "come back tomorrow"  # "Don't" has a one-tile 't
+RESTOCK_NONE = "completed the"
 TWIN_HELLO = "I have to borrow"
 
 
 def through_restock_hello(game):
-	"""From talking to him: his greeting, then A until his list is up, or until the talk is over when
-	he has none to offer (an order waiting, or every plush won)."""
-	game.wait_for_text(RESTOCK_HELLO)
+	"""From talking to him: his first line (the greeting, or the reminder or none-left line when he
+	has none to offer), then A until his list is up or the talk is over. Returns the text seen."""
+	firsts = (RESTOCK_HELLO, RESTOCK_COMING, RESTOCK_NONE)
+	wait_for(game, lambda: any(first in game.screen_text() for first in firsts), "his first line", 300)
+	seen = []
 	for _ in range(60):
+		seen.append(game.screen_text())
 		if any("CANCEL" in line for line in game.screen_lines()) or not game.peek("wScriptRunning"):
-			return
+			return "\n".join(seen)
 		game.press("a", after=15)
 	raise AssertionError("neither his list nor the talk's end came")
 
@@ -1963,7 +1969,7 @@ def talk_to_restock_man(game):
 	game.warp("GOLDENROD_POKECENTER_1F", RESTOCK_SPOT[0], RESTOCK_SPOT[1] + 1)
 	game.press("up", after=10)
 	game.press("a")
-	through_restock_hello(game)
+	return through_restock_hello(game)
 
 
 def offers(game):
@@ -2133,9 +2139,12 @@ def test_one_order_at_a_time(game):
 	game.poke("wPlushesOrderDay", (game.peek("wCurDay") - 7) & 0xff)
 	for offset in range(OFFERS):
 		game.poke("wPlushesOffers", 0, offset)
-	talk_to_restock_man(game)
+	seen = talk_to_restock_man(game)
 	assert not any("CANCEL" in line for line in game.screen_lines())
 	assert offers(game) == [0, 0, 0]
+	# only the reminder: not his greeting, nor the ask he'd then not follow with a list
+	assert RESTOCK_COMING in seen
+	assert RESTOCK_HELLO not in seen and RESTOCK_ASK not in seen
 
 
 def test_an_order_won_meanwhile_is_dropped(game):
@@ -2152,8 +2161,10 @@ def test_an_order_won_meanwhile_is_dropped(game):
 def test_every_plush_won_he_has_none(game):
 	set_won(game, set(range(1, NUM_SPECIES + 1)))
 	set_weekday(game, TUESDAY)
-	talk_to_restock_man(game)
+	seen = talk_to_restock_man(game)
 	assert not any("CANCEL" in line for line in game.screen_lines())
+	assert RESTOCK_NONE in seen
+	assert RESTOCK_HELLO not in seen and RESTOCK_ASK not in seen
 
 
 TEXT_BOX_TILES = 18

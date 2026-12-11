@@ -176,9 +176,9 @@ StandardMart:
 	call VerticalMenu
 	jr c, .quit
 	ld a, [wMenuCursorY]
-	cp $1
+	dec a
 	jr z, .buy
-	cp $2
+	dec a
 	jr z, .sell
 .quit
 	ld a, STANDARDMART_QUIT
@@ -491,7 +491,7 @@ MartAskPurchaseQuantity:
 	ld a, [hl]
 	and a
 	jmp z, StandardMartAskPurchaseQuantity
-	cp 1
+	dec a
 	jmp z, BargainShopAskPurchaseQuantity
 	jmp RooftopSaleAskPurchaseQuantity
 
@@ -723,9 +723,19 @@ MenuHeader_Buy:
 	db 4, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_NORMAL ; item format
 	dbw 0, wCurMartCount
-	dba PlaceMenuItemName
+	dba .PlaceItemName
 	dba .PrintBCDPrices
 	dba UpdateItemDescription
+
+.PlaceItemName:
+; a TM names its move, "TM08 ROCK SMASH", which fits the list's line
+	push de
+	ld a, [wMenuSelection]
+	ld [wNamedObjectIndex], a
+	farcall GetItemNameWithMove
+	ld de, wStringBuffer1
+	pop hl
+	jmp PlaceString
 
 .PrintBCDPrices:
 	ld a, [wScrollingMenuCursorPosition]

@@ -40,6 +40,44 @@ GetTMHMItemMove:
 	call ConvertCurItemIntoCurTMHM
 	predef_jump GetTMHMMove
 
+GetItemNameWithMove::
+; GetItemName for wNamedObjectIndex, with a TM's or HM's move after its number: "TM08 ROCK SMASH"
+; (17 letters at most). In wStringBuffer1; uses wTMHMMoveNameBackup. Preserves wCurItem.
+	ld a, [wNamedObjectIndex]
+	call GetItemIndexFromID
+	cphl16 FIRST_TMHM_ITEM
+	jmp c, GetItemName
+	ld a, [wCurItem]
+	push af
+	ld a, [wNamedObjectIndex]
+	push af
+	ld [wCurItem], a
+	call GetTMHMItemMove
+	ld a, [wTempTMHM]
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+	ld hl, wStringBuffer1
+	ld de, wTMHMMoveNameBackup
+	ld bc, MOVE_NAME_LENGTH
+	rst CopyBytes
+	pop af
+	ld [wNamedObjectIndex], a
+	pop af
+	ld [wCurItem], a
+	call GetItemName
+	ld hl, wStringBuffer1
+.find_end
+	ld a, [hli]
+	cp "@"
+	jr nz, .find_end
+	dec hl
+	ld a, " "
+	ld [hli], a
+	ld de, wTMHMMoveNameBackup
+	call CopyName2 ; de to hl, up to and with the move's "@"
+	ld de, wStringBuffer1
+	ret
+
 AskTeachTMHM:
 	ld hl, wOptions
 	ld a, [hl]
