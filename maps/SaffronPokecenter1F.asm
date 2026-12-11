@@ -105,6 +105,9 @@ SaffronPokecenter1FCraneRestockManScript:
 	closetext
 	end
 
+SaffronPokecenter1FChanseyScript:
+	jumpstd ChanseyScript
+
 SaffronPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -124,3 +127,4 @@ SaffronPokecenter1F_MapEvents:
 	object_event  8,  6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FFisherScript, -1
 	object_event  1,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FYoungsterScript, -1
 	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN
+	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FChanseyScript, -1

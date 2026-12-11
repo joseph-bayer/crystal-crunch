@@ -300,6 +300,12 @@ ErikaEliteFourInviteText:
 	cont "can count me in."
 	done
 
+CeladonGymNurseScript:
+	jumpstd GymNurseScript
+
+CeladonGymChanseyScript:
+	jumpstd ChanseyScript
+
 CeladonGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -321,3 +327,5 @@ CeladonGym_MapEvents:
 	object_event  4, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsJoAndZoe1, -1
 	object_event  5, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsJoAndZoe2, -1
 	object_event  4,  3, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymVictreebelScript, -1
+	object_event  2, 15, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymNurseScript, -1
+	object_event  1, 15, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymChanseyScript, -1

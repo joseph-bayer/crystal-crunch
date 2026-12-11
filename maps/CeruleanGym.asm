@@ -400,6 +400,12 @@ MistyEliteFourInviteText:
 	cont "holding back!"
 	done
 
+CeruleanGymNurseScript:
+	jumpstd GymNurseScript
+
+CeruleanGymChanseyScript:
+	jumpstd ChanseyScript
+
 CeruleanGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -422,3 +428,5 @@ CeruleanGym_MapEvents:
 	object_event  8,  9, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermParker, EVENT_TRAINERS_IN_CERULEAN_GYM
 	object_event  7, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanGymGuideScript, EVENT_TRAINERS_IN_CERULEAN_GYM
 	object_event  4,  3, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanGymStarmieScript, -1
+	object_event  3, 14, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanGymNurseScript, -1
+	object_event  2, 14, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanGymChanseyScript, -1

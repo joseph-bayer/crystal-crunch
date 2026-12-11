@@ -97,6 +97,9 @@ Route10Pokecenter1FCraneRestockManScript:
 	closetext
 	end
 
+Route10Pokecenter1FChanseyScript:
+	jumpstd ChanseyScript
+
 Route10Pokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -116,3 +119,4 @@ Route10Pokecenter1F_MapEvents:
 	object_event  7,  2, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FGymGuideScript, -1
 	object_event  1,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FCooltrainerFScript, -1
 	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN
+	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route10Pokecenter1FChanseyScript, -1

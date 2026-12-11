@@ -11,6 +11,10 @@
 - **Healing is faster**: the nurse and you wait less between turns, and the balls go onto the machine three times as fast. The jingle still plays to its end.
 - **Your follower hops onto the counter**, going round the other side when someone stands in its way, and disappears while the nurse heals your team, like Pikachu in Yellow, then reappears and hops back down after you, keeping up even if you run. With no follower out, she doesn't wait for one.
 - **A fainted follower comes back** on the counter once it's healed, and after the Pokérus news too.
+- **A Chansey** stands beside the nurse in every Pokémon Center.
+
+### Gyms
+- **A nurse by the entrance of every gym but Seafoam's**, with a Chansey beside her. She heals your team on YES, with the healing jingle and no machine.
 
 ### Following Pokémon
 - **No more Poké Ball after a door**: going through a door, your follower is already standing beside you as the room appears, like Pikachu in Yellow. After Fly, Teleport, an Escape Rope or Dig it pops out of its ball on your first step, and the bike and Surf still keep it in its ball.

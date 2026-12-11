@@ -15,12 +15,14 @@ OverworldMonObjects:
 
 	ow_mon_map AZALEA_GYM
 	ow_mon SCYTHER,    SCYTHER_TEAL_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map BLACKTHORN_DRAGON_SPEECH_HOUSE
 	ow_mon DRATINI,    PLAIN_FORM
 
 	ow_mon_map BLACKTHORN_GYM_1F
 	ow_mon KINGDRA,    PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map BRUNOS_ROOM
 	ow_mon MACHAMP,    PLAIN_FORM
@@ -30,6 +32,7 @@ OverworldMonObjects:
 
 	ow_mon_map CELADON_GYM
 	ow_mon VICTREEBEL, PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map CELADON_MANSION_1F
 	ow_mon MEOWTH,     PLAIN_FORM
@@ -43,6 +46,7 @@ OverworldMonObjects:
 
 	ow_mon_map CERULEAN_GYM
 	ow_mon STARMIE,    PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map CERULEAN_TRADE_SPEECH_HOUSE
 	ow_mon KANGASKHAN, PLAIN_FORM
@@ -52,6 +56,7 @@ OverworldMonObjects:
 
 	ow_mon_map CIANWOOD_GYM
 	ow_mon POLIWRATH,  PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map COPYCATS_HOUSE_1F
 	ow_mon BLISSEY,    PLAIN_FORM
@@ -61,6 +66,7 @@ OverworldMonObjects:
 
 	ow_mon_map ECRUTEAK_GYM
 	ow_mon GENGAR,     PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map ELMS_LAB ; the starters waiting on the table, shiny as the lab rolled them
 	ow_mon CYNDAQUIL,  ELMS_STARTER_FORM
@@ -69,18 +75,21 @@ OverworldMonObjects:
 
 	ow_mon_map FUCHSIA_GYM
 	ow_mon VENOMOTH,   PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map GOLDENROD_DEPT_STORE_B1F
 	ow_mon MACHOKE,    PLAIN_FORM
 
 	ow_mon_map GOLDENROD_GYM
 	ow_mon MILTANK,    PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map ILEX_FOREST
 	ow_mon FARFETCH_D, PLAIN_FORM
 
 	ow_mon_map INDIGO_PLATEAU_POKECENTER_1F
 	ow_mon ABRA,       PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map KARENS_ROOM
 	ow_mon HOUNDOOM,   PLAIN_FORM
@@ -96,6 +105,7 @@ OverworldMonObjects:
 
 	ow_mon_map MAHOGANY_GYM
 	ow_mon PILOSWINE,  PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map MAHOGANY_MART_1F
 	ow_mon DRAGONITE,  PLAIN_FORM
@@ -110,12 +120,14 @@ OverworldMonObjects:
 
 	ow_mon_map OLIVINE_GYM
 	ow_mon STEELIX,    PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map OLIVINE_LIGHTHOUSE_6F
 	ow_mon AMPHAROS,   PLAIN_FORM ; Amphy
 
 	ow_mon_map PEWTER_GYM
 	ow_mon STEELIX,    PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map PEWTER_NIDORAN_SPEECH_HOUSE
 	ow_mon NIDORAN_M,  PLAIN_FORM
@@ -149,6 +161,7 @@ OverworldMonObjects:
 
 	ow_mon_map SAFFRON_GYM
 	ow_mon ALAKAZAM,   PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map SEAFOAM_GYM
 	ow_mon ARCANINE,   PLAIN_FORM
@@ -162,18 +175,21 @@ OverworldMonObjects:
 
 	ow_mon_map VERMILION_GYM
 	ow_mon RAICHU,     PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map VICTORY_ROAD
 	ow_mon MOLTRES,    PLAIN_FORM
 
 	ow_mon_map VIOLET_GYM
 	ow_mon NOCTOWL,    PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map VIOLET_NICKNAME_SPEECH_HOUSE
 	ow_mon PIDGEY,     PLAIN_FORM
 
 	ow_mon_map VIRIDIAN_GYM
 	ow_mon PIDGEOT,    PLAIN_FORM
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map VIRIDIAN_NICKNAME_SPEECH_HOUSE
 	ow_mon SPEAROW,    PLAIN_FORM ; Speary
@@ -181,5 +197,68 @@ OverworldMonObjects:
 
 	ow_mon_map WILLS_ROOM
 	ow_mon XATU,       PLAIN_FORM
+
+	ow_mon_map AZALEA_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map BLACKTHORN_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map CELADON_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map CERULEAN_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map CHERRYGROVE_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map CIANWOOD_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map CINNABAR_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map ECRUTEAK_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map FUCHSIA_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map GOLDENROD_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map LAVENDER_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map MAHOGANY_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map OLIVINE_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map PEWTER_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map ROUTE_10_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map ROUTE_32_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map SAFFRON_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map SILVER_CAVE_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map VERMILION_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map VIOLET_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
+
+	ow_mon_map VIRIDIAN_POKECENTER_1F
+	ow_mon CHANSEY,    PLAIN_FORM
 
 	db -1 ; end of table

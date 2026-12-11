@@ -399,6 +399,12 @@ BlackthornGym1FKingdraText:
 	text "KINGDRA: Drah!"
 	done
 
+BlackthornGym1FNurseScript:
+	jumpstd GymNurseScript
+
+BlackthornGym1FChanseyScript:
+	jumpstd ChanseyScript
+
 BlackthornGym1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -424,3 +430,5 @@ BlackthornGym1F_MapEvents:
 	object_event  9,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerCooltrainerfLola, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornGymGuideScript, -1
 	object_event  4,  3, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornGym1FKingdraScript, -1
+	object_event  2, 15, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornGym1FNurseScript, -1
+	object_event  1, 15, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornGym1FChanseyScript, -1

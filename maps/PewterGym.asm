@@ -231,6 +231,12 @@ BrockEliteFourInviteText:
 	para "Count me in."
 	done
 
+PewterGymNurseScript:
+	jumpstd GymNurseScript
+
+PewterGymChanseyScript:
+	jumpstd ChanseyScript
+
 PewterGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -249,3 +255,5 @@ PewterGym_MapEvents:
 	object_event  2,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperJerry, -1
 	object_event  6, 11, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, PewterGymGuideScript, -1
 	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymSteelixScript, -1
+	object_event  1, 11, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymNurseScript, -1
+	object_event  0, 11, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymChanseyScript, -1

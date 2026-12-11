@@ -399,6 +399,12 @@ EcruteakGymGengarText:
 	text "GENGAR: Gegege…"
 	done
 
+EcruteakGymNurseScript:
+	jumpstd GymNurseScript
+
+EcruteakGymChanseyScript:
+	jumpstd ChanseyScript
+
 EcruteakGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -452,3 +458,5 @@ EcruteakGym_MapEvents:
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EcruteakGymGuideScript, -1
 	object_event  4, 14, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ECRUTEAK_GYM_GRAMPS
 	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakGymGengarScript, -1
+	object_event  2, 15, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakGymNurseScript, -1
+	object_event  1, 15, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakGymChanseyScript, -1

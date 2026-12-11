@@ -292,6 +292,12 @@ VioletGymNoctowlText:
 	text "NOCTOWL: Hoo!"
 	done
 
+VioletGymNurseScript:
+	jumpstd GymNurseScript
+
+VioletGymChanseyScript:
+	jumpstd ChanseyScript
+
 VioletGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -311,3 +317,5 @@ VioletGym_MapEvents:
 	object_event  2, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperAbe, -1
 	object_event  7, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletGymGuideScript, -1
 	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletGymNoctowlScript, -1
+	object_event  2, 13, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletGymNurseScript, -1
+	object_event  1, 13, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletGymChanseyScript, -1

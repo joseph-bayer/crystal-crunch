@@ -285,6 +285,12 @@ LtSurgeEliteFourInviteText:
 	cont "number one!"
 	done
 
+VermilionGymNurseScript:
+	jumpstd GymNurseScript
+
+VermilionGymChanseyScript:
+	jumpstd ChanseyScript
+
 VermilionGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -320,3 +326,5 @@ VermilionGym_MapEvents:
 	object_event  0, 10, SPRITE_JUGGLER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerJugglerHorton, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, VermilionGymGuideScript, -1
 	object_event  4,  2, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymRaichuScript, -1
+	object_event  2, 15, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymNurseScript, -1
+	object_event  1, 15, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymChanseyScript, -1

@@ -372,6 +372,12 @@ AzaleaGymScytherText:
 	text "SCYTHER: Scythaah!"
 	done
 
+AzaleaGymNurseScript:
+	jumpstd GymNurseScript
+
+AzaleaGymChanseyScript:
+	jumpstd ChanseyScript
+
 AzaleaGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -394,3 +400,5 @@ AzaleaGym_MapEvents:
 	object_event  5, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAmyandmay2, -1
 	object_event  7, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, AzaleaGymGuideScript, -1
 	object_event  4,  7, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaGymScytherScript, -1
+	object_event  3, 14, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaGymNurseScript, -1
+	object_event  2, 14, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaGymChanseyScript, -1

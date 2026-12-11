@@ -415,6 +415,12 @@ JanineEliteFourInviteText:
 	cont "battling skills!"
 	done
 
+FuchsiaGymNurseScript:
+	jumpstd GymNurseScript
+
+FuchsiaGymChanseyScript:
+	jumpstd ChanseyScript
+
 FuchsiaGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -436,3 +442,5 @@ FuchsiaGym_MapEvents:
 	object_event  4,  2, SPRITE_FUCHSIA_GYM_4, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CamperBarryScript, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaGymGuideScript, -1
 	object_event  0, 10, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymVenomothScript, -1
+	object_event  2, 15, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymNurseScript, -1
+	object_event  1, 15, SPRITE_OW_MON_2, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymChanseyScript, -1

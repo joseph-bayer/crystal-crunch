@@ -419,3 +419,33 @@ BlackjackDealerSideText::
 	cont "the front of the"
 	cont "table."
 	done
+
+GymNurseMornText:
+	text "Good morning!"
+	line "I'm here to heal"
+	cont "gym challengers."
+	done
+
+GymNurseDayText:
+	text "Hello!"
+	line "I'm here to heal"
+	cont "gym challengers."
+	done
+
+GymNurseEveText:
+	text "Good evening!"
+	line "I'm here to heal"
+	cont "gym challengers."
+	done
+
+GymNurseNiteText:
+	text "Good evening!"
+	line "You're out late."
+
+	para "I'm here to heal"
+	line "gym challengers."
+	done
+
+ChanseyText:
+	text "CHANSEY: Chansey!"
+	done

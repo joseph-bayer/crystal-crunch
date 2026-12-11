@@ -46,6 +46,9 @@ SilverCavePokecenter1FCraneRestockManScript:
 	closetext
 	end
 
+SilverCavePokecenter1FChanseyScript:
+	jumpstd ChanseyScript
+
 SilverCavePokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -63,3 +66,4 @@ SilverCavePokecenter1F_MapEvents:
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FNurseScript, -1
 	object_event  1,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 2, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FGrannyScript, -1
 	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN
+	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FChanseyScript, -1

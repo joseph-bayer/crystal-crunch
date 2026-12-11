@@ -56,6 +56,8 @@ StdScripts::
 	add_stdscript HappinessCheckScript
 	add_stdscript BlackjackTableScript
 	add_stdscript BlackjackDealerScript
+	add_stdscript GymNurseScript
+	add_stdscript ChanseyScript
 
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set
@@ -1820,4 +1822,59 @@ BlackjackDealerScript:
 	waitbutton
 	closetext
 	turnobject LAST_TALKED, DOWN
+	end
+
+; How long MUSIC_HEAL plays (135 frames), in `pause` steps of 4 frames, so the map music comes back
+; as it ends
+DEF GYM_NURSE_JINGLE_PAUSE EQU (135 + 3) / 4
+
+GymNurseScript:
+; A gym's nurse, by the entrance: the Pokémon Center nurse's heal without the counter or the
+; machine, just the jingle
+	faceplayer
+	opentext
+	checktime MORN
+	iftrue .morn
+	checktime DAY
+	iftrue .day
+	checktime EVE
+	iftrue .eve
+	farwritetext GymNurseNiteText
+	sjump .ask
+.morn
+	farwritetext GymNurseMornText
+	sjump .ask
+.day
+	farwritetext GymNurseDayText
+	sjump .ask
+.eve
+	farwritetext GymNurseEveText
+.ask
+	promptbutton
+	farwritetext NurseAskHealText
+	yesorno
+	iffalse .done
+	farwritetext NurseTakePokemonText
+	pause 8
+	closetext
+	special HealParty
+	playmusic MUSIC_HEAL
+	pause GYM_NURSE_JINGLE_PAUSE
+	special RestartMapMusic
+	opentext
+	farwritetext NurseReturnPokemonText
+	pause 6
+.done
+	farwritetext NurseGoodbyeText
+	waitbutton
+	closetext
+	end
+
+ChanseyScript:
+; The Chansey beside a nurse, in a Pokémon Center or a gym
+	opentext
+	farwritetext ChanseyText
+	cry CHANSEY
+	waitbutton
+	closetext
 	end

@@ -65,3 +65,4 @@
 	tilecoll WALL, WALL, WALL, FLOOR ; 40
 	tilecoll COUNTER, COUNTER, FLOOR, FLOOR ; 41
 	tilecoll WALL, WALL, COUNTER, FLOOR ; 42
+	tilecoll WALL, WALL, WALL, FLOOR ; 43

@@ -201,6 +201,9 @@ EcruteakPokecenter1FCraneRestockManScript:
 	closetext
 	end
 
+EcruteakPokecenter1FChanseyScript:
+	jumpstd ChanseyScript
+
 EcruteakPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -221,3 +224,4 @@ EcruteakPokecenter1F_MapEvents:
 	object_event  5,  3, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FGymGuideScript, -1
 	object_event  0,  7, SPRITE_BILL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ECRUTEAK_POKE_CENTER_BILL
 	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN
+	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FChanseyScript, -1

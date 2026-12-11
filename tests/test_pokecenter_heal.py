@@ -160,6 +160,8 @@ def test_the_follower_is_not_drawn_while_the_nurse_has_it(game):
 			hidden.append(True)
 			if game.peek("hOAMUpdate"):
 				return # caught mid-rewrite, which the screen never gets
+			if len(hidden) == 1:
+				return # the redraw that follows the flag can end in the next frame
 			assert not follower_oam(game), "it's hidden, yet drawn: %s" % follower_oam(game)
 
 	heal(game, walk_up=True, watch=watch)

@@ -162,6 +162,9 @@ CeladonPokecenter1FCraneRestockManScript:
 	closetext
 	end
 
+CeladonPokecenter1FChanseyScript:
+	jumpstd ChanseyScript
+
 CeladonPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -182,3 +185,4 @@ CeladonPokecenter1F_MapEvents:
 	object_event  8,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FCooltrainerFScript, -1
 	object_event  4,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonEusine, EVENT_SET_WHEN_FOUGHT_HO_OH
 	object_event  8,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FCraneRestockManScript, EVENT_CRANE_RESTOCK_MAN
+	object_event  4,  1, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FChanseyScript, -1
