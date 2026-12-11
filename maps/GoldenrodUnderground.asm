@@ -452,8 +452,7 @@ GoldenrodUndergroundStylistScript:
 	writetext GoldenrodUndergroundStylistPutOnText
 	yesorno
 	iffalse .Later
-	special StylistWearColor
-	sjump .SuitsYou
+	sjump .Spin
 
 .Later:
 	writetext GoldenrodUndergroundStylistLaterText
@@ -464,7 +463,20 @@ GoldenrodUndergroundStylistScript:
 .ChangeStyle:
 	special StylistChangeStyle
 	iffalse .ChangeStyleDone
+.Spin:
+; The follower's hop needs the tiles the text box's font takes, so the box closes first.
+	closetext
+	applymovement PLAYER, GoldenrodUndergroundStylistSpinMovement
+	playsound SFX_TWINKLE
+	special StylistWearColor
+	applymovement PLAYER, GoldenrodUndergroundStylistSpinMovement
+	waitsfx
+	callasm FollowerIsOut
+	iffalse .SuitsYou
+	applymovement FOLLOWER, GoldenrodUndergroundStylistHopMovement
+	callasm RestoreFollowerAfterMovement
 .SuitsYou:
+	opentext
 	writetext GoldenrodUndergroundStylistSuitsYouText
 	waitbutton
 .ChangeStyleDone:
@@ -780,6 +792,23 @@ GoldenrodUndergroundWeAreNotOpenTodayText:
 	text "We're not open"
 	line "today."
 	done
+
+GoldenrodUndergroundStylistSpinMovement:
+; one full turn, from facing the stylist back to her
+	turn_head DOWN
+	step_sleep 3
+	turn_head LEFT
+	step_sleep 3
+	turn_head UP
+	step_sleep 3
+	turn_head RIGHT
+	step_sleep 3
+	step_end
+
+GoldenrodUndergroundStylistHopMovement:
+	jump_in_place
+	jump_in_place
+	step_end
 
 StylistIntroUp5FaceLeft:
 	step UP

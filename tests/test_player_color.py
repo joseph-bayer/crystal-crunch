@@ -622,12 +622,104 @@ def test_change_style_b_keeps_the_color(game):
 	assert_player_wears(game, "GREEN")
 
 
+OBJECT_FACING = 0x0d
+OBJECT_SPRITE_Y_OFFSET = 0x1a
+OW_DOWN, OW_UP, OW_LEFT, OW_RIGHT = 0, 4, 8, 12
+SPIN_TURN = [OW_DOWN, OW_LEFT, OW_UP, OW_RIGHT]
+
+
+def watch_the_spin(game, frames=900):
+	"""Frame by frame until her compliment shows: the player's color and facing, and the follower's
+	height. Facings are kept only when they change."""
+	from harness import followers as F
+	genders, facings, follower_y = [], [], []
+	for frame in range(frames):
+		game.wait(1)
+		genders.append(game.peek("wPlayerGender"))
+		facing = player_field(game, OBJECT_FACING) & 0b1100
+		if not facings or facings[-1][1] != facing:
+			facings.append((frame, facing))
+		follower_y.append(F.object_field(game, F.FOLLOWER_STRUCT, OBJECT_SPRITE_Y_OFFSET))
+		if frame % 4 == 0 and SUITS_YOU in game.screen_text():
+			return genders, facings, follower_y
+	raise AssertionError("never got the compliment. The screen:\n%s" % game.screen_text())
+
+
+def airborne_runs(heights):
+	runs, run = [], 0
+	for y in heights:
+		if y:
+			run += 1
+		elif run:
+			runs.append(run)
+			run = 0
+	return runs + ([run] if run else [])
+
+
+def assert_spun_into(game, sounds, genders, facings, follower_y, old, new):
+	from test_blackjack import sfx_constants
+	assert genders[-1] == new, "in the new color by the end"
+	change = len(genders) - genders[::-1].index(old) # the color screen shows the new one before
+	before = [(frame, f) for frame, f in facings if frame < change]
+	after = [f for frame, f in facings if frame >= change]
+	assert [f for _, f in before[-4:]] == SPIN_TURN, "a full turn in the old color: %s" % facings
+	assert genders[before[-4][0]] == old, "the spin starts in the old color"
+	assert after[-4:] == SPIN_TURN, "a full turn in the new color: %s" % facings
+	assert facings[-1][1] == OW_RIGHT, "facing the stylist again"
+	assert sounds.count(sfx_constants()["SFX_TWINKLE"]) == 1, sounds
+	hops = airborne_runs(follower_y[change:])
+	assert len(hops) == 2, "the follower hops twice after the spin, before the text: %s" % hops
+
+
+def test_change_style_spins_into_the_new_color(game):
+	from harness import followers as F
+	from test_blackjack import record_sounds
+	F.take_radio_items(game)
+	game.poke("wRepelEffect", 250)
+	set_color(game, "RED", False)
+	open_change_style(game)
+	game.press("right", after=30)
+	assert_picker_shows(game, "BLUE", False)
+	sounds = record_sounds(game)
+	game.press("a", after=0)
+	genders, facings, follower_y = watch_the_spin(game)
+	assert_spun_into(game, sounds, genders, facings, follower_y,
+		gender_byte("RED", False), gender_byte("BLUE", False))
+	press_until(game, lambda: idle(game), "back on the map")
+	assert_player_wears(game, "BLUE")
+
+
+def test_putting_on_a_bought_color_spins(game):
+	from harness import followers as F
+	from test_blackjack import record_sounds
+	F.take_radio_items(game)
+	game.poke("wRepelEffect", 250)
+	for color in STORE_COLORS:
+		own(game, color, False)
+	set_color(game, "RED", False)
+	set_money(game, PRICE)
+	open_buy_menu(game)
+	color = on_sale(game)[0]
+	buy(game, color)
+	sounds = record_sounds(game)
+	game.press("a", after=0) # YES
+	genders, facings, follower_y = watch_the_spin(game)
+	assert_spun_into(game, sounds, genders, facings, follower_y,
+		gender_byte("RED", False), gender_byte(color, False))
+	press_until(game, lambda: idle(game), "the end of the sale")
+	assert_player_wears(game, color)
+
+
 def test_change_style_same_color_says_nothing(game):
 	set_color(game, "GREEN", True)
 	game.warp("PLAYERS_HOUSE_2F", 3, 3)
 	open_change_style(game)
 	assert_picker_shows(game, "GREEN", True)
+	from test_blackjack import record_sounds
+	sounds = record_sounds(game)
 	assert not said_suits_you(close_picker(game)), "no change, no compliment"
+	from test_blackjack import sfx_constants
+	assert sfx_constants()["SFX_TWINKLE"] not in sounds, "no spin, no twinkle"
 	assert game.peek("wPlayerGender") == gender_byte("GREEN", True)
 
 

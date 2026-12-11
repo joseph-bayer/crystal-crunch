@@ -1161,7 +1161,7 @@ _CheckActiveFollowerBallAnim::
 	pop bc
 	ret
 
-FollowerIsOut:
+FollowerIsOut::
 ; wScriptVar = TRUE when a follower is on the map and not in its ball, i.e. there is a sprite a
 ; script can move. FALSE for nobody following, or one recalled into its ball.
 	ld a, [wFollowerFlags]
