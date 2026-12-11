@@ -24,7 +24,13 @@
 - **Your follower's happy hops and its jumps down ledges are slower**, matching Pikachu's in Yellow. Its ledge jump used to be four times as fast as yours; running, it still keeps up.
 - **Pokémon in the overworld no longer flick to another frame when a text box opens**, as a gym leader's Pokémon did when you talked to it.
 
+### The Togepi egg
+- **Elm's aide's Togepi egg takes longer to hatch**: 3 step cycles instead of 1, so it no longer hatches almost the moment you get it.
+- **It can be shiny**, at the 1/512 odds of other gift Pokémon. A shiny one shows its blue spots from the start.
+- **Togepi eggs have their own pattern**, as Elekid eggs do. Sprite by piaCRT.
+
 ### Fixes
+- **The Togepi egg no longer takes on the last Pokémon you fought**: it could come out shiny or in a form Togepi doesn't have.
 - **The Guide Gent's music starts with his "!"** in Cherrygrove, the way a trainer's does. If you turn his tour down, the town's music comes back.
 - **Pressing A on a wild Pokémon in the overworld makes no sound**, since nothing happens. Pokémon that talk still do.
 - **Prof. Oak no longer turns into garbage when he walks** at Mr. Pokémon's house.

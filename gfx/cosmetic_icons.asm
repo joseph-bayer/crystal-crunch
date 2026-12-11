@@ -46,3 +46,4 @@ KingdraBetaIcon::  INCBIN "gfx/icons/kingdra_beta.2bpp"
 
 EggPlainIcon::  INCBIN "gfx/icons/egg.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
 EggElekidIcon:: INCBIN "gfx/icons/egg_elekid.2bpp"
+EggTogepiIcon:: INCBIN "gfx/icons/egg_togepi.2bpp" ; for now a copy of the Elekid egg's

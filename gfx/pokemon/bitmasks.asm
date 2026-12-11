@@ -249,3 +249,4 @@ NewMonBitmasks:     INCLUDE "gfx/pokemon/new_mon/bitmask.asm"
 InjectorBitmaskRoom:: ds INJECTOR_BITMASK_ROOM * NUM_NEW_MONS ; the starter injector's, per slot
 EggBitmasks:        INCLUDE "gfx/pokemon/egg/bitmask.asm"
 EggElekidBitmasks:  INCLUDE "gfx/pokemon/egg_elekid/bitmask.asm"
+EggTogepiBitmasks:  INCLUDE "gfx/pokemon/egg_togepi/bitmask.asm"

@@ -102,3 +102,4 @@ NewMonFrames:     INCLUDE "gfx/pokemon/new_mon/frames.asm"
 InjectorFramesRoom:: ds INJECTOR_FRAMES_ROOM * NUM_NEW_MONS ; the starter injector's, per slot
 EggFrames:        INCLUDE "gfx/pokemon/egg/frames.asm"
 EggElekidFrames:  INCLUDE "gfx/pokemon/egg_elekid/frames.asm"
+EggTogepiFrames:  INCLUDE "gfx/pokemon/egg_togepi/frames.asm"

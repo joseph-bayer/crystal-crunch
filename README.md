@@ -370,7 +370,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 - Fewer step cycles required to hatch eggs.
 - Updated "hatching soon" and egg animation logic to scale down with the lower overall cycles.
 - Eggs have blue spots when shiny.
-- Eggs that will hatch into Elekid have their own pattern.
+- Eggs that will hatch into Elekid or Togepi have their own pattern.
 - The Day-Care Man stands outside the fence when an egg is ready.
 - Hatched Pokémon show a Poké Ball as the ball they were caught in.
 - Updated the Route 34 map to remove the grass patch in the egg hatching path.
@@ -507,7 +507,7 @@ If you hit a bug, please mention which emulator you're using when you report it.
 - A shiny symbol appears below the Pokémon's name when it's shiny.
 - Eggs are blue when shiny.
 - Standard odds **1/8192**
-- Gift Pokémon **1/512**
+- Gift Pokémon **1/512**, the Togepi egg from Elm's aide included
 - Swarm Pokémon **1/512**
 - Pokémon wandering in the overworld **1/2048**
   - The last 5 shinies that appear among wandering Pokémon are remembered, including swarm and population shinies (Hidden Grove, the Ruins of Alph Inner Chamber). Leave and come back, battle something else nearby, or save and quit, and the shiny is still there until you battle it. A shiny in the Bug Catching Contest lasts until the contest ends.
@@ -599,6 +599,8 @@ Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal
   - Juggler overworld sprite
 - **MauveSea**
   - Giovanni's trainer sprite
+- **piaCRT**
+  - Togepi egg sprite
 - **[Nayru62](https://github.com/Nayru62)**
   - Pokédex tab, page number and symbol tiles, and the Pokégear's time of day icons, from Nayru's Pokédex
 - **[Polished Crystal](https://github.com/Rangi42/polishedcrystal)**

@@ -769,4 +769,5 @@ DEF NUM_SUICUNE_FORMS EQU const_value ; 2
   const_def 0
   const EGG_PLAIN_PATTERN  ; 0
   const EGG_ELEKID_PATTERN ; 1
-DEF NUM_EGG_PATTERNS EQU const_value ; 2
+  const EGG_TOGEPI_PATTERN ; 2
+DEF NUM_EGG_PATTERNS EQU const_value ; 3

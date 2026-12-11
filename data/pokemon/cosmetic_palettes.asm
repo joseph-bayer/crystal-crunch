@@ -10,6 +10,8 @@ INCBIN	"gfx/pokemon/egg/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/egg/shiny.pal"
 INCBIN	"gfx/pokemon/egg_elekid/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/egg_elekid/shiny.pal"
+INCBIN	"gfx/pokemon/egg_togepi/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/egg_togepi/shiny.pal"
 	assert_table_length NUM_EGG_PATTERNS
 
 PikachuPalettes:

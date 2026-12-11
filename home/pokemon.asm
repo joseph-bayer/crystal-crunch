@@ -362,6 +362,8 @@ SpecialEggPatterns:
 ; EGG_PLAIN_PATTERN. Each pattern needs a row in the EGG tables listed in adding_cosmetic_forms.md.
 	dw ELEKID
 	db EGG_ELEKID_PATTERN
+	dw TOGEPI
+	db EGG_TOGEPI_PATTERN
 	dw 0 ; end
 
 if DEF(_DEBUG)

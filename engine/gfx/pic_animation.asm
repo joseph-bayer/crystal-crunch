@@ -1045,6 +1045,7 @@ EggFramesPointers:
 	table_width 3
 	dba EggFrames
 	dba EggElekidFrames
+	dba EggTogepiFrames
 	assert_table_length NUM_EGG_PATTERNS
 
 GetMonBitmaskPointer:
@@ -1119,6 +1120,7 @@ EggBitmasksPointers:
 	table_width 3
 	dba EggBitmasks
 	dba EggElekidBitmasks
+	dba EggTogepiBitmasks
 	assert_table_length NUM_EGG_PATTERNS
 
 PokeAnim_GetSpeciesOrMonWithForm:
@@ -1141,10 +1143,8 @@ PokeAnim_GetSpeciesOrMonWithForm:
 	ld a, h
 	or l
 	ld a, [wPokeAnimForm]
-	jr z, .pokemon_without_cosmetic_form
-	ret
-
-.pokemon_without_cosmetic_form
+	ret nz
+	; a Pokémon without cosmetic forms
 	ld a, [wPokeAnimSpecies]
 	ret
 

@@ -832,6 +832,21 @@ SendMonIntoBox:
 	scf
 	ret
 
+GiftEggForm:
+; a = PLAIN_FORM, shiny 1/512 of the time (and then maybe an alternate shiny). Preserves bc, de and hl.
+	call Random
+	and a
+	jr nz, .plain ; 255/256 not shiny
+	call Random
+	cp GIFT_SHINY_NUMERATOR
+	jr nc, .plain ; 128/256 still not shiny
+	ld a, PLAIN_FORM | SHINY_MASK
+	jmp RollAltShiny
+
+.plain
+	xor a ; PLAIN_FORM
+	ret
+
 GiveEgg::
 	ld a, [wCurPartySpecies]
 	push af
@@ -848,6 +863,9 @@ GiveEgg::
 	call CheckSeenMon
 	push bc
 
+	; The egg's form byte: plain, not whatever the last battle's enemy left, and shiny at the gift odds
+	call GiftEggForm
+	ld [wEnemyMonForm], a
 	farcall DexFormsHoldOn ; an egg isn't a Pokémon met
 	call TryAddMonToParty
 	farcall DexFormsHoldOff

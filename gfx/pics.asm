@@ -863,6 +863,8 @@ ExeggutorRBBackpic:  INCBIN "gfx/pokemon/exeggutor_rb/back.2bpp.lz"
 
 SECTION "Pics 24", ROMX
 
+EggTogepiPic:           	INCBIN "gfx/pokemon/egg_togepi/front.animated.2bpp.lz"
+
 ; The Red/Blue Dratini line
 DratiniRBFrontpic: INCBIN "gfx/pokemon/dratini_rb/front.animated.2bpp.lz"
 DratiniRBBackpic:  INCBIN "gfx/pokemon/dratini_rb/back.2bpp.lz"

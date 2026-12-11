@@ -490,6 +490,8 @@ EggPicPointers::
 	dbw -1, -1
 	dba EggElekidPic
 	dbw -1, -1
+	dba EggTogepiPic
+	dbw -1, -1
 	assert_table_length NUM_EGG_PATTERNS
 
 IgglybuffPicPointers::

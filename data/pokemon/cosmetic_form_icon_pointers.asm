@@ -311,6 +311,7 @@ EggIconPointers:
 	table_width 2, EggIconPointers
 	dw EggPlainIcon
 	dw EggElekidIcon
+	dw EggTogepiIcon
 	assert_table_length NUM_EGG_PATTERNS
 
 UnownIconPointers:

@@ -303,4 +303,5 @@ POPS
 IconPaletteOrderForms:
 	dwbb ARBOK, ARBOK_ROCKET_FORM, 0
 	dwbb MACHOKE, MACHOKE_RB_FORM, 0
+	dwbb EGG, EGG_TOGEPI_PATTERN, ICON_PAL_OFFWHITE ; an egg's "form" here is its pattern
 	dw 0 ; terminator -- add entries above this line
