@@ -1,7 +1,7 @@
 """The CRANE GAME in every Pokémon Center but Indigo Plateau's.
 
 Talking to the machine checks for coins and the Coin Case like the other Game Corner games. A credit
-is 20 coins for two drops. The claw sweeps along the rail on its own and A drops it. The plushes ride
+is 10 coins for two drops. The claw sweeps along the rail on its own and A drops it. The plushes ride
 a belt, so where a plush is when the claw touches down is what counts: within 7 pixels the claw holds
 it, whatever the species, and it never slips. A plush it takes goes down the chute and is recorded in wPlushes, one bit a species, saved in SRAM
 copies of its own. The two plushes on the belt are the day's, picked at random the first time the
@@ -29,7 +29,7 @@ from test_blackjack import give_coin_case, record_sounds, set_coins, sfx_constan
 from test_level_scaling import species_index
 
 ROOT = data.ROOT
-COST, DROPS, STOCK = 20, 2, 2
+COST, DROPS, STOCK = 10, 2, 2
 SLOTS = STOCK + 1  # and the item ball
 BALL = STOCK
 BALL_INDEX = 0xffff
@@ -96,7 +96,7 @@ MESSAGE_LENGTH = ROW_CHARS + 4
 TERMINATOR = 0x50
 NO_BUTTON = 0xff
 BUTTON_MARKS = ("(A)", "(B)")
-ASK_TEXT = "(A) PAY 20 COINS     (B) QUIT"
+ASK_TEXT = "(A) PAY 10 COINS     (B) QUIT"
 ASK_CELLS = (1, 11)
 EMPTY_TEXT = "IT'S EMPTY! COME BACK TOMORROW! (A) OK"
 MISSED_TEXT = "MISSED. (A) OK"
@@ -184,7 +184,7 @@ def bar(game):
 
 
 def wait_for_question(game, frames=900):
-	"""PAY 20 COINS up, A to play and B to quit."""
+	"""PAY 10 COINS up, A to play and B to quit."""
 	wait_for(game, lambda: state(game) == ASK and bar(game) == BAR_PLAY, "the question", frames)
 	assert message(game) == said(ASK_TEXT)
 	assert button_cells(game) == ASK_CELLS
@@ -643,7 +643,7 @@ def test_the_ask_row(game):
 	assert bar(game) == BAR_PLAY
 	row = message_row(game)
 	assert row == laid_out(ASK_TEXT)[0]
-	assert row == "     PAY 20 COINS" + " " * 8 + "QUIT", row  # the margin, the buttons' tiles
+	assert row == "     PAY 10 COINS" + " " * 8 + "QUIT", row  # the margin, the buttons' tiles
 	assert strip_tiles(game, TEXT_TILES, TEXT_TILES_WIDE) == small_text(game, row, TEXT_TILES_WIDE)
 	for x in range(TEXT_TILES_WIDE):
 		want = {1: BUTTON_A, 11: BUTTON_B}.get(x, TEXT_TILES + x)

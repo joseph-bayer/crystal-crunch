@@ -514,7 +514,7 @@ DEF LCDC_DEFAULT EQU LCDC_ON | LCDC_WIN_9C00 | LCDC_WIN_ON | LCDC_BLOCK21 | LCDC
 DEF IE_DEFAULT EQU IE_SERIAL | IE_TIMER | IE_STAT | IE_VBLANK
 
 ; the CRANE GAME (engine/games/crane_game.asm)
-DEF CRANE_COST         EQU 20 ; coins a credit
+DEF CRANE_COST         EQU 10 ; coins a credit
 DEF CRANE_DROPS        EQU 2  ; drops a credit
 DEF CRANE_STOCK        EQU 2  ; plushes in the machine a day
 DEF CRANE_BALL_SLOT    EQU CRANE_STOCK ; and an item ball after them
