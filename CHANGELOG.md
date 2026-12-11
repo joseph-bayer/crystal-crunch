@@ -16,6 +16,9 @@
 ### Gyms
 - **A nurse by the entrance of every gym but Seafoam's**, with a Chansey beside her. She heals your team on YES, with the healing jingle and no machine.
 
+### The stylist
+- **The Goldenrod Underground stylist compliments a new look**: "That color really suits you!" after you change color or put on one you just bought.
+
 ### Following Pokémon
 - **No more Poké Ball after a door**: going through a door, your follower is already standing beside you as the room appears, like Pikachu in Yellow. After Fly, Teleport, an Escape Rope or Dig it pops out of its ball on your first step, and the bike and Surf still keep it in its ball.
 - **A revived follower comes back**, popping out of its ball on your first step, as does one you pick from the party with nobody following.

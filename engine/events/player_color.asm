@@ -368,11 +368,20 @@ PlayerPicPalettes:
 
 StylistChangeStyle:
 ; The Goldenrod stylist's CHANGE STYLE: the color screen with every color the player owns, then the
-; player's sprite in the new color, without a warp.
+; player's sprite in the new color, without a warp. wScriptVar = TRUE if the color changed.
+	ld a, [wPlayerGender]
+	push af
 	call DisableSpriteUpdates
 	ld a, PLAYERCOLORPICKER_OWNED
 	call PlayerColorPicker
 	call SetPlayerObjectPal
+	pop bc
+	ld a, [wPlayerGender]
+	sub b ; FALSE if the same
+	jr z, .same
+	ld a, TRUE
+.same
+	ld [wScriptVar], a
 	jmp ReturnToMapWithSpeechTextbox
 
 StylistWearColor:

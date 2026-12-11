@@ -543,11 +543,21 @@ def idle(game):
 
 
 def press_until(game, condition, what, presses=40):
+	"""Press A until condition holds; return every screen seen on the way."""
+	seen = []
 	for _ in range(presses):
+		seen.append(game.screen_text())
 		if condition():
-			return
+			return seen
 		game.press("a", after=30)
 	raise AssertionError("never got %s. The screen:\n%s" % (what, game.screen_text()))
+
+
+SUITS_YOU = "suits you!"
+
+
+def said_suits_you(seen):
+	return any(SUITS_YOU in screen for screen in seen)
 
 
 def talk_to_stylist(game):
@@ -566,9 +576,11 @@ def open_change_style(game):
 
 
 def close_picker(game, button="a"):
+	"""Close the color screen; return every screen seen until back on the map."""
 	game.press(button, after=60)
-	press_until(game, lambda: idle(game), "back on the map")
+	seen = press_until(game, lambda: idle(game), "back on the map")
 	game.wait(30)
+	return seen
 
 
 def test_change_style_switches_to_an_owned_color(game):
@@ -580,7 +592,7 @@ def test_change_style_switches_to_an_owned_color(game):
 		assert_picker_shows(game, color, False)
 	game.press("left", after=30)
 	assert_picker_shows(game, "TEAL", False)
-	close_picker(game)
+	assert said_suits_you(close_picker(game)), "a new color gets a compliment"
 	assert game.in_map(STYLIST_MAP) and game.position() == STYLIST_SPOT, "no warp"
 	assert game.peek("wPlayerGender") == gender_byte("TEAL", False)
 	assert_player_wears(game, "TEAL")
@@ -604,9 +616,18 @@ def test_change_style_b_keeps_the_color(game):
 	assert_picker_shows(game, "GREEN", True)
 	game.press("right", after=30)
 	assert_picker_shows(game, "RED", True)
-	close_picker(game, "b")
+	assert not said_suits_you(close_picker(game, "b")), "B backs out without a word"
 	assert game.peek("wPlayerGender") == gender_byte("GREEN", True)
 	assert_player_wears(game, "GREEN")
+
+
+def test_change_style_same_color_says_nothing(game):
+	set_color(game, "GREEN", True)
+	game.warp("PLAYERS_HOUSE_2F", 3, 3)
+	open_change_style(game)
+	assert_picker_shows(game, "GREEN", True)
+	assert not said_suits_you(close_picker(game)), "no change, no compliment"
+	assert game.peek("wPlayerGender") == gender_byte("GREEN", True)
 
 
 def open_buy_menu(game):
@@ -641,7 +662,7 @@ def test_stylist_sells_three_colors(game):
 	buy(game, stock[1])
 	game.choose("NO")
 	game.wait_for_text("anytime")
-	press_until(game, lambda: idle(game), "the end of the sale")
+	assert not said_suits_you(press_until(game, lambda: idle(game), "the end of the sale"))
 	assert game.event_flag("EVENT_OWNS_PLAYER_COLOR_" + stock[1])
 	assert money(game) == 5
 	assert on_sale(game) == [stock[0], stock[2]], "the sold color should leave today's stock"
@@ -655,7 +676,8 @@ def test_stylist_puts_the_new_color_on(game):
 	color = on_sale(game)[0]
 	buy(game, color)
 	game.choose("YES")
-	press_until(game, lambda: idle(game), "the end of the sale")
+	seen = press_until(game, lambda: idle(game), "the end of the sale")
+	assert said_suits_you(seen), "wearing a new color gets a compliment"
 	assert game.event_flag("EVENT_OWNS_PLAYER_COLOR_" + color)
 	assert game.in_map(STYLIST_MAP) and game.position() == STYLIST_SPOT, "no warp"
 	assert game.peek("wPlayerGender") == gender_byte(color, False)

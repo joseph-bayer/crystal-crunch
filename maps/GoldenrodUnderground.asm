@@ -437,8 +437,7 @@ GoldenrodUndergroundStylistScript:
 	yesorno
 	iffalse .Later
 	special StylistWearColor
-	closetext
-	end
+	sjump .SuitsYou
 
 .Later:
 	writetext GoldenrodUndergroundStylistLaterText
@@ -448,6 +447,11 @@ GoldenrodUndergroundStylistScript:
 
 .ChangeStyle:
 	special StylistChangeStyle
+	iffalse .ChangeStyleDone
+.SuitsYou:
+	writetext GoldenrodUndergroundStylistSuitsYouText
+	waitbutton
+.ChangeStyleDone:
 	closetext
 	end
 
@@ -877,6 +881,11 @@ GoldenrodUndergroundStylistPutOnText:
 GoldenrodUndergroundStylistLaterText:
 	text "Change into it"
 	line "anytime!"
+	done
+
+GoldenrodUndergroundStylistSuitsYouText:
+	text "That color really"
+	line "suits you!"
 	done
 
 GoldenrodUndergroundStylistCancelText:
