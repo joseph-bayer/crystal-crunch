@@ -152,6 +152,9 @@ DEF NO_VOLUME_SCRIPT EQU $ff
 ; wave_bank 1 waves (see WaveSamples2 in audio/wave_samples.asm)
 DEF NUM_WAVE_SAMPLES_2 EQU 6
 
+; Drumkits in audio/drumkits.asm; toggle_noise values from here up are in PortedDrumkits
+DEF NUM_DRUMKITS EQU 6
+
 ; drumkit sample step length byte
 DEF NOISE_STEP_EXACT_F    EQU 6 ; last low nybble + 1 frames, not + 2
 DEF NOISE_STEP_CONTINUE_F EQU 7 ; change the frequency without restarting the sound

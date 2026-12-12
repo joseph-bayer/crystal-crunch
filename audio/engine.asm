@@ -1471,11 +1471,16 @@ GetNoiseSample:
 .sfx
 	ld a, [wSFXNoiseSampleSet]
 .next
+	; load ptr to the noise sample set table in hl: the ported kits have their own
+	ld hl, Drumkits
+	cp NUM_DRUMKITS
+	jr c, .got_drumkits
+	sub NUM_DRUMKITS
+	ld hl, PortedDrumkits
+.got_drumkits
 	; load noise sample set id into de
 	ld e, a
 	ld d, 0
-	; load ptr to noise sample set in hl
-	ld hl, Drumkits
 	add hl, de
 	add hl, de
 	ld a, [hli]
@@ -3255,6 +3260,9 @@ LoadMusicByte::
 INCLUDE "audio/notes.asm"
 
 INCLUDE "audio/wave_samples.asm"
+; Crystal Tracker reads that file and knows no macros but dn, so its length is checked here.
+WaveSamples2End:
+	assert WaveSamples2End - WaveSamples2 == NUM_WAVE_SAMPLES_2 * 16, "WaveSamples2 should hold NUM_WAVE_SAMPLES_2 waves"
 
 INCLUDE "audio/vibrato_tables.asm"
 
@@ -3263,6 +3271,11 @@ INCLUDE "audio/pitch_scripts.asm"
 INCLUDE "audio/volume_scripts.asm"
 
 INCLUDE "audio/drumkits.asm"
+; Crystal Tracker reads that file and only knows kits of 13 noise_note drums, so the ported kits
+; and this check live outside it.
+	assert Drumkit0 - Drumkits == NUM_DRUMKITS * 2, "Drumkits should hold NUM_DRUMKITS kits"
+
+INCLUDE "audio/drumkits_ported.asm"
 
 GetLRTracks:
 ; gets the default sound l/r channels

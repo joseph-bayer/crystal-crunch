@@ -4,6 +4,8 @@ Defined in [macros/scripts/audio.asm](https://github.com/pret/pokecrystal/blob/m
 
 Note: Commands that are intended for the song channels (1-4) can be used by the sound effect channels (5-8) if the sound effect channel exits sound effect mode with the `toggle_sfx` command.
 
+Note: [Crystal Tracker](https://github.com/dannye/crystal-tracker) only knows vanilla pokecrystal's commands. It can't open a song that uses the ones ported from Pokémon TCG or Pokémon Puzzle Challenge (`vibrato_table`, `note_cutoff`, `release_envelope`, `tie`, `wave_bank`, `volume_script`, `pitch_script` and the steps they use), so edit those songs by hand. Crystal Tracker also reads [audio/wave_samples.asm](../audio/wave_samples.asm) and [audio/drumkits.asm](../audio/drumkits.asm) before opening any song. Keep the wave file to labels, comments and `dn` lines. Every kit in the drumkit file needs exactly 13 drums, made only of `noise_note` and `sound_ret`. Kits that break those rules, such as the TCG and Puzzle Challenge kits (`toggle_noise` 6 and 7), go in [audio/drumkits_ported.asm](../audio/drumkits_ported.asm), and the engine reads that file's table for kit `NUM_DRUMKITS` and up. Put any check on these files in [audio/engine.asm](../audio/engine.asm), where they are included.
+
 
 ## <code>channel_count <i>n</i></code>
 
