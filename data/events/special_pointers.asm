@@ -31,6 +31,7 @@ SpecialsPointers::
 	add_special GetMysteryGiftItem
 	add_special UnlockMysteryGift
 	add_special CheckNPCMysteryGiftToday
+	add_special CheckNPCMysteryGiftPackFull
 	add_special CheckOtherPlayerGender
 
 ; Map events

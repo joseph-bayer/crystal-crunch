@@ -1909,6 +1909,30 @@ def test_the_plush_list_shows_names_and_a_preview(game):
 	assert all(entry[0] == 0 for entry in preview_oam(game))
 
 
+def preview_picture(game):
+	"""The preview as drawn: sprites draw right in PyBoy, and the box under them doesn't change."""
+	game.pyboy.tick(1, True)
+	top, left = PREVIEW_Y - 16, PREVIEW_X - 8
+	return game.pyboy.screen.image.convert("RGB").crop((left, top, left + 16, top + 16)).tobytes()
+
+
+def test_the_preview_swaps_plushes_in_one_frame(game):
+	"""Scrolling, every frame shows the plush before or the plush after, each in its own colors:
+	the new one used to show in the old one's colors for a couple of frames."""
+	index = species_index()
+	set_won(game, {index["CHIKORITA"], index["CYNDAQUIL"], index["TOTODILE"]})
+	open_plush_list(game)
+	before = preview_picture(game)
+	for _ in range(2):
+		game.pyboy.button("down", 6)
+		frames = [preview_picture(game) for _ in range(40)]
+		after = frames[-1]
+		assert after != before, "the preview didn't change"
+		mixed = [i for i, frame in enumerate(frames) if frame not in (before, after)]
+		assert not mixed, "frames %s show neither plush whole" % mixed
+		before = after
+
+
 def test_leaving_the_plush_list_puts_the_sprites_back(game):
 	"""The map's sprites are left alone while the list is up, and the room reloads after."""
 	set_won(game, {species_index()["CHIKORITA"]})
@@ -1916,7 +1940,7 @@ def test_leaving_the_plush_list_puts_the_sprites_back(game):
 	before = game.peek("wStateFlags") & flag
 	open_plush_list(game)
 	assert game.peek("wStateFlags") & flag == 0
-	game.press("b", after=60)
+	game.press("b", hold=6, after=60) # the list reads the buttons every few frames: 3 can be missed
 	game.wait_for_text("ORNAMENT")
 	assert game.peek("wStateFlags") & flag == before
 	assert game.peek("wChangedDecorations")

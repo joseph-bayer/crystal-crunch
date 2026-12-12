@@ -67,6 +67,9 @@ ShakeHeadbuttTree:
 	ld bc, wShadowOAMEnd - wShadowOAMSprite36
 	xor a
 	rst ByteFill
+; The font and the player's sprite reload over the tree's tiles, and the player's holds the OAM
+; copy back while it loads: take the tree off the screen first, or it shows their tiles.
+	call DelayFrame
 	ld de, Font
 	ld hl, vTiles1
 	lb bc, BANK(Font), 12

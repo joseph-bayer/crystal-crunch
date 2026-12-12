@@ -33,6 +33,8 @@ SilphCoCharlieScript:
 	setval NPC_MYSTERY_GIFT_NPC_CHARLIE
 	special CheckNPCMysteryGiftToday
 	iftrue .AlreadyGiftedToday
+	special CheckNPCMysteryGiftPackFull
+	iftrue .PackFull
   opentext
   writetext SilphCoCharlieText_OfferMysteryGiftText
   waitbutton
@@ -43,6 +45,13 @@ SilphCoCharlieScript:
   waitbutton
   closetext
   end
+
+.PackFull:
+	opentext
+	farwritetext _NPCMysteryGiftPackFullText
+	waitbutton
+	closetext
+	end
 
 .AlreadyGiftedToday:
 	opentext

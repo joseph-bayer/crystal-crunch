@@ -150,23 +150,25 @@ def mystery_gift_items(game):
 	return [rom[offset + i] | rom[offset + i + 1] << 8 for i in range(0, end - start, 2)]
 
 
-def test_gift_from_an_npc_is_saved_as_its_place(saved_game):
-	"""The in-game NPC gift is saved the same way, as its place in the list plus one, and names the
-	item at that place."""
+def test_gift_from_an_npc_goes_in_the_pack(saved_game):
+	"""An NPC's item goes straight into the ITEMS pocket: nothing waits at the counter, and the
+	screen names the item that went in."""
 	game = saved_game
 	continue_game(game)
+	waiting = sram(game, "sMysteryGiftItem")
+	before = bag_items(game)
 	A.call(game, "DoNPCMysteryGift.SentItem", press_a_every=20, must_return=False, frames=600)
-	saved = sram(game, "sMysteryGiftItem")
-	items = mystery_gift_items(game)
-	assert 1 <= saved <= len(items)
-	assert sram(game, "sBackupMysteryGiftItem") == saved
-	assert item_index_of_id(game, game.peek("wNamedObjectIndex")) == items[saved - 1]
+	assert sram(game, "sMysteryGiftItem") == waiting, "an NPC's gift shouldn't wait at the counter"
+	given = item_index_of_id(game, game.peek("wNamedObjectIndex"))
+	assert given in mystery_gift_items(game)
+	assert bag_items(game).get(given, 0) == before.get(given, 0) + 1
 
 
 # The reported case: Carrie's gift in Goldenrod Dept. Store 5F, then a save, then the deliveryman.
 # Her gift used to be saved as an 8-bit item ID, which the item ID collector didn't count as in
 # use: once a few newer IDs had been claimed, the collection every save runs freed it, and the
-# deliveryman handed over an emptied or reused slot.
+# deliveryman handed over an emptied or reused slot. Her gift goes straight into the pack now, as a
+# 16-bit index, and still has to come through the same churn and save.
 
 CARRIE_SPOT = ("GOLDENROD_DEPT_STORE_5F", 9, 2) # below Carrie
 # Items whose IDs the game claims as the player shops, uses the bag and so on: enough of them, all
@@ -203,7 +205,8 @@ def open_carries_gift_screen(game):
 
 
 def carrie_gives(game, item):
-	"""Take Carrie's gift, steering the test ROM's random sequence to the item branch and `item`."""
+	"""Take an NPC's gift on their screen, steering the test ROM's random sequence to the item branch
+	and `item`."""
 	screen = game.save_state()
 	for seed in range(1, MAX_SEEDS):
 		game.load_state(screen)
@@ -213,7 +216,14 @@ def carrie_gives(game, item):
 			if "sent" in game.screen_text() or "SENT" in game.screen_text():
 				break
 			game.wait(10)
-		if sram(game, "sMysteryGiftItem") and \
+		for _ in range(20): # then where it went: the pack, or home for a decoration
+			text = game.screen_text()
+			if "PACK" in text or "home" in text:
+				break
+			if "▼" in text:
+				game.press("a", after=10)
+			game.wait(10)
+		if "PACK" in game.screen_text() and \
 				item_index_of_id(game, game.peek("wNamedObjectIndex")) == item_index(item):
 			press_until_idle(game)
 			return
@@ -242,14 +252,62 @@ def test_carries_gift_survives_a_save(saved_game):
 	before = bag_items(game).get(item_index("PSNCUREBERRY"), 0)
 	open_carries_gift_screen(game)
 	carrie_gives(game, "PSNCUREBERRY")
+	assert bag_items(game).get(item_index("PSNCUREBERRY"), 0) == before + 1
 
 	claim_item_ids(game, CHURN)
 	save_game(game) # runs the ID collector
-
-	crash = collect_from_deliveryman(game)
-	assert crash is None, "collecting the gift crashed:\n" + crash
-	assert sram(game, "sMysteryGiftItem") == 0
 	assert bag_items(game).get(item_index("PSNCUREBERRY"), 0) == before + 1
+
+
+def fill_items_pocket(game, count):
+	"""`count` different items in the ITEMS pocket, one of each."""
+	for i in range(count):
+		index = item_index("POTION") + i
+		game.poke("wItems", index >> 8, i * 3)
+		game.poke("wItems", index & 0xff, i * 3 + 1)
+		game.poke("wItems", 1, i * 3 + 2)
+	game.poke("wItems", 0xff, count * 3)
+	game.poke("wNumItems", count)
+
+
+MAX_ITEMS = int(re.search(r"DEF MAX_ITEMS\s+EQU (\d+)", (constants.ROOT / "constants"
+	/ "item_data_constants.asm").read_text(encoding="utf-8")).group(1))
+
+
+def test_a_full_pack_stops_an_npc_gift_before_it_starts(saved_game):
+	"""No free slot in the ITEMS pocket: Carrie says so instead of opening her gift screen, and it
+	isn't today's gift, so she gives once there's room."""
+	game = saved_game
+	continue_game(game)
+	fill_items_pocket(game, MAX_ITEMS)
+	game.warp(*CARRIE_SPOT)
+	game.press("up", after=20)
+	game.press("a", after=20)
+	for _ in range(40):
+		text = game.screen_text()
+		assert "Press A to" not in text, "the gift screen opened with a full pack"
+		if "PACK is full" in text:
+			break
+		game.press("a", after=20)
+	else:
+		raise AssertionError("no full-pack line:\n" + game.screen_text())
+	press_until_idle(game)
+
+	fill_items_pocket(game, MAX_ITEMS - 1)
+	open_carries_gift_screen(game)
+
+
+def test_a_gift_at_the_counter_doesnt_stop_an_npc(saved_game):
+	"""A gift still waiting at the Pokémon Center counter (an old save's, or a link gift) no longer
+	stops an NPC, and it stays there to collect."""
+	game = saved_game
+	continue_game(game)
+	set_sram(game, "sMysteryGiftItem", PSNCUREBERRY_SLOT + 1)
+	before = bag_items(game).get(item_index("PSNCUREBERRY"), 0)
+	open_carries_gift_screen(game)
+	carrie_gives(game, "PSNCUREBERRY")
+	assert bag_items(game).get(item_index("PSNCUREBERRY"), 0) == before + 1
+	assert sram(game, "sMysteryGiftItem") == PSNCUREBERRY_SLOT + 1
 
 
 # Reported with Kim in Blackthorn City: after her gift, some of the map's blocks were wrong until

@@ -30,6 +30,17 @@ CheckNPCMysteryGiftToday:
 	ld [wScriptVar], a
 	ret
 
+CheckNPCMysteryGiftPackFull:
+; special: before an NPC's gift screen. An item gift goes straight into the ITEMS pocket, so the
+; gift doesn't start without a free slot there, even for an item that would have stacked.
+; out: wScriptVar = TRUE if the pocket is full
+	ld a, [wNumItems]
+	cp MAX_ITEMS
+	sbc a ; -1 if there's room, else 0
+	inc a
+	ld [wScriptVar], a
+	ret
+
 DoNPCMysteryGift::
 	; Stop updating Sprite positions and set all bg palettes to black/empty
 	call DisableSpriteUpdates
@@ -95,14 +106,8 @@ DoNPCMysteryGift::
 	call SetNPCMysteryGiftPartnerID
 	call DoMysteryGift.CheckAlreadyGotAGiftFromThatPerson
 	ld hl, DoMysteryGift.MysteryGiftOneADayText ; Only one gift a day per person
-	jmp c, .PrintTextAndExit
-  ; Check if you have a pending gift
-  call GetMysteryGiftBank
-  ld a, [sMysteryGiftItem]
-  call CloseSRAM
-	and a
-	jp nz, .GiftWaiting ; If yes, tell player to get it first
-; fall through
+	jr c, .PrintTextAndExit
+; A gift waiting at the counter doesn't matter here: an NPC's item goes straight into the pack.
 .SendGift:
   call DoMysteryGift.AddMysteryGiftPartnerID
 
@@ -149,30 +154,25 @@ DoNPCMysteryGift::
 	jp .PrintTextAndExit
 
 .SentItem
-  ; Get Item name into wStringBuffer1
-  ld a, BANK(sMysteryGiftData)
-	call OpenSRAM
-  call .RandomSample
-  ld c, a
-	farcall MysteryGiftItemToSave
-	ld a, b
-  ld [sBackupMysteryGiftItem], a
-	ld [wMysteryGiftPlayerBackupItem], a
-  ld [sMysteryGiftItem], a
+; straight into the pack: the script checked there's a free slot before the screen opened
+	call .RandomSample
+	ld c, a
+	farcall MysteryGiftGetItem
 	ld a, c
+	ld [wCurItem], a
+	ld a, 1
+	ld [wItemQuantityChange], a
+	ld hl, wNumItems
+	call ReceiveItem
+	ld a, [wCurItem]
 	ld [wNamedObjectIndex], a
-	call CloseSRAM
-  call GetItemName
+	call GetItemName
 
-  ld hl, DoMysteryGift.MysteryGiftSentText
-  jr .PrintTextAndExit
+	ld hl, .SentToPackText
+	jr .PrintTextAndExit
 
 .MysteryGiftCanceled:
 	ld hl, DoMysteryGift.MysteryGiftCanceledText
-	jr .PrintTextAndExit
-
-.GiftWaiting:
-	ld hl, DoMysteryGift.RetrieveMysteryGiftText ; receive gift at counter
 	; fallthrough
 
 .PrintTextAndExit:
@@ -253,6 +253,10 @@ DoNPCMysteryGift::
   ret z
   ld a, $21 ; index 33
   ret
+
+.SentToPackText:
+	text_far _NPCMysteryGiftSentToPackText
+	text_end
 
 .NPCMysteryGiftText:
 	db   "Press A to"

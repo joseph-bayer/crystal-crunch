@@ -324,6 +324,7 @@ SECTION UNION "Miscellaneous", WRAM0
 ; the bedroom PC's list of plushes won
 wPlushDecoSpecies:: db ; the one chosen
 wPlushDecoForm:: db ; the preview's form byte: always the plain one
+wPlushDecoSlot:: db ; the preview's slot last loaded: its first OBJ tile, 0 or PLUSH_PREVIEW_SLOT_B
 wPlushDecoStateFlags:: db ; wStateFlags as the list opened
 wPlushDecoList:: ds 1 + NUM_PLUSH_SPECIES + 1 ; how many, their species indexes, -1
 

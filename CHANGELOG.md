@@ -26,6 +26,10 @@
 
 ### Crane Game
 - **Cheaper to play**: 10 coins for two tries instead of 20.
+- **Scrolling through your plushes on the bedroom PC**, the picture beside the list changes straight to the next plush. It used to show the new plush in the last one's colors for a moment.
+
+### Mystery Gift
+- **An item from Carrie, Kim or Charlie goes straight into your PACK**, so there's no trip to the Pokémon Center counter to collect it. With no room in your ITEMS pocket they won't start a Mystery Gift; make room and come back the same day. Decorations still go to your room.
 
 ### Following Pokémon
 - **No more Poké Ball after a door**: going through a door, your follower is already standing beside you as the room appears, like Pikachu in Yellow. After Fly, Teleport, an Escape Rope or Dig it pops out of its ball on your first step, and the bike and Surf still keep it in its ball.
@@ -64,6 +68,7 @@
 - **The Guide Gent's music starts with his "!"** in Cherrygrove, the way a trainer's does. If you turn his tour down, the town's music comes back.
 - **Pressing A on a wild Pokémon in the overworld makes no sound**, since nothing happens. Pokémon that talk still do.
 - **Prof. Oak no longer turns into garbage when he walks** at Mr. Pokémon's house.
+- **No more garbled flash over the tree as a Headbutt ends** with your follower out.
 
 ## 2.1.1
 

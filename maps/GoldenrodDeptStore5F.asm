@@ -106,6 +106,8 @@ Carrie:
 	setval NPC_MYSTERY_GIFT_NPC_CARRIE
 	special CheckNPCMysteryGiftToday
 	iftrue .AlreadyGiftedToday
+	special CheckNPCMysteryGiftPackFull
+	iftrue .PackFull
 	opentext
 	writetext GoldenrodDeptStore5FCarrieMysteryGiftExplanationText
 	waitbutton
@@ -115,6 +117,13 @@ Carrie:
   writetext GoldenrodDeptStore5FCarrieMysteryGiftExitText
   waitbutton
   closetext
+	end
+
+.PackFull:
+	opentext
+	farwritetext _NPCMysteryGiftPackFullText
+	waitbutton
+	closetext
 	end
 
 .AlreadyGiftedToday:

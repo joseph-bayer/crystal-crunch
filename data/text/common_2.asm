@@ -212,6 +212,20 @@ _MysteryGiftCommErrorText::
 	line "error."
 	prompt
 
+_NPCMysteryGiftPackFullText::
+	text "Sorry! We can't"
+	line "MYSTERY GIFT when"
+	cont "your PACK is full."
+	done
+
+_NPCMysteryGiftSentToPackText::
+	text_ram wMysteryGiftPartnerName
+	text " sent"
+	line "@"
+	text_ram wStringBuffer1
+	text "."
+	prompt
+
 _NPCMysteryGiftAlreadyTodayText::
 	text "Sorry, we already"
 	line "did a MYSTERY GIFT"

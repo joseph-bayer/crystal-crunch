@@ -875,8 +875,9 @@ DecoAction_AskWhichSide:
 	scf
 	ret
 
-DEF PLUSH_PREVIEW_TILE EQU $00 ; the preview's icon in OBJ tiles, over a map sprite's: the room reloads after
-DEF PLUSH_PREVIEW_PAL  EQU 0   ; and in this OBJ palette
+; The preview's icon goes in one of two slots, in turn: OBJ tiles $00 with OBJ palette 0, or tiles
+; PLUSH_PREVIEW_SLOT_B with palette 1. They're over map sprites' tiles and colors: the room reloads after.
+DEF PLUSH_PREVIEW_SLOT_B EQU $08 ; an icon is 8 tiles (two frames)
 DEF PLUSH_PREVIEW_Y    EQU 2 * TILE_WIDTH + 16 ; in the box right of the list
 DEF PLUSH_PREVIEW_X    EQU 16 * TILE_WIDTH + 8
 
@@ -885,6 +886,8 @@ DecoAction_chooseplush:
 ; spot. The preview borrows a map sprite's tiles and palette, so the room reloads afterwards, as it
 ; does once anything is set up.
 	call BuildPlushDecoList
+	ld a, PLUSH_PREVIEW_SLOT_B ; so the first goes in the first slot
+	ld [wPlushDecoSlot], a
 	call LoadStandardMenuHeader
 	ld hl, .MenuHeader
 	call CopyMenuHeader
@@ -972,6 +975,8 @@ PlushDecoMenuFunction:
 
 PlushDecoPreview:
 ; The plush under the cursor, as it sits on the table: its icon in its own colors. Nothing on CANCEL.
+; It loads into the slot not on screen, and the preview moves to it once its tiles and colors are
+; both in, so no frame shows one plush's picture in another's colors.
 	ld a, [wMenuSelection]
 	cp -1
 	jr z, HidePlushPreview
@@ -982,22 +987,33 @@ PlushDecoPreview:
 	xor a ; PLAIN_FORM
 	ld [wForm], a
 	ld [wPlushDecoForm], a
-	ld a, PLUSH_PREVIEW_TILE
-	farcall GetIcon_a
+	ld a, [wPlushDecoSlot]
+	xor PLUSH_PREVIEW_SLOT_B
+	ld [wPlushDecoSlot], a
+	farcall GetIcon_a ; done when it returns
+	call .Palette
+	ld e, a
 	ld a, [wCurIcon]
-	ld e, PLUSH_PREVIEW_PAL
 	ld bc, wPlushDecoForm
 	farcall LoadMonIconOBPal
 	farcall ApplyOBPals
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
+.wait_colors
+	call DelayFrame
+	ldh a, [hCGBPalUpdate]
+	and a
+	jr nz, .wait_colors
+	call .Palette
+	ld d, a
+	ld a, [wPlushDecoSlot]
+	ld e, a
 	ld hl, wShadowOAM
 	lb bc, PLUSH_PREVIEW_Y, PLUSH_PREVIEW_X
-	ld e, PLUSH_PREVIEW_TILE
 	call .Row
 	lb bc, PLUSH_PREVIEW_Y + TILE_WIDTH, PLUSH_PREVIEW_X
 .Row:
-; two of the icon's tiles, e and e + 1, at y b and x c and c + 8
+; two of the icon's tiles, e and e + 1, at y b and x c and c + 8, in OBJ palette d
 	call .Sprite
 	ld a, c
 	add TILE_WIDTH
@@ -1010,8 +1026,17 @@ PlushDecoPreview:
 	ld a, e
 	ld [hli], a
 	inc e
-	ld a, PLUSH_PREVIEW_PAL
+	ld a, d
 	ld [hli], a
+	ret
+
+.Palette:
+; a = the OBJ palette of the slot in wPlushDecoSlot: 0 or 1
+	assert PLUSH_PREVIEW_SLOT_B == 1 << 3
+	ld a, [wPlushDecoSlot]
+	rrca
+	rrca
+	rrca
 	ret
 
 HidePlushPreview:
