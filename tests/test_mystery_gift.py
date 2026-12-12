@@ -164,6 +164,26 @@ def test_gift_from_an_npc_goes_in_the_pack(saved_game):
 	assert bag_items(game).get(given, 0) == before.get(given, 0) + 1
 
 
+
+# The common tier's evolution stones: their places in MysteryGiftItems, which link and NPC gifts
+# both pick from.
+COMMON_STONES = {6: "WATER_STONE", 7: "FIRE_STONE", 8: "LEAF_STONE", 10: "THUNDERSTONE",
+	11: "MOON_STONE", 12: "SUN_STONE"}
+
+
+def test_an_npc_can_give_every_stone_from_the_common_tier(saved_game):
+	"""Each evolution stone has a place among the common items, and the NPC roll lands on each."""
+	game = saved_game
+	continue_game(game)
+	items = mystery_gift_items(game)
+	for place, name in COMMON_STONES.items():
+		assert items[place] == item_index(name), "place %d isn't %s" % (place, name)
+	game.seed_random(1)
+	rolled = {A.call(game, "DoNPCMysteryGift.RandomSample")["a"] for _ in range(400)}
+	assert rolled <= set(range(len(items))), "a roll past the list: %s" % sorted(rolled)
+	missing = set(COMMON_STONES) - rolled
+	assert not missing, "never rolled: %s" % [COMMON_STONES[p] for p in sorted(missing)]
+
 # The reported case: Carrie's gift in Goldenrod Dept. Store 5F, then a save, then the deliveryman.
 # Her gift used to be saved as an 8-bit item ID, which the item ID collector didn't count as in
 # use: once a few newer IDs had been claimed, the collection every save runs freed it, and the
@@ -216,14 +236,11 @@ def carrie_gives(game, item):
 			if "sent" in game.screen_text() or "SENT" in game.screen_text():
 				break
 			game.wait(10)
-		for _ in range(20): # then where it went: the pack, or home for a decoration
-			text = game.screen_text()
-			if "PACK" in text or "home" in text:
+		for _ in range(20): # the whole line printed: a decoration's ends "home.", an item's doesn't
+			if "▼" in game.screen_text():
 				break
-			if "▼" in text:
-				game.press("a", after=10)
-			game.wait(10)
-		if "PACK" in game.screen_text() and \
+			game.wait(2)
+		if "home" not in game.screen_text() and \
 				item_index_of_id(game, game.peek("wNamedObjectIndex")) == item_index(item):
 			press_until_idle(game)
 			return

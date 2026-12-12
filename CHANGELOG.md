@@ -30,6 +30,7 @@
 
 ### Mystery Gift
 - **An item from Carrie, Kim or Charlie goes straight into your PACK**, so there's no trip to the Pokémon Center counter to collect it. With no room in your ITEMS pocket they won't start a Mystery Gift; make room and come back the same day. Decorations still go to your room.
+- **Evolution stones are about twice as common**: Water, Fire, Leaf, Thunder, Moon and Sun Stones replace the X items among the common gifts, from NPCs and between players alike.
 
 ### Following Pokémon
 - **No more Poké Ball after a door**: going through a door, your follower is already standing beside you as the room appears, like Pikachu in Yellow. After Fly, Teleport, an Escape Rope or Dig it pops out of its ball on your first step, and the bike and Surf still keep it in its ball.

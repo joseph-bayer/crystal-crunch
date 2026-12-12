@@ -6,13 +6,13 @@ MysteryGiftItems:
 	dw ICE_BERRY      ; 3
 	dw BURNT_BERRY    ; 4
 	dw PSNCUREBERRY   ; 5
-	dw GUARD_SPEC     ; 6  TODO: Replace
-	dw X_DEFEND       ; 7  TODO: Replace
-	dw X_ATTACK       ; 8  TODO: Replace
+	dw WATER_STONE    ; 6
+	dw FIRE_STONE     ; 7
+	dw LEAF_STONE     ; 8
 	dw BITTER_BERRY   ; 9
-	dw DIRE_HIT       ; 10 TODO: Replace
-	dw X_SPECIAL      ; 11 TODO: Replace
-	dw X_ACCURACY     ; 12 TODO: Replace
+	dw THUNDERSTONE   ; 10
+	dw MOON_STONE     ; 11
+	dw SUN_STONE      ; 12
 	dw EON_MAIL       ; 13
 	dw MORPH_MAIL     ; 14
 	dw MUSIC_MAIL     ; 15
@@ -20,9 +20,9 @@ MysteryGiftItems:
 	dw MIRACLEBERRY   ; 16
 	dw GOLD_BERRY     ; 17
 	dw REVIVE         ; 18
-	dw WATER_STONE    ; 19
-	dw FIRE_STONE     ; 20
-	dw LEAF_STONE     ; 21
+	dw WATER_STONE    ; 19 TODO: Replace
+	dw FIRE_STONE     ; 20 TODO: Replace
+	dw LEAF_STONE     ; 21 TODO: Replace
 	dw ELIXER         ; 22
 	dw THUNDERSTONE   ; 23
   ; Rare items (index 24-31)
@@ -30,8 +30,8 @@ MysteryGiftItems:
 	dw METAL_COAT     ; 25
 	dw DRAGON_SCALE   ; 26
 	dw UP_GRADE       ; 27
-	dw MOON_STONE     ; 28
-	dw SUN_STONE      ; 29
+	dw MOON_STONE     ; 28 TODO: Replace
+	dw SUN_STONE      ; 29 TODO: Replace
 	dw MAX_REVIVE     ; 30
 	dw SCOPE_LENS     ; 31
   ; Super rare items (index 32-33)
