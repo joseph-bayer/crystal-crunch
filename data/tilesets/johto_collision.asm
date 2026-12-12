@@ -132,3 +132,14 @@
 	tilecoll WALL, WATER, WATER, WATER ; 83
 	tilecoll WALL, WALL, WATER, WATER ; 84
 	tilecoll FLOOR, WALL, CAVE, WALL ; 85
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 86
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 87
+	tilecoll FLOOR, FLOOR, WALL, WALL ; 88
+	tilecoll WALL, WALL, WALL, WALL ; 89
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8a
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8b
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8c
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8d
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8e
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8f
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 90
