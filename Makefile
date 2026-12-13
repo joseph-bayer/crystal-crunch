@@ -64,8 +64,9 @@ crystal_debug: pokecrystal_debug.gbc
 crystal_vc:    pokecrystal.patch
 crystal_test:  pokecrystal_test.gbc
 
-# The regression tests in tests/, run against the test ROM: a debug ROM with a fixed random sequence
-test: crystal_test
+# The regression tests in tests/, run against the test ROM: a debug ROM with a fixed random sequence.
+# test_random_real.py runs the debug ROM too, for the game's real random numbers.
+test: crystal_test crystal_debug
 	RGBASM=$(RGBASM) $(PYTHON) -m pytest -n auto tests
 
 # The files to upload to a GitHub release: a BPS patch for the game and the 3DS Virtual Console patch,

@@ -865,3 +865,8 @@ SECTION "Blackjack", ROMX
 
 INCLUDE "engine/games/blackjack.asm"
 INCLUDE "engine/gfx/small_font.asm"
+
+
+SECTION "Random", ROMX
+
+INCLUDE "engine/math/random.asm"

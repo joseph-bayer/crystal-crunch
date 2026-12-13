@@ -2791,16 +2791,19 @@ PlacePopulation::
 	ret
 
 .SeedPlacement:
-; Placement rolls its own numbers. Random adds the hardware divider to a running byte, and the
-; divider ticks once every 256 cycles; with the LCD off nothing else moves it, and the draws in a
-; placement pass come a few dozen cycles apart, so each one adds very nearly the same constant.
-; That locks x to y, and it makes a member's 32 tries walk one short line of tiles -- one tile,
-; when the constant happens to be a multiple of the range. The line under the player is then
-; rejected 32 times over, and the member falls back to where it already stood: on the player.
+; Placement rolls its own numbers. It was written when Random only added the hardware divider to a
+; running byte: the divider ticks once every 256 cycles, the draws in a placement pass come a few
+; dozen cycles apart, so each one added very nearly the same constant. That locked x to y, and made
+; a member's 32 tries walk one short line of tiles; the line under the player was then rejected 32
+; times over, and the member fell back to where it already stood: on the player.
 ;
-; So the hardware generator is used once per pass, to seed a 16-bit xorshift, and every draw after
-; that comes from the xorshift. Full period, no relation between consecutive draws, and a
-; different starting point on every pass.
+; Random is a proper generator now, but this stays: Random is used once per pass, to seed a 16-bit
+; xorshift, and every draw after that comes from the xorshift. Full period, no relation between
+; consecutive draws, and a different starting point on every pass.
+if !DEF(_TEST) ; the test ROM keeps its fixed sequence as it was
+	; VBlank doesn't stir hRandomAdd and hRandomSub; only Random does
+	call Random
+endc
 	ldh a, [hRandomAdd]
 	ld [wPopulationSeed], a
 	ldh a, [hRandomSub]

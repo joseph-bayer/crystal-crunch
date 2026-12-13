@@ -132,6 +132,10 @@ _ResetWRAM:
 	ld hl, wFirstUnownSeen
 	ld [hl], -1
 
+if !DEF(_TEST) ; the test ROM keeps its fixed sequence as it was
+	; VBlank doesn't stir hRandomSub and hRandomAdd; only Random does
+	call Random
+endc
 	ldh a, [rLY]
 	ldh [hUnusedBackup], a
 	call DelayFrame

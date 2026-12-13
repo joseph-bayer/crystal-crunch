@@ -573,6 +573,7 @@ Ported from or based on [Polished Crystal](https://github.com/Rangi42/polishedcr
 - More Pokémon able to learn the HMs, Rock Smash and Headbutt
 - Badge-scaled trainer and wild levels: the `LEVEL_FROM_BADGES` encoding and the base level per badge count
 - Stat change animation code and sounds
+- The random number generator (which Polished Crystal took from Pokémon Prism)
 
 ### Sour Crystal
 Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal):

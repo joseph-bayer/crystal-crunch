@@ -110,17 +110,10 @@ VBlank_Normal::
 
 if !DEF(_TEST) ; the test ROM's Random runs a fixed sequence that only it advances
 	; advance random variables
-	ldh a, [rDIV]
-	ld b, a
-	ldh a, [hRandomAdd]
-	adc b
-	ldh [hRandomAdd], a
-
-	ldh a, [rDIV]
-	ld b, a
-	ldh a, [hRandomSub]
-	sbc b
-	ldh [hRandomSub], a
+	ld a, BANK(AdvanceRNGState)
+	rst Bankswitch
+	call UpdateDividerCounters
+	call AdvanceRNGState
 endc
 
 	xor a

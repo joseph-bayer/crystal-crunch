@@ -216,6 +216,7 @@ ROMX $46
 	"Fade System"
 	"Stat Change Anim"
 	"Stat Change Sound Effects"
+	"Random"
 ROMX $47
 	"Overworld Mons"
 ROMX $48
@@ -362,6 +363,7 @@ WRAM0
 	"Rocket Mon"
 	"Map Icon Scratch"
 	"Music Duck"
+	"RNG"
 	align 8
 	"Sprites"
 	"Tilemap"

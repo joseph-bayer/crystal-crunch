@@ -3753,3 +3753,11 @@ SECTION "Music Duck", WRAM0
 ; nonzero: the music's channels play at half volume, the sound effects' as they are (the JUGGLER's
 ; beeps over the music). In WRAM0: the sound engine runs in VBlank, whatever WRAMX bank is in
 wMusicDuck:: db
+
+
+SECTION "RNG", WRAM0
+
+; Random's state (home/random.asm). In WRAM0: VBlank advances it, whatever WRAMX bank is in
+wRNGState:: ds 4
+wRNGCumulativeDividerPlus:: dw
+wRNGCumulativeDividerMinus:: db

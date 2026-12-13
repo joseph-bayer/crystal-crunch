@@ -98,6 +98,18 @@ Init::
 	call ClearWRAM
 	ld a, 1
 	ldh [rWBK], a
+
+if !DEF(_TEST)
+; Random's state: any non-zero value will do, and the divider moves it on from the first frame
+	ld hl, wRNGState
+	ld a, "R"
+	ld [hli], a
+	ld a, "N"
+	ld [hli], a
+	ld a, "G"
+	ld [hli], a
+	ld [hl], "!"
+endc
 	call ClearVRAM
 	call ClearSprites
 	call ClearsScratch
