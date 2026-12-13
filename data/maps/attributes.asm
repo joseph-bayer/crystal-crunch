@@ -229,15 +229,15 @@ ENDM
 	connection south, Route29, ROUTE_29, -10
 	connection east, Route45, ROUTE_45, -36
 
-	map_attributes PewterCity, PEWTER_CITY, $0f, SOUTH | EAST
+	map_attributes PewterCity, PEWTER_CITY, $87, SOUTH | EAST
 	connection south, Route2, ROUTE_2, 5
 	connection east, Route3, ROUTE_3, 5
 
-	map_attributes Route2, ROUTE_2, $0f, NORTH | SOUTH
+	map_attributes Route2, ROUTE_2, $87, NORTH | SOUTH
 	connection north, PewterCity, PEWTER_CITY, -5
 	connection south, ViridianCity, VIRIDIAN_CITY, -5
 
-	map_attributes ViridianCity, VIRIDIAN_CITY, $0f, NORTH | SOUTH | WEST
+	map_attributes ViridianCity, VIRIDIAN_CITY, $87, NORTH | SOUTH | WEST
 	connection north, Route2, ROUTE_2, 5
 	connection south, Route1, ROUTE_1, 10
 	connection west, Route22, ROUTE_22, 4
@@ -706,6 +706,6 @@ ENDM
 	map_attributes CeruleanCave1F, CERULEAN_CAVE_1F, $1d, 0
 	map_attributes CeruleanCave2F, CERULEAN_CAVE_2F, $1d, 0
 	map_attributes CeruleanCaveB1F, CERULEAN_CAVE_B1F, $1d, 0
-	map_attributes ViridianForest, VIRIDIAN_FOREST, $4d, 0
+	map_attributes ViridianForest, VIRIDIAN_FOREST, $63, 0
 	map_attributes Museum1F, MUSEUM_1F, $03, 0
 	map_attributes Museum2F, MUSEUM_2F, $03, 0

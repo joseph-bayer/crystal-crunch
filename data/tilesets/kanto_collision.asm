@@ -132,3 +132,12 @@
 	tilecoll WALL, WALL, DOOR, WALL ; 83
 	tilecoll HOP_DOWN, HOP_DOWN, WALL, WALL ; 84
 	tilecoll WALL, WALL, WALL, DOOR ; 85
+	tilecoll WALL, WALL, WALL, WALL ; 86
+	tilecoll WALL, WALL, WALL, WALL ; 87
+	tilecoll CUT_TREE, FLOOR, WALL, WALL ; 88
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 89
+	tilecoll WALL, FLOOR, WALL, FLOOR ; 8a
+	tilecoll FLOOR, WALL, FLOOR, WALL ; 8b
+	tilecoll HOP_DOWN, WALL, WALL, WALL ; 8c
+	tilecoll FLOOR, FLOOR, WALL, WALL ; 8d
+	tilecoll WALL, CUT_TREE, WALL, FLOOR ; 8e
