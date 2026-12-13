@@ -3397,7 +3397,9 @@ IsPlayerRiding:
 
 PlaceFollowerAfterWarp::
 ; No Poké Ball through a door: like Yellow's Pikachu, the follower stands beside the player at once,
-; on the first tile it could stand on to their right, left, below or above. Arriving on a door,
+; on the first tile it could stand on to their right, left, below or above (facing left or right:
+; a tile below or above like the player's own first, such as a gate's other carpet tile, then
+; below, above, behind or ahead). Arriving on a door,
 ; staircase or cave entrance, the player is walked straight off it, and the follower comes out of it
 ; behind them on that step, as it does with nowhere beside them free. Through a pit or a hole, or
 ; off a warp pad, it drops from the ceiling onto that tile instead. Fly, Teleport, Escape Rope and
@@ -3490,8 +3492,36 @@ PlaceFollowerAfterWarp::
 	ret
 
 .FindTileBeside:
-; nc and de = the first tile beside player tile de that the follower could stand on, or carry
+; nc and de = the first tile beside player tile de that the follower could stand on, or carry.
+; Facing left or right: first the tile below or above that matches the player's own, then side
+; by side, behind and ahead. Through a gate's east or west edge, that puts it on the other carpet
+; tile, with floor past both of them and the tile ahead off the carpet.
 	ld hl, .beside
+	ld a, [wPlayerDirection]
+	cp OW_LEFT
+	jr nz, .not_left
+	ld hl, .beside_facing_left
+	jr .sideways
+
+.not_left
+	cp OW_RIGHT
+	jr nz, .loop
+	ld hl, .beside_facing_right
+.sideways
+	push hl
+	push de
+	call GetCoordTileCollision
+	pop de
+	ld c, a
+	inc e ; below
+	call .MatchingTile
+	jr nc, .matched
+	dec e
+	dec e ; above
+	call .MatchingTile
+	jr nc, .matched
+	inc e
+	pop hl
 .loop
 	ld a, [hli]
 	cp -1 << 7 ; past the last offset
@@ -3519,13 +3549,46 @@ PlaceFollowerAfterWarp::
 	scf
 	ret
 
+.matched
+	pop hl
+	ret
+
+.MatchingTile:
+; nc if tile de has collision c and the follower could stand on it. Preserves c and de.
+	push bc
+	push de
+	call GetCoordTileCollision
+	pop de
+	pop bc
+	cp c
+	scf
+	ret nz
+	push bc
+	call CanFollowerStandAt
+	pop bc
+	ret
+
 .beside
-	; x, y from the player
+	; x, y from the player, facing up or down
 	db  1,  0 ; right
 	db -1,  0 ; left
 	db  0,  1 ; below
 	db  0, -1 ; above
 	db -1 << 7 ; end: no offset is -128
+
+.beside_facing_left
+	db  0,  1 ; below
+	db  0, -1 ; above
+	db  1,  0 ; behind
+	db -1,  0 ; ahead
+	db -1 << 7
+
+.beside_facing_right
+	db  0,  1 ; below
+	db  0, -1 ; above
+	db -1,  0 ; behind
+	db  1,  0 ; ahead
+	db -1 << 7
 
 DropFollowerOntoWarpPad::
 ; As DropFollowerFromCeiling, timed to the player's spin down off a warp pad (teleport_to)

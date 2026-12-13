@@ -1,6 +1,8 @@
 """The follower through warps, like Pikachu in Yellow: no Poké Ball after a door. Entering a
 building (or after a whiteout) it stands beside the player at once, on the first tile it could
-stand on to their right, left, below or above. Leaving through a door, staircase or cave entrance,
+stand on to their right, left, below or above (facing left or right: a tile below or above like the
+player's own first, so through a gate's east or west edge it stands on the other carpet tile, then
+below, above, behind or ahead). Leaving through a door, staircase or cave entrance,
 the player is walked off it and the follower comes out of it behind them. Through a pit or a hole
 it drops from the ceiling onto that tile, a beat after the player. Fly, Teleport, Escape Rope, Dig
 and warp pads put it in its ball, and it comes out on the first step there. The bike and surfing
@@ -116,6 +118,29 @@ def test_after_a_warp_the_follower_tries_right_then_left(game):
 	game.warp(name, 9, 4) # a wall to the right
 	assert follower(game) == ((8, 4), True), "left of the player: %s" % (follower(game),)
 	assert game.peek("wFollowerFlags") == 0, "out, not hidden or in a ball"
+
+
+PARK_GATE = "ROUTE_36_NATIONAL_PARK_GATE"
+
+
+@pytest.mark.parametrize("outside, direction, landing, carpet", [
+	(("ROUTE_36", 19, 8), "left", (9, 4), (9, 5)),
+	(("ROUTE_36", 19, 9), "left", (9, 5), (9, 4)),
+	(("NATIONAL_PARK", 32, 18), "right", (0, 4), (0, 5)),
+	(("NATIONAL_PARK", 32, 19), "right", (0, 5), (0, 4)),
+])
+def test_entering_a_gate_from_the_side_the_follower_is_on_the_carpet(game, outside, direction, landing, carpet):
+	"""It used to stand on the tile ahead of the player, off the carpet: right and left came first,
+	and behind the player is the gate's edge. Past both carpet tiles is floor, so from the bottom
+	one, just trying below first would miss the carpet too."""
+	take_radio_items(game)
+	game.warp(*outside)
+	game.step(direction) # onto the gate's doorway
+	game.wait(20)
+	walk_through(game, direction, PARK_GATE)
+	assert game.position() == landing
+	assert follower(game) == (carpet, True), follower(game)
+	assert not game.peek("wFollowerFlags") & FOLLOWER_IN_POKEBALL
 
 
 def test_after_a_warp_on_the_bike_the_follower_stays_in_its_ball(game):
