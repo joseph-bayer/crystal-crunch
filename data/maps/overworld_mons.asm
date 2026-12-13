@@ -120,7 +120,6 @@ OverworldMonObjects:
 
 	ow_mon_map OLIVINE_GYM
 	ow_mon STEELIX,    PLAIN_FORM
-	ow_mon CHANSEY,    PLAIN_FORM
 
 	ow_mon_map OLIVINE_LIGHTHOUSE_6F
 	ow_mon AMPHAROS,   PLAIN_FORM ; Amphy

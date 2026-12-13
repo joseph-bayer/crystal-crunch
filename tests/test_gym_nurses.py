@@ -1,4 +1,4 @@
-"""A nurse by every gym's entrance, a Chansey beside her, and a Chansey beside every Pokémon Center
+"""A nurse by every gym's entrance but Seafoam's and Olivine's, a Chansey beside her, and a Chansey beside every Pokémon Center
 nurse.
 
 The gym nurse (GymNurseScript) asks yes/no and heals with the heal jingle, no machine; a follower
@@ -14,10 +14,10 @@ from harness import constants, data, overworld
 from harness import followers as F
 from harness.forms import party_struct_length
 
-# map file: (nurse, Chansey), the tiles the owner picked. Seafoam has neither.
+# map file: (nurse, Chansey), the tiles the owner picked. Seafoam and Olivine have neither.
 GYMS = {
 	"VioletGym": ((2, 13), (1, 13)), "AzaleaGym": ((3, 14), (2, 14)), "GoldenrodGym": ((1, 16), (0, 16)),
-	"EcruteakGym": ((2, 15), (1, 15)), "CianwoodGym": ((2, 15), (1, 15)), "OlivineGym": ((2, 13), (1, 13)),
+	"EcruteakGym": ((2, 15), (1, 15)), "CianwoodGym": ((2, 15), (1, 15)),
 	"MahoganyGym": ((2, 15), (1, 15)), "BlackthornGym1F": ((2, 15), (1, 15)), "PewterGym": ((1, 11), (0, 11)),
 	"CeruleanGym": ((3, 14), (2, 14)), "VermilionGym": ((2, 15), (1, 15)), "CeladonGym": ((2, 15), (1, 15)),
 	"FuchsiaGym": ((2, 15), (1, 15)), "SaffronGym": ((10, 13), (9, 13)), "ViridianGym": ((3, 14), (2, 14)),
@@ -64,14 +64,17 @@ def test_every_gym_has_a_nurse_and_a_chansey(map_file):
 
 @pytest.mark.parametrize("map_file", sorted(GYMS))
 def test_the_gym_nurse_and_chansey_stand_on_floor(map_file):
-	"""Azalea's, Goldenrod's, Olivine's and Mahogany's Chansey stand where a flower box, a planter, a
-	boulder and a pillar's end were: their blocks were changed to floor there."""
+	"""Azalea's, Goldenrod's and Mahogany's Chansey stand where a flower box, a planter and a
+	pillar's end were: their blocks were changed to floor there."""
 	col = overworld.collision(map_file)
 	assert [col[tile] for tile in GYMS[map_file]] == ["FLOOR", "FLOOR"]
 
 
-def test_seafoam_gym_has_no_nurse():
-	assert not [o for o in objects("SeafoamGym") if o[2] == "SPRITE_NURSE"]
+@pytest.mark.parametrize("map_file", ["SeafoamGym", "OlivineGym"])
+def test_these_gyms_have_no_nurse_or_chansey(map_file):
+	objs = objects(map_file)
+	assert not [o for o in objs if o[2] == "SPRITE_NURSE"]
+	assert not [o for o in objs if o[3] and jumpstd_of(map_file, o[3]) == "ChanseyScript"]
 
 
 @pytest.mark.parametrize("map_file", CENTERS)
