@@ -1170,4 +1170,16 @@ MACRO checkanyswarm
 	db checkanyswarm_command
 ENDM
 
+	const pushfollower_command ; $bb
+MACRO pushfollower
+; The follower takes the same steps as the player, in the same direction, until stoppushfollower:
+; pushed along ahead of them, rather than onto the tile they left
+	db pushfollower_command
+ENDM
+
+	const stoppushfollower_command ; $bc
+MACRO stoppushfollower
+	db stoppushfollower_command
+ENDM
+
 DEF NUM_EVENT_COMMANDS EQU const_value

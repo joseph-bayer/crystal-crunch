@@ -54,9 +54,12 @@ WiseTriosRoom_CannotEnterTinTowerScript:
 	turnobject WISETRIOSROOM_SAGE3, UP
 	turnobject PLAYER, DOWN
 	showemote EMOTE_SHOCK, WISETRIOSROOM_SAGE3, 20
+; The follower is pushed along with you, or you'd swap places with it and the sage would end on it
+	pushfollower
 	follow PLAYER, WISETRIOSROOM_SAGE3
 	applymovement PLAYER, WiseTriosRoomSageBlocksPlayerMovement
 	stopfollow
+	stoppushfollower
 	turnobject PLAYER, RIGHT
 	opentext
 	writetext WiseTriosRoomSage3BlocksExitText

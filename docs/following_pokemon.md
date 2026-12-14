@@ -245,6 +245,11 @@ covers four of the rules.
   (`engine/overworld/map_objects.asm`), called from `PokecenterNurseScript`
   (`engine/events/std_scripts.asm`). The hops use the movement commands `diagonal_step` and
   `diagonal_hop`.
+- **A script can push the follower along with the player.** Normally it steps onto the tile the
+  player just left, so walking the player backwards into it swaps the two. Between `pushfollower`
+  and `stoppushfollower` it takes the player's own steps in the same direction instead, staying
+  ahead of or beside them. The Wise Trio's Room sage uses it to walk the player back from the door.
+  Code: `MovePushedAhead` (`engine/overworld/map_objects.asm`), switched by `hFollowerPushedAhead`.
 - **A follower that comes out after a menu waits in its ball for the first step.** Revived, or
   picked in the party menu with nobody following before: `UpdateFollowerPresence`
   (`engine/overworld/overworld.asm`) spawns it hidden in its ball, and the ball opens on the

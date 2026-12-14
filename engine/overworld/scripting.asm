@@ -247,6 +247,8 @@ ScriptCommandTable:
 	dw Script_silentstowfollower         ; b8
 	dw Script_checkswarm                 ; b9
 	dw Script_checkanyswarm              ; ba
+	dw Script_pushfollower               ; bb
+	dw Script_stoppushfollower           ; bc
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -2480,6 +2482,16 @@ Script_freezefollower:
 
 Script_unfreezefollower:
 	farjp _UnfreezeFollower
+
+Script_pushfollower:
+	ld a, TRUE
+	ldh [hFollowerPushedAhead], a
+	ret
+
+Script_stoppushfollower:
+	xor a
+	ldh [hFollowerPushedAhead], a
+	ret
 
 Script_getfollowerdirection:
 	jmp Script_GetFollowerDirectionFromPlayer

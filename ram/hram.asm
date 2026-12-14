@@ -171,7 +171,7 @@ hDMATransfer:: db
 hMobile:: db
 hSystemBooted:: db
 
-	ds 1 ; unused (was hClockResetTrigger, state for the old multi-stage clock reset)
+hFollowerPushedAhead:: db ; nonzero: the follower takes the player's own steps (pushfollower)
 
 hFarCallSavedA:: db
 hFarCallSavedHL::

@@ -954,7 +954,15 @@ MovementFunction_FollowerObj:
 	ret
 
 .follow_not_exact
+	ldh a, [hFollowerPushedAhead]
+	and a
+	jr z, .trail
+	call MovePushedAhead
+	jr .got_step
+
+.trail
 	call MoveFollowNotExact
+.got_step
 	jr c, .stepping
 ; Nothing to do this frame, so keep the icon animating in place rather than freezing on one frame.
 	ld hl, OBJECT_ACTION
@@ -1121,6 +1129,7 @@ MoveFollowNotExact:
 
 .standing
 	pop bc
+.stand
 	ld hl, OBJECT_WALKING
 	add hl, bc
 	ld [hl], STANDING
@@ -1128,6 +1137,24 @@ MoveFollowNotExact:
 	add hl, bc
 	ld [hl], OBJECT_ACTION_STAND
 	and a
+	ret
+
+MovePushedAhead:
+; As MoveFollowNotExact, but the step is the leader's own, in its direction: pushed along ahead of
+; the player (pushfollower) rather than onto the tile they left
+	ld hl, OBJECT_RANGE
+	add hl, bc
+	ld a, [hl]
+	push bc
+	call GetObjectStruct
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld a, [hl]
+	pop bc
+	cp STANDING
+	jr z, MoveFollowNotExact.stand
+	and WALKING_SPEED_MASK | %11
+	scf
 	ret
 
 MovementFunction_BigStanding:
