@@ -1824,9 +1824,9 @@ BlackjackDealerScript:
 	turnobject LAST_TALKED, DOWN
 	end
 
-; How long MUSIC_HEAL plays (135 frames), in `pause` steps of 4 frames, so the map music comes back
+; How long MUSIC_HEAL plays (135 frames), in `pause` steps of 2 frames, so the map music comes back
 ; as it ends
-DEF GYM_NURSE_JINGLE_PAUSE EQU (135 + 3) / 4
+DEF GYM_NURSE_JINGLE_PAUSE EQU (135 + 1) / 2
 
 GymNurseScript:
 ; A gym's nurse, by the entrance: the Pokémon Center nurse's heal without the counter or the

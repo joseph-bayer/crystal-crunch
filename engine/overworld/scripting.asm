@@ -2206,7 +2206,8 @@ Script_pause:
 	jr z, .loop
 	ld [wScriptDelay], a
 .loop
-	ld c, 4
+; 2 frames a unit, as in vanilla: double speed runs the CPU faster, but a frame is still 1/60 s
+	ld c, 2
 	call DelayFrames
 	ld hl, wScriptDelay
 	dec [hl]
