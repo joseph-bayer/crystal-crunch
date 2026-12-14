@@ -143,6 +143,26 @@ def test_entering_a_gate_from_the_side_the_follower_is_on_the_carpet(game, outsi
 	assert not game.peek("wFollowerFlags") & FOLLOWER_IN_POKEBALL
 
 
+@pytest.mark.parametrize("door, landing, carpet", [
+	(22, (5, 13), (6, 13)),
+	(23, (6, 13), (5, 13)),
+])
+def test_through_either_dance_theater_door_both_land_on_the_carpet(game, door, landing, carpet):
+	"""Ecruteak's Dance Theater has two doors. Its right door led to the left carpet tile, and through
+	the right carpet tile the follower stood on the floor to its right: right comes first, and only
+	the gate's sideways arrivals looked for the other carpet tile. Back out, each carpet tile leads to
+	its own door."""
+	take_radio_items(game)
+	game.warp("ECRUTEAK_CITY", door, 22)
+	walk_through(game, "up", "DANCE_THEATER")
+	assert game.position() == landing
+	assert follower(game) == (carpet, True), follower(game)
+	walk_through(game, "down", "ECRUTEAK_CITY")
+	assert game.position() == (door, 22), "walked off the door it came out of"
+	game.wait(20)
+	assert follower(game) == ((door, 21), True), follower(game)
+
+
 def test_after_a_warp_on_the_bike_the_follower_stays_in_its_ball(game):
 	take_radio_items(game)
 	game.warp("CHERRYGROVE_CITY", 20, 10)

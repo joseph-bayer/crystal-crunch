@@ -3398,8 +3398,8 @@ IsPlayerRiding:
 PlaceFollowerAfterWarp::
 ; No Poké Ball through a door: like Yellow's Pikachu, the follower stands beside the player at once,
 ; on the first tile it could stand on to their right, left, below or above (facing left or right:
-; a tile below or above like the player's own first, such as a gate's other carpet tile, then
-; below, above, behind or ahead). Arriving on a door,
+; below, above, behind or ahead). Of the two side by side, one like the player's own tile comes
+; first, such as the other carpet tile of a gate or a two-door entrance. Arriving on a door,
 ; staircase or cave entrance, the player is walked straight off it, and the follower comes out of it
 ; behind them on that step, as it does with nowhere beside them free. Through a pit or a hole, or
 ; off a warp pad, it drops from the ceiling onto that tile instead. Fly, Teleport, Escape Rope and
@@ -3493,34 +3493,33 @@ PlaceFollowerAfterWarp::
 
 .FindTileBeside:
 ; nc and de = the first tile beside player tile de that the follower could stand on, or carry.
-; Facing left or right: first the tile below or above that matches the player's own, then side
-; by side, behind and ahead. Through a gate's east or west edge, that puts it on the other carpet
-; tile, with floor past both of them and the tile ahead off the carpet.
+; First whichever of the two tiles side by side (right and left, or below and above facing left or
+; right) matches the player's own, then those two, behind and ahead. That puts it on the other
+; carpet tile of a gate's east or west edge, or of a two-door entrance, rather than the floor past
+; it.
 	ld hl, .beside
 	ld a, [wPlayerDirection]
 	cp OW_LEFT
 	jr nz, .not_left
 	ld hl, .beside_facing_left
-	jr .sideways
+	jr .got_order
 
 .not_left
 	cp OW_RIGHT
-	jr nz, .loop
+	jr nz, .got_order
 	ld hl, .beside_facing_right
-.sideways
+.got_order
 	push hl
 	push de
 	call GetCoordTileCollision
 	pop de
+	pop hl
+	push hl
 	ld c, a
-	inc e ; below
-	call .MatchingTile
+	call .MatchingOffset
 	jr nc, .matched
-	dec e
-	dec e ; above
-	call .MatchingTile
+	call .MatchingOffset
 	jr nc, .matched
-	inc e
 	pop hl
 .loop
 	ld a, [hli]
@@ -3551,6 +3550,28 @@ PlaceFollowerAfterWarp::
 
 .matched
 	pop hl
+	ret
+
+.MatchingOffset:
+; nc and de = the tile at offset [hl] from de if it matches (.MatchingTile), else carry and de kept.
+; Moves hl past the offset. Preserves c.
+	push de
+	ld a, [hli]
+	add d
+	ld d, a
+	ld a, [hli]
+	add e
+	ld e, a
+	push hl
+	call .MatchingTile
+	pop hl
+	jr nc, .matching_offset
+	pop de
+	ret
+
+.matching_offset
+	pop af ; drop the saved de
+	and a
 	ret
 
 .MatchingTile:
