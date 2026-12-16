@@ -1,12 +1,3 @@
-; Pokégear cards
-	const_def
-	const POKEGEARCARD_CLOCK ; 0
-	const POKEGEARCARD_MAP   ; 1
-	const POKEGEARCARD_PHONE   ; 2
-	const POKEGEARCARD_JUGGLER ; 3
-	const POKEGEARCARD_RADIO   ; 4
-DEF NUM_POKEGEAR_CARDS EQU const_value
-
 ; VRAM bank 1's BG tiles the Pokégear uses, after the map's view labels (LoadMapViewLabelGFX): the
 ; JUGGLER tab's icon and the JUGGLER card's digits, loaded when the Pokégear opens; then tiles the
 ; map card's names and the JUGGLER card's poses share, each card drawing its own as it opens
@@ -256,10 +247,18 @@ TownMap_InitCursorAndPlayerIconPositions:
 	ret
 
 Pokegear_InitJumptableIndices:
-	ld a, POKEGEARSTATE_CLOCKINIT
-	ld [wJumptableIndex], a
-	xor a ; POKEGEARCARD_CLOCK
+; The card wPokegearStartCard asks for, the clock unless the Select wheel chose another, from its
+; first state; then back to the clock for the next time.
+	ld hl, wPokegearStartCard
+	ld a, [hl]
+	ld [hl], POKEGEARCARD_CLOCK
 	ld [wPokegearCard], a
+	ld c, a
+	ld b, 0
+	ld hl, Pokegear_SwitchToCard.FirstStates
+	add hl, bc
+	ld a, [hl]
+	ld [wJumptableIndex], a
 	ret
 
 InitPokegearTilemap:

@@ -49,6 +49,12 @@ def register(game, name):
 	game.poke("wRegisteredItem", A._table_id(game, "wItemIndexTable", key_item_index(name)))
 
 
+def use_registered_item(game, after=120):
+	"""SELECT for the Select wheel, then up for the registered item."""
+	game.press("select", hold=4, after=60)
+	game.press("up", after=after)
+
+
 def idle(game):
 	return (game.peek("wScriptRunning") == 0 and game.peek("wWindowStackSize") == 0
 		and game.peek("wMapStatus") == 2)
@@ -87,7 +93,7 @@ def test_registered_bicycle_after_save_and_reload(game):
 		continue_game(reloaded)
 		assert reloaded.in_map("ROUTE_30")
 		assert reloaded.peek("wPlayerState") == PLAYER_NORMAL
-		reloaded.press("select", after=120)
+		use_registered_item(reloaded)
 		assert reloaded.peek("wPlayerState") == PLAYER_BIKE, \
 			"SELECT didn't get on the Bicycle. The screen:\n" + reloaded.screen_text()
 	finally:
@@ -116,25 +122,24 @@ def empty_item_slot(game):
 
 def test_save_that_lost_the_bicycle(game):
 	"""A save from before the fix, as players have them: the Bicycle registered, its id freed by a
-	save. SELECT forgets the registration and says to register an item (Oak's "not the time" was
-	the old symptom); registering the Bicycle again then works."""
+	save. SELECT forgets the registration, leaving the Select wheel's up slot greyed out (Oak's "not the
+	time" was the old symptom); registering the Bicycle again then works."""
 	game.warp(*ROUTE_SPOT)
 	give_key_item(game, "BICYCLE")
 	game.poke("wWhichRegisteredItem", REGISTERED_KEY_ITEM_1)
 	game.poke("wRegisteredItem", empty_item_slot(game))
 
-	game.press("select", after=20)
-	game.wait_for_text("PACK may be") # "An item in your PACK may be registered for use on SELECT."
+	use_registered_item(game, after=60)
 	assert "time" not in game.screen_text(), "Oak's message, as before the fix:\n" + game.screen_text()
 	assert game.peek("wPlayerState") == PLAYER_NORMAL
 	assert game.peek("wRegisteredItem") == 0
 	assert game.peek("wWhichRegisteredItem") == 0
 	for _ in range(10):
-		game.press("a", after=30)
+		game.press("b", after=30)
 		if idle(game):
 			break
 
 	register(game, "BICYCLE")
-	game.press("select", after=120)
+	use_registered_item(game)
 	assert game.peek("wPlayerState") == PLAYER_BIKE, \
 		"SELECT didn't get on the Bicycle. The screen:\n" + game.screen_text()

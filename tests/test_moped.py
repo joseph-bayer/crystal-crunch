@@ -69,8 +69,10 @@ def idle(game):
 
 
 def press_select(game):
-	"""SELECT, then A through any text until the map is back."""
-	game.press("select", after=60)
+	"""SELECT, up on the Select wheel for the registered item, then A through any text until the
+	map is back."""
+	game.press("select", hold=4, after=60) # the Select wheel
+	game.press("up", after=60)
 	for _ in range(20):
 		if idle(game):
 			return

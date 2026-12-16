@@ -364,6 +364,26 @@ DEF NUM_BADGES       EQU NUM_JOHTO_BADGES + NUM_KANTO_BADGES
 	const_skip 2
 	const POKEGEAR_OBTAINED_F   ; 7
 
+; wPokegearCard::, wPokegearStartCard::
+	const_def
+	const POKEGEARCARD_CLOCK   ; 0
+	const POKEGEARCARD_MAP     ; 1
+	const POKEGEARCARD_PHONE   ; 2
+	const POKEGEARCARD_JUGGLER ; 3
+	const POKEGEARCARD_RADIO   ; 4
+DEF NUM_POKEGEAR_CARDS EQU const_value
+
+; wSelectWheelSlots:: the Select wheel's slots, one bit each, by the direction that picks them
+	const_def
+	const SELECTWHEEL_KEY_ITEM ; 0: up, the registered item
+	const SELECTWHEEL_MAP      ; 1: left, the Pokégear's map card
+	const SELECTWHEEL_RADIO    ; 2: right, the radio card
+	const SELECTWHEEL_PHONE    ; 3: down, the phone card
+DEF NUM_SELECTWHEEL_SLOTS EQU const_value
+; the sprite palettes its icons use while it's up, when every sprite is hidden
+DEF SELECT_WHEEL_ICON_OBPAL EQU 0 ; a slot that can be used, in the Pokégear's city colors
+DEF SELECT_WHEEL_GRAY_OBPAL EQU 1 ; one that can't, in its border's grays
+
 ; a line of the Pokégear's small-font text (SmallFont_DrawLines): this many tiles, two letters each;
 ; the map card's place names are two of them
 DEF SMALL_FONT_LINE_TILES EQU 9

@@ -1,16 +1,71 @@
 SelectMenu::
+; The Select wheel (SelectWheel): up uses the registered item; left, right and down open the
+; Pokégear on its map, radio and phone cards. A slot that can't be used is greyed out.
+	ld b, 0
+	push bc
 	call CheckRegisteredItem
+	pop bc
+	jr c, .no_item
+	set SELECTWHEEL_KEY_ITEM, b
+.no_item
+	ld a, [wPokegearFlags]
+	bit POKEGEAR_OBTAINED_F, a
+	jr z, .got_slots
+	bit POKEGEAR_MAP_CARD_F, a
+	jr z, .no_map
+	set SELECTWHEEL_MAP, b
+.no_map
+	bit POKEGEAR_RADIO_CARD_F, a
+	jr z, .no_radio
+	set SELECTWHEEL_RADIO, b
+.no_radio
+	bit POKEGEAR_PHONE_CARD_F, a
+	jr z, .got_slots
+	set SELECTWHEEL_PHONE, b
+.got_slots
+	ld a, b
+	ld [wSelectWheelSlots], a
+	call SelectWheel
+	ld a, [wSelectWheelChoice]
+	and a
+	ret z ; closed
+	dec a
+	assert SELECTWHEEL_KEY_ITEM == 0
+	jr nz, .pokegear
+	call CheckRegisteredItem ; wCurItem and the rest, for UseRegisteredItem
 	jmp nc, UseRegisteredItem
-	call OpenText
-	ld b, BANK(MayRegisterItemText)
-	ld hl, MayRegisterItemText
-	call MapTextbox
-	call WaitButton
+	ret
+
+.pokegear
+	ld c, a
+	ld b, 0
+	ld hl, .Cards - 1
+	add hl, bc
+	ld a, [hl]
+	ld [wPokegearStartCard], a
+	call ReanchorMap ; the font too, which the Pokégear's text uses
+	call FadeToMenu
+	farcall PokeGear
+	ld a, [wDefaultSpawnpoint]
+	and a
+	jr nz, .fly
+	call CloseSubmenu
 	jmp CloseText
 
-MayRegisterItemText:
-	text_far _MayRegisterItemText
-	text_end
+.fly
+; The map card queued a Fly (FlyFunction.FlyScript): leave the menus and run it, as the Start menu
+; does.
+	call ExitAllMenus
+	ld a, HMENURETURN_SCRIPT
+	ldh [hMenuReturn], a
+	ret
+
+.Cards:
+; entries correspond to SELECTWHEEL_* constants after the key item
+	db POKEGEARCARD_MAP
+	db POKEGEARCARD_RADIO
+	db POKEGEARCARD_PHONE
+	assert @ - .Cards == NUM_SELECTWHEEL_SLOTS - 1
 
 CheckRegisteredItem:
 	ld a, [wWhichRegisteredItem]
@@ -127,7 +182,7 @@ UseRegisteredItem:
 
 .NoFunction:
 	call OpenText
-	call CantUseItem
+	farcall CantUseItem
 	call CloseText
 	and a
 	ret
@@ -167,7 +222,7 @@ UseRegisteredItem:
 	call ReanchorMap
 
 ._cantuse
-	call CantUseItem
+	farcall CantUseItem
 	call CloseText
 	and a
 	ret

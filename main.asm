@@ -78,7 +78,6 @@ INCLUDE "engine/events/forced_movement.asm"
 INCLUDE "engine/events/itemfinder.asm"
 INCLUDE "engine/menus/start_menu.asm"
 INCLUDE "engine/pokemon/mon_menu.asm"
-INCLUDE "engine/overworld/select_menu.asm"
 INCLUDE "engine/events/elevator.asm"
 INCLUDE "engine/events/bug_contest/contest.asm"
 INCLUDE "engine/events/repel.asm"
@@ -870,3 +869,9 @@ INCLUDE "engine/gfx/small_font.asm"
 SECTION "Random", ROMX
 
 INCLUDE "engine/math/random.asm"
+
+
+SECTION "Select Wheel", ROMX
+
+INCLUDE "engine/overworld/select_menu.asm"
+INCLUDE "engine/overworld/select_wheel.asm"

@@ -1570,6 +1570,71 @@ INCLUDE "gfx/pokegear/pokegear.pal"
 FemalePokegearPals:
 INCLUDE "gfx/pokegear/pokegear_f.pal"
 
+LoadSelectWheelPals::
+; The Select wheel's colors, shown at once: the Pokégear's city palette, which its tab icons use, the
+; boy's or the girl's, in the text palette (the cross's squares) and for the usable icons' sprites;
+; its border's grays for the others'. wBGPals1 keeps the text palette, and wSelectWheelSavedOBPals
+; the two sprite palettes, to put back after.
+	ld hl, MalePokegearPals
+	call IsPlayerFemale
+	jr z, .got_pals
+	ld hl, FemalePokegearPals
+.got_pals
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wOBPals2)
+	ldh [rWBK], a
+	assert BANK(wBGPals2) == BANK(wOBPals2)
+	assert BANK(wSelectWheelSavedOBPals) == BANK(wOBPals2)
+	assert SELECT_WHEEL_GRAY_OBPAL == SELECT_WHEEL_ICON_OBPAL + 1
+	push hl
+	ld hl, wOBPals2 palette SELECT_WHEEL_ICON_OBPAL
+	ld de, wSelectWheelSavedOBPals
+	ld bc, 2 palettes
+	rst CopyBytes
+	pop hl ; the border, palette 0
+	ld de, wOBPals2 palette SELECT_WHEEL_GRAY_OBPAL
+	ld bc, 1 palettes
+	rst CopyBytes
+	ld bc, 2 palettes ; on to palette 3, the city
+	add hl, bc
+	push hl
+	ld de, wBGPals2 palette PAL_BG_TEXT
+	ld bc, 1 palettes
+	rst CopyBytes
+	pop hl
+	ld de, wOBPals2 palette SELECT_WHEEL_ICON_OBPAL
+	ld bc, 1 palettes
+	rst CopyBytes
+	pop af
+	ldh [rWBK], a
+	jr _SelectWheelPalsUpdate
+
+RestoreSelectWheelOBPals::
+; Put back the sprite palettes LoadSelectWheelPals took.
+	ld hl, wSelectWheelSavedOBPals
+	ld de, wOBPals2 palette SELECT_WHEEL_ICON_OBPAL
+	ld bc, 2 palettes
+	jr _RestoreSelectWheelPals
+
+RestoreSelectWheelTextPal::
+; Put back the text palette LoadSelectWheelPals took.
+	ld hl, wBGPals1 palette PAL_BG_TEXT
+	ld de, wBGPals2 palette PAL_BG_TEXT
+	ld bc, 1 palettes
+_RestoreSelectWheelPals:
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rWBK], a
+	rst CopyBytes
+	pop af
+	ldh [rWBK], a
+_SelectWheelPalsUpdate:
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
 BetaPokerPals:
 INCLUDE "gfx/beta_poker/beta_poker.pal"
 

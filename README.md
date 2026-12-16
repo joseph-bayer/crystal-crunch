@@ -247,6 +247,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 <img src="screenshots/10-gifts-on-map.png">
 <img src="screenshots/34-pokegear-ball.png">
 
+- Press **Select** while walking around for the Select wheel, a cross of icons in the middle of the screen, and press a direction: **Up** uses your registered item, and **Left**, **Right** and **Down** open the Pokégear on its map, radio and phone cards.
 - Press **Select** on the Pokégear map or the Fly map to switch what the map shows:
 
   | View | Shows |

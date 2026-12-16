@@ -217,6 +217,7 @@ ROMX $46
 	"Stat Change Anim"
 	"Stat Change Sound Effects"
 	"Random"
+	"Select Wheel"
 ROMX $47
 	"Overworld Mons"
 ROMX $48

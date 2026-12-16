@@ -7,6 +7,9 @@
 - **EXP. ALL**: a new setting, under BATTLE STYLE, that shares experience with the whole team. The Pokémon that fought split their experience as usual, and the rest of the healthy team splits the same amount again between them (a Pokémon holding an Exp. Share gets what each fighter got instead). Level-100 Pokémon don't take a share, so the rest get more. Everyone who gains gets full EVs. It's off unless you turn it on.
 - **The Options box scrolls** to fit the new settings, with ▲ and ▼ at its right edge when there are more settings above or below.
 
+### Select button
+- **The Select wheel**: press Select while walking around and a cross of four icons appears in the middle of the screen, while everyone else on screen, you too, steps out of view. Press a direction: **Up** uses your registered item, as Select did before, and **Left**, **Right** and **Down** open the Pokégear straight onto its map, radio and phone cards. A slot you can't use yet is greyed out. Press **B** or Select to close the wheel.
+
 ### Pokémon Centers
 - **Healing is faster**: the nurse and you wait less between turns, and the balls go onto the machine three times as fast. The jingle still plays to its end.
 - **Your follower hops onto the counter**, going round the other side when someone stands in its way, and disappears while the nurse heals your team, like Pikachu in Yellow, then reappears and hops back down after you, keeping up even if you run. With no follower out, she doesn't wait for one.

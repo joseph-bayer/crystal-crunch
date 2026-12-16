@@ -3351,6 +3351,22 @@ wGen1TutorMoveCount:: db
 wGen1TutorMoves:: ds MAX_GEN1_TUTOR_MOVES + 1
 
 
+SECTION "Select Wheel RAM", WRAMX, BANK[1]
+
+; The Select wheel (engine/overworld/select_wheel.asm) and the Pokégear card it opens. Past
+; wGameDataEnd, so it moves nothing in the save.
+wSelectWheelSlots:: db ; the slots that can be used, 1 << SELECTWHEEL_*
+wSelectWheelChoice:: db ; the slot picked, SELECTWHEEL_* + 1, or 0 for none
+; The card the Pokégear opens on, POKEGEARCARD_*; it sets this back to the clock as it opens.
+wPokegearStartCard:: db
+
+
+SECTION "Select Wheel Pals", WRAMX, BANK[5]
+
+; The two sprite palettes the Select wheel's icons borrow, kept to put back as it closes.
+wSelectWheelSavedOBPals:: ds 2 palettes
+
+
 SECTION "Overworld Wild Mon", WRAMX, BANK[1]
 
 ; The rolled encounters standing on the current map, one per SPRITE_OW_MON_* slot. Filled when the
