@@ -29,6 +29,7 @@
 
 ### Crane Game
 - **Cheaper to play**: 10 coins for two tries instead of 20.
+- **Nobody stands or wanders in front of the crane game** in the Mahogany, Saffron, Pewter, Vermilion and Route 10 Pokémon Centers, so you can always reach it.
 - **Scrolling through your plushes on the bedroom PC**, the picture beside the list changes straight to the next plush. It used to show the new plush in the last one's colors for a moment.
 
 ### Mystery Gift
