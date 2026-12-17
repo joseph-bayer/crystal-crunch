@@ -454,8 +454,12 @@ gfx/mobile/stadium2_n64.2bpp: tools/gfx += --trim-whitespace
 %.2bpp.vtiles2: %.2bpp
 	$Qtools/sub_2bpp.sh $< 128 > $@
 
+# Sheet tiles 356-383 are the map name sign's (MAP_NAME_SIGN_FIRST_TILE in
+# constants/tileset_constants.asm), so the third block stops at 355 and they must stay blank.
 %.2bpp.vtiles4: %.2bpp
-	$Qtools/sub_2bpp.sh $< 256 128 > $@
+	@if [ -n "$$(tools/sub_2bpp.sh $< 356 28 | tr -d '\000' | head -c 1)" ]; then \
+		echo "$<: tiles 356-383 are reserved for the map name sign and must be blank" >&2; false; fi
+	$Qtools/sub_2bpp.sh $< 256 100 > $@
 
 %.2bpp.vtiles5: %.2bpp
 	$Qtools/sub_2bpp.sh $< 128 128 > $@

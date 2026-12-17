@@ -63,10 +63,11 @@
 
 ### Trainers
 - **Clair's Dragonite is an alternate shiny** in the Open League.
-
 - **Rematch teams follow your progress through the story**, not how many times you've beaten the trainer. A trainer you first rematch after the Elite Four brings their after-the-Elite-Four team, not their first one.
 - **Rematch teams that were weak for the point you meet them are stronger**: Jack, Huey, Alan, Jose, Erin, Parry, Tully, Wade, Ralph, Todd, Gina, Arnie, Dana, Chad, Brent, Tiffany and Wilton, mostly in their after-the-Elite-Four teams.
+
 ### Fixes
+- **A place's name sign no longer garbles** when it pops up as someone walks on screen, as it did going from the Battle Tower's gate onto Route 40.
 - **Talking to your follower no longer freezes the game** after updating to a new version. Before, it froze until you went through a door.
 - **The restock guy only asks for your pick when he has plushes to offer.** With an order already in, or every plush won, he just says so.
 - **A text box no longer turns red** over the party menu's follower star when your follower is sixth.

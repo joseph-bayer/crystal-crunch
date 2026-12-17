@@ -25,7 +25,7 @@ Four source files, one header row, one animation table, and one constant.
 
 | Piece | Where | What it holds |
 |---|---|---|
-| Tile sheet | `gfx/tilesets/<name>.png` | 128 px wide, 16 tiles a row, up to 24 rows (384 tiles). 4 colors. |
+| Tile sheet | `gfx/tilesets/<name>.png` | 128 px wide, 16 tiles a row, up to 24 rows (384 tiles), of which the last 28 must stay blank (356 usable). 4 colors. |
 | Blocks | `data/tilesets/<name>_metatiles.bin` | 16 bytes per block: the 4x4 tile ids, row by row |
 | Attributes | `data/tilesets/<name>_attributes.bin` | 16 bytes per block, one per tile: palette (bits 0-2), VRAM bank (bit 3), X/Y flip (5, 6), priority (7) |
 | Collision | `data/tilesets/<name>_collision.asm` | one `tilecoll TL, TR, BL, BR` per block, `COLL_*` names from `constants/collision_constants.asm` |
@@ -117,14 +117,20 @@ The sheet is split at tile 128 and tile 256, and the three pieces go to three pl
 |---|---|---|---|---|
 | 0-127 | `vtiles2` | bank 0, `$9000` | `$00`-`$7F` | 0 |
 | 128-255 | `vtiles5` | bank 1, `$9000` | `$00`-`$7F` | 1 |
-| 256-383 | `vtiles4` | bank 1, `$8800` | `$80`-`$FF` | 1 |
+| 256-355 | `vtiles4` | bank 1, `$8800` | `$80`-`$E3` | 1 |
+| 356-383 | (none) | bank 1, `$8E40` | `$E4`-`$FF` | the map name sign's |
 
 So a block byte alone does not name a sheet tile; the attribute byte's bank bit completes it.
 Polished Map++ does this bookkeeping for you and shows the sheet as one 384-tile strip. Bank 0
 `$8800` (`vtiles1`) is **not** available to tilesets: it holds sprites.
 
-Johto uses 224 tiles today, so its `vtiles4` piece is empty (1 byte compressed) and the whole third
-bank-1 block is free for new art. A copy inherits that room.
+Sheet tiles 356-383 are reserved: the map name sign keeps its tiles there (bank 1 `$E4`-`$FF`,
+`MAP_NAME_SIGN_FIRST_TILE` in `constants/tileset_constants.asm`), so only 356 tiles are usable. The
+`vtiles4` piece stops at tile 355, the game loads only that much of the third block, and the build
+fails if a sheet draws anything on tiles 356-383.
+
+Johto draws up to tile 307 today, leaving tiles 308-355 of the third bank-1 block free for new art.
+A copy inherits that room.
 
 
 ## Colors
@@ -248,6 +254,7 @@ the palette the tile will use. Make regenerates everything downstream.
 - **Animation addresses are VRAM positions**, not sheet positions. Moving an animated tile in the
   sheet silently animates whatever moved into its old slot.
 - **Bank 0 `$8800` is sprites.** Tilesets get three 128-tile blocks, not four.
+- **The last 28 sheet tiles are the map name sign's.** 356 tiles, not 384; the build checks.
 - **Generated files are gitignored.** `.2bpp`, `.vtiles[245]`, `.lz` all come from Make; commit the
   `.png`, the two `.bin`s and the `.asm`.
 
@@ -255,7 +262,7 @@ the palette the tile will use. Make regenerates everything downstream.
 ## Checklist
 
 ```
-[ ] gfx/tilesets/<name>.png                     128 px wide, <= 24 rows, 4 colors
+[ ] gfx/tilesets/<name>.png                     128 px wide, <= 24 rows, last 28 tiles blank, 4 colors
 [ ] data/tilesets/<name>_metatiles.bin          16 bytes per block
 [ ] data/tilesets/<name>_attributes.bin         16 bytes per block, same count
 [ ] data/tilesets/<name>_collision.asm          one tilecoll per block, same count

@@ -1,8 +1,10 @@
-DEF POPUP_MAP_NAME_START  EQU $e0
+; The sign's tiles are in VRAM bank 1, apart from the font and the objects' walking frames in bank 0.
+DEF POPUP_MAP_NAME_START  EQU MAP_NAME_SIGN_FIRST_TILE ; $e4
 DEF POPUP_MAP_NAME_SIZE   EQU 18
-DEF POPUP_MAP_FRAME_START EQU $f3
+DEF POPUP_MAP_FRAME_START EQU POPUP_MAP_NAME_START + POPUP_MAP_NAME_SIZE ; $f6
 DEF POPUP_MAP_FRAME_SIZE  EQU 8
-DEF POPUP_MAP_FRAME_SPACE EQU $fb
+DEF POPUP_MAP_FRAME_SPACE EQU POPUP_MAP_FRAME_START + POPUP_MAP_FRAME_SIZE ; $fe
+	assert POPUP_MAP_FRAME_SPACE < MAP_NAME_SIGN_FIRST_TILE + MAP_NAME_SIGN_TILES
 
 ; wLandmarkSignTimer
 DEF MAPSIGNSTAGE_1_SLIDEOLD EQU $74
@@ -189,8 +191,26 @@ PlaceMapNameSign::
 	ret
 
 LoadMapNameSignGFX:
+	ldh a, [rVBK]
+	push af
+	ld a, BANK(vTiles3)
+	ldh [rVBK], a
+	call .LoadTiles
+	pop af
+	ldh [rVBK], a
+	; copy sign palette for PAL_BG_TEXT
+	ld hl, SignPals
+	ld bc, 1 palettes
+;	ld a, [wSign]
+	xor a ; Force wood signs for now...
+	rst AddNTimes ; preserves bc
+	ld de, wBGPals1 palette PAL_BG_TEXT
+	call FarCopyColorWRAM
+	jmp SetDefaultBGPAndOBP
+
+.LoadTiles:
 	; load opaque space
-	ld hl, vTiles0 tile POPUP_MAP_FRAME_SPACE
+	ld hl, vTiles3 tile POPUP_MAP_FRAME_SPACE
 	call GetOpaque1bppSpaceTile
 	; load sign frame
 	ld hl, Signs
@@ -200,11 +220,11 @@ LoadMapNameSignGFX:
 	rst AddNTimes
 	ld d, h
 	ld e, l
-	ld hl, vTiles0 tile POPUP_MAP_FRAME_START
+	ld hl, vTiles3 tile POPUP_MAP_FRAME_START
 	lb bc, BANK(Signs), POPUP_MAP_FRAME_SIZE
 	call Get2bpp
 	; clear landmark name area
-	ld hl, vTiles0 tile POPUP_MAP_NAME_START
+	ld hl, vTiles3 tile POPUP_MAP_NAME_START
 	ld e, POPUP_MAP_NAME_SIZE
 .clear_loop
 	push hl
@@ -251,19 +271,7 @@ LoadMapNameSignGFX:
 	; a = tile offset into font graphic
 	ld a, [hli]
 	cp "@"
-	jr nz, .continue
-
-	; copy sign palette for PAL_BG_TEXT
-	ld hl, SignPals
-	ld bc, 1 palettes
-;	ld a, [wSign]
-	xor a ; Force wood signs for now...
-	rst AddNTimes ; preserves bc
-	ld de, wBGPals1 palette PAL_BG_TEXT
-	call FarCopyColorWRAM
-	jmp SetDefaultBGPAndOBP
-
-.continue
+	ret z
 	; save position in landmark name
 	push hl
 	; spaces are unique
@@ -321,7 +329,7 @@ InitMapNameFrame:
 	ld de, wAttrmap - wTilemap
 	add hl, de
 	; top row
-	ld a, OAM_PRIO | PAL_BG_TEXT
+	ld a, OAM_PRIO | OAM_BANK1 | PAL_BG_TEXT
 	ld bc, SCREEN_WIDTH - 1
 	rst ByteFill
 	or OAM_XFLIP
@@ -342,16 +350,16 @@ InitMapNameFrame:
 ; PlaceMapNameFrame
 	hlcoord 0, 0
 	; top left
-	ld a, POPUP_MAP_FRAME_START ; $f3
+	ld a, POPUP_MAP_FRAME_START ; $f6
 	ld [hli], a
 	; top row
-	inc a ; $f4
+	inc a ; $f7
 	call .FillTopBottom
 	; top right
-	dec a ; $f3
+	dec a ; $f6
 	ld [hli], a
 	; middle left
-	ld a, POPUP_MAP_FRAME_START + 3 ; $f6
+	ld a, POPUP_MAP_FRAME_START + 3 ; $f9
 	ld [hli], a
 	; middle row
 	ld a, POPUP_MAP_NAME_START
@@ -362,16 +370,16 @@ InitMapNameFrame:
 	dec c
 	jr nz, .middleloop
 	; middle right
-	ld a, POPUP_MAP_FRAME_START + 4 ; $f7
+	ld a, POPUP_MAP_FRAME_START + 4 ; $fa
 	ld [hli], a
 	; bottom left
-	inc a ; $f8
+	inc a ; $fb
 	ld [hli], a
 	; bottom
-	inc a ; $f9
+	inc a ; $fc
 	call .FillTopBottom
 	; bottom right
-	dec a ; $f8
+	dec a ; $fb
 	ld [hl], a
 	ret
 

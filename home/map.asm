@@ -1219,7 +1219,7 @@ _LoadTilesetGFX4:
 
 	ldh a, [hTilesetGFXBank]
 	ld b, a
-	ld c, $80
+	ld c, TILESET_VTILES4_TILES ; short of the map name sign's tiles
 	ld de, vTiles4
 	call DecompressRequest2bpp
 	pop af

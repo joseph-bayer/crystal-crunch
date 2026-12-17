@@ -66,3 +66,10 @@ DEF PAL_BG_TREE_CORNER EQU PAL_BG_ROOF
 DEF PAL_BG_SHIPWRECK   EQU PAL_BG_RED ; Shipwreck Beach only: brown with the overworld water's dark blue (LoadMapPals)
 DEF PAL_BG_VIRIDIAN_FOREST EQU PAL_BG_WATER ; Viridian Forest only: a brown/green of its own (LoadMapPals)
 DEF PAL_BG_GAME_CORNER_TABLE EQU PAL_BG_WATER ; Goldenrod and Celadon Game Corners only: the blackjack felt (LoadMapPals)
+
+; The map name sign (engine/events/map_name_sign.asm) keeps its tiles at the end of VRAM bank 1's
+; $8800 block, where nothing else in the overworld goes. The tilesets' third block (vtiles4) stops
+; short of them: a sheet's tiles 356-383 stay blank, which the Makefile's vtiles4 rule checks.
+DEF MAP_NAME_SIGN_TILES EQU 28
+DEF MAP_NAME_SIGN_FIRST_TILE EQU $100 - MAP_NAME_SIGN_TILES ; $e4, in VRAM bank 1
+DEF TILESET_VTILES4_TILES EQU MAP_NAME_SIGN_FIRST_TILE - $80 ; sheet tiles 256-355
