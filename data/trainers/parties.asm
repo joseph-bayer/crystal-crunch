@@ -1661,9 +1661,9 @@ SchoolboyGroup:
 
 	next_list_item ; SCHOOLBOY (14)
 	db "JACK@", TRAINERTYPE_NORMAL
-	db 28
+	db 35
 	dw GLOOM
-	db 31
+	db 38
 	dw ELECTRODE
 	db -1 ; end
 
@@ -1677,13 +1677,13 @@ SchoolboyGroup:
 
 	next_list_item ; SCHOOLBOY (16)
 	db "ALAN@", TRAINERTYPE_NORMAL
-	db 27
+	db 37
 	dw NATU
-	db 27
+	db 37
 	dw TANGELA
-	db 30
+	db 40
 	dw QUAGSIRE
-	db 30
+	db 40
 	dw YANMA
 	db -1 ; end
 
@@ -1705,56 +1705,56 @@ SchoolboyGroup:
 
 	next_list_item ; SCHOOLBOY (19)
 	db "JACK@", TRAINERTYPE_NORMAL
-	db 40
+	db 50
 	dw SUNFLORA
-	db 43
+	db 53
 	dw ARCANINE
-	db 43
+	db 53
 	dw ELECTRODE
 	db -1 ; end
 
 	next_list_item ; SCHOOLBOY (20)
 	db "JACK@", TRAINERTYPE_MOVES
-	db 48
+	db 54
 	dw ELECTRODE
 	dw SCREECH, SONICBOOM, ROLLOUT, LIGHT_SCREEN
-	db 48
+	db 54
 	dw GROWLITHE
 	dw SUNNY_DAY, LEER, TAKE_DOWN, FLAME_WHEEL
-	db 50
+	db 56
 	dw VILEPLUME
 	dw SOLARBEAM, SLEEP_POWDER, ACID, MOONLIGHT
 	db -1 ; end
 
 	next_list_item ; SCHOOLBOY (21)
 	db "ALAN@", TRAINERTYPE_NORMAL
-	db 30
+	db 48
 	dw NATU
-	db 35
+	db 53
 	dw TANGELA
-	db 33
+	db 51
 	dw QUAGSIRE
-	db 32
+	db 50
 	dw ARCANINE
 	db -1 ; end
 
 	next_list_item ; SCHOOLBOY (22)
 	db "ALAN@", TRAINERTYPE_NORMAL
-	db 45
+	db 56
 	dw XATU
-	db 45
+	db 56
 	dw TANGELA
-	db 43
+	db 54
 	dw QUAGSIRE
-	db 44
+	db 55
 	dw ARCANINE
 	db -1 ; end
 
 	next_list_item ; SCHOOLBOY (23)
 	db "CHAD@", TRAINERTYPE_NORMAL
-	db 46
+	db 53
 	dw MR__MIME
-	db 44
+	db 51
 	dw MAGNETON
 	db -1 ; end
 
@@ -1904,13 +1904,13 @@ BirdKeeperGroup:
 
 	next_list_item ; BIRD_KEEPER (12)
 	db "JOSE@", TRAINERTYPE_NORMAL
-	db 45
+	db 53
 	dw FEAROW
-	db 45
+	db 53
 	dw FARFETCH_D
-	db 45
+	db 53
 	dw PIDGEOT
-	db 45
+	db 53
 	dw DODRIO
 	db -1 ; end
 
@@ -1951,15 +1951,15 @@ BirdKeeperGroup:
 
 	next_list_item ; BIRD_KEEPER (17)
 	db "JOSE@", TRAINERTYPE_NORMAL
-	db 48
+	db 56
 	dw FEAROW
-	db 48
+	db 56
 	dw FARFETCH_D
-	db 48
+	db 56
 	dw PIDGEOT
-	db 48
+	db 56
 	dw DODRIO
-	db 48
+	db 56
 	dw SKARMORY
 	db -1 ; end
 
@@ -2174,10 +2174,10 @@ LassGroup:
 
 	next_list_item ; LASS (16)
 	db "DANA@", TRAINERTYPE_MOVES
-	db 44
+	db 52
 	dw GOLDUCK
 	dw SURF, DISABLE, PSYCHIC_M, SCREECH
-	db 45
+	db 53
 	dw AMPHAROS
 	dw HEADBUTT, THUNDERPUNCH, THUNDER_WAVE, COTTON_SPORE
 	db -1 ; end
@@ -3038,13 +3038,13 @@ PokemaniacGroup:
 
 	next_list_item ; POKEMANIAC (10)
 	db "BRENT@", TRAINERTYPE_MOVES
-	db 44
+	db 51
 	dw LICKITUNG
 	dw BODY_SLAM, BELLY_DRUM, SCREECH, ROLLOUT
-	db 45
+	db 52
 	dw VENUSAUR
 	dw RAZOR_LEAF, SLEEP_POWDER, SYNTHESIS, BODY_SLAM
-	db 46
+	db 53
 	dw KANGASKHAN
 	dw DIZZY_PUNCH, BODY_SLAM, BITE, ENDURE
 	db -1 ; end
@@ -3711,27 +3711,27 @@ BugCatcherGroup:
 
 	next_list_item ; BUG_CATCHER (16)
 	db "WADE@", TRAINERTYPE_NORMAL
-	db 46
+	db 52
 	dw BUTTERFREE
-	db 45
+	db 51
 	dw BEEDRILL
-	db 46
+	db 52
 	dw LEDIAN
-	db 45
+	db 51
 	dw FORRETRESS
-	db 47
+	db 53
 	dw ARIADOS
 	db -1 ; end
 
 	next_list_item ; BUG_CATCHER (17)
 	db "ARNIE@", TRAINERTYPE_NORMAL
-	db 48
+	db 53
 	dw VENOMOTH
-	db 47
+	db 52
 	dw YANMA
-	db 48
+	db 53
 	dw SCIZOR
-	db 48
+	db 53
 	dw PINSIR
 	db -1 ; end
 
@@ -3973,27 +3973,27 @@ FisherGroup:
 
 	next_list_item ; FISHER (18)
 	db "TULLY@", TRAINERTYPE_NORMAL
-	db 24
+	db 30
 	dw QWILFISH
 	db -1 ; end
 
 	next_list_item ; FISHER (19)
 	db "TULLY@", TRAINERTYPE_NORMAL
-	db 42
+	db 50
 	dw SEAKING
-	db 45
+	db 53
 	dw QWILFISH
-	db 42
+	db 50
 	dw SEAKING
 	db -1 ; end
 
 	next_list_item ; FISHER (20)
 	db "WILTON@", TRAINERTYPE_NORMAL
-	db 48
+	db 53
 	dw QWILFISH
-	db 46
+	db 51
 	dw OCTILLERY
-	db 48
+	db 53
 	dw SEAKING
 	db -1 ; end
 
@@ -4021,13 +4021,13 @@ FisherGroup:
 
 	next_list_item ; FISHER (23)
 	db "RALPH@", TRAINERTYPE_MOVES
-	db 45
+	db 50
 	dw QWILFISH
 	dw TOXIC, MINIMIZE, SURF, PIN_MISSILE
-	db 48
+	db 53
 	dw SEAKING
 	dw WATERFALL, MEGAHORN, RAIN_DANCE, DRILL_PECK
-	db 45
+	db 50
 	dw TENTACRUEL
 	dw SLUDGE_BOMB, SURF, ACID_ARMOR, ICE_BEAM
 	db -1 ; end
@@ -4537,26 +4537,26 @@ SailorGroup:
 
 	next_list_item ; SAILOR (11)
 	db "HUEY@", TRAINERTYPE_NORMAL
-	db 28
+	db 38
 	dw POLIWHIRL
-	db 28
+	db 38
 	dw POLIWHIRL
 	db -1 ; end
 
 	next_list_item ; SAILOR (12)
 	db "HUEY@", TRAINERTYPE_NORMAL
-	db 34
+	db 53
 	dw POLIWHIRL
-	db 34
+	db 53
 	dw POLIWRATH
 	db -1 ; end
 
 	next_list_item ; SAILOR (13)
 	db "HUEY@", TRAINERTYPE_MOVES
-	db 38
+	db 56
 	dw POLITOED
 	dw WHIRLPOOL, RAIN_DANCE, BODY_SLAM, PERISH_SONG
-	db 38
+	db 56
 	dw POLIWRATH
 	dw SURF, STRENGTH, ICE_PUNCH, SUBMISSION
 	db -1 ; end
@@ -4976,13 +4976,13 @@ HikerGroup:
 
 	next_list_item ; HIKER (9)
 	db "PARRY@", TRAINERTYPE_MOVES
-	db 45
+	db 50
 	dw PILOSWINE
 	dw EARTHQUAKE, BLIZZARD, REST, TAKE_DOWN
-	db 45
+	db 50
 	dw DUGTRIO
 	dw MAGNITUDE, DIG, MUD_SLAP, SLASH
-	db 48
+	db 53
 	dw STEELIX
 	dw DIG, IRON_TAIL, SANDSTORM, SLAM
 	db -1 ; end
@@ -5087,13 +5087,13 @@ HikerGroup:
 
 	next_list_item ; HIKER (19)
 	db "PARRY@", TRAINERTYPE_MOVES
-	db 50
+	db 56
 	dw PILOSWINE
 	dw EARTHQUAKE, BLIZZARD, REST, TAKE_DOWN
-	db 50
+	db 56
 	dw DUGTRIO
 	dw MAGNITUDE, DIG, MUD_SLAP, SLASH
-	db 50
+	db 56
 	dw STEELIX
 	dw DIG, IRON_TAIL, SANDSTORM, SLAM
 	db -1 ; end
@@ -6008,23 +6008,23 @@ PicnickerGroup:
 
 	next_list_item ; PICNICKER (17)
 	db "TIFFANY@", TRAINERTYPE_MOVES
-	db 45
+	db 52
 	dw CLEFABLE
 	dw ENCORE, SING, DOUBLESLAP, MOONLIGHT
-	db 46
+	db 53
 	dw WIGGLYTUFF
 	dw SING, DOUBLESLAP, DEFENSE_CURL, HEADBUTT
 	db -1 ; end
 
 	next_list_item ; PICNICKER (18)
 	db "ERIN@", TRAINERTYPE_NORMAL
-	db 44
+	db 53
 	dw RAPIDASH
-	db 42
+	db 51
 	dw NIDOQUEEN
-	db 42
+	db 51
 	dw RAICHU
-	db 44
+	db 53
 	dw RAPIDASH
 	db -1 ; end
 
@@ -6050,16 +6050,16 @@ PicnickerGroup:
 
 	next_list_item ; PICNICKER (21)
 	db "ERIN@", TRAINERTYPE_MOVES
-	db 50
+	db 56
 	dw RAPIDASH
 	dw DOUBLE_TEAM, STOMP, FLAMETHROWER, SUNNY_DAY
-	db 48
+	db 54
 	dw NIDOQUEEN
 	dw BODY_SLAM, SURF, EARTHQUAKE, SLUDGE_BOMB
-	db 48
+	db 54
 	dw RAICHU
 	dw SWIFT, MUD_SLAP, QUICK_ATTACK, THUNDERBOLT
-	db 50
+	db 56
 	dw RAPIDASH
 	dw DOUBLE_TEAM, STOMP, FLAMETHROWER, SUNNY_DAY
 	db -1 ; end
@@ -6089,11 +6089,11 @@ PicnickerGroup:
 
 	next_list_item ; PICNICKER (24)
 	db "GINA@", TRAINERTYPE_NORMAL
-	db 45
+	db 50
 	dw SKIPLOOM
-	db 45
+	db 50
 	dw SKIPLOOM
-	db 48
+	db 53
 	dw VENUSAUR
 	db -1 ; end
 
@@ -6323,13 +6323,13 @@ CamperGroup:
 
 	next_list_item ; CAMPER (20)
 	db "TODD@", TRAINERTYPE_NORMAL
-	db 46
+	db 53
 	dw AZUMARILL
-	db 45
+	db 52
 	dw GOLEM
-	db 46
+	db 53
 	dw GOLDUCK
-	db 45
+	db 52
 	dw MAGCARGO
 	db -1 ; end
 

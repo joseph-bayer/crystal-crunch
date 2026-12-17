@@ -291,6 +291,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 - Fewer filler calls: trainers are more likely to call about a rematch or a gift.
 - A trainer with a rematch or gift waiting won't call again until you go see them.
 - Call a trainer on their rematch day, at any time, to set up a rematch. On that day a VS icon shows next to their name in your contacts until you call.
+- A rematch team follows how far you've got in the story (fly points, the Radio Tower, the Elite Four, Kanto's power), not how many times you've beaten the trainer.
 
 </details>
 
@@ -557,7 +558,7 @@ If you hit a bug, please mention which emulator you're using when you report it.
 - Follower Pokémon code by [Vulcandth](https://github.com/vulcandth) and [AtmaBuster](https://github.com/AtmaBuster).
 - The simplified clock reset follows the [Simplify the Clock Reset Procedure](https://github.com/pret/pokecrystal/wiki/Simplify-the-Clock-Reset-Procedure) tutorial by [SonicRay100](https://github.com/SonicRay100) from the pret/pokecrystal wiki.
 - The Hidden Power stats page follows the [Add a fourth stats page](https://github.com/pret/pokecrystal/wiki/Add-a-fourth-stats-page) tutorial by [Rangi42](https://github.com/Rangi42) from the pret/pokecrystal wiki.
-- Trainers offering their number right after battle follows the [Improve the trainer rematch system](https://github.com/pret/pokecrystal/wiki/Improve-the-trainer-rematch-system) tutorial by Grate Oracle Lewot from the pret/pokecrystal wiki.
+- Trainers offering their number right after battle, and rematch teams following story progress, follow the [Improve the trainer rematch system](https://github.com/pret/pokecrystal/wiki/Improve-the-trainer-rematch-system) tutorial by MajorAgnostic, with additions by DamienDoury and Grate Oracle Lewot, from the pret/pokecrystal wiki.
 - Kurt making Apricorn balls instantly follows the [Kurt Makes Pokeballs Instantly](https://github.com/pret/pokecrystal/wiki/Kurt-Makes-Pokeballs-Instantly) tutorial by [Nayru62](https://github.com/Nayru62) from the pret/pokecrystal wiki (adapted from [Polished Crystal](https://github.com/Rangi42/polishedcrystal)), with the fade back in from [Sour Crystal](https://github.com/SoupPotato/sourcrystal).
 - The INSTANT text speed follows the [Add a new text scrolling speed](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed) tutorial from the pret/pokecrystal wiki, written and edited by mid-kid, pigeon-crystal, 7Soul, SonicRay100, WinUser-Generic and wfowler1.
 - **Nayru's Pokédex** by [Nayru62](https://github.com/Nayru62), from [Nayru62/pokecrystal](https://github.com/Nayru62/pokecrystal) (`8.0_Nayrus_Pokedex`) and [Nayru62/pokecrystal16](https://github.com/Nayru62/pokecrystal16) (`newbox_NayrusPokedex`), adapted to this hack: the entry screen's STAT, MOVES, AREA, EVO and PICS pages, the frame color picker and shiny toggle, and the Pokégear clock card's time of day, place and fishing group. Within it:
