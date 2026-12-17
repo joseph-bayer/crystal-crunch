@@ -16,6 +16,9 @@ from test_alt_shiny import swarm_ids
 from test_remembered_shinies import (encounter, species, SHINY_MASK, ALT_SHINY_MASK, OW_MON_FORM,
 	NUM_REMEMBERED, ENTRY_LENGTH)
 
+# One worker plays the park for all three tests (with --dist loadgroup, which pytest.ini sets).
+pytestmark = pytest.mark.xdist_group("random_real")
+
 DEBUG_ROM = constants.ROOT / "pokecrystal_debug.gbc"
 
 PARK = ("NATIONAL_PARK", 33, 18) # the gate's warp

@@ -37,6 +37,15 @@ def game(request, rom, new_game):
 	game.close()
 
 
+# Files with a test far longer than the rest, run first: with several workers, one that starts last
+# keeps the whole run waiting for it alone.
+SLOW_FIRST = ("test_random_real.py", "test_blackjack.py", "test_injector.py")
+
+
+def pytest_collection_modifyitems(items):
+	items.sort(key=lambda item: item.path.name not in SLOW_FIRST) # stable: the order within stays
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
 	outcome = yield

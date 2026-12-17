@@ -36,6 +36,21 @@ def rom_path():
 	return Path(os.environ.get("TEST_ROM", constants.ROOT / "pokecrystal_test.gbc"))
 
 
+# Each .sym file's labels as PyBoy reads them, by path, size and time: reading one takes a third of a
+# second, and every Game would otherwise read it again (PyBoy reads it twice, as the symbols file and
+# as the .sym beside the ROM).
+_symbols = {}
+
+
+def _rom_symbols(pyboy, sym):
+	stat = sym.stat()
+	key = (str(sym), stat.st_size, stat.st_mtime_ns)
+	if key not in _symbols:
+		pyboy._load_sym_file(str(sym))
+		_symbols[key] = (pyboy.rom_symbols, pyboy.rom_symbols_inverse)
+	return _symbols[key]
+
+
 class Game:
 	def __init__(self, rom=None, save=None):
 		"""`save`: a .sav file to start with, as the cartridge's battery-backed RAM. It's only read,
@@ -44,18 +59,20 @@ class Game:
 		self.rom = rom
 		ram = open(save, "rb") if save else None
 		try:
+			# The ROM as bytes, not a path, so PyBoy looks for no files beside it: the .sym is read
+			# once, below, and there's no .ram or .rtc to find.
 			self.pyboy = PyBoy(
-				str(rom),
+				io.BytesIO(rom.read_bytes()),
 				window="null",
 				sound_emulated=False,
 				cgb=True,
-				symbols=str(rom.with_suffix(".sym")),
 				log_level="ERROR",
 				ram_file=ram,
 			)
 		finally:
 			if ram:
 				ram.close()
+		self.pyboy.rom_symbols, self.pyboy.rom_symbols_inverse = _rom_symbols(self.pyboy, rom.with_suffix(".sym"))
 		self.pyboy.set_emulation_speed(0)
 		# The clock is the one input from outside the emulator; frozen, every run sees the same time.
 		self.pyboy.rtc_lock_experimental(True)

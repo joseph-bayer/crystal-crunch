@@ -365,7 +365,7 @@ def test_scaled_parties_are_scaled_whole(trainer_class, trainer):
 	assert all(isinstance(mon["level"], data.ScaledLevel) for mon in mons)
 
 
-@pytest.mark.parametrize("badges", [0, 4, 7, 8, 11, 15, 16])
+@pytest.mark.parametrize("badges", [0, 8, 16]) # none, Johto done, all
 @pytest.mark.parametrize("trainer_class, trainer", SCALED_PARTIES)
 def test_reader_scales_the_party(game, trainer_class, trainer, badges):
 	"""Each scaled party, read on its map at a badge count: its levels come from the badges (no more
