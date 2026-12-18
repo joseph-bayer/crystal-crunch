@@ -1777,7 +1777,7 @@ wGBPrinterBrightness::
 ;   darkest:  $7F
 	db
 wOptions2::
-; bit 0: menu account off/on
+; bit 0: START INFO off/on
 ; bit 1: auto-run off/on
 ; bit 2: EXP. ALL off/on (the whole team shares battle experience)
 	db

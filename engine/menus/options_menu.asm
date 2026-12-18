@@ -7,7 +7,7 @@
 	const OPT_AUTO_RUN      ; 4
 	const OPT_SOUND         ; 5
 	const OPT_PRINT         ; 6
-	const OPT_MENU_ACCOUNT  ; 7
+	const OPT_START_INFO    ; 7
 	const OPT_FRAME         ; 8
 	const OPT_CANCEL        ; 9
 DEF NUM_OPTIONS EQU const_value ; 10
@@ -146,7 +146,7 @@ OptionLabels:
 	dw .AutoRun
 	dw .Sound
 	dw .Print
-	dw .MenuAccount
+	dw .StartInfo
 	dw .Frame
 	dw .Cancel
 	assert_table_length NUM_OPTIONS
@@ -158,7 +158,7 @@ OptionLabels:
 .AutoRun:     db "AUTO RUN<LF>        :@"
 .Sound:       db "SOUND<LF>        :@"
 .Print:       db "PRINT<LF>        :@"
-.MenuAccount: db "MENU ACCOUNT<LF>        :@"
+.StartInfo:   db "START INFO<LF>        :@"
 .Frame:       db "FRAME<LF>        :TYPE@"
 .Cancel:      db "CANCEL@"
 
@@ -175,7 +175,7 @@ GetOptionPointer:
 	dw Options_AutoRun
 	dw Options_Sound
 	dw Options_Print
-	dw Options_MenuAccount
+	dw Options_StartInfo
 	dw Options_Frame
 	dw Options_Cancel
 	assert_table_length NUM_OPTIONS
@@ -578,33 +578,33 @@ GetPrinterSetting:
 	lb de, GBPRINTER_DARKER, GBPRINTER_LIGHTEST
 	ret
 
-Options_MenuAccount:
+Options_StartInfo:
 	ld hl, wOptions2
 	ldh a, [hJoyPressed]
 	bit B_PAD_LEFT, a
 	jr nz, .LeftPressed
 	bit B_PAD_RIGHT, a
 	jr z, .NonePressed
-	bit MENU_ACCOUNT, [hl]
+	bit START_INFO, [hl]
 	jr nz, .ToggleOff
 	jr .ToggleOn
 
 .LeftPressed:
-	bit MENU_ACCOUNT, [hl]
+	bit START_INFO, [hl]
 	jr z, .ToggleOn
 	jr .ToggleOff
 
 .NonePressed:
-	bit MENU_ACCOUNT, [hl]
+	bit START_INFO, [hl]
 	jr nz, .ToggleOn
 
 .ToggleOff:
-	res MENU_ACCOUNT, [hl]
+	res START_INFO, [hl]
 	ld de, .Off
 	jr .Display
 
 .ToggleOn:
-	set MENU_ACCOUNT, [hl]
+	set START_INFO, [hl]
 	ld de, .On
 
 .Display:

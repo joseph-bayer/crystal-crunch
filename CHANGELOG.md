@@ -7,6 +7,10 @@
 - **EXP. ALL**: a new setting, under BATTLE STYLE, that shares experience with the whole team. The Pokémon that fought split their experience as usual, and the rest of the healthy team splits the same amount again between them (a Pokémon holding an Exp. Share gets what each fighter got instead). Level-100 Pokémon don't take a share, so the rest get more. Everyone who gains gets full EVs. It's off unless you turn it on.
 - **The Options box scrolls** to fit the new settings, with ▲ and ▼ at its right edge when there are more settings above or below.
 
+### Start menu
+- **An info box instead of the descriptions**: the Start menu no longer describes the highlighted item. A box in the bottom left shows where you are, any swarm on the route you're on ("YANMA SWARM!") and your money, in the small font. It shows during the Bug-Catching Contest too.
+- **START INFO** in the Options, where MENU ACCOUNT was, turns the box on and off. It's on unless you turn it off.
+
 ### Select button
 - **The Select wheel**: press Select while walking around and a cross of four icons appears in the middle of the screen, while everyone else on screen, you too, steps out of view. Press a direction: **Up** uses your registered item, as Select did before, and **Left**, **Right** and **Down** open the Pokégear straight onto its map, radio and phone cards. A slot you can't use yet is greyed out. Press **B** or Select to close the wheel.
 

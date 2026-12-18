@@ -107,7 +107,7 @@ DEF GBPRINTER_DARKEST  EQU $7f
 
 ; wOptions2::
 	const_def
-	const MENU_ACCOUNT ; 0
+	const START_INFO ; 0
 	const AUTO_RUN     ; 1
 	const EXP_ALL      ; 2
 

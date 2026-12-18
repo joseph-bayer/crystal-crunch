@@ -615,6 +615,11 @@ SECTION "Battle Tower", ROMX
 INCLUDE "engine/events/battle_tower/trainer_text.asm"
 
 
+SECTION "Start Menu Info", ROMX
+
+INCLUDE "engine/menus/start_menu_info.asm"
+
+
 SECTION "bank5B", ROMX
 
 INCLUDE "engine/link/link_trade.asm"

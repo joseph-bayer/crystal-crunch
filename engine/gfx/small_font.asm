@@ -9,11 +9,13 @@ SmallFontGFXEnd::
 
 SmallFont_Glyph::
 ; The small font's character for the normal font's character a: a space, a digit, a capital, the
-; cursor, "?", "'", ".", "-" or "!"
+; cursor, "?", "'", ".", "-", "!" or "¥"
 	cp " "
 	jr z, .space
 	cp "-"
 	jr z, .hyphen
+	cp "¥"
+	jr z, .yen
 	cp "!"
 	jr z, .exclamation
 	cp "▶"
@@ -51,6 +53,10 @@ SmallFont_Glyph::
 
 .exclamation
 	ld a, SMALL_FONT_EXCLAMATION
+	ret
+
+.yen
+	ld a, SMALL_FONT_YEN
 	ret
 
 .digit

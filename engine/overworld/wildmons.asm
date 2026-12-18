@@ -1565,6 +1565,42 @@ GetActiveSwarmIcon::
 	scf
 	ret
 
+GetActiveSwarmSpeciesOnMap::
+; For the Start menu's info box, in another bank.
+; in: a = a wActiveSwarms slot, 0-based; d = map group, e = map number
+; out: carry and hl = the swarm's species index, if that slot holds a swarm on that map
+; Preserves bc and de.
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, wActiveSwarms
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .no ; an empty slot
+	call GetSwarmRow
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a ; the species
+	inc hl ; past the form
+	ld a, [hli]
+	cp d
+	jr nz, .no
+	ld a, [hl]
+	cp e
+	jr nz, .no
+	ld h, b
+	ld l, c
+	pop bc
+	scf
+	ret
+
+.no
+	pop bc
+	and a
+	ret
+
 IsSwarmActive::
 ; in: a = a SWARM_* id
 ; out: carry if it is running

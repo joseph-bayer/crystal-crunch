@@ -166,6 +166,7 @@ def quit_game(game, answer="YES", button="b"):
 
 def left_the_pokegear(game):
 	wait_until(game, lambda: "EXIT" in game.screen_text(), "out of the Pokégear", timeout=120)
+	game.wait(30) # the Start menu redraws its info box before it takes a button again
 
 
 def vram_tiles(game, tile, n):
