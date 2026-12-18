@@ -5999,7 +5999,7 @@ PicnickerGroup:
 	next_list_item ; PICNICKER (16)
 	db "TIFFANY@", TRAINERTYPE_MOVES
 	db 34
-	dw CLEFABLE
+	dw CLEFAIRY
 	dw ENCORE, SING, DOUBLESLAP, MINIMIZE
 	db 34
 	dw WIGGLYTUFF
@@ -6009,7 +6009,7 @@ PicnickerGroup:
 	next_list_item ; PICNICKER (17)
 	db "TIFFANY@", TRAINERTYPE_MOVES
 	db 52
-	dw CLEFABLE
+	dw CLEFAIRY
 	dw ENCORE, SING, DOUBLESLAP, MOONLIGHT
 	db 53
 	dw WIGGLYTUFF
@@ -6044,7 +6044,7 @@ PicnickerGroup:
 	next_list_item ; PICNICKER (20)
 	db "TIFFANY@", TRAINERTYPE_MOVES
 	db 29
-	dw CLEFABLE
+	dw CLEFAIRY
 	dw ENCORE, SING, DOUBLESLAP, MINIMIZE
 	db -1 ; end
 
@@ -6113,7 +6113,7 @@ PicnickerGroup:
 	next_list_item ; PICNICKER (26)
 	db "TIFFANY@", TRAINERTYPE_MOVES
 	db 53
-	dw CLEFABLE
+	dw CLEFAIRY
 	dw DOUBLE_EDGE, ENCORE, MOONLIGHT, MINIMIZE
 	db 54
 	dw WIGGLYTUFF

@@ -63,6 +63,7 @@
 
 ### Trainers
 - **Clair's Dragonite is an alternate shiny** in the Open League.
+- **Trainers talk about the Pokémon they actually use**: Picnicker Tiffany, who loves her Clefairy, battles with a Clefairy instead of a Clefable; Pokéfan Rex's pride and joy is his Stantler and Pokéfan Trevor wonders where he met his Scizor; and Mt. Mortar's two Super Nerds ask after each other's Kingdra and Slowbro.
 - **Rematch teams follow your progress through the story**, not how many times you've beaten the trainer. A trainer you first rematch after the Elite Four brings their after-the-Elite-Four team, not their first one.
 - **Rematch teams that were weak for the point you meet them are stronger**: Jack, Huey, Alan, Jose, Erin, Parry, Tully, Wade, Ralph, Todd, Gina, Arnie, Dana, Chad, Brent, Tiffany and Wilton, mostly in their after-the-Elite-Four teams.
 

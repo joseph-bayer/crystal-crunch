@@ -84,18 +84,18 @@ Route6UndergroundPathSignText:
 	done
 
 PokefanmRexSeenText:
-	text "My PHANPY is the"
+	text "My STANTLER is the"
 	line "cutest in the"
 	cont "world."
 	done
 
 PokefanmRexBeatenText:
-	text "My PHANPY!"
+	text "My STANTLER!"
 	done
 
 PokefanmRexAfterBattleText:
 	text "Look how adorable"
-	line "my PHANPY acts!"
+	line "my STANTLER acts!"
 
 	para "Isn't it cute"
 	line "enough to make"
