@@ -43,6 +43,10 @@ CloysterRBIcon::    INCBIN "gfx/icons/cloyster_rb.2bpp"
 
 KingdraPlainIcon:: INCBIN "gfx/icons/kingdra.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
 KingdraBetaIcon::  INCBIN "gfx/icons/kingdra_beta.2bpp"
+TogepiPlainIcon::   INCBIN "gfx/icons/togepi.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
+TogepiElekidIcon::  INCBIN "gfx/icons/togepi_elekid.2bpp"
+TogeticPlainIcon::  INCBIN "gfx/icons/togetic.2bpp" ; a copy in this bank
+TogeticElekidIcon:: INCBIN "gfx/icons/togetic_elekid.2bpp"
 
 EggPlainIcon::  INCBIN "gfx/icons/egg.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
 EggElekidIcon:: INCBIN "gfx/icons/egg_elekid.2bpp"

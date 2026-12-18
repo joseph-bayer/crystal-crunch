@@ -52,6 +52,7 @@
 - **Elm's aide's Togepi egg takes longer to hatch**: 3 step cycles instead of 1, so it no longer hatches almost the moment you get it.
 - **It can be shiny**, at the 1/512 odds of other gift Pokémon. A shiny one shows its blue spots from the start.
 - **Togepi eggs have their own pattern**, as Elekid eggs do. Sprite by piaCRT.
+- **A new form for Togepi and Togetic**, in Elekid's pattern. Look for it in the day care: Togepi of the form pass it on to their eggs, and an Elekid-patterned Togepi hatches with a line of its own.
 
 ### TMs
 - **TMs and HMs name their move** when you find one, are given one, see one in a shop's list, or are asked to confirm a Game Corner prize: "TM08 ROCK SMASH" instead of just "TM08".

@@ -763,11 +763,25 @@ DEF NUM_URSARING_FORMS EQU const_value ; 2
   const SUICUNE_DITTO_FORM ; 1 -- Eusine's, in the Open League
 DEF NUM_SUICUNE_FORMS EQU const_value ; 2
 
-; Egg patterns: which egg graphics an egg is drawn with, picked by the species inside (see
-; SpecialEggPatterns). A pattern stands where a form number would in the EGG rows of the cosmetic
+; Togepi forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const TOGEPI_PLAIN_FORM  ; 0
+  const TOGEPI_ELEKID_FORM ; 1 -- Elekid's pattern; 1 in 50 Elekid eggs from the day care
+DEF NUM_TOGEPI_FORMS EQU const_value ; 2
+
+; Togetic forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const TOGETIC_PLAIN_FORM  ; 0
+  const TOGETIC_ELEKID_FORM ; 1
+DEF NUM_TOGETIC_FORMS EQU const_value ; 2
+	assert TOGEPI_ELEKID_FORM == TOGETIC_ELEKID_FORM, "evolution keeps the form number"
+
+; Egg patterns: which egg graphics an egg is drawn with, picked by the species and form inside
+; (see SpecialEggPatterns). A pattern stands where a form number would in the EGG rows of the cosmetic
 ; tables, so it must fit in FORM_MASK.
   const_def 0
   const EGG_PLAIN_PATTERN  ; 0
   const EGG_ELEKID_PATTERN ; 1
   const EGG_TOGEPI_PATTERN ; 2
 DEF NUM_EGG_PATTERNS EQU const_value ; 3
+DEF EGG_PATTERN_ANY_FORM EQU $ff ; a SpecialEggPatterns row for every form of its species

@@ -607,6 +607,7 @@ DayCare_InitBreeding:
 	ld a, EGG_LEVEL
 	ld [wCurPartyLevel], a
 	call Daycare_CheckAlternateOffspring
+	call Daycare_CheckElekidEggTogepi
 	ld [wCurPartySpecies], a
 	ld [wCurSpecies], a
 	ld [wEggMonSpecies], a
@@ -642,7 +643,8 @@ DayCare_InitBreeding:
 	ldh a, [hMultiplicand + 2]
 	ld [hl], a
 	xor a
-	ld b, wEggMonDVs - wEggMonEVs
+	; Up to the form, which Daycare_CheckElekidEggTogepi may have set (.UselessJump zeroed it already)
+	ld b, wEggMonForm - wEggMonEVs
 	ld hl, wEggMonEVs
 .loop2
 	ld [hli], a
@@ -1027,6 +1029,35 @@ Daycare_CheckAlternateOffspring:
 	dw NIDORAN_F, NIDORAN_M
 	dw -1
 
+Daycare_CheckElekidEggTogepi:
+; 1 time in ELEKID_EGG_TOGEPI_DENOMINATOR an Elekid egg holds a Togepi in Elekid's pattern instead,
+; which still looks like an Elekid egg (SpecialEggPatterns). No Togepi-line parent can be in the day
+; care with an Electabuzz, so the form inheritance after this leaves the form alone.
+; in: a = the egg's species
+; out: a = the egg's species; wEggMonForm = TOGEPI_ELEKID_FORM if it's the Togepi
+; clobbers hl
+	push af
+	call GetPokemonIndexFromID
+	ld a, l
+	cp LOW(ELEKID)
+	jr nz, .keep
+	ld a, h
+	cp HIGH(ELEKID)
+	jr nz, .keep
+	ld a, ELEKID_EGG_TOGEPI_DENOMINATOR
+	call RandomRange
+	and a
+	jr nz, .keep
+	pop af
+	ld a, TOGEPI_ELEKID_FORM
+	ld [wEggMonForm], a
+	ld hl, TOGEPI
+	jmp GetPokemonIDFromIndex
+
+.keep
+	pop af
+	ret
+
 ; Check if egg species requires special form inheritance (Scyther/Pinsir)
 ; Input: wEggMonSpecies set
 ; Output: carry = found and handled, no carry = not found
@@ -1198,6 +1229,7 @@ MultiFormEggTable:
 	dwb HORSEA,     HORSEA_RB_FORM       ; from RB Horsea or Seadra, or beta Kingdra
 	dwb PSYDUCK,    PSYDUCK_RB_FORM
 	dwb MAGIKARP,   MAGIKARP_RB_FORM     ; not XS or XL: those come from size at hatch
+	dwb TOGEPI,     TOGEPI_ELEKID_FORM   ; from a Togepi or Togetic in Elekid's pattern
 	dwb STARYU,     STARYU_RB_FORM
 	dwb AERODACTYL, AERODACTYL_RB_FORM
 	dwb RHYHORN,    RHYHORN_RB_FORM

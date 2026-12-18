@@ -882,5 +882,11 @@ UrsaringCircusBackpic:  INCBIN "gfx/pokemon/ursaring_circus/back.2bpp.lz"
 ; Eusine's Suicune, in Ditto's colours
 SuicuneDittoFrontpic: INCBIN "gfx/pokemon/suicune_ditto/front.animated.2bpp.lz"
 
+; Togepi and Togetic in Elekid's pattern
+TogepiElekidFrontpic: INCBIN "gfx/pokemon/togepi_elekid/front.animated.2bpp.lz"
+TogepiElekidBackpic:  INCBIN "gfx/pokemon/togepi_elekid/back.2bpp.lz"
+TogeticElekidFrontpic: INCBIN "gfx/pokemon/togetic_elekid/front.animated.2bpp.lz"
+TogeticElekidBackpic:  INCBIN "gfx/pokemon/togetic_elekid/back.2bpp.lz"
+
 ; The Kimono Girls together, in the Open League
 KimonoGirlsPic: INCBIN "gfx/trainers/kimono_girls.2bpp.lz"

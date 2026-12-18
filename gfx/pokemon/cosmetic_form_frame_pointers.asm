@@ -182,8 +182,8 @@ CosmeticFormFramePointersTable:
 	dw PichuFramesPointers		; PICHU (ac) - has cosmetic forms
 	dw 0					; CLEFFA (ad) - no cosmetic forms
 	dw IgglybuffFramesPointers		; IGGLYBUFF (ae) - has cosmetic forms
-	dw 0					; TOGEPI (af) - no cosmetic forms
-	dw 0					; TOGETIC (b0) - no cosmetic forms
+	dw TogepiFramesPointers		; TOGEPI (af) - has cosmetic forms
+	dw TogeticFramesPointers		; TOGETIC (b0) - has cosmetic forms
 	dw 0					; NATU (b1) - no cosmetic forms
 	dw 0					; XATU (b2) - no cosmetic forms
 	dw 0					; MAREEP (b3) - no cosmetic forms
@@ -689,3 +689,15 @@ SuicuneFramesPointers:
 	dw SuicunePlainFrames
 	dw SuicuneDittoFrames
 	assert_table_length NUM_SUICUNE_FORMS
+
+TogepiFramesPointers:
+	table_width 2
+	dw TogepiPlainFrames
+	dw TogepiElekidFrames
+	assert_table_length NUM_TOGEPI_FORMS
+
+TogeticFramesPointers:
+	table_width 2
+	dw TogeticPlainFrames
+	dw TogeticElekidFrames
+	assert_table_length NUM_TOGETIC_FORMS

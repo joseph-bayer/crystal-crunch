@@ -134,6 +134,7 @@ ROMX $25
 	"Map Headers"
 	"Events"
 	"Battle Transition"
+	"Time of Day Pals"
 ROMX $26
 	"Map Scripts 11"
 ROMX $27
@@ -200,6 +201,7 @@ ROMX $41
 	"bank41"
 	"Alt Shiny Palettes"
 	"Icon Palette Orders"
+	"Egg Draw Form"
 ROMX $42
 	"Intro Logo"
 	"Credits"

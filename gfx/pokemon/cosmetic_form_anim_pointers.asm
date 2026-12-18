@@ -182,8 +182,8 @@ CosmeticFormAnimationPointerTable:
 	dw PichuAnimationPointers		; PICHU (ac) - has cosmetic forms
 	dw 0					; CLEFFA (ad) - no cosmetic forms
 	dw IgglybuffAnimationPointers		; IGGLYBUFF (ae) - has cosmetic forms
-	dw 0					; TOGEPI (af) - no cosmetic forms
-	dw 0					; TOGETIC (b0) - no cosmetic forms
+	dw TogepiAnimationPointers		; TOGEPI (af) - has cosmetic forms
+	dw TogeticAnimationPointers		; TOGETIC (b0) - has cosmetic forms
 	dw 0					; NATU (b1) - no cosmetic forms
 	dw 0					; XATU (b2) - no cosmetic forms
 	dw 0					; MAREEP (b3) - no cosmetic forms
@@ -443,8 +443,8 @@ CosmeticFormIdleAnimationPointers:
 	dw PichuAnimationIdlePointers		; PICHU (ac) - has cosmetic forms
 	dw 0                           		; CLEFFA (ad) - no cosmetic forms
 	dw IgglybuffAnimationIdlePointers		; IGGLYBUFF (ae) - has cosmetic forms
-	dw 0                           		; TOGEPI (af) - no cosmetic forms
-	dw 0                           		; TOGETIC (b0) - no cosmetic forms
+	dw TogepiAnimationIdlePointers	; TOGEPI (af) - has cosmetic forms
+	dw TogeticAnimationIdlePointers	; TOGETIC (b0) - has cosmetic forms
 	dw 0                           		; NATU (b1) - no cosmetic forms
 	dw 0                           		; XATU (b2) - no cosmetic forms
 	dw 0                           		; MAREEP (b3) - no cosmetic forms
@@ -1371,8 +1371,32 @@ SuicuneAnimationPointers:
 	dw SuicuneDittoAnimation
 	assert_table_length NUM_SUICUNE_FORMS
 
+TogepiAnimationPointers:
+	table_width 2
+	dw TogepiPlainAnimation
+	dw TogepiElekidAnimation
+	assert_table_length NUM_TOGEPI_FORMS
+
+TogeticAnimationPointers:
+	table_width 2
+	dw TogeticPlainAnimation
+	dw TogeticElekidAnimation
+	assert_table_length NUM_TOGETIC_FORMS
+
 SuicuneAnimationIdlePointers:
 	table_width 2
 	dw SuicunePlainAnimationIdle
 	dw SuicuneDittoAnimationIdle
 	assert_table_length NUM_SUICUNE_FORMS
+
+TogepiAnimationIdlePointers:
+	table_width 2
+	dw TogepiPlainAnimationIdle
+	dw TogepiElekidAnimationIdle
+	assert_table_length NUM_TOGEPI_FORMS
+
+TogeticAnimationIdlePointers:
+	table_width 2
+	dw TogeticPlainAnimationIdle
+	dw TogeticElekidAnimationIdle
+	assert_table_length NUM_TOGETIC_FORMS

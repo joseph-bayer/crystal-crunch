@@ -245,8 +245,9 @@ into Elekid has the Elekid pattern. This uses the same machinery as forms. Every
 `EGG` row above its label (species -3), and filling it gives `EGG` a per-pattern table, exactly like a
 species' per-form table. The only difference is where the number comes from. An egg's `MON_FORM` byte
 is the inner mon's form (Scyther, Pinsir and the RB lines inherit one), so the pattern is never
-stored. `GetMonDrawForm` (`home/pokemon.asm`) works it out each time an egg is drawn, from
-`SpecialEggPatterns` and the species inside, and keeps the egg's own shiny bit. Every place that draws
+stored. `GetMonDrawForm` (`home/pokemon.asm`) works it out each time an egg is drawn: for an egg it
+jumps to `_GetEggDrawForm` (`engine/pokemon/egg_draw_form.asm`), which looks up the species and form
+inside in `SpecialEggPatterns` and keeps the egg's own shiny bit. Every place that draws
 a party, PC, trade or follower mon calls it and hands the result over in `wForm`, with `bc = wForm`
 for the palette loaders. Nothing is saved, so eggs made before a pattern existed, or traded in, get
 it too.
@@ -259,7 +260,7 @@ To add a pattern, worked for Elekid:
 | Makefile | two lines, like the egg's, so the front takes its colors from its own `front.gbcpal` |
 | The icon | `gfx/icons/egg_<species>.png`, 16x32, four greys, `INCBIN` in `gfx/cosmetic_icons.asm` |
 | The constant | `EGG_<SPECIES>_PATTERN` after the others in `constants/pokemon_constants.asm`; `NUM_EGG_PATTERNS` follows |
-| Which eggs | a `dw SPECIES` / `db EGG_<SPECIES>_PATTERN` row in `SpecialEggPatterns` (`home/pokemon.asm`) |
+| Which eggs | a `dw SPECIES` / `db FORM, EGG_<SPECIES>_PATTERN` row in `SpecialEggPatterns` (`engine/pokemon/egg_draw_form.asm`). The first matching row wins; `EGG_PATTERN_ANY_FORM` matches every form, so a row for one form goes above the species' catch-all (an Elekid-patterned Togepi draws as an Elekid egg) |
 | Pic | `INCBIN` in a `Pics N` section, then a row in `EggPicPointers` (`data/pokemon/cosmetic_form_pic_pointers.asm`), `dbw -1, -1` for the back |
 | Icon | a row in `EggIconPointers` (`data/pokemon/cosmetic_form_icon_pointers.asm`) |
 | Palettes | a row in `EggPalettes` (`data/pokemon/cosmetic_palettes.asm`): its `front.gbcpal` and `shiny.pal` |

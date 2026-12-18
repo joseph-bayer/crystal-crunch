@@ -9,15 +9,15 @@ PlayWhirlpoolSound:
 	jmp WaitSFX
 
 BlindingFlash:
-	call FadeOutToWhite
+	farcall FadeOutToWhite
 	ld hl, wStatusFlags
 	set STATUSFLAGS_FLASH_F, [hl]
-	call ReplaceTimeOfDayPals
-	call UpdateTimeOfDayPal
+	farcall ReplaceTimeOfDayPals
+	farcall UpdateTimeOfDayPal
 	ld b, SCGB_MAPPALS
 	call GetSGBLayout
 	farcall LoadOW_BGPal7
-	jmp FadeInPalettes_EnableDynNoApply
+	farjp FadeInPalettes_EnableDynNoApply
 
 ShakeHeadbuttTree:
 	farcall CopyBGGreenToOBPal7

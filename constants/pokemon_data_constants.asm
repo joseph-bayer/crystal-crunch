@@ -212,6 +212,9 @@ assert MAX_HP_LEVEL <= HP_LEVEL_MASK, "MAX_HP_LEVEL doesn't fit in HP_LEVEL_MASK
 DEF HP_TYPE_MASK EQU %11110000
 assert !(HP_TYPE_MASK & HP_LEVEL_MASK), "HP_TYPE_MASK overlaps HP_LEVEL_MASK"
 
+; An Elekid egg from the day care holds a Togepi in Elekid's pattern 1 time in this many.
+DEF ELEKID_EGG_TOGEPI_DENOMINATOR EQU 50
+
 ; These numerators are used after a 1/256 check, resulting in a denominator of 65536.
 DEF SHINY_NUMERATOR EQU 8 ; 8/65536 = 1/8192
 DEF GIFT_SHINY_NUMERATOR EQU 128 ; 128/65536 = 1/512

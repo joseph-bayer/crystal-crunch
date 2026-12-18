@@ -731,6 +731,14 @@ _BreedEggHatchText::
 	text_promptbutton
 	text_end
 
+_BreedElekidPatternTogepiHatchText::
+	text_ram wStringBuffer1
+	text " came"
+	line "out of the EGG?!@"
+	sound_caught_mon
+	text_promptbutton
+	text_end
+
 _BreedAskNicknameText::
 	text "Give a nickname to"
 	line "@"

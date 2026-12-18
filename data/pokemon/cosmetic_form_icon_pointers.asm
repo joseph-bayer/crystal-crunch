@@ -182,8 +182,8 @@ CosmeticFormIconPointersTable:
 	dw PichuIconPointers			; PICHU (ac) - has cosmetic forms
 	dw 0					; CLEFFA (ad) - no cosmetic forms
 	dw IgglybuffIconPointers		; IGGLYBUFF (ae) - has cosmetic forms
-	dw 0					; TOGEPI (af) - no cosmetic forms
-	dw 0					; TOGETIC (b0) - no cosmetic forms
+	dw TogepiIconPointers		; TOGEPI (af) - has cosmetic forms
+	dw TogeticIconPointers		; TOGETIC (b0) - has cosmetic forms
 	dw 0					; NATU (b1) - no cosmetic forms
 	dw 0					; XATU (b2) - no cosmetic forms
 	dw 0					; MAREEP (b3) - no cosmetic forms
@@ -305,6 +305,18 @@ KingdraIconPointers:
 	dw KingdraPlainIcon
 	dw KingdraBetaIcon
 	assert_table_length NUM_KINGDRA_FORMS
+
+TogepiIconPointers:
+	table_width 2, TogepiIconPointers
+	dw TogepiPlainIcon
+	dw TogepiElekidIcon
+	assert_table_length NUM_TOGEPI_FORMS
+
+TogeticIconPointers:
+	table_width 2, TogeticIconPointers
+	dw TogeticPlainIcon
+	dw TogeticElekidIcon
+	assert_table_length NUM_TOGETIC_FORMS
 
 EggIconPointers:
 ; indexed by egg pattern (EGG_*_PATTERN), not by form

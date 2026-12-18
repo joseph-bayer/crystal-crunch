@@ -388,6 +388,8 @@ endc
 	dwb DRATINI,    NUM_DRATINI_FORMS     ; 2, running total 147
 	dwb DRAGONAIR,  NUM_DRAGONAIR_FORMS   ; 2, running total 149
 	dwb DRAGONITE,  NUM_DRAGONITE_FORMS   ; 2, running total 151
+	dwb TOGEPI,     NUM_TOGEPI_FORMS      ; 2, running total 153
+	dwb TOGETIC,    NUM_TOGETIC_FORMS     ; 2, running total 155
 if FILL_PC_ALL_UNOWN_LETTERS
 	dwb UNOWN,    NUM_UNOWN
 endc

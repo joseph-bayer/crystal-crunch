@@ -385,8 +385,42 @@ HatchEggs:
 	pop bc
 	pop de
 	pop hl
+	push bc
+	call .IsElekidPatternTogepi
+	pop bc
 	ld hl, .BreedEggHatchText
+	ret nc
+	ld hl, .BreedElekidPatternTogepiHatchText
 	ret
+
+.IsElekidPatternTogepi:
+; carry if the mon hatching is a Togepi in Elekid's pattern, whose egg looked like an Elekid's
+	ld a, [wCurPartySpecies]
+	call GetPokemonIndexFromID
+	ld a, l
+	cp LOW(TOGEPI)
+	jr nz, .not_elekid_pattern_togepi
+	ld a, h
+	cp HIGH(TOGEPI)
+	jr nz, .not_elekid_pattern_togepi
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1Form
+	ld bc, PARTYMON_STRUCT_LENGTH
+	rst AddNTimes
+	ld a, [hl]
+	and FORM_MASK
+	cp TOGEPI_ELEKID_FORM
+	jr nz, .not_elekid_pattern_togepi
+	scf
+	ret
+
+.not_elekid_pattern_togepi
+	and a
+	ret
+
+.BreedElekidPatternTogepiHatchText:
+	text_far _BreedElekidPatternTogepiHatchText
+	text_end
 
 .BreedClearboxText:
 	text_far _BreedClearboxText

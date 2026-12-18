@@ -182,8 +182,8 @@ CosmeticFormBitmaskPointersTable:
 	dw PichuBitmasksPointers		; PICHU (ac) - has cosmetic forms
 	dw 0					; CLEFFA (ad) - no cosmetic forms
 	dw IgglybuffBitmasksPointers		; IGGLYBUFF (ae) - has cosmetic forms
-	dw 0					; TOGEPI (af) - no cosmetic forms
-	dw 0					; TOGETIC (b0) - no cosmetic forms
+	dw TogepiBitmasksPointers		; TOGEPI (af) - has cosmetic forms
+	dw TogeticBitmasksPointers		; TOGETIC (b0) - has cosmetic forms
 	dw 0					; NATU (b1) - no cosmetic forms
 	dw 0					; XATU (b2) - no cosmetic forms
 	dw 0					; MAREEP (b3) - no cosmetic forms
@@ -689,3 +689,15 @@ SuicuneBitmasksPointers:
 	dw SuicunePlainBitmask
 	dw SuicuneDittoBitmask
 	assert_table_length NUM_SUICUNE_FORMS
+
+TogepiBitmasksPointers:
+	table_width 2
+	dw TogepiPlainBitmask
+	dw TogepiElekidBitmask
+	assert_table_length NUM_TOGEPI_FORMS
+
+TogeticBitmasksPointers:
+	table_width 2
+	dw TogeticPlainBitmask
+	dw TogeticElekidBitmask
+	assert_table_length NUM_TOGETIC_FORMS

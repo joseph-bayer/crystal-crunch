@@ -182,8 +182,8 @@ CosmeticFormPalettePointersTable:
 	dw PichuPalettes			; PICHU (ac)
 	dw 0					; CLEFFA (ad)
 	dw IgglybuffPalettes			; IGGLYBUFF (ae)
-	dw 0					; TOGEPI (af)
-	dw 0					; TOGETIC (b0)
+	dw TogepiPalettes		; TOGEPI (af) - has cosmetic forms
+	dw TogeticPalettes		; TOGETIC (b0) - has cosmetic forms
 	dw 0					; NATU (b1)
 	dw 0					; XATU (b2)
 	dw 0					; MAREEP (b3)

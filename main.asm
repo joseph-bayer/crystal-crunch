@@ -313,7 +313,6 @@ INCLUDE "engine/events/battle_tower/rules.asm"
 
 SECTION "bank23", ROMX
 
-INCLUDE "engine/tilesets/timeofday_pals.asm"
 INCLUDE "engine/events/field_moves.asm"
 INCLUDE "engine/sprite_anims/core.asm"
 INCLUDE "engine/gfx/mon_icons.asm"
@@ -327,6 +326,12 @@ SECTION "Battle Transition", ROMX
 ; Out of bank23, which the sprite anim data fills; reached only by predef
 INCLUDE "engine/battle/battle_transition.asm"
 INCLUDE "engine/battle/battlestart_copytilemapatonce.asm"
+
+
+SECTION "Time of Day Pals", ROMX
+
+; Out of bank23, to make room for the cosmetic form icons, which must share a bank with their loader
+INCLUDE "engine/tilesets/timeofday_pals.asm"
 
 
 SECTION "Magnet Train", ROMX
@@ -577,6 +582,11 @@ INCLUDE "engine/gfx/load_overworld_font.asm"
 SECTION "Alt Shiny Palettes", ROMX
 
 INCLUDE "data/pokemon/alt_shiny_palettes.asm"
+
+
+SECTION "Egg Draw Form", ROMX
+
+INCLUDE "engine/pokemon/egg_draw_form.asm"
 
 
 SECTION "Move Animation Framesets", ROMX

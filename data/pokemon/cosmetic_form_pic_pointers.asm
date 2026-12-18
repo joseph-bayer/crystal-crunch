@@ -182,8 +182,8 @@ CosmeticFormPicPointersTable::
 	dw PichuPicPointers		; PICHU (ac) - has cosmetic forms
 	dw 0					; CLEFFA (ad) - no cosmetic forms
 	dw IgglybuffPicPointers		; IGGLYBUFF (ae) - has cosmetic forms
-	dw 0					; TOGEPI (af) - no cosmetic forms
-	dw 0					; TOGETIC (b0) - no cosmetic forms
+	dw TogepiPicPointers		; TOGEPI (af) - has cosmetic forms
+	dw TogeticPicPointers		; TOGETIC (b0) - has cosmetic forms
 	dw 0					; NATU (b1) - no cosmetic forms
 	dw 0					; XATU (b2) - no cosmetic forms
 	dw 0					; MAREEP (b3) - no cosmetic forms
@@ -932,3 +932,21 @@ SuicunePicPointers::
 	dba SuicuneDittoFrontpic
 	dba SuicuneBackpic ; shares Suicune's back, drawn in the form's colours
 	assert_table_length NUM_SUICUNE_FORMS
+
+TogepiPicPointers::
+; entries correspond to Togepi's forms, two apiece
+	table_width 3 * 2
+	dba TogepiFrontpic
+	dba TogepiBackpic
+	dba TogepiElekidFrontpic
+	dba TogepiElekidBackpic
+	assert_table_length NUM_TOGEPI_FORMS
+
+TogeticPicPointers::
+; entries correspond to Togetic's forms, two apiece
+	table_width 3 * 2
+	dba TogeticFrontpic
+	dba TogeticBackpic
+	dba TogeticElekidFrontpic
+	dba TogeticElekidBackpic
+	assert_table_length NUM_TOGETIC_FORMS
