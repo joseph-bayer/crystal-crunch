@@ -123,6 +123,9 @@ PokeGear:
 	ld [wPokegearMapRegion], a ; JOHTO_REGION
 	ld [wMapMonIconRegion], a
 	ld [wMapRegionScroll], a ; MAP_SCROLL_NONE
+	; MAP_VIEW_SWARMS, before the map card's label is drawn: the byte is shared, and the Select
+	; wheel can open straight onto the map card
+	ld [wMapIconView], a
 	ld [wPokegearPhoneScrollPosition], a
 	ld [wPokegearPhoneCursorPosition], a
 	ld [wPokegearPhoneSelectedPerson], a
@@ -1433,6 +1436,7 @@ PokegearPhone_Pals:
 ; screen (the text box along the bottom, a contact's menu) white, as text boxes are elsewhere. A box
 ; is found by its top left corner, and runs right to its "┐" and down to its "└".
 	call TownMapPals
+	call Pokegear_BankOneAttrs ; the JUGGLER tab's icon, which TownMapPals took off VRAM bank 1
 	hlcoord 0, 0
 .loop
 	ld a, [hl]

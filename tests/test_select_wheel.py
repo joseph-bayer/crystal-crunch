@@ -3,7 +3,12 @@ with no background -- a blank square at the center and one under each side's ico
 other sprite hidden. The icons are sprites over their squares. Up uses the registered item; left,
 right and down open the Pokégear on its map, radio and phone cards. A slot that can't be used has
 its icon greyed out, and its direction bumps, as walking into a wall does, with the wheel left open. A does nothing; B or SELECT
-closes the wheel. It stays up between presses: SELECT and the d-pad are under the same thumb."""
+closes the wheel. It stays up between presses: SELECT and the d-pad are under the same thumb.
+
+The map card's view (wMapIconView) shares its byte with the crane game, which leaves a value there
+that's no view. Opening straight onto the map card drew the view's label before the card reset the
+view, so the label ran past the screen buffers into the Pokégear's state: the wrong card, stray
+tiles, A flying from another card, and a freeze on leaving (reported 2026-12-18)."""
 
 import pytest
 
@@ -308,3 +313,57 @@ def test_fly_from_the_map_card(game):
 	game.poke("wPokegearMapCursorLandmark", landmark)
 	game.press("a", after=10)
 	wait_until(game, lambda: game.in_map("CHERRYGROVE_CITY") and idle(game), "Cherrygrove", timeout=1500)
+
+
+JOHTO_MAP_JOYPAD, KANTO_MAP_JOYPAD = 4, 6 # POKEGEARSTATE_JOHTOMAPJOYPAD, POKEGEARSTATE_KANTOMAPJOYPAD
+
+
+def open_map_card_and_leave(game):
+	"""Wheel, left: the map card, in its own state and the SWARMS view; B goes back to walking."""
+	open_wheel(game)
+	game.press("left", after=10)
+	wait_until(game, lambda: game.peek("wJumptableIndex") in (JOHTO_MAP_JOYPAD, KANTO_MAP_JOYPAD),
+		"the map card's joypad state", timeout=600)
+	game.wait(60)
+	assert game.peek("wPokegearCard") == MAP
+	assert game.peek("wJumptableIndex") in (JOHTO_MAP_JOYPAD, KANTO_MAP_JOYPAD)
+	assert game.peek("wMapIconView") == 0, "the SWARMS view"
+	for _ in range(5):
+		game.press("b", after=60)
+		if idle(game):
+			break
+	wait_for_map(game)
+	game.step("down")
+	game.wait(30)
+	assert idle(game), "walking again after the Pokégear"
+
+
+@pytest.mark.parametrize("stray", [3, 0x5a, 0xff])
+def test_a_stray_map_view_doesnt_break_the_map_card(game, stray):
+	setup(game, bicycle=False)
+	game.poke("wMapIconView", stray)
+	open_map_card_and_leave(game)
+
+
+def test_the_map_card_after_a_crane_round(game):
+	"""The real path: a round at the crane game, then the wheel's map card."""
+	import test_crane_game as C
+
+	game.poke("wPokegearFlags", ALL_CARDS)
+	C.play(game)
+	C.keep_away(game)
+	C.drop_at(game, C.LEFT + 1)
+	C.wait_for_ok(game)
+	game.press("a")
+	for _ in range(3000):
+		game.wait(1)
+		if C.state(game) == C.ASK and C.bar(game) == C.BAR_PLAY:
+			break
+		if C.state(game) == C.SWEEP:
+			C.keep_away(game)
+			C.drop_at(game, C.LEFT + 1)
+		elif C.bar(game) == C.BAR_OK:
+			game.press("a")
+	game.press("b", after=0)
+	wait_for_map(game)
+	open_map_card_and_leave(game)

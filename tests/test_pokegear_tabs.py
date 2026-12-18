@@ -7,7 +7,10 @@ card) and the arrow sat under the hole's neighbour's old place.
 
 Five icons fill columns 0-9 of rows 0 and 1. The PHONE card's frame and the RADIO card's tuning box
 used to start at column 8, sized for four, so the tabs drew over their top left corners; they now
-clear the five."""
+clear the five.
+
+Scrolling the phone list to another page recolored the screen by tile, which took the JUGGLER tab's
+icon off VRAM bank 1, so it showed other tiles (reported 2026-12-18)."""
 
 from itertools import product
 
@@ -106,3 +109,30 @@ def test_radio_display_clears_the_tabs(game):
 	assert row(7)[8] == 0x26 and row(7)[19] == 0x27
 	knob = sorted(y for y, x, tile, _ in oam(game) if y and tile == 8)
 	assert knob == [40, 48, 56], oam(game)
+
+
+def tab_attributes(game):
+	"""The tab rows' attributes, in wAttrmap and in the BG map on screen (VRAM bank 1)."""
+	bgmap = game.peek("hBGMapAddress") | game.peek("hBGMapAddress", 1) << 8
+	return ([game.peek("wAttrmap", row * 20 + col) for row in (0, 1) for col in range(10)],
+		[game.pyboy.memory[1, bgmap + row * 32 + col] for row in (0, 1) for col in range(10)])
+
+
+def test_scrolling_the_phone_keeps_the_juggler_icon(game):
+	"""More contacts than fit, every card owned: each page change down the list and back leaves the
+	tab row's attributes as the card opened with them, the JUGGLER icon's bank 1 bit included."""
+	from test_pokegear_phone import set_contacts
+
+	set_contacts(game, range(1, 30))
+	cards = [CLOCK, MAP, PHONE, JUGGLER, RADIO]
+	open_pokegear(game, flags_for(cards))
+	go_to(game, PHONE)
+	opened = tab_attributes(game)
+	icon = 2 * cards.index(JUGGLER)
+	assert all(opened[0][i] & BANK1 for i in (icon, icon + 1, 10 + icon, 11 + icon)), opened
+	pages = set()
+	for button in ["down"] * 12 + ["up"] * 12:
+		game.press(button, hold=6, after=20)
+		pages.add(game.peek("wPokegearPhoneScrollPosition"))
+		assert tab_attributes(game) == opened, "after %s at scroll %d" % (button, game.peek("wPokegearPhoneScrollPosition"))
+	assert len(pages) > 2, "the list never scrolled: %s" % pages
