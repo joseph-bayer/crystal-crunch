@@ -236,6 +236,8 @@ SecurityCamera4:
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
 	showemote EMOTE_SHOCK, PLAYER, 15
+	; the second grunt stops on the player's right, where the follower stands
+	applymovement FOLLOWER, RocketHideoutFollowerMoveLL
 	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject PLAYER, RIGHT
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 25, 11

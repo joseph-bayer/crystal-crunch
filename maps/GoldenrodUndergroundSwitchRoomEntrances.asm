@@ -120,6 +120,11 @@ GoldenrodUndergroundSwitchRoomEntrancesTeacherScript:
 UndergroundRivalScene1:
 	turnobject PLAYER, RIGHT
 	showemote EMOTE_SHOCK, PLAYER, 15
+	; the rival stops on the player's right
+	getfollowerdirection
+	ifnotequal RIGHT, .FollowerOutOfTheWay
+	applymovement FOLLOWER, UndergroundFollowerMoveBelowForRival
+.FollowerOutOfTheWay:
 	special FadeOutMusic
 	pause 15
 	playsound SFX_EXIT_BUILDING
@@ -139,6 +144,11 @@ UndergroundRivalScene1:
 UndergroundRivalScene2:
 	turnobject PLAYER, RIGHT
 	showemote EMOTE_SHOCK, PLAYER, 15
+	; the rival stops on the player's right
+	getfollowerdirection
+	ifnotequal RIGHT, .FollowerOutOfTheWay
+	applymovement FOLLOWER, UndergroundFollowerMoveAboveForRival
+.FollowerOutOfTheWay:
 	special FadeOutMusic
 	pause 15
 	playsound SFX_EXIT_BUILDING
@@ -647,6 +657,18 @@ UndergroundRivalApproachMovement2:
 	step LEFT
 	step LEFT
 	step LEFT
+	step_end
+
+UndergroundFollowerMoveBelowForRival:
+	step DOWN
+	step LEFT
+	turn_head RIGHT
+	step_end
+
+UndergroundFollowerMoveAboveForRival:
+	step UP
+	step LEFT
+	turn_head RIGHT
 	step_end
 
 UndergroundRivalRetreatMovement1:

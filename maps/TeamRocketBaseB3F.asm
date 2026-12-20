@@ -64,14 +64,16 @@ LanceGetPasswordScript:
 RocketBaseRival:
 	turnobject PLAYER, LEFT
 	showemote EMOTE_SHOCK, PLAYER, 15
+	; The rival comes along the corridor from the left, so a follower there crosses to the
+	; player's right before he appears.
+	getfollowerdirection
+	ifnotequal LEFT, .FollowerOutOfTheWay
+	applymovement FOLLOWER, RocketBaseFollowerMoveForRival
+.FollowerOutOfTheWay:
+	turnobject FOLLOWER, LEFT
 	special FadeOutMusic
 	appear TEAMROCKETBASEB3F_RIVAL
 	applymovement TEAMROCKETBASEB3F_RIVAL, RocketBaseRivalEnterMovement
-	follow FOLLOWER, TEAMROCKETBASEB3F_RIVAL
-	applymovement FOLLOWER, RocketBaseFollowerMoveForRival
-	stopfollow
-	applymovement FOLLOWER, RocketBaseFollowerMoveForRival
-	turnobject FOLLOWER, LEFT
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
 	writetext RocketBaseRivalText
@@ -307,9 +309,11 @@ RocketBaseRivalEnterMovement:
 	step DOWN
 	step RIGHT
 	step RIGHT
+	step RIGHT
 	step_end
 
 RocketBaseFollowerMoveForRival:
+	step RIGHT
 	step RIGHT
 	step_end
 
