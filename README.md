@@ -450,6 +450,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 - Only roaming legendaries flee wild battles.
 - Trainers' Pokémon use Return and Frustration at full power, as they do Hidden Power.
 - Level-up moves from Red, Blue and Yellow that were missing are back.
+- The Move Deleter in Blackthorn is now a Move Reminder: he teaches a Pokémon a level-up move it has already reached, including moves only its earlier evolutions learn.
 - Songs from the Pokémon Trading Card Game play in Ilex Forest and Apricorn Forest's clearing.
 - Wild Pokémon are more likely to hold items:
 

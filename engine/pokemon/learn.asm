@@ -229,6 +229,10 @@ ForgetMove:
 	push hl
 	ld hl, MoveAskForgetText
 	call PrintText
+; The list's box goes up as a menu, so what's under it, tiles and colors, comes back when it closes.
+; Over the map the box's own colors are only sent to the screen by ApplyTilemap.
+	ld hl, .MoveListMenuHeader
+	call LoadMenuHeader
 	hlcoord 5, 2
 	lb bc, NUM_MOVES * 2, MOVE_NAME_LENGTH
 	call Textbox
@@ -236,6 +240,9 @@ ForgetMove:
 	ld a, SCREEN_WIDTH * 2
 	ld [wListMovesLineSpacing], a
 	predef ListMoves
+; Sprites standing under the box hide, then come back when it closes.
+	call UpdateSprites
+	call ApplyTilemap
 	; w2DMenuData
 	ld a, $4
 	ld [w2DMenuCursorInitY], a
@@ -258,7 +265,9 @@ ForgetMove:
 	ld [w2DMenuCursorOffsets], a
 	call StaticMenuJoypad
 	push af
-	call SafeLoadTempTilemapToTilemap
+	call ExitMenu
+	call UpdateSprites
+	call ApplyTilemap
 	pop af
 	pop hl
 	bit B_PAD_B, a
@@ -278,6 +287,12 @@ ForgetMove:
 .cancel
 	scf
 	ret
+
+.MoveListMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 5, 2, 5 + MOVE_NAME_LENGTH + 1, 2 + NUM_MOVES * 2 + 1
+	dw NULL
+	db 1 ; default option
 
 LearnedMoveText:
 	text_far _LearnedMoveText

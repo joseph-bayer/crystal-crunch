@@ -352,6 +352,10 @@ DEF UNOWN_WALL_MENU_HEADER_SIZE EQU 5
 ; The Pewter Museum's Gen 1 tutor (Gen1Tutor)
 DEF GEN1_TUTOR_PRICE EQU 10000
 DEF MAX_GEN1_TUTOR_MOVES EQU 35 ; Gen1TutorMoves
+; The Move Reminder's list (engine/events/move_reminder.asm). The game's own longest is 18
+; (Flareon's line); the rest is room for the starter injector's species, and a longer list stops
+; here.
+DEF MAX_MOVE_REMINDER_MOVES EQU 40
 
 ; The Pewter Museum's entrance ticket (Museum1FSellTicketScript)
 DEF MUSEUM_TICKET_PRICE EQU 60

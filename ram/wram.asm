@@ -3321,13 +3321,24 @@ wSwarmHistory:: ds NUM_SWARM_HISTORY
 wSwarmStateEnd::
 
 
-SECTION "Gen 1 Tutor", WRAMX, BANK[1]
+SECTION "Move Tutor Lists", WRAMX, BANK[1]
 
+; Two move lists that are never open at once, sharing their room. Out here past wGameDataEnd, so
+; they move nothing in the save.
+UNION
 ; The Gen 1 tutor's move list for the mon being taught (engine/events/gen1_tutor.asm), in
-; ScrollingMenu's form: a count, the moves as their places in Gen1TutorMoves, then -1. Out here
-; past wGameDataEnd, so it moves nothing in the save.
+; ScrollingMenu's form: a count, the moves as their places in Gen1TutorMoves, then -1.
 wGen1TutorMoveCount:: db
 wGen1TutorMoves:: ds MAX_GEN1_TUTOR_MOVES + 1
+NEXTU
+; The Move Reminder's list for the mon being reminded (engine/events/move_reminder.asm), in
+; ScrollingMenu's form: a count, the moves' places in the list, then -1; then each move's index in
+; those places.
+wMoveReminderMoveCount:: db
+wMoveReminderMoves:: ds MAX_MOVE_REMINDER_MOVES + 1
+wMoveReminderMoveIndexes:: ds MAX_MOVE_REMINDER_MOVES * 2
+wMoveReminderLevel:: db
+ENDU
 
 
 SECTION "Select Wheel RAM", WRAMX, BANK[1]

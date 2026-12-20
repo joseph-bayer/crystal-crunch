@@ -70,6 +70,9 @@
 ### TMs
 - **TMs and HMs name their move** when you find one, are given one, see one in a shop's list, or are asked to confirm a Game Corner prize: "TM08 ROCK SMASH" instead of just "TM08".
 
+### Move Reminder
+- **The Move Deleter in Blackthorn is now a Move Reminder**: for free, he teaches a Pokémon a level-up move it has already reached, including moves only its earlier evolutions learn, such as Pichu's Charm and Sweet Kiss for a Pikachu. Nobody deletes moves any more; a Pokémon can still forget an HM when it learns a new move.
+
 ### Overworld Pokémon
 - **Shinies among wandering Pokémon and swarms appear at their intended rates.** The game's random numbers came out nearly the same when drawn one right after another, which made wandering shinies far rarer than they should be, kept alternate shinies from ever showing up in swarms that favor them, and gave swarms fewer of their Pokémon than intended. The game now uses Polished Crystal's random number generator (originally from Pokémon Prism).
 - **Route 33 has two wild Pokémon in its grass**, so both Raikou and Entei can turn up there at once.

@@ -1041,13 +1041,8 @@ _KnowsMoveText::
 	text "."
 	prompt
 
-_MoveKnowsOneText::
-	text "That #MON knows"
-	line "only one move."
-	done
-
 _AskDeleteMoveText::
-	text "Oh, make it forget"
+	text "Oh, teach it"
 	line "@"
 	text_ram wStringBuffer1
 	text "?"
@@ -1055,7 +1050,8 @@ _AskDeleteMoveText::
 
 _DeleterForgotMoveText::
 	text "Done! Your #MON"
-	line "forgot the move."
+	line "relearned the"
+	cont "move."
 	done
 
 _DeleterEggText::
@@ -1070,23 +1066,29 @@ _DeleterNoComeAgainText::
 
 _DeleterAskWhichMoveText::
 	text "Which move should"
-	line "it forget, then?"
+	line "it learn, then?"
 	prompt
 
 _DeleterIntroText::
 	text "Um… Oh, yes, I'm"
-	line "the MOVE DELETER."
+	line "the MOVE REMINDER."
 
 	para "I can make #MON"
-	line "forget moves."
+	line "relearn moves."
 
-	para "Shall I make a"
-	line "#MON forget?"
+	para "Shall I teach a"
+	line "move to a #MON?"
 	done
 
 _DeleterAskWhichMonText::
 	text "Which #MON?"
 	prompt
+
+_MoveReminderNothingText::
+	text "There's no move I"
+	line "can make it"
+	cont "remember."
+	done
 
 _DSTIsThatOKText::
 	text " DST,"

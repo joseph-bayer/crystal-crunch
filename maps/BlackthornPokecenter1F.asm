@@ -41,12 +41,13 @@ BlackthornPokecenter1FTwinText:
 	text "There was this"
 	line "move I just had"
 
-	para "to teach my #-"
-	line "MON."
+	para "to re-teach my"
+	line "#MON."
 
 	para "So I got the MOVE"
-	line "DELETER to make it"
-	cont "forget an HM move."
+	line "REMINDER to make"
+	cont "it remember the"
+	cont "move."
 	done
 
 BlackthornPokecenter1FCraneRestockCallback:

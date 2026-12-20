@@ -32,8 +32,8 @@ FORMAT = 2
 UNOFFERED_FORM_SPECIES = ["SHUCKLE"]
 
 # Forms that hang on a move: the game gives the form to a Pikachu that knows the move and takes it
-# away when the move is forgotten (engine/pokemon/learn.asm, engine/events/move_deleter.asm), so a
-# starter in one of these forms has to know its move.
+# away when the move is forgotten (engine/pokemon/learn.asm), so a starter in one of these forms has
+# to know its move.
 FORM_MOVES = {"PIKACHU_SURF_FORM": "SURF", "PIKACHU_FLY_FORM": "FLY"}
 
 # The music commands a custom cry may use, by the names of their command bytes.

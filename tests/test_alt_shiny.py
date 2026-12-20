@@ -292,7 +292,6 @@ def test_wild_alternate_scyther_in_battle(game):
 
 
 @pytest.mark.parametrize("routine, start_form", [
-	("MoveDeletion.revert_pikachu_to_plain_form", "PIKACHU_SURF_FORM"),
 	("LearnMove.reset_pikachu_to_plain_form", "PIKACHU_SURF_FORM"),
 ])
 def test_pikachu_form_reset_keeps_the_alternate(game, routine, start_form):

@@ -284,8 +284,8 @@ grass battles and its wandering mon (`RollOverworldMonAltShiny`). Every species 
 adding an alternate later also changes how existing shinies of that species look. Shininess that's
 written in data (trainer parties, NPC trades, a `givepoke` with a shiny form, the Odd Egg) isn't
 rolled, so it never gets the bit unless the data sets it. Eggs roll their own; they don't inherit
-it. Evolution, the PC and trades keep the whole form byte, and the move deleter, move learning and
-Shuckie's form change keep both shiny bits.
+it. Evolution, the PC and trades keep the whole form byte, and move learning and Shuckie's form
+change keep both shiny bits.
 
 **How it shows.** `GetMonNormalOrShinyPalettePointer` (`engine/gfx/color.asm`) returns the species'
 alternate colors when both bits are set, so battle, party, PC, stats, the follower and Pokémon NPCs

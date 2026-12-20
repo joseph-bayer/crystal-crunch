@@ -250,8 +250,7 @@ IsUnownID::
 	ret
 
 MoveScreen_PrintMoveType::
-; The Move Deleter's move screen (PlaceMoveData) and the stats screen's move details, for move
-; [wCurSpecies] of wTempMon.
+; The stats screen's move details, for move [wCurSpecies] of wTempMon.
 ; Print the move's type at hl. Hidden Power's is this mon's Hidden Power type, not the move data's.
 	push hl
 	ld a, [wCurSpecies]
@@ -274,8 +273,7 @@ MoveScreen_PrintMoveType::
 	predef_jump PrintType
 
 MoveScreen_HiddenPowerPower::
-; The Move Deleter's move screen (PlaceMoveData) and the stats screen's move details, for move
-; [wCurSpecies] of wTempMon.
+; The stats screen's move details, for move [wCurSpecies] of wTempMon.
 ; Hidden Power shows this mon's power, from its Hidden Power level, not the move data's.
 ; in: a = the move data's power
 ; out: a = the power to show
