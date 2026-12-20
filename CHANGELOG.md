@@ -84,6 +84,7 @@
 
 ### Fixes
 - **Walking around is smoother**: a busy town no longer loses a frame now and then (when one runs long, the next makes up the distance), water and flowers no longer pause for a frame each time you take a step, and a wandering Pokémon coming into view loads its picture once instead of three times.
+- **The big dolls have their names back**: the Big Snorlax, Big Onix and Big Lapras dolls showed as "BIG ????? PLUSH" in your PC and in Mystery Gift messages.
 - **Carrie, Kim and Charlie no longer give you a decoration you already have**, like the SUPER NES again and again. You get an item instead, as a Mystery Gift between players always did.
 - **Saves made after updating no longer go wrong on loading** where an update changed the map you saved on: a trainer you'd beaten could spot you again, show an empty text box and crash the game, and talking to someone could do the same.
 - **A place's name sign no longer garbles** when it pops up as someone walks on screen, as it did going from the Battle Tower's gate onto Route 40.

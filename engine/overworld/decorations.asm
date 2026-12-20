@@ -550,7 +550,8 @@ GetDecoName:
 	call .getdeconame
 	pop de
 	ld a, e
-; fallthrough
+	jr .getpokename ; not a fallthrough: the plushes' names sit in between
+
 .plush:
 ; e = the side, 0 left or 1 right
 	ld a, e
