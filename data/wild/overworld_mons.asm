@@ -268,7 +268,7 @@ OverworldWildMonsGrass:
 	end_ow_wildmons
 
 	def_ow_wildmons ROUTE_42
-	db 1 ; how many can be out at once
+	db 2 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
 	; morn
 	ow_wildmon 36, FEAROW,     20, PLAIN_FORM, 0,                  NO_MOVE
@@ -1651,7 +1651,7 @@ OverworldWildMonsWater:
 	end_ow_wildmons
 
 	def_ow_wildmons ROUTE_42
-	db 2 ; how many can be out at once
+	db 1 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
 	; morn
 	ow_wildmon 59, REMORAID,   21, PLAIN_FORM, 0,                  NO_MOVE
