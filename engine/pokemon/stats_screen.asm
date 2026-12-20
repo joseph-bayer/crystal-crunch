@@ -308,6 +308,9 @@ StatsScreen_JoypadAction:
 	jr .load_mon
 
 .a_button
+	ld a, c
+	cp GREEN_PAGE
+	jmp z, StatsScreen_MoveDetails
 	call StatsScreen_LastPage
 	cp c
 	jr z, .b_button
@@ -775,18 +778,7 @@ LoadGreenPage:
 	ld de, .Move
 	hlcoord 0, 10
 	rst PlaceString
-	ld hl, wTempMonMoves
-	ld de, wListMoves_MoveIndicesBuffer
-	ld bc, NUM_MOVES
-	rst CopyBytes
-	hlcoord 8, 10
-	ld a, SCREEN_WIDTH * 2
-	ld [wListMovesLineSpacing], a
-	predef ListMoves
-	hlcoord 12, 11
-	ld a, SCREEN_WIDTH * 2
-	ld [wListMovesLineSpacing], a
-	predef_jump ListMovePP
+	jr StatsScreen_PlaceMoves
 
 .GetItemName:
 	ld de, .ThreeDashes
@@ -804,6 +796,319 @@ LoadGreenPage:
 
 .Move:
 	db "MOVES@"
+
+StatsScreen_PlaceMoves:
+; The moves page's moves and their PP, from wTempMon.
+	hlcoord 7, 10
+	lb bc, 2 * NUM_MOVES, SCREEN_WIDTH - 7
+	call ClearBox
+	ld hl, wTempMonMoves
+	ld de, wListMoves_MoveIndicesBuffer
+	ld bc, NUM_MOVES
+	rst CopyBytes
+	hlcoord 8, 10
+	ld a, SCREEN_WIDTH * 2
+	ld [wListMovesLineSpacing], a
+	predef ListMoves
+	hlcoord 12, 11
+	ld a, SCREEN_WIDTH * 2
+	ld [wListMovesLineSpacing], a
+	predef_jump ListMovePP
+
+DEF DETAILS_ROWS EQU 7 ; the top half's rows the move details draw over
+
+StatsScreen_MoveDetails:
+; A on the moves page: a cursor on the moves, and the top half shows the move under it, its type,
+; power, accuracy and description. A party Pokémon outside battle and link can reorder its moves: A
+; marks a move and A on another swaps them. B drops the mark, or puts the page back as it was.
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call StatsScreen_SaveTopHalf
+	; The pic's animation can leave its box's cells on VRAM bank 1, where the text's tiles aren't:
+	; the top half's text all goes in the mon palette, from bank 0.
+	hlcoord 0, 0, wAttrmap
+	ld bc, DETAILS_ROWS * SCREEN_WIDTH
+	ld a, $1 ; mon palette
+	rst ByteFill
+	farcall HDMATransferAttrmapToWRAMBank3
+	ld a, 1
+	ld [wMenuCursorY], a
+	xor a
+	ld [wSwappingMove], a
+.redraw
+	call StatsScreen_PlaceMoveCursor
+	call StatsScreen_PlaceMoveDetails
+	farcall HDMATransferTilemapToWRAMBank3
+.loop
+	call DelayFrame
+	call StatsScreen_GetJoypad
+	jr z, .loop
+	bit B_PAD_B, a
+	jr nz, .b_button
+	bit B_PAD_A, a
+	jr nz, .a_button
+	bit B_PAD_UP, a
+	jr nz, .up
+	bit B_PAD_DOWN, a
+	jr z, .loop
+	ld a, [wNumMoves] ; the last move's place, counting from 0
+	inc a
+	ld b, a
+	ld a, [wMenuCursorY]
+	cp b
+	jr nc, .loop
+	inc a
+	jr .moved
+
+.up
+	ld a, [wMenuCursorY]
+	dec a
+	jr z, .loop
+.moved
+	ld [wMenuCursorY], a
+	jr .redraw
+
+.a_button
+	call StatsScreen_CanReorderMoves
+	jr nz, .loop
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, [wSwappingMove]
+	and a
+	jr nz, .swap
+	ld a, [wMenuCursorY]
+	ld [wSwappingMove], a
+	jr .redraw
+
+.swap
+	ld hl, wMenuCursorY
+	cp [hl]
+	jr z, .drop_mark ; the same move twice
+	call StatsScreen_SwapMoves
+	ld de, SFX_SWITCH_POKEMON
+	call PlaySFX
+	call WaitSFX
+	call StatsScreen_PlaceMoves
+.drop_mark
+	xor a
+	ld [wSwappingMove], a
+	jr .redraw
+
+.b_button
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, [wSwappingMove]
+	and a
+	jr nz, .drop_mark
+	call StatsScreen_RestoreTopHalf
+	call StatsScreen_PlaceMoves
+	farcall HDMATransferTilemapToWRAMBank3
+	farjp HDMATransferAttrmapToWRAMBank3
+
+StatsScreen_SaveTopHalf:
+; Keep the top half's tiles and attributes in wTempTilemap while the move details are drawn there.
+	hlcoord 0, 0
+	decoord 0, 0, wTempTilemap
+	call .Copy
+	hlcoord 0, 0, wAttrmap
+.Copy:
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wTempTilemap)
+	ldh [rWBK], a
+	ld bc, DETAILS_ROWS * SCREEN_WIDTH
+	rst CopyBytes ; de ends where the attributes go
+	pop af
+	ldh [rWBK], a
+	ret
+
+StatsScreen_RestoreTopHalf:
+; Put back what StatsScreen_SaveTopHalf kept.
+	hlcoord 0, 0, wTempTilemap
+	decoord 0, 0
+	call .Copy
+	decoord 0, 0, wAttrmap
+.Copy:
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wTempTilemap)
+	ldh [rWBK], a
+	ld bc, DETAILS_ROWS * SCREEN_WIDTH
+	rst CopyBytes ; hl ends where the attributes are
+	pop af
+	ldh [rWBK], a
+	ret
+
+StatsScreen_CanReorderMoves:
+; z if this Pokémon's moves may be reordered: a party Pokémon, outside battle and link
+	ld a, [wMonType]
+	and a ; PARTYMON
+	ret nz
+	ld a, [wBattleMode]
+	and a
+	ret nz
+	ld a, [wLinkMode]
+	and a
+	ret
+
+StatsScreen_PlaceMoveCursor:
+; ▶ beside the move under the cursor, ▷ beside a move marked to swap
+	hlcoord 7, 10
+	ld bc, SCREEN_WIDTH * 2
+	ld e, 0
+.loop
+	inc e
+	ld a, [wMenuCursorY]
+	cp e
+	ld a, "▶"
+	jr z, .place
+	ld a, [wSwappingMove]
+	cp e
+	ld a, "▷"
+	jr z, .place
+	ld a, " "
+.place
+	ld [hl], a
+	add hl, bc
+	ld a, e
+	cp NUM_MOVES
+	jr c, .loop
+	ret
+
+StatsScreen_SwapMoves:
+; Swap moves [wSwappingMove] and [wMenuCursorY] (counting from 1) and their PP, in the party Pokémon
+; and in wTempMon.
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1
+	call GetPartyLocation
+	call .Swap
+	ld hl, wTempMon
+.Swap:
+	push hl
+	ld bc, MON_MOVES
+	add hl, bc
+	call .SwapBytes
+	pop hl
+	ld bc, MON_PP
+	add hl, bc
+.SwapBytes:
+	ld a, [wSwappingMove]
+	dec a
+	ld e, a
+	ld d, 0
+	push hl
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	ld a, [wMenuCursorY]
+	dec a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+	ret
+
+StatsScreen_PlaceMoveDetails:
+; The top half: the type, power, accuracy and description of the move under the cursor.
+	hlcoord 0, 0
+	lb bc, DETAILS_ROWS, SCREEN_WIDTH
+	call ClearBox
+	ld a, [wMenuCursorY]
+	dec a
+	ld c, a
+	ld b, 0
+	ld hl, wTempMonMoves
+	add hl, bc
+	ld a, [hl]
+	ld [wCurSpecies], a
+	ld de, .TypeString
+	hlcoord 1, 0
+	rst PlaceString
+	hlcoord 6, 0
+	farcall MoveScreen_PrintMoveType
+	ld de, .PowerAccuracyString
+	hlcoord 1, 2
+	rst PlaceString
+	ld a, [wCurSpecies]
+	ld l, a
+	ld a, MOVE_POWER
+	call GetMoveAttribute
+	farcall MoveScreen_HiddenPowerPower
+	hlcoord 5, 2
+	cp 2
+	jr c, .no_power
+	call .PrintNumber
+	jr .accuracy
+
+.no_power
+	ld de, .NoneString
+	rst PlaceString
+.accuracy
+	ld a, [wCurSpecies]
+	ld l, a
+	ld a, MOVE_EFFECT
+	call GetMoveAttribute
+	hlcoord 14, 2
+	cp EFFECT_ALWAYS_HIT
+	jr z, .never_misses
+	ld a, [wCurSpecies]
+	ld l, a
+	ld a, MOVE_ACC
+	call GetMoveAttribute
+	call StatsScreen_AccuracyPercent
+	hlcoord 14, 2
+	call .PrintNumber
+	jr .description
+
+.never_misses
+	ld de, .NoneString
+	rst PlaceString
+.description
+	hlcoord 1, 4
+	predef_jump PrintMoveDescription
+
+.PrintNumber:
+	ld [wTextDecimalByte], a
+	ld de, wTextDecimalByte
+	lb bc, 1, 3
+	jmp PrintNum
+
+.TypeString:
+	db "TYPE/@"
+
+.PowerAccuracyString:
+	db "ATK/     ACC/@"
+
+.NoneString:
+	db "---@"
+
+StatsScreen_AccuracyPercent:
+; in: a = an accuracy out of 255, as the move data has it
+; out: a = it as a percent, rounded
+	ldh [hMultiplicand + 2], a
+	xor a
+	ldh [hMultiplicand], a
+	ldh [hMultiplicand + 1], a
+	ld a, 100
+	ldh [hMultiplier], a
+	call Multiply
+	ldh a, [hProduct + 3]
+	add $ff / 2
+	ldh [hDividend + 3], a
+	ldh a, [hProduct + 2]
+	adc 0
+	ldh [hDividend + 2], a
+	ld a, $ff
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	ldh a, [hQuotient + 3]
+	ret
 
 LoadBluePage:
 	call .PlaceOTInfo

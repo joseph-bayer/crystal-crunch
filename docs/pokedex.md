@@ -57,6 +57,18 @@ next one plays the cry without waiting for it (`PlayMonCry2`), so buttons work d
   bit 0 is shiny (`POKEDEX_SHINY_F`) and bit 1 the alternate step (`POKEDEX_ALT_SHINY_F`). Everything
   else is page state in the dex's WRAM union.
 
+## Opening an entry from the party menu
+
+The party menu's POKéDEX runs the Pokédex in **party mode** (`PartyMonPokedex`, `wPokedexPartyMode`):
+`Pokedex_PartyList` makes the list the party's species, eggs left out, with the cursor on
+`wCurPartyMon`, and starts on the entry screen with B leading straight out (`DEXSTATE_EXIT`). So
+Up/Down step through the party wherever they step the list. `Pokedex_PartyMonLooks` makes the Pokémon
+under the cursor `wCurPartyMon` and sets the shiny toggle and `wPokedexViewForm` from its form byte;
+`Pokedex_DefaultViewForm` is the form PICS starts on and leaves to (the party Pokémon's own here, the
+plain form otherwise). The list mode is the player's and isn't changed; the player's shiny toggle is
+put back on the way out (`Pokedex_LeaveParty`), which also points the party menu's cursor at the
+last Pokémon shown.
+
 ## Forms and alternate shinies
 
 The dex shows a species' cosmetic forms (Unown's letters included) and its alternate shiny once

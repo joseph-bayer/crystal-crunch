@@ -76,7 +76,7 @@
 	const MONMENUITEM_SWITCH     ; 16
 	const MONMENUITEM_ITEM       ; 17
 	const MONMENUITEM_CANCEL     ; 18
-	const MONMENUITEM_MOVE       ; 19
+	const MONMENUITEM_POKEDEX    ; 19
 	const MONMENUITEM_MAIL       ; 20
 	const MONMENUITEM_ERROR      ; 21
 DEF NUM_MONMENUITEMS EQU const_value - 1

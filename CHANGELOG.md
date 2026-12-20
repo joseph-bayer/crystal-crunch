@@ -30,6 +30,9 @@
 
 ### Party menu
 - **FLY for any Pokémon that can learn it**: with HM02 in your pack, a Pokémon that can learn Fly has FLY in its party menu even if it doesn't know the move, so you don't need the Pokégear map to fly.
+- **POKéDEX**: once you have the Pokédex, a Pokémon's party menu has POKéDEX, which opens its Pokédex entry in its own form and colors, with every tab. Up and Down step through your party (eggs are skipped), and B goes back to the party menu on the last one you looked at. Your Pokédex's shiny setting and list order stay as you left them.
+- **MOVES is now part of STATS**: on the STATS screen's moves page, press A for a cursor on the moves. The top half shows the move under it: its type, power, accuracy and description. To reorder moves, press A on one and A on another; B lets go, or goes back to the page. You can read the details from the PC and in battle too, but you can only reorder a party Pokémon's moves outside battle.
+- **No CANCEL**: B already backs out, so the party menu no longer has CANCEL.
 
 ### Crane Game
 - **Cheaper to play**: 10 coins for two tries instead of 20.

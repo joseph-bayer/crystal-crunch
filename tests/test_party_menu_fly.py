@@ -13,7 +13,7 @@ from harness import followers as F
 from test_older_amber import set_moves
 
 MENU = constants._consts(constants.ROOT / "constants" / "menu_constants.asm")
-FLY, STATS, CANCEL = MENU["MONMENUITEM_FLY"], MENU["MONMENUITEM_STATS"], MENU["MONMENUITEM_CANCEL"]
+FLY, STATS, POKEDEX = MENU["MONMENUITEM_FLY"], MENU["MONMENUITEM_STATS"], MENU["MONMENUITEM_POKEDEX"]
 STORMBADGE = 5 # wJohtoBadges bit
 NUM_MONMENU_ITEMS = 8 # constants/menu_constants.asm
 LEARNER, NON_LEARNER = "PIDGEOT", "RATTATA"
@@ -83,11 +83,13 @@ def test_a_learners_fly_after_its_known_field_moves(game):
 
 
 def test_four_field_moves_leave_no_room(game):
+	game.poke("wStatusFlags", game.peek("wStatusFlags") | 1) # STATUSFLAGS_POKEDEX_F
 	items = menu_items(game, LEARNER, "CUT", "SURF", "STRENGTH", "FLASH")
-	assert FLY not in items and CANCEL not in items and len(items) == NUM_MONMENU_ITEMS, items
+	assert FLY not in items and items[-1] == POKEDEX and len(items) == NUM_MONMENU_ITEMS, items
 
 
 def test_three_field_moves_and_fly_fill_the_menu(game):
+	game.poke("wStatusFlags", game.peek("wStatusFlags") | 1) # STATUSFLAGS_POKEDEX_F
 	items = menu_items(game, LEARNER, "CUT", "SURF", "STRENGTH", "TACKLE")
 	assert FLY in items and len(items) == NUM_MONMENU_ITEMS, items
 

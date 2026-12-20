@@ -19,7 +19,17 @@
 
 EXPORT DEF POKEDEX_SCX EQU 5
 
+PartyMonPokedex:
+; The entry screen for party Pokémon [wCurPartyMon], with the party as its list: Up/Down step through
+; the party, eggs left out, and B goes back to the party menu with its cursor on the last one shown.
+; Each one shows in its own form and colors; the player's shiny toggle and dex mode are kept.
+	ld a, TRUE
+	jr _Pokedex
+
 Pokedex:
+	xor a
+_Pokedex:
+	ld [wPokedexPartyMode], a
 	ldh a, [hWX]
 	ld l, a
 	ldh a, [hWY]
@@ -39,6 +49,8 @@ Pokedex:
 	push af
 	ld a, $1
 	ldh [hInMenu], a
+	ld a, [wPokedexShinyToggle]
+	push af
 
 	xor a
 	ldh [hMapAnims], a
@@ -63,6 +75,11 @@ Pokedex:
 	ld [wLastDexMode], a
 
 	call Pokedex_ClearLockedIDs
+
+	pop bc ; b = the shiny toggle
+	ld a, [wPokedexPartyMode]
+	and a
+	call nz, Pokedex_LeaveParty
 
 	pop af
 	ldh [hInMenu], a
@@ -103,8 +120,17 @@ InitPokedex:
 	ld a, [wLastDexMode]
 	ld [wCurDexMode], a
 
+	ld a, [wPokedexPartyMode]
+	and a
+	jr nz, .party
 	call Pokedex_OrderMonsByMode
 	call Pokedex_InitCursorPosition
+	jr .listed
+
+.party
+	call Pokedex_PartyList
+	call Pokedex_LoadSelectedMonTiles ; the list screen loads them otherwise
+.listed
 	call Pokedex_GetLandmark
 	farcall DrawDexEntryScreenRightEdge
 	call Pokedex_ResetBGMapMode
@@ -114,6 +140,174 @@ Pokedex_ClearLockedIDs:
 	xor a
 	ld l, LOCKED_MON_ID_DEX_SELECTED
 	jmp LockPokemonID
+
+Pokedex_PartyList:
+; The list is the party's Pokémon, eggs left out, with the cursor on [wCurPartyMon]'s. The dex opens
+; on its entry screen, and B there leaves.
+	ld hl, wPartySpecies
+	lb bc, 0, 0 ; b = the party slot, c = the entries so far
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .done
+	cp EGG
+	jr z, .next
+	push hl
+	push bc
+	call GetPokemonIndexFromID
+	pop bc
+	ld a, [wCurPartyMon]
+	cp b
+	jr nz, .not_cursor
+	ld a, c
+	ld [wDexListingCursor], a
+.not_cursor
+	ld a, c
+	call .WriteEntry
+	pop hl
+	inc c
+.next
+	inc b
+	jr .loop
+
+.done
+	ld a, c
+	ld [wDexListingEnd], a
+	ld [wDexListingHeight], a
+	ld hl, -1
+	call .WriteEntry
+	ld a, DEXSTATE_DEX_ENTRY_SCR
+	ld [wJumptableIndex], a
+	ld a, DEXSTATE_EXIT
+	ld [wPrevDexEntryJumptableIndex], a
+	ld a, POKEDEX_SCX
+	ldh [hSCX], a
+	jr Pokedex_PartyMonLooks
+
+.WriteEntry:
+; Write species index hl to entry a of wPokedexOrder.
+	ld e, a
+	ld d, 0
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wPokedexOrder)
+	ldh [rSVBK], a
+	push hl
+	ld hl, wPokedexOrder
+	add hl, de
+	add hl, de
+	pop de
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	pop af
+	ldh [rSVBK], a
+	ret
+
+Pokedex_PartySlot:
+; Set wCurPartyMon to the party slot of the list's cursor in party mode: the cursor's entry counts
+; the Pokémon before it, eggs left out.
+	ld a, [wDexListingCursor]
+	ld c, a
+	ld hl, wPartySpecies
+	ld b, -1
+.loop
+	inc b
+	ld a, [hli]
+	cp EGG
+	jr z, .loop
+	ld a, c
+	dec c
+	and a
+	jr nz, .loop
+	ld a, b
+	ld [wCurPartyMon], a
+	ret
+
+Pokedex_PartyMonLooks:
+; In party mode, the Pokémon under the cursor becomes wCurPartyMon, and the shiny toggle and the form
+; shown are its own.
+	ld a, [wPokedexPartyMode]
+	and a
+	ret z
+	call Pokedex_PartySlot
+	call Pokedex_PartyMonForm
+	ld b, a
+	and FORM_MASK
+	ld [wPokedexViewForm], a
+	ld c, 0
+	ld a, b
+	and SHINY_MASK
+	jr z, .got_toggle
+	ld c, 1 << POKEDEX_SHINY_F
+	ld a, b
+	and ALT_SHINY_MASK
+	jr z, .got_toggle
+	ld c, 1 << POKEDEX_SHINY_F | 1 << POKEDEX_ALT_SHINY_F
+.got_toggle
+	ld a, c
+	ld [wPokedexShinyToggle], a
+	ret
+
+Pokedex_DefaultViewForm:
+; The form the entry screen shows: the plain form, or in party mode the party Pokémon's own.
+	xor a
+	ld [wPokedexViewForm], a
+	ld a, [wPokedexPartyMode]
+	and a
+	ret z
+	call Pokedex_PartyMonForm
+	and FORM_MASK
+	ld [wPokedexViewForm], a
+	ret
+
+Pokedex_PartyMonForm:
+; out: a = the form byte of party Pokémon [wCurPartyMon]
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1Form
+	call GetPartyLocation
+	ld a, [hl]
+	ret
+
+Pokedex_WhiteBGPals:
+; Make the BG palettes white on screen, keeping wBGPals1 for Pokedex_ApplyUsualPals.
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rWBK], a
+	ld hl, wBGPals2
+	ld bc, 8 palettes
+	ld a, $ff
+	rst ByteFill
+	pop af
+	ldh [rWBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+Pokedex_LeaveParty:
+; Back to the party menu: its cursor on the last Pokémon shown, the shiny toggle b as the player left it.
+; The screen goes white first, so the font and scroll changing on the way out don't show.
+	push bc
+	call ClearPalettes
+	call DelayFrame
+	pop bc
+	ld a, b
+	ld [wPokedexShinyToggle], a
+	xor a
+	ld [wPokedexViewForm], a
+	ld [wPokedexPartyMode], a
+	ld a, [wCurPartyMon]
+	inc a
+	ld [wPartyMenuCursor], a
+	ld a, [wCurPartyMon]
+	ld e, a
+	ld d, 0
+	ld hl, wPartySpecies
+	add hl, de
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	ret
 
 Pokedex_CheckUnlockedUnownMode:
 	ld a, [wStatusFlags]
@@ -407,6 +601,9 @@ Pokedex_InitDexEntryScreen:
 	farcall Pokedex_UpdateAltCaught
 	ld a, SCGB_POKEDEX
 	call Pokedex_GetSGBLayout
+	ld a, [wPokedexPartyMode]
+	and a
+	call nz, Pokedex_WhiteBGPals ; from the party menu: nothing shows until the entry is drawn
 
 	call Pokedex_LoadCurrentFootprint
 	call Pokedex_DrawDexEntryScreenBG
@@ -419,6 +616,9 @@ Pokedex_InitDexEntryScreen:
 	call Pokedex_DrawFootprint
 	farcall DisplayDexEntry
 	call WaitBGMap
+	ld a, [wPokedexPartyMode]
+	and a
+	call nz, Pokedex_ApplyUsualPals
 	ld a, $a7
 	ldh [hWX], a
 	ld a, [wCurPartySpecies]
@@ -947,9 +1147,8 @@ Evos_Page:
 
 ; SpriteAnim:
 Pics_Page:
-; The plain form of a newly selected species.
-	xor a
-	ld [wPokedexViewForm], a
+; The plain form of a newly selected species, or the party Pokémon's own form in party mode.
+	call Pokedex_DefaultViewForm
 	ld a, [wCurPartySpecies]
 	farcall Pokedex_UpdateAltCaught
 	ld a, [wPrevDexEntryJumptableIndex] ; same ram as wPokedexPageFlags
@@ -1085,8 +1284,7 @@ Pics_Page:
 	farcall Pokedex_PicsPageFrame
 	jr .spritepage_loop
 .sprite_b
-	xor a
-	ld [wPokedexViewForm], a ; the entry screen shows the plain form
+	call Pokedex_DefaultViewForm ; what the entry screen shows
 	call Pokedex_BlackOutBG
 	call Pokedex_LoadInversedFont ; the back pic and the PICS page's tiles went over it
 	call DelayFrame
@@ -1158,7 +1356,25 @@ Pokedex_PicsSwapForm:
 	hlcoord 6, 14
 	lb bc, 1, 13
 	call ClearBox
+; The front box's blank tile from VRAM bank 1, white like the back box's: in bank 0 it's the
+; inverted font's space, black. SCGB_POKEDEX_PICS rewrites the attributes once the pics are in.
+	hlcoord 1, 1, wAttrmap
+	ld b, 7
+.front_box_row
+	push hl
+	ld c, 7
+.front_box_cell
+	set B_BG_BANK1, [hl]
+	inc hl
+	dec c
+	jr nz, .front_box_cell
+	pop hl
+	ld de, SCREEN_WIDTH
+	add hl, de
+	dec b
+	jr nz, .front_box_row
 	farcall HDMATransferTilemapToWRAMBank3
+	farcall HDMATransferAttrmapToWRAMBank3
 	hlcoord 6, 14
 	farcall Pokedex_PlaceFormLabel
 	farcall Pokedex_PlaceBackPic
@@ -1640,6 +1856,14 @@ Pokedex_LoadListingScrollParams:
 	ret
 
 Pokedex_NextOrPreviousDexEntry:
+; carry if the cursor moved to another entry
+	call .Step
+	ret nc
+	call Pokedex_PartyMonLooks
+	scf
+	ret
+
+.Step:
 	ld a, [wDexListingCursor]
 	ld [wBackupDexListingCursor], a
 	ld a, [wDexListingScrollOffset]
@@ -3529,7 +3753,7 @@ Pokedex_LoadSelectedMonTiles:
 	call Pokedex_CheckSeen
 	jr z, .QuestionMark
 	; ld a, [wFirstUnownSeen] ; TODO: show first unown seen in dex
-	xor a
+	ld a, [wPokedexViewForm] ; plain, but for PICS and a party Pokémon's own form
 	ld [wForm], a
 	ld a, [wTempSpecies]
 	ld [wCurPartySpecies], a

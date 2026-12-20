@@ -250,7 +250,8 @@ IsUnownID::
 	ret
 
 MoveScreen_PrintMoveType::
-; The party menu's move screen (PlaceMoveData).
+; The Move Deleter's move screen (PlaceMoveData) and the stats screen's move details, for move
+; [wCurSpecies] of wTempMon.
 ; Print the move's type at hl. Hidden Power's is this mon's Hidden Power type, not the move data's.
 	push hl
 	ld a, [wCurSpecies]
@@ -266,16 +267,15 @@ MoveScreen_PrintMoveType::
 
 .hidden_power_type
 	push hl
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1
-	call GetPartyLocation
+	ld hl, wTempMon
 	call GetMonStructHiddenPowerType
 	pop hl
 	ld b, a
 	predef_jump PrintType
 
 MoveScreen_HiddenPowerPower::
-; The party menu's move screen (PlaceMoveData).
+; The Move Deleter's move screen (PlaceMoveData) and the stats screen's move details, for move
+; [wCurSpecies] of wTempMon.
 ; Hidden Power shows this mon's power, from its Hidden Power level, not the move data's.
 ; in: a = the move data's power
 ; out: a = the power to show
@@ -289,17 +289,10 @@ MoveScreen_HiddenPowerPower::
 	cp HIGH(HIDDEN_POWER)
 	jr nz, .not_hidden_power
 	pop af
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1HPLevel
-	call GetPartyLocation
-	ld a, [hl]
+	ld a, [wTempMonHPLevel]
 	and HP_LEVEL_MASK
-	push af
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1Species
-	call GetPartyLocation
-	pop bc ; b = the level
-	ld a, [hl]
+	ld b, a
+	ld a, [wTempMonSpecies]
 	jr GetHiddenPowerPower
 
 .not_hidden_power

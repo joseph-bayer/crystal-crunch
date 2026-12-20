@@ -142,7 +142,7 @@ PokemonActionSubmenu:
 	dbw MONMENUITEM_SWITCH,     SwitchPartyMons
 	dbw MONMENUITEM_ITEM,       GiveTakePartyMonItem
 	dbw MONMENUITEM_CANCEL,     CancelPokemonAction
-	dbw MONMENUITEM_MOVE,       ManagePokemonMoves
+	dbw MONMENUITEM_POKEDEX,    MonMenu_Pokedex
 	dbw MONMENUITEM_MAIL,       MonMailAction
 
 SwitchPartyMons:
@@ -212,7 +212,7 @@ GiveTakePartyMonItem:
 	ld bc, MON_NAME_LENGTH
 	rst CopyBytes
 	ld a, [wMenuCursorY]
-	cp 1
+	dec a
 	jr nz, .take
 
 	call LoadStandardMenuHeader
@@ -322,8 +322,7 @@ PCGiveItem:
 	ld a, [wCurItem]
 	ld d, a
 	farcall ItemIsMail
-	jr nc, .done
-	call ComposeMailMessage
+	call c, ComposeMailMessage
 
 .done
 	ld hl, wItemFlags
@@ -543,9 +542,9 @@ MonMailAction:
 	ld a, $3
 	ret c
 	ld a, [wMenuCursorY]
-	cp $1
+	dec a ; 1
 	jr z, .read
-	cp $2
+	dec a ; 2
 	jr z, TakeMail
 	ld a, $3
 	ret
@@ -638,6 +637,13 @@ TakeMail:
 	text_far _MailSentToPCText
 	text_end
 
+MonMenu_Pokedex:
+; This Pokémon's Pokédex entry; Up/Down step through the party, and the party menu's cursor follows.
+	farcall PartyMonPokedex
+	call LoadStandardFont ; the Pokédex inverted it
+	xor a
+	ret
+
 OpenPartyStats:
 ; PartyMon
 	xor a
@@ -662,7 +668,7 @@ _OpenPartyStats:
 MonMenu_Cut:
 	farcall CutFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -694,7 +700,7 @@ MonMenu_Fly:
 MonMenu_Flash:
 	farcall FlashFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -707,7 +713,7 @@ MonMenu_Flash:
 MonMenu_Strength:
 	farcall StrengthFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -720,7 +726,7 @@ MonMenu_Strength:
 MonMenu_Whirlpool:
 	farcall WhirlpoolFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -733,7 +739,7 @@ MonMenu_Whirlpool:
 MonMenu_Waterfall:
 	farcall WaterfallFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -772,7 +778,7 @@ MonMenu_Surf:
 MonMenu_Dig:
 	farcall DigFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -826,7 +832,7 @@ MonMenu_Softboiled_MilkDrink:
 MonMenu_Headbutt:
 	farcall HeadbuttFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -839,7 +845,7 @@ MonMenu_Headbutt:
 MonMenu_RockSmash:
 	farcall RockSmashFunction
 	ld a, [wFieldMoveSucceeded]
-	cp $1
+	dec a
 	jr nz, .Fail
 	ld b, $4
 	ld a, $2
@@ -916,239 +922,6 @@ DeleteMoveScreen2DMenuData:
 	db 0 ; flags 2
 	dn 2, 0 ; cursor offset
 	db PAD_UP | PAD_DOWN | PAD_A | PAD_B ; accepted buttons
-
-ManagePokemonMoves:
-	ld a, [wCurPartySpecies]
-	cp EGG
-	jr z, .egg
-	ld hl, wOptions
-	ld a, [hl]
-	push af
-	set NO_TEXT_SCROLL, [hl]
-	call MoveScreenLoop
-	pop af
-	ld [wOptions], a
-	call ClearBGPalettes
-
-.egg
-	xor a
-	ret
-
-MoveScreenLoop:
-	ld a, [wCurPartyMon]
-	inc a
-	ld [wPartyMenuCursor], a
-	call SetUpMoveScreenBG
-	call PlaceMoveScreenArrows
-	ld de, MoveScreen2DMenuData
-	call Load2DMenuData
-.loop
-	call SetUpMoveList
-	ld hl, w2DMenuFlags1
-	set _2DMENU_ENABLE_SPRITE_ANIMS_F, [hl]
-	jr .skip_joy
-
-.joy_loop
-	call ScrollingMenuJoypad
-	bit B_PAD_B, a
-	jr nz, .b_button
-	bit B_PAD_A, a
-	jmp nz, .a_button
-	bit B_PAD_RIGHT, a
-	jr nz, .d_right
-	bit B_PAD_LEFT, a
-	jr nz, .d_left
-
-.skip_joy
-	call PrepareToPlaceMoveData
-	ld a, [wSwappingMove]
-	and a
-	jr nz, .moving_move
-	call PlaceMoveData
-	jr .joy_loop
-
-.moving_move
-	ld a, " "
-	hlcoord 1, 11
-	ld bc, 5
-	rst ByteFill
-	hlcoord 1, 12
-	lb bc, 5, SCREEN_WIDTH - 2
-	call ClearBox
-	hlcoord 1, 12
-	ld de, String_MoveWhere
-	rst PlaceString
-	jr .joy_loop
-.b_button
-	call PlayClickSFX
-	call WaitSFX
-	ld a, [wSwappingMove]
-	and a
-	jmp z, .exit
-
-	ld a, [wSwappingMove]
-	ld [wMenuCursorY], a
-	xor a
-	ld [wSwappingMove], a
-	hlcoord 1, 2
-	lb bc, 8, SCREEN_WIDTH - 2
-	call ClearBox
-	jr .loop
-
-.d_right
-	ld a, [wSwappingMove]
-	and a
-	jr nz, .joy_loop
-
-	ld a, [wCurPartyMon]
-	ld b, a
-	push bc
-	call .cycle_right
-	pop bc
-	ld a, [wCurPartyMon]
-	cp b
-	jr z, .joy_loop
-	jmp MoveScreenLoop
-
-.d_left
-	ld a, [wSwappingMove]
-	and a
-	jr nz, .joy_loop
-	ld a, [wCurPartyMon]
-	ld b, a
-	push bc
-	call .cycle_left
-	pop bc
-	ld a, [wCurPartyMon]
-	cp b
-	jmp z, .joy_loop
-	jmp MoveScreenLoop
-
-.cycle_right
-	ld a, [wCurPartyMon] ; no-optimize Inefficient WRAM increment/decrement (value is needed in a)
-	inc a
-	ld [wCurPartyMon], a
-	ld c, a
-	ld b, 0
-	ld hl, wPartySpecies
-	add hl, bc
-	ld a, [hl]
-	cp -1
-	jr z, .cycle_left
-	cp EGG
-	ret nz
-	jr .cycle_right
-
-.cycle_left
-	ld a, [wCurPartyMon]
-	and a
-	ret z
-.cycle_left_loop
-	ld a, [wCurPartyMon] ; no-optimize Inefficient WRAM increment/decrement (value is needed in a)
-	dec a
-	ld [wCurPartyMon], a
-	ld c, a
-	ld b, 0
-	ld hl, wPartySpecies
-	add hl, bc
-	ld a, [hl]
-	cp EGG
-	ret nz
-	ld a, [wCurPartyMon]
-	and a
-	jr z, .cycle_right
-	jr .cycle_left_loop
-
-.a_button
-	call PlayClickSFX
-	call WaitSFX
-	ld a, [wSwappingMove]
-	and a
-	jr nz, .place_move
-	ld a, [wMenuCursorY]
-	ld [wSwappingMove], a
-	call PlaceHollowCursor
-	jmp .moving_move
-
-.place_move
-	ld hl, wPartyMon1Moves
-	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
-	rst AddNTimes
-	push hl
-	call .copy_move
-	pop hl
-	ld bc, wPartyMon1PP - wPartyMon1Moves
-	add hl, bc
-	call .copy_move
-	ld a, [wBattleMode]
-	jr z, .swap_moves
-	ld hl, wBattleMonMoves
-	ld bc, wBattleMonStructEnd - wBattleMon
-	ld a, [wCurPartyMon]
-	rst AddNTimes
-	push hl
-	call .copy_move
-	pop hl
-	ld bc, wBattleMonPP - wBattleMonMoves
-	add hl, bc
-	call .copy_move
-
-.swap_moves
-	ld de, SFX_SWITCH_POKEMON
-	call PlaySFX
-	call WaitSFX
-	ld de, SFX_SWITCH_POKEMON
-	call PlaySFX
-	call WaitSFX
-	hlcoord 1, 2
-	lb bc, 8, 18
-	call ClearBox
-	hlcoord 10, 10
-	lb bc, 1, 9
-	call ClearBox
-	jmp .loop
-
-.copy_move
-	push hl
-	ld a, [wMenuCursorY]
-	dec a
-	ld c, a
-	ld b, 0
-	add hl, bc
-	ld d, h
-	ld e, l
-	pop hl
-	ld a, [wSwappingMove]
-	dec a
-	ld c, a
-	ld b, 0
-	add hl, bc
-	ld a, [de]
-	ld b, [hl]
-	ld [hl], a
-	ld a, b
-	ld [de], a
-	ret
-
-.exit
-	xor a
-	ld [wSwappingMove], a
-	ld hl, w2DMenuFlags1
-	res _2DMENU_ENABLE_SPRITE_ANIMS_F, [hl]
-	call ClearSprites
-	jmp ClearTilemap
-
-MoveScreen2DMenuData:
-	db 3, 1 ; cursor start y, x
-	db 3, 1 ; rows, columns
-	db _2DMENU_ENABLE_SPRITE_ANIMS ; flags 1
-	db 0 ; flags 2
-	dn 2, 0 ; cursor offsets
-	db PAD_CTRL_PAD | PAD_A | PAD_B ; accepted buttons
-
-String_MoveWhere:
-	db "Where?@"
 
 SetUpMoveScreenBG:
 	call ClearBGPalettes
@@ -1283,63 +1056,3 @@ String_MoveAtk:
 	db "ATK/@"
 String_MoveNoPower:
 	db "---@"
-
-PlaceMoveScreenArrows:
-	call PlaceMoveScreenLeftArrow
-	jr PlaceMoveScreenRightArrow
-
-PlaceMoveScreenLeftArrow:
-	ld a, [wCurPartyMon]
-	and a
-	ret z
-	ld c, a
-	ld e, a
-	ld d, 0
-	ld hl, wPartyCount
-	add hl, de
-.loop
-	ld a, [hl]
-	and a
-	jr z, .prev
-	cp MON_TABLE_ENTRIES + 1
-	jr c, .legal
-
-.prev
-	dec hl
-	dec c
-	jr nz, .loop
-	ret
-
-.legal
-	hlcoord 16, 0
-	ld [hl], "◀"
-	ret
-
-PlaceMoveScreenRightArrow:
-	ld a, [wCurPartyMon]
-	inc a
-	ld c, a
-	ld a, [wPartyCount]
-	cp c
-	ret z
-	ld e, c
-	ld d, 0
-	ld hl, wPartySpecies
-	add hl, de
-.loop
-	ld a, [hl]
-	cp -1
-	ret z
-	and a
-	jr z, .next
-	cp MON_TABLE_ENTRIES + 1
-	jr c, .legal
-
-.next
-	inc hl
-	jr .loop
-
-.legal
-	hlcoord 18, 0
-	ld [hl], "▶"
-	ret

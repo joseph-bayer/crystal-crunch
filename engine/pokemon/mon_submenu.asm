@@ -108,6 +108,8 @@ GetMonMenuString:
 	ret
 
 GetMonSubmenuItems:
+; up to four field moves, then STATS, SWITCH, ITEM or MAIL, and POKéDEX
+	assert NUM_MOVES + 4 <= NUM_MONMENU_ITEMS, "the party submenu can't hold every item"
 	call ResetMonSubmenu
 	ld a, [wCurPartySpecies]
 	cp EGG
@@ -144,11 +146,9 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 	ld a, MONMENUITEM_SWITCH
 	call AddMonMenuItem
-	ld a, MONMENUITEM_MOVE
-	call AddMonMenuItem
 	ld a, [wLinkMode]
 	and a
-	jr nz, .skip2
+	jmp nz, TerminateMonSubmenu
 	push hl
 	ld a, MON_ITEM
 	call GetPartyParamLocation
@@ -160,12 +160,11 @@ GetMonSubmenuItems:
 	and MONMENUITEM_MAIL - MONMENUITEM_ITEM
 	add MONMENUITEM_ITEM
 	call AddMonMenuItem
-
-.skip2
-	ld a, [wMonSubmenuCount]
-	cp NUM_MONMENU_ITEMS
+; POKéDEX once the player has the Pokédex, as on the start menu. B cancels, so there's no CANCEL.
+	ld a, [wStatusFlags]
+	bit STATUSFLAGS_POKEDEX_F, a
 	jr z, TerminateMonSubmenu
-	ld a, MONMENUITEM_CANCEL
+	ld a, MONMENUITEM_POKEDEX
 	call AddMonMenuItem
 	jr TerminateMonSubmenu
 
@@ -173,8 +172,6 @@ GetMonSubmenuItems:
 	ld a, MONMENUITEM_STATS
 	call AddMonMenuItem
 	ld a, MONMENUITEM_SWITCH
-	call AddMonMenuItem
-	ld a, MONMENUITEM_CANCEL
 	call AddMonMenuItem
 	jr TerminateMonSubmenu
 

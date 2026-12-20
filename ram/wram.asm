@@ -736,7 +736,8 @@ wPokedexAreaNamePtr:: dw
 wPokedexAreaNestEnd:: dw
 wPokedexAreaValues:: ds 3
 wPokedexAreaBuffer:: ds POP_DATA_LENGTH
-	ds 220 - 26 - POP_DATA_LENGTH
+wPokedexPartyMode:: db ; TRUE when the party menu opened the entry screen: the list is the party
+	ds 220 - 27 - POP_DATA_LENGTH
 
 NEXTU
 ; pokegear

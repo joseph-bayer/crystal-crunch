@@ -427,6 +427,26 @@ def test_form_step_swaps_the_pics_in_place(game):
 	assert A.pal_colors(SCYTHER_TEAL_PAL) in bg_palette_pairs(game)
 
 
+BLANK_TILE = 0x7f # " ": white from VRAM bank 1 on PICS, the inverted font's black space in bank 0
+
+
+def test_the_front_box_is_white_while_a_form_loads(game):
+	"""Regression: stepping to a form blanked the front pic's box with the space tile from VRAM bank 0,
+	the Pokédex's inverted (black) one, so the box showed black until the new pic was in."""
+	D.catch_form(game, "SCYTHER", SCYTHER_TEAL)
+	open_pics(game, "SCYTHER")
+	game.press("right", after=0)
+	blanks = 0
+	for _ in range(PICS_SETTLE):
+		game.wait(1)
+		for y in range(1, 8):
+			for x in range(1, 8):
+				if game.pyboy.memory[0, 0x9800 + y * 32 + x] == BLANK_TILE:
+					blanks += 1
+					assert game.pyboy.memory[1, 0x9800 + y * 32 + x] & 0x08, (x, y)
+	assert blanks # the box was blanked, so the check means something
+
+
 def test_select_on_pics_doesnt_wait_for_its_sound(game):
 	"""The shiny toggle's sound plays on while the page takes the next press."""
 	open_pics(game, "BULBASAUR")

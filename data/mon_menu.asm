@@ -21,7 +21,7 @@ MonMenuOptions:
 	dbbw MONMENU_MENUOPTION, MONMENUITEM_SWITCH,     .switch
 	dbbw MONMENU_MENUOPTION, MONMENUITEM_ITEM,       .item
 	dbbw MONMENU_MENUOPTION, MONMENUITEM_CANCEL,     .cancel
-	dbbw MONMENU_MENUOPTION, MONMENUITEM_MOVE,       .move
+	dbbw MONMENU_MENUOPTION, MONMENUITEM_POKEDEX,    .pokedex
 	dbbw MONMENU_MENUOPTION, MONMENUITEM_MAIL,       .mail
 	dbbw MONMENU_MENUOPTION, MONMENUITEM_ERROR,      .error
 	assert_table_length NUM_MONMENUITEMS
@@ -31,6 +31,6 @@ MonMenuOptions:
 .switch: db "SWITCH@"
 .item:   db "ITEM@"
 .cancel: db "CANCEL@"
-.move:   db "MOVES@"
+.pokedex: db "#DEX@"
 .mail:   db "MAIL@"
 .error:  db "ERROR!@"
