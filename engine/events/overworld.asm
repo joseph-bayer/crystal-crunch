@@ -1628,8 +1628,9 @@ Script_NotEvenANibble2:
 	writetext RodNothingText
 
 Script_NotEvenANibble_FallThrough:
-	loademote EMOTE_SHADOW
+	; put the rod away first, so nothing draws the rod tip while the shadow overwrites its tile
 	callasm PutTheRodAway
+	loademote EMOTE_SHADOW
 	closetext
 	end
 
@@ -1714,7 +1715,16 @@ PutTheRodAway:
 	ld a, $1
 	ld [wPlayerAction], a
 	call UpdateSprites
-	jmp UpdatePlayerSprite
+	; the text box is still open, and the walking frames share VRAM with its font: reload only the
+	; standing frames the rod drew over, and leave the walking frames to closing the box
+	ld hl, wSpriteFlags
+	ld a, [hl]
+	push af
+	set SPRITES_SKIP_WALKING_GFX_F, [hl]
+	call UpdatePlayerSprite
+	pop af
+	ld [wSpriteFlags], a
+	ret
 
 RodBiteText:
 	text_far _RodBiteText

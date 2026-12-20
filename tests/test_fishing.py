@@ -1,10 +1,15 @@
-"""Fishing again after "Not even a nibble!": the recast after YES.
+"""Fishing again after "Not even a nibble!": the recast after YES, and putting the rod away.
 
-Two bugs this guards against:
+Bugs this guards against:
 * the text after YES printed with sprite tiles, because closing the box reloads the sprites over the
   font and the recast never loaded it again;
 * the rod tip (tiles $fc/$fd, which share VRAM with the font) stayed on screen while the font was
-  reloaded, so for a moment it showed font tiles, mirrored when facing left.
+  reloaded, so for a moment it showed font tiles, mirrored when facing left;
+* putting the rod away reloaded the player's walking frames over the font's letters A to L while the
+  box was still open, so for a few frames the "F" of "Fish again?" (after YES or NO) and the "A" of
+  "Oh! A bite!" showed a piece of the player's sprite;
+* on NO, the shadow was loaded over the rod tip before the rod was put away, so facing up or down
+  the tip showed the shadow for a few frames.
 
 The recast puts the rod away first, so the tip disappears for a moment and the cast shows again."""
 
@@ -36,6 +41,18 @@ FRAME_TILES = set(range(0xba, 0xc0)) # "┌" to "┘"
 
 # A seed whose first roll is no bite with the Good Rod here, whichever way the player faces.
 NO_BITE_SEED = 0x0001
+
+# A seed whose first roll is a bite with the Good Rod at the left spot.
+BITE_SEED = 0x0002
+
+# How long A is held when answering, as a plain press holds it.
+PRESS_FRAMES = 3
+
+# How long a text box may take to leave wTilemap after its last button press.
+BOX_CLOSE_FRAMES = 200
+
+# How long to watch the rod tip after NO.
+NO_FRAMES = 60
 
 
 def take_radio_items(game):
@@ -97,14 +114,48 @@ def rod_tip_entries(game):
 	return tiles
 
 
-@pytest.mark.parametrize("direction", ["left", "right", "up", "down"])
-def test_fish_again_recast(game, direction):
+def box_shown(game):
+	"""Whether wTilemap still holds the text box: its top left corner, "┌"."""
+	return game.peek("wTilemap", TEXT_BOX_TOP * SCREEN_WIDTH) == 0xba
+
+
+def box_letters(game):
+	"""The graphics of every tile in the text box, as the font left them. Not the box frame: PyBoy
+	starts LoadFrame's HDMA copy where the font's last one ended, so in PyBoy every box's frame tiles
+	hold leftover letters."""
+	return {tile: bg_tile_data(game, tile) for tile in text_box_tiles(game) - FRAME_TILES}
+
+
+def press_a_watching_box(game, font, what):
+	"""Press A, then every frame until the text box leaves wTilemap, check that each letter still in it
+	keeps the font's graphics. wTilemap changes before the screen does, so a letter overwritten while
+	wTilemap still holds the box was overwritten on screen too. The watch starts with the press: after
+	the bite's prompt the box is gone before a held press ends."""
+	game.pyboy.button("a", PRESS_FRAMES)
+	for frame in range(BOX_CLOSE_FRAMES):
+		game.wait(1)
+		if not box_shown(game):
+			return
+		for tile in text_box_tiles(game) & font.keys():
+			assert bg_tile_data(game, tile) == font[tile], (
+				"frame %d after %s: the open text box draws tile $%02x with other graphics than the font's"
+				% (frame, what, tile))
+	raise AssertionError("the text box never closed after %s. The screen:\n%s" % (what, game.screen_text()))
+
+
+def reach_fish_again(game, direction):
+	"""Cast the Good Rod at the direction's spot, with no bite, up to the Fish again? prompt."""
 	take_radio_items(game)
 	game.warp("CHERRYGROVE_CITY", *FISHING_SPOTS[direction])
 	game.press(direction, after=10)
 	cast_good_rod(game, NO_BITE_SEED)
 	game.wait_for_text("Fish again?")
 	game.wait_for_text("▶YES", step=1)
+
+
+@pytest.mark.parametrize("direction", ["left", "right", "up", "down"])
+def test_fish_again_recast(game, direction):
+	reach_fish_again(game, direction)
 
 	# The rod tip as the first cast drew it, and the font as the bag left it: both are right here
 	rod_tip = {tile: tile_data(game, tile) for tile in ROD_TIP_TILES}
@@ -146,3 +197,47 @@ def test_fish_again_recast(game, direction):
 			"the text after the recast draws tile $%02x with other graphics than the font's" % tile)
 
 	assert put_away, "the rod should be put away before the recast"
+
+
+@pytest.mark.parametrize("direction", ["left", "right", "up", "down"])
+@pytest.mark.parametrize("answer", ["YES", "NO"])
+def test_box_letters_stay_font_after_answer(game, answer, direction):
+	reach_fish_again(game, direction)
+	if answer == "NO":
+		game.press("down", after=10)
+	assert "▶" + answer in game.screen_text()
+	font = box_letters(game)
+	assert 0x85 in font, "the box should show the F of Fish again?"
+
+	# Pressed without the menu helper's wait, to watch every frame.
+	press_a_watching_box(game, font, answer)
+
+
+def test_box_letters_stay_font_after_bite(game):
+	take_radio_items(game)
+	game.warp("CHERRYGROVE_CITY", *FISHING_SPOTS["left"])
+	game.press("left", after=10)
+	cast_good_rod(game, BITE_SEED)
+	game.wait_for_text("A bite!", timeout=800)
+	game.wait(30)
+	font = box_letters(game)
+	assert 0x80 in font, "the box should show the A of Oh! A bite!"
+
+	press_a_watching_box(game, font, "the bite")
+
+
+@pytest.mark.parametrize("direction", ["up", "down"])
+def test_no_hides_rod_before_shadow(game, direction):
+	reach_fish_again(game, direction)
+	rod_tip = {tile: tile_data(game, tile) for tile in ROD_TIP_TILES}
+	assert rod_tip_entries(game), "the cast should be showing the rod tip"
+	game.press("down", after=10)
+	assert "▶NO" in game.screen_text()
+
+	game.press("a", after=0)
+	for frame in range(NO_FRAMES):
+		game.wait(1)
+		for tile in rod_tip_entries(game):
+			assert tile_data(game, tile) == rod_tip[tile], (
+				"frame %d after NO: the rod tip's tile $%02x is drawn while it holds other graphics"
+				% (frame, tile))
