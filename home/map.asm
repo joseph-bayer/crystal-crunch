@@ -247,13 +247,15 @@ LoadMapAttributes::
 	jr ReadMapEvents
 
 LoadMapAttributes_SkipObjects::
+; Continuing a saved game: the map objects come back from the save, all but their scripts
 	ld a, -1
 	ld [wOldTileset], a
 	call CopyMapPartialAndAttributes
 	call SwitchToMapScriptsBank
 	call ReadMapScripts
 	ld a, TRUE ; skip object events
-	jr ReadMapEvents
+	call ReadMapEvents
+	farjp RefreshSavedMapObjectScripts
 
 CopyMapPartialAndAttributes::
 	call CopyMapPartial

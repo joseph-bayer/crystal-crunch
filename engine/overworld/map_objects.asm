@@ -2,6 +2,78 @@ INCLUDE "data/sprites/facings.asm"
 
 INCLUDE "data/sprites/map_objects.asm"
 
+RefreshSavedMapObjectScripts::
+; Continuing a saved game, the map objects come back from the save, and each holds its script as a
+; ROM address. An update that changes this map's scripts, or any before them in their bank, moves
+; them: a trainer would read something else as his flag and text. So each takes its script again from
+; the object_event at its place in the map's list, which holds while objects only ever go on the end
+; of a list. A saved object past the end of the list (one an update took off the end) is cleared, as
+; entering the map would.
+; in: hl = the map's object_events, in wMapScriptsBank
+	ld a, [wMapScriptsBank]
+	call GetFarByte
+	inc hl
+	ld b, a
+	ld c, a ; how many
+	push bc
+	ld de, MAPOBJECT_SCRIPT_POINTER - 1 ; an object_event lacks MAPOBJECT_OBJECT_STRUCT_ID
+	add hl, de
+	ld de, wMapObjects + MAPOBJECT_LENGTH * 2 + MAPOBJECT_SCRIPT_POINTER ; after the player and follower
+	inc c
+	jr .next
+
+.event
+	push hl
+	ld a, [wMapScriptsBank]
+	call GetFarWord
+	ld a, l
+	ld [de], a
+	inc de
+	ld a, h
+	ld [de], a
+	pop hl
+	push bc
+	ld bc, OBJECT_EVENT_SIZE
+	add hl, bc
+	pop bc
+	ld a, e
+	add MAPOBJECT_LENGTH - 1
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+.next
+	dec c
+	jr nz, .event
+	pop af ; how many
+
+	add 2 ; the first map object past the list, after the player and the follower
+.clear
+	cp NUM_OBJECTS
+	ret nc
+	push af
+	call GetMapObject
+	ld hl, MAPOBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .next_slot ; an empty slot
+	pop af
+	push af
+	call ApplyDeletionToMapObject ; its object struct, if it has one
+	pop af
+	push af
+	call GetMapObject
+	ld hl, MAPOBJECT_SPRITE
+	add hl, bc
+	ld [hl], 0 ; no-optimize *hl++|*hl-- = N
+	inc hl
+	ld [hl], -1 ; MAPOBJECT_Y_COORD
+.next_slot
+	pop af
+	inc a
+	jr .clear
+
 DeleteMapObject::
 	push bc
 	ld hl, OBJECT_MAP_OBJECT_INDEX

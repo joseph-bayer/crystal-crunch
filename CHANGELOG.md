@@ -83,6 +83,7 @@
 - **Rematch teams that were weak for the point you meet them are stronger**: Jack, Huey, Alan, Jose, Erin, Parry, Tully, Wade, Ralph, Todd, Gina, Arnie, Dana, Chad, Brent, Tiffany and Wilton, mostly in their after-the-Elite-Four teams.
 
 ### Fixes
+- **Saves made after updating no longer go wrong on loading** where an update changed the map you saved on: a trainer you'd beaten could spot you again, show an empty text box and crash the game, and talking to someone could do the same.
 - **A place's name sign no longer garbles** when it pops up as someone walks on screen, as it did going from the Battle Tower's gate onto Route 40.
 - **Talking to your follower no longer freezes the game** after updating to a new version. Before, it froze until you went through a door.
 - **The restock guy only asks for your pick when he has plushes to offer.** With an order already in, or every plush won, he just says so.

@@ -4,6 +4,8 @@ Each save is continued in the current build, and the three saved blocks it lands
 compared with the save's own copies of them: they must match, apart from what continuing a game
 changes by itself. Then the player walks, and in the save made before Elm's starter, picks it."""
 
+import re
+
 import pytest
 
 from harness import Game, constants, rom_path
@@ -22,7 +24,8 @@ BLOCKS = [("wPlayerData", "sPlayerData"), ("wCurMapData", "sCurMapData"), ("wPok
 # as $ff), and the roaming Pokémon note the map you're on. Loading the map also points at its warp,
 # coord and bg event tables (ReadMapEvents) and its scene scripts and callbacks (ReadMapScripts)
 # afresh, and those move in ROM whenever the map's script changes, as the bedroom's debug script
-# and Elm's lab's injected-starter scene do. And a save from before the swarms had SRAM blocks of
+# and Elm's lab's injected-starter scene do; for the same reason each map object takes its script
+# address from the map's object_events again (wMapNObjectScript). And a save from before the swarms had SRAM blocks of
 # their own has its swarms moved out of wPlayerData's old bytes (wV1*), which are zeroed
 # (test_swarm_radio.test_a_v1_save_keeps_its_swarms).
 CHANGES_ON_CONTINUE = ("wGameTime", "wObject", "wPlayerFacing", "wRoamMons_CurMap",
@@ -104,7 +107,8 @@ def test_saved_data_comes_back(name, close_after):
 		saved = saved_block(data, game, sram, length)
 		loaded = wram_block(game, wram, length)
 		changed = sorted({label_at(game, wram, i) for i, (a, b) in enumerate(zip(saved, loaded)) if a != b})
-		unexpected = [label for label in changed if not label.startswith(CHANGES_ON_CONTINUE)]
+		unexpected = [label for label in changed if not label.startswith(CHANGES_ON_CONTINUE)
+			and not re.fullmatch(r"wMap\d+ObjectScript", label)]
 		assert not unexpected, "%s: %s changed on loading" % (wram, unexpected)
 
 
@@ -156,3 +160,58 @@ def test_an_old_save_has_exp_all_off(name, close_after):
 	close_after(game)
 	continue_game(game)
 	assert not game.peek("wOptions2") & exp_all_bit()
+
+
+def map_object_script(game, index):
+	length = game._address("wMap2Object")[1] - game._address("wMap1Object")[1]
+	low, high = game.peek("wMapObjects", index * length + 10, 2) # MAPOBJECT_SCRIPT_POINTER
+	return low | high << 8
+
+
+def test_a_save_below_a_beaten_trainer_whose_script_moved(close_after):
+	"""Regression: a 2.1.1 save standing below the beaten Fisher Wilton on Route 44. The map objects
+	come back from the save, and their script addresses with them, but this build's Route 44 scripts
+	sit elsewhere: the old address was the middle of his rematch script, read as an unbeaten trainer,
+	who spotted the player, opened a blank text box and crashed. Continue takes each object's script
+	from the map's object_events again."""
+	game, _ = load("2.1.1_route44_wilton.sav")
+	close_after(game)
+	continue_game(game) # no "!", no text box
+	assert game.in_map("ROUTE_44") and game.position() == (35, 4)
+	_, wilton = game.pyboy.symbol_lookup("TrainerFisherWilton1")
+	assert map_object_script(game, 2) == wilton, "his object_event is Route 44's first"
+	game.press("down", hold=8, after=40)
+	assert game.position() == (35, 5), "the player should be able to walk"
+	assert game.peek("wScriptRunning") == 0
+
+
+def test_a_saved_object_past_the_end_of_the_maps_list_is_cleared(tmp_path, close_after):
+	"""A save whose map now has fewer object_events than it saved (an update took the last one off):
+	the extra saved object, whose script address means nothing now, is cleared, as entering the map
+	would. Made here by writing a stray object into the Route 44 save, past the end of its list."""
+	data = bytearray((SAVES / "2.1.1_route44_wilton.sav").read_bytes())
+	count = len(re.findall(r"^\s*object_event", (constants.ROOT / "maps" / "Route44.asm").read_text(encoding="utf-8"), re.M))
+	probe = Game(rom_path(), save=SAVES / "2.1.1_route44_wilton.sav")
+	close_after(probe)
+	length = probe._address("wMap2Object")[1] - probe._address("wMap1Object")[1]
+	bank, saved = probe.pyboy.symbol_lookup("sPlayerData")
+	offset = (bank * SRAM_BANK_SIZE + saved - SRAM_START
+		+ probe._address("wMapObjects")[1] - probe._address("wPlayerData")[1] + (2 + count) * length)
+	# a youngster standing beside the player, its struct not loaded, with a script address from nowhere
+	data[offset:offset + length] = bytes([0xff, 0x01, 4 + 4, 4 + 34, 0x06, 0, 0, 0xff, 0, 1, 0x00, 0x40, 0xff, 0xff])
+	# the save's checksum (SaveChecksum: a 16-bit sum of sSaveData), or the game falls back on the backup
+	def sram_offset(symbol):
+		bank, address = probe.pyboy.symbol_lookup(symbol)
+		return bank * SRAM_BANK_SIZE + address - SRAM_START
+	start, end = sram_offset("sSaveData"), sram_offset("sSaveDataEnd")
+	checksum = sum(data[start:end]) & 0xffff
+	data[sram_offset("sChecksum"):sram_offset("sChecksum") + 2] = checksum.to_bytes(2, "little")
+	path = tmp_path / "stray.sav"
+	path.write_bytes(bytes(data))
+	game = Game(rom_path(), save=path)
+	close_after(game)
+	continue_game(game)
+	stray = game.peek("wMapObjects", (2 + count) * length, 3)
+	assert stray[1] == 0 and stray[2] == 0xff, "the stray object should be cleared: %s" % stray
+	game.press("left", hold=8, after=40)
+	assert game.position() == (34, 4), "the player should walk onto where it stood"
