@@ -72,6 +72,7 @@
 - **Shinies among wandering Pokémon and swarms appear at their intended rates.** The game's random numbers came out nearly the same when drawn one right after another, which made wandering shinies far rarer than they should be, kept alternate shinies from ever showing up in swarms that favor them, and gave swarms fewer of their Pokémon than intended. The game now uses Polished Crystal's random number generator (originally from Pokémon Prism).
 - **Route 33 has two wild Pokémon in its grass**, so both Raikou and Entei can turn up there at once.
 - **Slowpoke and Slowbro float on the water** in the Slowpoke Well, instead of sinking to the waist.
+- **In Ice Path, people, Pokémon and items keep their daytime colors at night**, matching the cave's icy walls, which never change with the time.
 
 ### Shinies
 - **Shiny Arbok's two colors swap places**, giving it a gold body with purple markings. A shiny Rocket Arbok has shiny colors of its own now, the purple and gold a shiny Arbok had before.
