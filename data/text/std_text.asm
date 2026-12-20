@@ -408,6 +408,28 @@ BlackjackDealerAskText::
 	line "of blackjack?"
 	done
 
+BlackjackDealerPrizeText::
+	text "If you win four"
+	line "hands in a row,"
+	cont "I'll give you a"
+	cont "rare prize!"
+	done
+
+BlackjackDealerLuckyEggText::
+	text "You won four wins"
+	line "in a row! That's"
+	cont "impressive!"
+
+	para "Take this as a"
+	line "good luck charm."
+	done
+
+BlackjackDealerBagFullText::
+	text "Oh, your PACK is"
+	line "full. I'll hold"
+	cont "onto this for you."
+	done
+
 BlackjackDealerNoText::
 	text "Come back anytime!"
 	done

@@ -447,6 +447,7 @@ _Blackjack:
 	assert MEOWTH_STILL == 0
 	xor a
 	ld [wBlackjackMeowth], a
+	ld [wBlackjackStreak], a
 	ld [wBlackjackSidebarWhite], a
 	ld [wBlackjackSidebarNudgeX], a
 	ld [wBlackjackSidebarNudgeY], a
@@ -2152,6 +2153,9 @@ Blackjack_PlayHand:
 .dealer_bust
 	ld hl, BlackjackDealerBustText
 .win
+	push hl
+	call Blackjack_CountWin
+	pop hl
 	ld a, MEOWTH_CHEER
 	ld [wBlackjackMeowth], a
 	ld a, [wBlackjackBet]
@@ -2160,6 +2164,7 @@ Blackjack_PlayHand:
 	jr .pay
 
 .blackjack
+	call Blackjack_CountWin
 	ld a, MEOWTH_BIG_CHEER
 	ld [wBlackjackMeowth], a
 ; 3:2; bets are even
@@ -2186,6 +2191,7 @@ Blackjack_PlayHand:
 	ld a, MEOWTH_SLUMP
 	ld [wBlackjackMeowth], a
 	xor a
+	ld [wBlackjackStreak], a ; a push leaves it alone
 .pay
 	ld [wBlackjackPayout], a
 	push hl
@@ -2224,6 +2230,21 @@ Blackjack_AskNextHand:
 .bet
 	and a
 	ret
+
+Blackjack_CountWin:
+; One more hand won in a row. The BLACKJACK_LUCKY_EGG_STREAK-th earns the dealer's Lucky Egg, which
+; BlackjackTableScript gives as the player leaves; it stays earned whatever happens after.
+	ld hl, wBlackjackStreak
+	ld a, [hl]
+	cp BLACKJACK_LUCKY_EGG_STREAK
+	ret nc
+	inc a
+	ld [hl], a
+	cp BLACKJACK_LUCKY_EGG_STREAK
+	ret nz
+	ld de, EVENT_BLACKJACK_LUCKY_EGG_EARNED
+	ld b, SET_FLAG
+	jmp EventFlagAction
 
 Blackjack_TakeBet:
 ; Take the bet: one sound, then COIN counts down a coin at a time, silently.

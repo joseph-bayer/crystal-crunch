@@ -1645,5 +1645,10 @@ DEF NUM_JUGGLER_HIGH_SCORE_FLAGS EQU const_value - EVENT_JUGGLER_HIGH_SCORE_BIT_
 ; Eusine agreed on Tin Tower 1F to take on the Elite Four: the Open League can roll him
 	const EVENT_EUSINE_JOINED_OPEN_LEAGUE
 
+; Won BLACKJACK_LUCKY_EGG_STREAK blackjack hands in a row: the dealer gives a Lucky Egg as you leave,
+; or keeps it until the next time if the bag is full
+	const EVENT_BLACKJACK_LUCKY_EGG_EARNED
+	const EVENT_GOT_BLACKJACK_LUCKY_EGG
+
 	const_next 2304
 DEF NUM_EVENTS EQU const_value

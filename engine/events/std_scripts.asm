@@ -1798,13 +1798,38 @@ Movement_ContestResults_WalkAfterWarp:
 	step_end
 
 BlackjackTableScript:
-; A on the middle of a blackjack table's front: the dealer behind it asks
+; A on the middle of a blackjack table's front: the dealer behind it asks. Until she has given her
+; Lucky Egg she says how to win it, and gives it as the player leaves once it's earned
+; (Blackjack_CountWin).
 	opentext
 	farwritetext BlackjackDealerAskText
 	yesorno
 	iffalse .NoGame
+	checkevent EVENT_GOT_BLACKJACK_LUCKY_EGG
+	iftrue .Play
+	farwritetext BlackjackDealerPrizeText
+	waitbutton
+.Play:
 	reanchormap
 	special Blackjack
+	closetext
+	checkevent EVENT_GOT_BLACKJACK_LUCKY_EGG
+	iftrue .Done
+	checkevent EVENT_BLACKJACK_LUCKY_EGG_EARNED
+	iffalse .Done
+	opentext
+	farwritetext BlackjackDealerLuckyEggText
+	promptbutton
+	verbosegiveitem LUCKY_EGG
+	iffalse .BagFull
+	setevent EVENT_GOT_BLACKJACK_LUCKY_EGG
+	closetext
+.Done:
+	end
+
+.BagFull:
+	farwritetext BlackjackDealerBagFullText
+	waitbutton
 	closetext
 	end
 

@@ -69,6 +69,7 @@ DEF BLACKJACK_MAX_HAND        EQU 11 ; A A A A 2 2 2 2 3 3 3 is 21; a twelfth ca
 	assert BLACKJACK_SHOE_SIZE - BLACKJACK_SHOE_CUT >= BLACKJACK_MAX_HAND * 2, 		"a hand started before the cut card never runs out of shoe"
 DEF BLACKJACK_DEALER_STANDS   EQU 17 ; the dealer stands on every 17, soft or hard
 DEF BLACKJACK_BLACKJACK       EQU 21
+DEF BLACKJACK_LUCKY_EGG_STREAK EQU 4 ; wins in a row (a push neither counts nor breaks it) for the Lucky Egg
 
 ; blackjack decks: what the cards look like (BlackjackDecks)
 	const_def

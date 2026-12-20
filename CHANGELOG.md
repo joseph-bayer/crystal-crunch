@@ -36,6 +36,9 @@
 - **Nobody stands or wanders in front of the crane game** in the Mahogany, Saffron, Pewter, Vermilion and Route 10 Pokémon Centers, so you can always reach it.
 - **Scrolling through your plushes on the bedroom PC**, the picture beside the list changes straight to the next plush. It used to show the new plush in the last one's colors for a moment.
 
+### Blackjack
+- **A Lucky Egg for a winning streak**: win four hands in a row at either Game Corner's blackjack table and the dealer gives you a Lucky Egg as you leave. One per game; a push doesn't break the streak.
+
 ### Mystery Gift
 - **An item from Carrie, Kim or Charlie goes straight into your PACK**, so there's no trip to the Pokémon Center counter to collect it. With no room in your ITEMS pocket they won't start a Mystery Gift; make room and come back the same day. Decorations still go to your room.
 - **Evolution stones are about twice as common**: Water, Fire, Leaf, Thunder, Moon and Sun Stones replace the X items among the common gifts, from NPCs and between players alike.

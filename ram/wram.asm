@@ -896,6 +896,7 @@ wBlackjackCardIndex:: db ; scratch for drawing a hand
 wBlackjackCardTiles:: ds 4 * 6 ; scratch: one card's tiles
 wBlackjackBar:: db ; what the bottom bar shows (BJBAR_*)
 wBlackjackBetChoice:: db ; the bet window's item last picked, where its cursor starts
+wBlackjackStreak:: db ; hands won in a row since sitting down, up to BLACKJACK_LUCKY_EGG_STREAK
 ; a card sliding in
 wBlackjackSlideX:: db ; its left edge on screen, in pixels
 wBlackjackSlideY:: db ; its top edge, in pixels (negative above the screen)

@@ -1753,7 +1753,8 @@ BLACKJACK_TABLES = {
 
 
 def ask_the_dealer(game, warp=True, map_name="GOLDENROD_GAME_CORNER"):
-	"""A on the middle of a blackjack table's front, and YES to the dealer, up to the title screen."""
+	"""A on the middle of a blackjack table's front, and YES to the dealer, past her word on the
+	Lucky Egg (until she has given it), up to the title screen."""
 	if warp:
 		game.warp(map_name, *BLACKJACK_TABLES[map_name]["front"])
 	game.press("up") # the middle of the table's top
@@ -1761,6 +1762,14 @@ def ask_the_dealer(game, warp=True, map_name="GOLDENROD_GAME_CORNER"):
 	game.wait_for_text("Care for a game")
 	game.wait(30)
 	game.press("a", hold=4, after=30) # YES
+	if not game.event_flag("EVENT_GOT_BLACKJACK_LUCKY_EGG"):
+		game.wait_for_text("If you win four")
+		count = title_loops(game)
+		for _ in range(10):
+			if title_loops(game) > count + 1:
+				break
+			game.wait(30)
+			game.press("a", hold=4, after=30)
 	wait_for_title(game)
 
 
