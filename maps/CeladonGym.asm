@@ -304,7 +304,7 @@ CeladonGymNurseScript:
 	jumpstd GymNurseScript
 
 CeladonGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 CeladonGym_MapEvents:
 	db 0, 0 ; filler

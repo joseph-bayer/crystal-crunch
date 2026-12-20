@@ -333,7 +333,7 @@ CianwoodGymNurseScript:
 	jumpstd GymNurseScript
 
 CianwoodGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 CianwoodGym_MapEvents:
 	db 0, 0 ; filler

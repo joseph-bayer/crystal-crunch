@@ -376,7 +376,7 @@ AzaleaGymNurseScript:
 	jumpstd GymNurseScript
 
 AzaleaGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 AzaleaGym_MapEvents:
 	db 0, 0 ; filler

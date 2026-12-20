@@ -403,7 +403,7 @@ BlackthornGym1FNurseScript:
 	jumpstd GymNurseScript
 
 BlackthornGym1FChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 BlackthornGym1F_MapEvents:
 	db 0, 0 ; filler

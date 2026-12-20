@@ -40,7 +40,7 @@ RadioTower3FNurseScript:
 	jumpstd NurseHealScript
 
 RadioTower3FChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 RadioTower3FSuperNerdScript:
 	jumptextfaceplayer RadioTower3FSuperNerdText

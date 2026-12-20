@@ -2,7 +2,8 @@
 nurse.
 
 The gym nurse (GymNurseScript) asks yes/no and heals with the heal jingle, no machine; a follower
-that had fainted comes back out after it. Each Chansey (ChanseyScript) cries when talked to."""
+that had fainted comes back out after it. A gym's Chansey heals too (ChanseyHealScript, see
+test_chansey_heal.py); a Pokémon Center's Chansey (ChanseyScript) only cries when talked to."""
 
 import glob
 import os
@@ -18,7 +19,7 @@ from harness.forms import party_struct_length
 GYMS = {
 	"VioletGym": ((2, 13), (1, 13)), "AzaleaGym": ((3, 14), (2, 14)), "GoldenrodGym": ((1, 16), (0, 16)),
 	"EcruteakGym": ((2, 15), (1, 15)), "CianwoodGym": ((2, 15), (1, 15)),
-	"MahoganyGym": ((2, 15), (1, 15)), "BlackthornGym1F": ((2, 15), (1, 15)), "PewterGym": ((1, 11), (0, 11)),
+	"MahoganyGym": ((2, 15), (1, 15)), "BlackthornGym1F": ((7, 15), (8, 15)), "PewterGym": ((1, 11), (0, 11)),
 	"CeruleanGym": ((3, 14), (2, 14)), "VermilionGym": ((2, 15), (1, 15)), "CeladonGym": ((2, 15), (1, 15)),
 	"FuchsiaGym": ((2, 15), (1, 15)), "SaffronGym": ((10, 13), (9, 13)), "ViridianGym": ((3, 14), (2, 14)),
 }
@@ -58,7 +59,7 @@ def test_every_gym_has_a_nurse_and_a_chansey(map_file):
 	assert [(x, y) for x, y, _, _ in nurses] == [nurse]
 	assert jumpstd_of(map_file, nurses[0][3]) == "GymNurseScript"
 	sprite = "SPRITE_OW_MON_%d" % chansey_slot(map_file)
-	chanseys = [o for o in objs if o[2] == sprite and jumpstd_of(map_file, o[3]) == "ChanseyScript"]
+	chanseys = [o for o in objs if o[2] == sprite and jumpstd_of(map_file, o[3]) == "ChanseyHealScript"]
 	assert [(x, y) for x, y, _, _ in chanseys] == [chansey]
 
 
@@ -74,7 +75,7 @@ def test_the_gym_nurse_and_chansey_stand_on_floor(map_file):
 def test_these_gyms_have_no_nurse_or_chansey(map_file):
 	objs = objects(map_file)
 	assert not [o for o in objs if o[2] == "SPRITE_NURSE"]
-	assert not [o for o in objs if o[3] and jumpstd_of(map_file, o[3]) == "ChanseyScript"]
+	assert not [o for o in objs if o[3] and jumpstd_of(map_file, o[3]) in ("ChanseyScript", "ChanseyHealScript")]
 
 
 @pytest.mark.parametrize("map_file", CENTERS)

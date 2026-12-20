@@ -394,7 +394,7 @@ GoldenrodGymNurseScript:
 	jumpstd GymNurseScript
 
 GoldenrodGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 GoldenrodGym_MapEvents:
 	db 0, 0 ; filler

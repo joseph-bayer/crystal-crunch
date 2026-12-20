@@ -296,7 +296,7 @@ VioletGymNurseScript:
 	jumpstd GymNurseScript
 
 VioletGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 VioletGym_MapEvents:
 	db 0, 0 ; filler

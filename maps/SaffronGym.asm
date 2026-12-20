@@ -319,7 +319,7 @@ SaffronGymNurseScript:
 	jumpstd GymNurseScript
 
 SaffronGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 SaffronGym_MapEvents:
 	db 0, 0 ; filler

@@ -59,6 +59,7 @@ StdScripts::
 	add_stdscript GymNurseScript
 	add_stdscript ChanseyScript
 	add_stdscript NurseHealScript
+	add_stdscript ChanseyHealScript
 
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set
@@ -1887,11 +1888,7 @@ NurseHealScript:
 	iffalse .done
 	farwritetext NurseTakePokemonText
 	pause 8
-	closetext
-	special HealParty
-	playmusic MUSIC_HEAL
-	pause GYM_NURSE_JINGLE_PAUSE
-	special RestartMapMusic
+	scall HealPartyWithJingleScript
 	opentext
 	farwritetext NurseReturnPokemonText
 	pause 6
@@ -1901,9 +1898,38 @@ NurseHealScript:
 	closetext
 	end
 
+HealPartyWithJingleScript:
+; Closes the text box, heals the party and plays the heal jingle, with the map music back as it ends
+	closetext
+	special HealParty
+	playmusic MUSIC_HEAL
+	pause GYM_NURSE_JINGLE_PAUSE
+	special RestartMapMusic
+	end
+
 ChanseyScript:
-; The Chansey beside a nurse, in a Pokémon Center or a gym
+; The Chansey beside a Pokémon Center nurse
 	opentext
+	farwritetext ChanseyText
+	cry CHANSEY
+	waitbutton
+	closetext
+	end
+
+ChanseyHealScript:
+; The Chansey beside a gym nurse, or the Radio Tower's: she asks herself, and heals the way the gym
+; nurse does
+	faceplayer
+	opentext
+	farwritetext ChanseyText
+	cry CHANSEY
+	promptbutton
+	farwritetext ChanseyAskHealText
+	yesorno
+	iffalse .done
+	scall HealPartyWithJingleScript
+	opentext
+.done
 	farwritetext ChanseyText
 	cry CHANSEY
 	waitbutton

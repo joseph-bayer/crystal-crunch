@@ -404,7 +404,7 @@ CeruleanGymNurseScript:
 	jumpstd GymNurseScript
 
 CeruleanGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 CeruleanGym_MapEvents:
 	db 0, 0 ; filler

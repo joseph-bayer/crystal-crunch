@@ -289,7 +289,7 @@ VermilionGymNurseScript:
 	jumpstd GymNurseScript
 
 VermilionGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 VermilionGym_MapEvents:
 	db 0, 0 ; filler

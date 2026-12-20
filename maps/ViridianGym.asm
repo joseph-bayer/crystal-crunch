@@ -197,7 +197,7 @@ ViridianGymNurseScript:
 	jumpstd GymNurseScript
 
 ViridianGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 ViridianGym_MapEvents:
 	db 0, 0 ; filler

@@ -419,7 +419,7 @@ FuchsiaGymNurseScript:
 	jumpstd GymNurseScript
 
 FuchsiaGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 FuchsiaGym_MapEvents:
 	db 0, 0 ; filler

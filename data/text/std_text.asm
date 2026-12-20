@@ -477,6 +477,11 @@ ChanseyText:
 	text "CHANSEY: Chansey!"
 	done
 
+ChanseyAskHealText:
+	text "CHANSEY wants to"
+	line "heal your #MON!"
+	done
+
 RadioTowerNurseStoryText::
 	text "CHANSEY and I were"
 	line "taking a tour of"

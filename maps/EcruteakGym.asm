@@ -403,7 +403,7 @@ EcruteakGymNurseScript:
 	jumpstd GymNurseScript
 
 EcruteakGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 EcruteakGym_MapEvents:
 	db 0, 0 ; filler

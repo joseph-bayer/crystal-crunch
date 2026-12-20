@@ -235,7 +235,7 @@ PewterGymNurseScript:
 	jumpstd GymNurseScript
 
 PewterGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 PewterGym_MapEvents:
 	db 0, 0 ; filler

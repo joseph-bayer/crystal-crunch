@@ -400,7 +400,7 @@ MahoganyGymNurseScript:
 	jumpstd GymNurseScript
 
 MahoganyGymChanseyScript:
-	jumpstd ChanseyScript
+	jumpstd ChanseyHealScript
 
 MahoganyGym_MapEvents:
 	db 0, 0 ; filler

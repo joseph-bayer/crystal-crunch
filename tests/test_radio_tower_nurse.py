@@ -43,10 +43,11 @@ def test_she_and_chansey_are_there_only_during_the_takeover(game, state):
 	assert shown_at(game, "RADIOTOWER3F_SUPER_NERD") == (state == "after" and NURSE)
 
 
-def talk(game, answer="yes"):
+def talk(game, answer="yes", already_talking=False):
 	"""Talk to her from below and answer her yes/no. Returns every screen of text she showed."""
-	game.press("up") # she's in the way: this only turns the player
-	game.press("a", after=0)
+	if not already_talking:
+		game.press("up") # she's in the way: this only turns the player
+		game.press("a", after=0)
 	seen = []
 	for _ in range(60):
 		game.wait(10)
@@ -90,6 +91,7 @@ def test_no_leaves_the_party_as_it_is(game):
 
 
 def test_chansey_cries(game):
+	"""She heals too (test_chansey_heal.py): here she's only told NO."""
 	to_the_tower(game, "during", at=(8, 5))
 	game.press("up")
 	game.press("a", after=0)
@@ -99,6 +101,10 @@ def test_chansey_cries(game):
 			break
 	else:
 		raise AssertionError("Chansey said nothing. The screen:\n" + game.screen_text())
+	set_hp(game, 0, 1)
+	text = talk(game, "no", already_talking=True)
+	assert "CHANSEY wants to" in text and "CHANSEY: Chansey!" in text
+	assert word(game, "wPartyMon1HP", 0) == 1
 
 
 def test_the_grunt_above_walks_up_to_the_player_through_nobody(game):
