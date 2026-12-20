@@ -128,6 +128,11 @@ def test_route_2_south_through_the_gate_into_the_forest(game):
 	assert game.position() == (4, 7)
 	walk(game, "up", into(game, FOREST))
 	assert game.position() == (18, 49)
+	# The landmark is set a frame or two after the map number changes, still the gate's until then
+	for _ in range(300):
+		if game.peek("wMapStatus") == 2: # MAPSTATUS_HANDLE: the map has finished setting up
+			break
+		game.wait(1)
 	assert game.peek("wCurLandmark") == global_constant("LANDMARK_VIRIDIAN_FOREST")
 
 
