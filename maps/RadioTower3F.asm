@@ -6,6 +6,8 @@
 	const RADIOTOWER3F_ROCKET2
 	const RADIOTOWER3F_ROCKET3
 	const RADIOTOWER3F_SCIENTIST
+	const RADIOTOWER3F_NURSE
+	const RADIOTOWER3F_CHANSEY
 
 RadioTower3F_MapScripts:
 	def_scene_scripts
@@ -22,6 +24,23 @@ RadioTower3FCardKeyShutterCallback:
 	changeblock 14, 2, $2a ; open shutter
 	changeblock 14, 4, $01 ; floor
 	endcallback
+
+RadioTower3FNurseScript:
+; Caught in the takeover with her Chansey: she tells how the first time, then heals like a gym nurse
+	faceplayer
+	opentext
+	checkevent EVENT_RADIO_TOWER_NURSE_TOLD_STORY
+	iftrue .Help
+	farwritetext RadioTowerNurseStoryText
+	promptbutton
+	setevent EVENT_RADIO_TOWER_NURSE_TOLD_STORY
+.Help:
+	farwritetext RadioTowerNurseHelpText
+	promptbutton
+	jumpstd NurseHealScript
+
+RadioTower3FChanseyScript:
+	jumpstd ChanseyScript
 
 RadioTower3FSuperNerdScript:
 	jumptextfaceplayer RadioTower3FSuperNerdText
@@ -349,3 +368,5 @@ RadioTower3F_MapEvents:
 	object_event  6,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM8, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 16,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM9, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  9,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerScientistMarc, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  7,  4, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower3FNurseScript, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  8,  4, SPRITE_OW_MON_1, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower3FChanseyScript, EVENT_RADIO_TOWER_ROCKET_TAKEOVER

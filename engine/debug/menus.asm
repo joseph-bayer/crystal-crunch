@@ -7,7 +7,7 @@ if DEF(_DEBUG)
 
 DebugStoryScript::
 ; The Scientist: ELM's lab (the beasts menu's FORCE SHINY covers the starters too), the beasts and
-; Unown, the Open League, swarms, warps (the Rocket Base, Cerulean Cave 1F), the legendaries'
+; Unown, the Open League, swarms, warps (the Rocket Base, Cerulean Cave 1F, the Radio Tower), the legendaries'
 ; respawn, and Kurt's two places at home.
 	faceplayer
 	opentext
@@ -57,6 +57,7 @@ DebugStoryScript::
 	closewindow
 	ifequal 1, .RocketBase
 	ifequal 2, .CeruleanCave1F
+	ifequal 3, .RadioTower
 	closetext
 	end
 
@@ -68,6 +69,60 @@ DebugStoryScript::
 ; On the floor just inside the exit to Cerulean City.
 	closetext
 	warp CERULEAN_CAVE_1F, 24, 16
+	end
+
+.RadioTower:
+; Team Rocket's takeover before it starts, during it, or after it ends, set as the game sets it, then
+; a warp onto 3F below the desk where the nurse stands during the takeover. Before and during also
+; let the nurse tell her story again.
+	loadmenu .RadioTowerMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .TowerBefore
+	ifequal 2, .TowerDuring
+	ifequal 3, .TowerAfter
+	closetext
+	end
+
+.TowerBefore:
+	setevent EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	setevent EVENT_GOLDENROD_CITY_ROCKET_TAKEOVER
+	setevent EVENT_RADIO_TOWER_CIVILIANS_AFTER
+	setevent EVENT_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER
+	clearevent EVENT_GOLDENROD_CITY_CIVILIANS
+	clearevent EVENT_RADIO_TOWER_BLACKBELT_BLOCKS_STAIRS
+	clearevent EVENT_CLEARED_RADIO_TOWER
+	clearflag ENGINE_ROCKETS_IN_RADIO_TOWER
+	sjump .TowerRetell
+
+.TowerDuring:
+; The start is the gym's, the rest undoes an earlier AFTER
+	callstd GoldenrodRocketsScript
+	callstd RadioTowerRocketsScript
+	setevent EVENT_RADIO_TOWER_CIVILIANS_AFTER
+	clearevent EVENT_CLEARED_RADIO_TOWER
+	clearevent EVENT_BEAT_ROCKET_EXECUTIVEM_1
+	clearevent EVENT_BEAT_ROCKET_EXECUTIVEM_3
+.TowerRetell:
+	clearevent EVENT_RADIO_TOWER_NURSE_TOLD_STORY
+	setmapscene RADIO_TOWER_5F, SCENE_RADIOTOWER5F_FAKE_DIRECTOR
+	sjump .TowerWarp
+
+.TowerAfter:
+; What beating the executive on 5F sets in the tower and Goldenrod, without the Clear Bell
+	setevent EVENT_BEAT_ROCKET_EXECUTIVEM_3
+	setevent EVENT_BEAT_ROCKET_EXECUTIVEM_1
+	setevent EVENT_CLEARED_RADIO_TOWER
+	clearflag ENGINE_ROCKETS_IN_RADIO_TOWER
+	setevent EVENT_GOLDENROD_CITY_ROCKET_SCOUT
+	setevent EVENT_GOLDENROD_CITY_ROCKET_TAKEOVER
+	setevent EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	clearevent EVENT_GOLDENROD_CITY_CIVILIANS
+	clearevent EVENT_RADIO_TOWER_CIVILIANS_AFTER
+	setmapscene RADIO_TOWER_5F, SCENE_RADIOTOWER5F_NOOP
+.TowerWarp:
+	closetext
+	warp RADIO_TOWER_3F, 7, 5
 	end
 
 .Legends:
@@ -328,15 +383,30 @@ DebugStoryScript::
 
 .WarpsMenuHeader:
 	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 0, 14, 7
+	menu_coords 0, 0, 14, 9
 	dw .WarpsMenuData
 	db 1 ; default option
 
 .WarpsMenuData:
 	db STATICMENU_CURSOR ; flags
-	db 3 ; items
+	db 4 ; items
 	db "ROCKET BASE@"
 	db "CERULEAN 1F@"
+	db "RADIO TOWER@"
+	db "CANCEL@"
+
+.RadioTowerMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 0, 10, 9
+	dw .RadioTowerMenuData
+	db 2 ; default option
+
+.RadioTowerMenuData:
+	db STATICMENU_CURSOR ; flags
+	db 4 ; items
+	db "BEFORE@"
+	db "DURING@"
+	db "AFTER@"
 	db "CANCEL@"
 
 .LabMenuHeader:

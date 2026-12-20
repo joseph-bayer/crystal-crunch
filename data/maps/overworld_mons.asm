@@ -134,6 +134,9 @@ OverworldMonObjects:
 	ow_mon_map POKEMON_FAN_CLUB
 	ow_mon BAYLEEF,    PLAIN_FORM
 
+	ow_mon_map RADIO_TOWER_3F ; the nurse's Chansey, during the takeover
+	ow_mon CHANSEY,    PLAIN_FORM
+
 	ow_mon_map RADIO_TOWER_4F
 	ow_mon MEOWTH,     PLAIN_FORM
 

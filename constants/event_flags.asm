@@ -1650,5 +1650,8 @@ DEF NUM_JUGGLER_HIGH_SCORE_FLAGS EQU const_value - EVENT_JUGGLER_HIGH_SCORE_BIT_
 	const EVENT_BLACKJACK_LUCKY_EGG_EARNED
 	const EVENT_GOT_BLACKJACK_LUCKY_EGG
 
+; The nurse on Radio Tower 3F during the takeover has told how she and Chansey got caught there
+	const EVENT_RADIO_TOWER_NURSE_TOLD_STORY
+
 	const_next 2304
 DEF NUM_EVENTS EQU const_value

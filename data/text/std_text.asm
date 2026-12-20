@@ -476,3 +476,21 @@ GymNurseAskHealText:
 ChanseyText:
 	text "CHANSEY: Chansey!"
 	done
+
+RadioTowerNurseStoryText::
+	text "CHANSEY and I were"
+	line "taking a tour of"
+	cont "the RADIO TOWER"
+	cont "during our break"
+
+	para "when, all of a"
+	line "sudden, TEAM"
+	cont "ROCKET stormed in"
+	cont "and took over!"
+	done
+
+RadioTowerNurseHelpText::
+	text "If you need our"
+	line "help, just let us"
+	cont "know."
+	done

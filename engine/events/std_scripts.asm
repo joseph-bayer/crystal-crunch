@@ -58,6 +58,7 @@ StdScripts::
 	add_stdscript BlackjackDealerScript
 	add_stdscript GymNurseScript
 	add_stdscript ChanseyScript
+	add_stdscript NurseHealScript
 
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set
@@ -1876,6 +1877,11 @@ GymNurseScript:
 	farwritetext GymNurseEveText
 .ask
 	promptbutton
+	; fallthrough
+
+NurseHealScript:
+; A nurse away from a Pokémon Center, with the text box open after her greeting: she asks, and heals
+; on yes with the jingle
 	farwritetext GymNurseAskHealText
 	yesorno
 	iffalse .done

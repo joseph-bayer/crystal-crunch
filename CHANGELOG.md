@@ -22,6 +22,7 @@
 
 ### Gyms
 - **A nurse by the entrance of every gym but Seafoam's and Olivine's**, with a Chansey beside her. She heals your team on YES, with the healing jingle and no machine.
+- **A nurse on Radio Tower 3F** during Team Rocket's takeover, with her Chansey: they were touring the tower on their break when the Rockets stormed in. She heals your team like the gym nurses, and both are gone once the takeover is over.
 
 ### The stylist
 - **The Goldenrod Underground stylist compliments a new look**: "That color really suits you!" after you change color or put on one you just bought.
