@@ -1,14 +1,16 @@
-; The Select wheel: a cross in the middle of the screen, over the map with no background. A blank
-; square at the center, an icon on each side for its direction: up the registered item, left the
+; The Select wheel: a cross in the middle of the screen, over the map with no background. An icon in
+; the center square, and one on each side for its direction: up the registered item, left the
 ; Pokégear's map card, right its radio card, down its phone card; greyed out if it can't be used.
 ; It stays up until a direction picks or B or SELECT closes it. Every sprite hides while it's up, so
 ; the icons are sprites, in sprite palettes of their own, over blank squares that supply their clear
 ; color 0. SelectMenu works out which slots can be used and acts on the pick.
 
-; The icons' tiles go over font letters while the wheel is up ("a" to "p", which sprites can use
+; The icons' tiles go over font letters while the wheel is up ("a" to "t", which sprites can use
 ; too), each 2x2: top left, top right, bottom left, bottom right. The letters come back as it closes.
 DEF SELECT_WHEEL_ICON_TILE EQU "a"
 DEF SELECT_WHEEL_ICON_TILES EQU 4
+; the slots' icons, then the center's
+DEF SELECT_WHEEL_ICONS EQU NUM_SELECTWHEEL_SLOTS + 1
 
 ; the cross's center square, top left: the middle of the screen
 DEF SELECT_WHEEL_X EQU SCREEN_WIDTH / 2 - 1
@@ -29,7 +31,7 @@ SelectWheel::
 	call Get1bppViaHDMA
 	ld hl, vTiles1 tile (SELECT_WHEEL_ICON_TILE - $80)
 	ld de, SelectWheelIconsGFX
-	lb bc, BANK(SelectWheelIconsGFX), NUM_SELECTWHEEL_SLOTS * SELECT_WHEEL_ICON_TILES
+	lb bc, BANK(SelectWheelIconsGFX), SELECT_WHEEL_ICONS * SELECT_WHEEL_ICON_TILES
 	call Get2bppViaHDMA
 	call .DrawSquares
 	call HDMATransferTilemapAndAttrmap_Menu
@@ -81,7 +83,7 @@ SelectWheel::
 	farcall RestoreSelectWheelOBPals
 	ld hl, vTiles1 tile (SELECT_WHEEL_ICON_TILE - $80)
 	ld de, Font + (SELECT_WHEEL_ICON_TILE - $80) * TILE_1BPP_SIZE
-	lb bc, BANK(Font), NUM_SELECTWHEEL_SLOTS * SELECT_WHEEL_ICON_TILES
+	lb bc, BANK(Font), SELECT_WHEEL_ICONS * SELECT_WHEEL_ICON_TILES
 	call Get1bppViaHDMA
 	call CloseText
 	farjp RestoreSelectWheelTextPal
@@ -135,15 +137,20 @@ SelectWheel::
 	ret
 
 .PlaceIcons:
-; each slot's icon as four sprites over its square, greyed out if it can't be used
+; each slot's icon as four sprites over its square, greyed out if it can't be used, then the center's,
+; which has no slot to be unusable, in the usable icons' colors
 	assert SELECT_WHEEL_ICON_TILES == 4 && SELECT_WHEEL_ICON_TILE % SELECT_WHEEL_ICON_TILES == 0
 	ld hl, wShadowOAM
 	ld de, .IconSprites
 	ld c, 0 ; the slot
 .icon
+	ld a, c
+	cp NUM_SELECTWHEEL_SLOTS
+	jr z, .usable ; the center
 	call .CanUse
 	ld b, SELECT_WHEEL_GRAY_OBPAL
 	jr z, .got_pal
+.usable
 	ld b, SELECT_WHEEL_ICON_OBPAL
 .got_pal
 	push bc
@@ -170,7 +177,7 @@ SelectWheel::
 	pop bc
 	inc c
 	ld a, c
-	cp NUM_SELECTWHEEL_SLOTS
+	cp SELECT_WHEEL_ICONS
 	jr c, .icon
 	ret
 
@@ -197,11 +204,13 @@ ENDM
 	select_wheel_icon SELECT_WHEEL_X - 2, SELECT_WHEEL_Y     ; SELECTWHEEL_MAP, left
 	select_wheel_icon SELECT_WHEEL_X + 2, SELECT_WHEEL_Y     ; SELECTWHEEL_RADIO, right
 	select_wheel_icon SELECT_WHEEL_X,     SELECT_WHEEL_Y + 2 ; SELECTWHEEL_PHONE, down
-	assert @ - .IconSprites == NUM_SELECTWHEEL_SLOTS * SELECT_WHEEL_ICON_TILES * 2
+	select_wheel_icon SELECT_WHEEL_X,     SELECT_WHEEL_Y     ; the center
+	assert @ - .IconSprites == SELECT_WHEEL_ICONS * SELECT_WHEEL_ICON_TILES * 2
 
 SelectWheelIconsGFX:
 ; in SELECTWHEEL_* order: the key, then the Pokégear's map, radio and phone tab icons, copied from
-; gfx/pokegear/pokegear.png
+; gfx/pokegear/pokegear.png; then the center's
 INCBIN "gfx/pokegear/select_wheel_key.2bpp"
 INCBIN "gfx/pokegear/select_wheel_icons.2bpp"
-	assert @ - SelectWheelIconsGFX == NUM_SELECTWHEEL_SLOTS * SELECT_WHEEL_ICON_TILES tiles
+INCBIN "gfx/pokegear/select_wheel_center.2bpp"
+	assert @ - SelectWheelIconsGFX == SELECT_WHEEL_ICONS * SELECT_WHEEL_ICON_TILES tiles

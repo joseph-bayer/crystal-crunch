@@ -63,6 +63,8 @@ SLOTS = {
 	"right": ((11, 8), ICON_TILE + 8),
 	"down": ((9, 10), ICON_TILE + 12),
 }
+# and the center's icon, in the usable icons' colors whatever can be used, after the slots' in the letters
+ICONS = dict(SLOTS, center=(CENTER, ICON_TILE + 16))
 CARDS = {"left": MAP, "right": RADIO, "down": PHONE}
 
 
@@ -86,7 +88,7 @@ def sprites_shown(game):
 def icon_palette(game, direction):
 	"""The sprite palette of the slot's icon: four sprites with its tiles, in order, over its square
 	(a blank one in the text palette). None if it isn't there."""
-	(x, y), first = SLOTS[direction]
+	(x, y), first = ICONS[direction]
 	if square(game, x, y) != ([SPACE] * 4, [CROSS_ATTR] * 4):
 		return None
 	top, left = y * 8 + 16, x * 8 + 8
@@ -127,7 +129,7 @@ def wait_for_map(game):
 def icon_letters(game):
 	"""The tiles the icons borrow, "a" to "p", in VRAM."""
 	start = 0x8000 + ICON_TILE * 16
-	return list(game.pyboy.memory[0, start:start + 4 * len(SLOTS) * 16])
+	return list(game.pyboy.memory[0, start:start + 4 * len(ICONS) * 16])
 
 
 def shown_pals(game):
@@ -149,10 +151,28 @@ def test_icons_in_a_cross_and_no_sprites(game):
 	open_wheel(game)
 	for direction in SLOTS:
 		assert drawn(game, direction), "%s: %s" % (direction, sprites_shown(game))
-	assert len(sprites_shown(game)) == 4 * len(SLOTS), "only the icons: every other sprite hides, the player too"
+	assert drawn(game, "center"), sprites_shown(game)
+	assert len(sprites_shown(game)) == 4 * len(ICONS), "only the icons: every other sprite hides, the player too"
 	game.press("b", after=10)
 	wait_for_map(game)
 	assert sprites_shown(game), "and they come back"
+
+
+def test_the_center_icon_is_its_own_graphic_in_the_icons_colors(game):
+	"""The center's four tiles are gfx/pokegear/select_wheel_center.png's, after the slots' icons, and
+	it stays in the usable icons' colors with nothing usable."""
+	setup(game, flags=0, bicycle=False)
+	open_wheel(game)
+	assert drawn(game, "center"), sprites_shown(game)
+	start = 0x8000 + ICONS["center"][1] * 16
+	built = (constants.ROOT / "gfx/pokegear/select_wheel_center.2bpp").read_bytes()
+	assert bytes(game.pyboy.memory[0, start:start + 64]) == built
+	game.press("b", after=10)
+	wait_for_map(game)
+	font = (constants.ROOT / "gfx/font/font.1bpp").read_bytes()
+	glyphs = font[(ICONS["center"][1] - 0x80) * 8:(ICONS["center"][1] - 0x80 + 4) * 8]
+	vram = bytes(game.pyboy.memory[0, start:start + 64])
+	assert bytes(vram[i * 2] for i in range(32)) == glyphs, "q to t are the font's again"
 
 
 def test_opening_plays_the_menu_sound(game):
@@ -235,7 +255,7 @@ def icons_on_screen(game):
 	"""The sprites in OAM itself, not wShadowOAM, with the icons' tiles: what the screen shows."""
 	mem = game.pyboy.memory
 	entries = [[mem[0xfe00 + 4 * i + k] for k in range(4)] for i in range(40)]
-	return [e for e in entries if 0 < e[0] < 160 and ICON_TILE <= e[2] < ICON_TILE + 4 * len(SLOTS)]
+	return [e for e in entries if 0 < e[0] < 160 and ICON_TILE <= e[2] < ICON_TILE + 4 * len(ICONS)]
 
 
 def icon_tile_gfx(game):
