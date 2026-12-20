@@ -3503,9 +3503,10 @@ PlaceFollowerAfterWarp::
 ; below, above, behind or ahead). Of the two side by side, one like the player's own tile comes
 ; first, such as the other carpet tile of a gate or a two-door entrance. Arriving on a door,
 ; staircase or cave entrance, the player is walked straight off it, and the follower comes out of it
-; behind them on that step, as it does with nowhere beside them free. Through a pit or a hole, or
-; off a warp pad (wherever it lands them), it drops from the ceiling onto that tile instead. Fly,
-; Teleport, Escape Rope and Dig put it in its ball first, and it comes out on the first step.
+; behind them on that step. With nowhere beside them free it waits in its ball, and comes out on
+; the first step. Through a pit or a hole, or off a warp pad (wherever it lands them), it drops from
+; the ceiling onto that tile instead. Fly, Teleport, Escape Rope and Dig put it in its ball first,
+; and it comes out on the first step.
 	call .Place
 	ld hl, wPlayerSpriteSetupFlags
 	res PLAYERSPRITESETUP_WARP_PAD_F, [hl] ; the next map entry is by whatever it is
@@ -3557,7 +3558,12 @@ PlaceFollowerAfterWarp::
 	jr z, .fall
 
 	call .FindTileBeside
-	ret c
+	jr nc, .found_beside
+; Nowhere beside the player free: in its ball rather than on their tile, out on the first step
+	call .in_ball
+	jmp UpdateSprites
+
+.found_beside
 	ld b, d
 	ld c, e
 	farcall PlaceFollowerAt
@@ -3749,8 +3755,8 @@ _DropFollowerFromCeiling:
 	jmp _UnfreezeFollower
 
 CanFollowerStandAt:
-; nc if the follower could stand on map tile d, e: ground, not a door, ladder, ledge or pit (a warp
-; carpet will do), and nobody on it. Preserves de.
+; nc if the follower could stand on map tile d, e: ground, not a door, ladder, ledge, pit or wall
+; edge (a warp carpet will do), and nobody on it. Preserves de.
 	push de
 	call GetCoordTileCollision
 	ld b, a
@@ -3762,6 +3768,10 @@ CanFollowerStandAt:
 	cp COLL_PIT & $f0
 	jr z, .no
 	cp COLL_HOP_RIGHT & $f0
+	jr z, .no
+; A wall edge is the rock face under a ledge: walkable down off it, but standing there it looks up on
+; the ledge
+	cp HI_NYBBLE_SIDE_WALLS
 	jr z, .no
 	cp COLL_WARP_CARPET_DOWN & $f0
 	jr nz, .ground
@@ -3777,7 +3787,15 @@ CanFollowerStandAt:
 .ground
 	pop de
 	push de
+; Not counting the follower itself, whose object may still hold where it stood before a warp
+	ldh a, [hMapObjectIndex]
+	push af
+	ld a, FOLLOWER
+	ldh [hMapObjectIndex], a
 	call IsNPCAtCoord ; carry if someone is there
+	pop hl
+	ld a, h
+	ldh [hMapObjectIndex], a
 	pop de
 	ret
 

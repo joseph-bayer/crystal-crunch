@@ -59,6 +59,7 @@
 - **Your follower sits on top of the Pokémon Center counter**, a little higher than before, and **holds still in the air** when it jumps instead of flicking between its frames.
 - **Your follower's happy hops and its jumps down ledges are slower**, matching Pikachu's in Yellow. Its ledge jump used to be four times as fast as yours; running, it still keeps up.
 - **Pokémon in the overworld no longer flick to another frame when a text box opens**, as a gym leader's Pokémon did when you talked to it.
+- **Coming off a ladder, your follower no longer stands on the rock face below it**, as though up on a ledge (in Ice Path, Union Cave, the Whirl Islands and Cerulean Cave). Down Tin Tower's 5F ladder it stands beside you instead of on top of you, and with nowhere free beside you it waits in its ball until your first step.
 
 ### The Togepi egg
 - **Elm's aide's Togepi egg takes longer to hatch**: 3 step cycles instead of 1, so it no longer hatches almost the moment you get it.

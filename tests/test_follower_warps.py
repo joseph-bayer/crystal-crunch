@@ -13,7 +13,7 @@ whiteout."""
 
 import pytest
 
-from harness import data
+from harness import data, overworld
 from harness.forms import take_radio_items
 
 # wFollowerFlags bits (constants/ram_constants.asm)
@@ -123,6 +123,66 @@ def test_after_a_warp_the_follower_tries_right_then_left(game):
 	game.warp(name, 9, 4) # a wall to the right
 	assert follower(game) == ((8, 4), True), "left of the player: %s" % (follower(game),)
 	assert game.peek("wFollowerFlags") == 0, "out, not hidden or in a ball"
+
+
+@pytest.mark.parametrize("start, direction, arrival", [
+	(("ICE_PATH_B3F", 14, 5), "right", ("ICE_PATH_B2F_BLACKTHORN_SIDE", "IcePathB2FBlackthornSide", 3, 3)),
+	(("ICE_PATH_B3F", 16, 5), "left", ("ICE_PATH_B2F_BLACKTHORN_SIDE", "IcePathB2FBlackthornSide", 3, 3)),
+	(("UNION_CAVE_B1F", 2, 33), "right", ("UNION_CAVE_1F", "UnionCave1F", 3, 33)),
+	(("WHIRL_ISLAND_SW", 4, 15), "left", ("WHIRL_ISLAND_NW", "WhirlIslandNW", 3, 15)),
+])
+def test_off_a_ladder_the_follower_never_stands_on_a_wall_edge(game, start, direction, arrival):
+	"""Stepping onto a ladder sideways, the follower tries below the player first. Below these
+	ladders is a wall edge, the rock face under the ladder's ledge: the player can walk down off it,
+	so it counted as floor, and the follower stood on the rock as though up on the ledge."""
+	take_radio_items(game)
+	game.warp(*start)
+	name, map_file, x, y = arrival
+	walk_through(game, direction, name)
+	assert game.position() == (x, y)
+	(fx, fy), shown = follower(game)
+	assert shown and abs(fx - x) + abs(fy - y) == 1, "beside the player: %s" % ((fx, fy),)
+	assert overworld.collision(map_file)[(fx, fy)] == "FLOOR", \
+		"on %s at %s" % (overworld.collision(map_file)[(fx, fy)], (fx, fy))
+
+
+def test_off_a_ladder_the_follower_does_not_count_itself_in_the_way(game):
+	"""Down Tin Tower 5F's ladder at (17,15), the only free tile beside the player on 4F is (16,15),
+	where the follower stood upstairs. Its object still held those coordinates, so it counted as
+	someone standing there, and with nowhere else free it was left on the player's own tile."""
+	take_radio_items(game)
+	game.warp("TIN_TOWER_5F", 16, 15)
+	walk_through(game, "right", "TIN_TOWER_4F")
+	assert game.position() == (17, 15)
+	assert follower(game) == ((16, 15), True), follower(game)
+
+
+def test_through_a_door_with_nowhere_beside_free_the_follower_waits_in_its_ball(game):
+	"""Every tile beside the doormat taken (made to look taken here): it used to be left standing on
+	the player's tile, drawn with them. Now its ball, out on the first step, as after a fall."""
+	pyboy = game.pyboy
+	bank, ground = pyboy.symbol_lookup("CanFollowerStandAt.ground")
+	_, taken = pyboy.symbol_lookup("CanFollowerStandAt.no")
+	take_radio_items(game)
+	name, x, y = CENTER_DOOR
+	game.warp(name, x, y + 1)
+
+	def take(_):
+		if game.in_map(CENTER_MAT[0]):
+			pyboy.register_file.PC = taken
+
+	pyboy.hook_register(bank, ground, take, None)
+	try:
+		walk_through(game, "up", CENTER_MAT[0])
+	finally:
+		pyboy.hook_deregister(bank, ground)
+	flags = game.peek("wFollowerFlags")
+	assert flags & FOLLOWER_IN_POKEBALL and flags & FOLLOWER_INVISIBLE, "in its ball: %s" % bin(flags)
+	assert not follower(game)[1]
+	game.step("up")
+	game.wait(40)
+	assert not game.peek("wFollowerFlags") & FOLLOWER_IN_POKEBALL
+	assert follower(game)[1], "out of its ball"
 
 
 PARK_GATE = "ROUTE_36_NATIONAL_PARK_GATE"

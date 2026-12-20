@@ -216,8 +216,9 @@ covers four of the rules.
 - **No Poké Ball after a door, as with Pikachu in Yellow.** After a door or a whiteout,
   `PlaceFollowerAfterWarp` stands the follower
   beside the player while the map fades in: on the first tile to their right, left, below or above
-  that it could stand on (walkable land, no ledge or pit, no warp other than a warp carpet, nobody
-  standing there). When the player arrives on a door, staircase or cave entrance, it is left on the
+  that it could stand on (walkable land, no ledge, pit or wall edge, no warp other than a warp
+  carpet, nobody but itself standing there; a wall edge is the rock face under a ledge, which the
+  player can walk down off). With none free it waits in its ball and comes out on the first step. When the player arrives on a door, staircase or cave entrance, it is left on the
   player's tile instead, so it comes out of the door behind them as they are walked off. Riding and
   surfing still keep it in its ball. It is a map setup command, run after `RefreshMapSprites` in the
   warp, bad-warp and door setup scripts; `PlaceFollowerAt` (`engine/overworld/player_object.asm`)
