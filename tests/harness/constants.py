@@ -59,6 +59,11 @@ def event_flags():
 
 
 @lru_cache(maxsize=None)
+def decorations():
+	return _consts(ROOT / "constants" / "deco_constants.asm")
+
+
+@lru_cache(maxsize=None)
 def maps():
 	"""{MAP_NAME: (group, number)} from constants/map_constants.asm."""
 	result = {}

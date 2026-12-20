@@ -134,11 +134,14 @@ DoNPCMysteryGift::
 	ld c, a
 	farcall MysteryGiftGetDecoration
 	push bc
-	farcall CheckAndSetMysteryGiftDecorationAlreadyReceived
-  farcall CopyMysteryGiftReceivedDecorationsToPC
+	call CheckAndSetMysteryGiftDecorationAlreadyReceived
 	pop bc
-	jr nz, .SentItem
-; keep the decoration if it wasn't already received
+	jr nz, .SentItem ; already had it: send an item instead
+; keep the decoration if it wasn't already received; test that before copying to the PC, whose
+; loop leaves z set and so made every decoration count as new
+	push bc
+	call CopyMysteryGiftReceivedDecorationsToPC
+	pop bc
 	farcall GetDecorationName_c
 	ld h, d
 	ld l, e

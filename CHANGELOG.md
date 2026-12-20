@@ -12,7 +12,7 @@
 - **START INFO** in the Options, where MENU ACCOUNT was, turns the box on and off. It's on unless you turn it off.
 
 ### Select button
-- **The Select wheel**: press Select while walking around and a cross of four icons appears in the middle of the screen, while everyone else on screen, you too, steps out of view. Press a direction: **Up** uses your registered item, as Select did before, and **Left**, **Right** and **Down** open the Pokégear straight onto its map, radio and phone cards. A slot you can't use yet is greyed out. Press **B** or Select to close the wheel.
+- **The Select wheel**: press Select while walking around and a cross of four icons appears in the middle of the screen, while everyone else on screen, you too, steps out of view. Press a direction: **Up** uses your registered item, as Select did before, and **Left**, **Right** and **Down** open the Pokégear straight onto its map, radio and phone cards. A slot you can't use yet is greyed out, and the middle square shows arrows pointing each way, to say which button does what. Press **B** or Select to close the wheel.
 
 ### Pokémon Centers
 - **Healing is faster**: the nurse and you wait less between turns, and the balls go onto the machine three times as fast. The jingle still plays to its end.
@@ -84,6 +84,7 @@
 
 ### Fixes
 - **Walking around is smoother**: a busy town no longer loses a frame now and then (when one runs long, the next makes up the distance), water and flowers no longer pause for a frame each time you take a step, and a wandering Pokémon coming into view loads its picture once instead of three times.
+- **Carrie, Kim and Charlie no longer give you a decoration you already have**, like the SUPER NES again and again. You get an item instead, as a Mystery Gift between players always did.
 - **Saves made after updating no longer go wrong on loading** where an update changed the map you saved on: a trainer you'd beaten could spot you again, show an empty text box and crash the game, and talking to someone could do the same.
 - **A place's name sign no longer garbles** when it pops up as someone walks on screen, as it did going from the Battle Tower's gate onto Route 40.
 - **Talking to your follower no longer freezes the game** after updating to a new version. Before, it froze until you went through a door.

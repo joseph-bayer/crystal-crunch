@@ -247,6 +247,48 @@ def carrie_gives(game, item):
 	raise AssertionError("no seed below %d gives %s" % (MAX_SEEDS, item))
 
 
+def test_an_npc_never_gives_a_decoration_you_already_have(saved_game):
+	"""Reported after v2.1.1: NPC gifts gave the SUPER NES again and again. The gift checked whether
+	the decoration was new, copied the decorations to the PC, and only then tested the answer, which
+	the copy had overwritten: every decoration counted as new. One you have is an item now."""
+	game = saved_game
+	continue_game(game)
+	open_carries_gift_screen(game)
+	bank, start = game.pyboy.symbol_lookup("sMysteryGiftDecorationsReceived")
+	# one flag per decoration short of the trophies, which come last
+	count = (constants.decorations()["DECOFLAG_GOLD_TROPHY_DOLL"] + 7) // 8
+	for offset in range(count):
+		game.pyboy.memory[bank, start + offset] = 0xff
+	received = [game.pyboy.memory[bank, start + offset] for offset in range(count)]
+	decorations = []
+	game.pyboy.hook_register(*game.pyboy.symbol_lookup("MysteryGiftGetDecoration"),
+		lambda seen: seen.append(1), decorations)
+
+	screen = game.save_state()
+	for seed in range(1, 40):
+		game.load_state(screen)
+		game.seed_random(seed)
+		rolled = len(decorations)
+		game.press("a", after=10)
+		for _ in range(60):
+			if "sent" in game.screen_text() or "SENT" in game.screen_text():
+				break
+			game.wait(10)
+		for _ in range(20):
+			if "▼" in game.screen_text():
+				break
+			game.wait(2)
+		if len(decorations) > rolled:
+			break
+	else:
+		raise AssertionError("no seed below 40 rolls a decoration")
+
+	assert "home" not in game.screen_text(), "a decoration you have was sent home again:\n" + game.screen_text()
+	assert item_index_of_id(game, game.peek("wNamedObjectIndex")) in mystery_gift_items(game), \
+		"it should have been an item instead"
+	assert [game.pyboy.memory[bank, start + offset] for offset in range(count)] == received
+
+
 def claim_item_ids(game, names):
 	"""Claim an ID for each item, as the game does when it meets them. Done by calling the game's
 	own GetItemIDFromIndex, then carrying the resulting table back into the paused game."""
