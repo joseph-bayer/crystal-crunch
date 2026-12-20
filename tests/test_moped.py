@@ -402,10 +402,21 @@ def test_cant_switch_straight_between_them(game, first, second):
 def step_lengths(game, plan, b=False):
 	"""Ride by `plan`, a list of (direction, steps) or (direction, steps, b): hold each direction (and
 	B, if b) until that many more steps have started. Returns each step's length in frames, read as
-	it starts."""
+	it starts: on every pass of the overworld loop, since after a frame that ran long the loop runs
+	twice in the next one to catch up."""
 	pyboy = game.pyboy
 	lengths = []
 	was_stepping = False
+
+	def each_pass(_):
+		nonlocal was_stepping
+		stepping = F.object_field(game, 0, OBJECT_WALKING) != STANDING
+		if stepping and not was_stepping:
+			lengths.append(F.object_field(game, 0, OBJECT_STEP_DURATION) + 1)
+		was_stepping = stepping
+
+	loop = pyboy.symbol_lookup("NextOverworldFrame")
+	pyboy.hook_register(*loop, each_pass, None)
 	for segment in plan:
 		direction, steps = segment[:2]
 		hold_b = segment[2] if len(segment) > 2 else b
@@ -417,16 +428,15 @@ def step_lengths(game, plan, b=False):
 		goal = len(lengths) + steps
 		for _ in range(steps * 40):
 			pyboy.tick(1, False)
-			stepping = F.object_field(game, 0, OBJECT_WALKING) != STANDING
-			if stepping and not was_stepping:
-				lengths.append(F.object_field(game, 0, OBJECT_STEP_DURATION) + 1)
-			was_stepping = stepping
-			if len(lengths) == goal:
+			if len(lengths) >= goal:
 				break
 		pyboy.button_release(direction)
-		assert len(lengths) == goal, "stuck at %s: %s" % (game.position(), lengths)
+		if len(lengths) < goal:
+			pyboy.hook_deregister(*loop)
+			raise AssertionError("stuck at %s: %s" % (game.position(), lengths))
+	pyboy.hook_deregister(*loop)
 	pyboy.button_release("b")
-	return lengths
+	return lengths[:sum(segment[1] for segment in plan)] # one more may start as the last ends
 
 
 # From a stop the moped builds up: 2 tiles at the running shoes' 8 frames, 2 at the bike's 4, then 2

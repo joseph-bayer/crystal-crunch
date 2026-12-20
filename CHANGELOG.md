@@ -83,6 +83,7 @@
 - **Rematch teams that were weak for the point you meet them are stronger**: Jack, Huey, Alan, Jose, Erin, Parry, Tully, Wade, Ralph, Todd, Gina, Arnie, Dana, Chad, Brent, Tiffany and Wilton, mostly in their after-the-Elite-Four teams.
 
 ### Fixes
+- **Walking around is smoother**: a busy town no longer loses a frame now and then (when one runs long, the next makes up the distance), water and flowers no longer pause for a frame each time you take a step, and a wandering Pokémon coming into view loads its picture once instead of three times.
 - **Saves made after updating no longer go wrong on loading** where an update changed the map you saved on: a trainer you'd beaten could spot you again, show an empty text box and crash the game, and talking to someone could do the same.
 - **A place's name sign no longer garbles** when it pops up as someone walks on screen, as it did going from the Battle Tower's gate onto Route 40.
 - **Talking to your follower no longer freezes the game** after updating to a new version. Before, it froze until you went through a door.

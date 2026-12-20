@@ -74,16 +74,21 @@ def test_entering_a_building_the_follower_appears_with_the_player(game):
 	game.wait(20)
 	game.pyboy.button_press("up")
 	player = follower_frame = None
-	cleared = False # the old map's sprites stay up for a few frames into the new map
+	# The old map's sprites stay up for a few frames into the new map: the new map's start when they
+	# change, cleared or redrawn
+	switched, previous = False, None
 	for frame in range(120):
 		game.wait(1)
 		if frame == 20:
 			game.pyboy.button_release("up")
 		if not game.in_map(CENTER_MAT[0]) or game.peek("hOAMUpdate"):
 			continue
-		if not cleared:
-			cleared = not drawn(game, 0) and not drawn(game, 1)
-			continue
+		if not switched:
+			oam = game.peek("wShadowOAM", 0, 160)
+			switched = previous is not None and oam != previous
+			previous = oam
+			if not switched:
+				continue
 		if player is None and drawn(game, 0):
 			player = frame
 		if follower_frame is None and drawn(game, 1):
@@ -312,7 +317,8 @@ def assert_falls_after_the_player(frames):
 	hidden = next(i for i, f in enumerate(frames) if f[2] == STANDING)
 	# when each starts to fall: solving the puzzle leaves the player above the screen till then
 	player = next(i for i, f in enumerate(frames) if i > hidden and f[0] != frames[hidden][0])
-	mon = next(i for i, f in enumerate(frames) if i > hidden and f[1])
+	# the follower's offset can still hold the old map's value for a frame or two while it's hidden
+	mon = next(i for i, f in enumerate(frames) if i > hidden and f[1] and f[2] != STANDING)
 	assert 7 <= mon - player <= 9, "it falls a beat after the player: %d frames" % (mon - player)
 	assert all(f[2] == STANDING for f in frames[hidden:mon]), "unseen until it falls"
 	falling = {f[2] for f in frames[mon:] if f[1]}

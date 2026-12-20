@@ -187,7 +187,20 @@ GetSprite::
 
 GetMonSprite:
 ; Return carry if a monster sprite was loaded.
+	call ResolveMonSprite
+	ret nc
+	farcall LoadOverworldMonIcon
+; An icon is 8 tiles; an overworld sprite is 12 standing and 12 walking. Handing the 8 straight to
+; the loader leaves it copying whatever sits after them in the icon table -- which is invisible on
+; a mon that only ever faces the camera, and is the garbage you see the moment one turns or walks.
+	jmp ExpandMonIconToSprite
 
+ResolveMonSprite:
+; Which mon a sprite id shows, without loading its graphics. The color lookup needs only this, and
+; loading the icon a second time for it cost most of a frame each time a wanderer came into view.
+; out: carry if it is a mon, with wCurIcon = its species ID and wForm = its form, and
+;      e = the species ID, d = the day-care mon it is (0 if neither) for LoadOverworldMonIcon;
+;      otherwise no carry and a = the sprite id to use instead
 	cp SPRITE_POKEMON
 	jr c, .Normal
 	cp SPRITE_OW_MON
@@ -253,12 +266,20 @@ GetMonSprite:
 	ld e, a
 	and a
 	jr z, .NoBreedmon
-
-	farcall LoadOverworldMonIcon
-; An icon is 8 tiles; an overworld sprite is 12 standing and 12 walking. Handing the 8 straight to
-; the loader leaves it copying whatever sits after them in the icon table -- which is invisible on
-; a mon that only ever faces the camera, and is the garbage you see the moment one turns or walks.
-	jmp ExpandMonIconToSprite
+	ld [wCurIcon], a
+; a day-care mon's form is in the day-care record, as LoadOverworldMonIcon also knows
+	ld a, d
+	and a
+	jr z, .resolved
+	dec a
+	ld a, [wBreedMon1Form]
+	jr z, .breed_form
+	ld a, [wBreedMon2Form]
+.breed_form
+	ld [wForm], a
+.resolved
+	scf
+	ret
 
 .Variable:
 	sub SPRITE_VARS
@@ -268,7 +289,7 @@ GetMonSprite:
 	add hl, de
 	ld a, [hl]
 	and a
-	jr nz, GetMonSprite
+	jr nz, ResolveMonSprite
 
 .NoBreedmon:
 	ld a, WALKING_SPRITE
@@ -471,7 +492,7 @@ GetFollowingSprite:
 	and a
 ; No party (or no living mon): there is no follower sprite to load. SPRITE_FOLLOWER has no
 ; OverworldSprites entry, so fall back rather than running off the end of the table.
-	jmp z, GetMonSprite.NoBreedmon
+	jmp z, ResolveMonSprite.NoBreedmon
 	; fallthrough
 
 ; A party menu icon is 8 tiles: two 2x2 frames, each stored top-left, top-right, bottom-left,
@@ -646,7 +667,7 @@ _GetSpritePalette::
 	call .GetBeast
 	jr c, .is_beast
 	ld a, c
-	call GetMonSprite
+	call ResolveMonSprite
 	jr c, .is_pokemon
 
 .sprite_table
@@ -660,8 +681,8 @@ _GetSpritePalette::
 	ret
 
 .is_pokemon
-; Colored from the mon itself, exactly as the follower is. GetMonSprite has just resolved the
-; icon, which leaves the species in wCurIcon and the form in wForm -- everything the color lookup
+; Colored from the mon itself, exactly as the follower is. ResolveMonSprite has just worked out
+; the mon, which leaves the species in wCurIcon and the form in wForm -- everything the color lookup
 ; wants, and it does not matter which path got here: a mon slot, a SpriteMons id, a doll's
 ; variable sprite or a day-care mon all arrive with those two set.
 	call .MonColors

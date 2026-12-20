@@ -1,5 +1,9 @@
 DelayFrame::
 ; Wait for one frame
+; Leaves hDelayFrameLY nonzero (bar a wait started on line 0), which tells the overworld loop this
+; frame has already been waited for.
+	ldh a, [rLY]
+	ldh [hDelayFrameLY], a
 	ld a, 1
 	ld [wVBlankOccurred], a
 

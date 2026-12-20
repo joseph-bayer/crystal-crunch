@@ -15,6 +15,15 @@ VBlank::
 	ldh a, [hROMBank]
 	ldh [hROMBankBackup], a
 
+; Nobody waiting in DelayFrame means whatever is running took more than a frame. Say so, and the
+; overworld loop skips its next wait to catch up instead of losing a whole frame.
+	ld a, [wVBlankOccurred]
+	and a
+	jr nz, .on_time
+	dec a ; $ff
+	ldh [hDelayFrameLY], a
+.on_time
+
 	ldh a, [hVBlank]
 	maskbits NUM_VBLANK_HANDLERS
 	add a
@@ -79,24 +88,21 @@ VBlank_Normal::
 	ldh a, [hWX]
 	ldh [rWX], a
 
-	; There's only time to call one of these in one vblank.
-	; Calls are in order of priority.
-
+	; Every job runs every frame. The map buffer fills on the frame each step starts, and stopping
+	; there would freeze the tile animations for a frame on every step.
 	call UpdateBGMapBuffer
-	jr c, .done
 	call UpdatePalsIfCGB
-	jr c, .done
 	call DMATransfer
-	jr c, .done
-	call UpdateBGMap
-
-	; These have their own timing checks.
-
-	call Serve2bppRequest
-	call Serve1bppRequest
 	call AnimateTileset
 
-.done
+	; The whole-third copy is the heavy one: only if the jobs above left time for it.
+	ldh a, [rLY]
+	cp LY_VBLANK + 5
+	call c, UpdateBGMap
+
+	; These have their own timing checks.
+	call Serve2bppRequest
+	call Serve1bppRequest
 
 	ldh a, [hOAMUpdate]
 	and a

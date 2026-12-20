@@ -465,6 +465,9 @@ HideFollowerIfNPCBump:
 	ret z
 	cp FOLLOWER
 	ret z
+	ld a, [wObject1Sprite]
+	and a
+	ret z ; nobody is following, so there is nobody to hide: skip scanning every object
 	push hl
 	push bc
 	call WillObjectBumpIntoSomeoneElse

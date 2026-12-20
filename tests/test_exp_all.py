@@ -125,7 +125,9 @@ def win_battle(game, fighters=(MEWTWO,)):
 			shown = True
 		else:
 			shown = False
-		if game.peek("wBattleMode") == 0 and game.peek("wScriptRunning") == 0:
+		if game.peek("wBattleMode") == 0:
+			# no more presses: one landing as the script ends talks to the Super Nerd again
+			wait_until(game, lambda: game.peek("wScriptRunning") == 0, "the map reload after the battle")
 			break
 		game.press("a", after=20)
 	else:
