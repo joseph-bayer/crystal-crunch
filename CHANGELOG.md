@@ -73,6 +73,9 @@
 - **Route 33 has two wild Pokémon in its grass**, so both Raikou and Entei can turn up there at once.
 - **Slowpoke and Slowbro float on the water** in the Slowpoke Well, instead of sinking to the waist.
 
+### Shinies
+- **Shiny Arbok's two colors swap places**, giving it a gold body with purple markings. A shiny Rocket Arbok has shiny colors of its own now, the purple and gold a shiny Arbok had before.
+
 ### Trainers
 - **Clair's Dragonite is an alternate shiny** in the Open League.
 - **Trainers talk about the Pokémon they actually use**: Picnicker Tiffany, who loves her Clefairy, battles with a Clefairy instead of a Clefable; Pokéfan Rex's pride and joy is his Stantler and Pokéfan Trevor wonders where he met his Scizor; and Mt. Mortar's two Super Nerds ask after each other's Kingdra and Slowbro.

@@ -78,8 +78,7 @@ ArbokPalettes:
 INCBIN	"gfx/pokemon/arbok/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/arbok/shiny.pal"
 INCBIN	"gfx/pokemon/arbok_rocket/normal.gbcpal", middle_colors ; built from the front alone, see the Makefile
-; A shiny Rocket Arbok takes the ordinary shiny Arbok colours, by design.
-INCLUDE "gfx/pokemon/arbok/shiny.pal"
+INCLUDE "gfx/pokemon/arbok_rocket/shiny.pal"
 	assert_table_length NUM_ARBOK_FORMS
 
 GolbatPalettes:
