@@ -3429,8 +3429,14 @@ PlaceFollowerAfterWarp::
 ; first, such as the other carpet tile of a gate or a two-door entrance. Arriving on a door,
 ; staircase or cave entrance, the player is walked straight off it, and the follower comes out of it
 ; behind them on that step, as it does with nowhere beside them free. Through a pit or a hole, or
-; off a warp pad, it drops from the ceiling onto that tile instead. Fly, Teleport, Escape Rope and
-; Dig put it in its ball first, and it comes out on the first step.
+; off a warp pad (wherever it lands them), it drops from the ceiling onto that tile instead. Fly,
+; Teleport, Escape Rope and Dig put it in its ball first, and it comes out on the first step.
+	call .Place
+	ld hl, wPlayerSpriteSetupFlags
+	res PLAYERSPRITESETUP_WARP_PAD_F, [hl] ; the next map entry is by whatever it is
+	ret
+
+.Place:
 	ld bc, wObject1Struct
 	call DoesObjectHaveASprite
 	ret z ; nobody follows
@@ -3456,6 +3462,9 @@ PlaceFollowerAfterWarp::
 	ld d, a
 	ld a, [wPlayerMapY]
 	ld e, a
+	ld hl, wPlayerSpriteSetupFlags
+	bit PLAYERSPRITESETUP_WARP_PAD_F, [hl]
+	jr nz, .fall ; off a warp pad, whatever tile it lands them on
 	push de
 	call GetCoordTileCollision
 	pop de
@@ -3467,8 +3476,6 @@ PlaceFollowerAfterWarp::
 	ret z
 	cp COLL_CAVE
 	ret z
-	cp COLL_WARP_PANEL
-	jr z, .fall ; a warp pad lands the player on another
 
 	ldh a, [hMapEntryMethod]
 	cp MAPSETUP_FALL

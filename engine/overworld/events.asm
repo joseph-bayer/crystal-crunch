@@ -1120,6 +1120,9 @@ WarpPadScript:
 	applymovement FOLLOWER, .Rise
 	callasm RestoreFollowerAfterMovement
 .NoFollower:
+; Not every pad lands the player on another (the Rocket base's, the Apricorn Forest clearing's), so
+; the map setup is told the trip was by pad rather than reading it off the tile they land on.
+	callasm MarkWarpPadTrip
 	newloadmap MAPSETUP_DOOR
 	callasm DropFollowerOntoWarpPad
 	playsound SFX_WARP_FROM
@@ -1158,6 +1161,11 @@ _CheckActiveFollowerBallAnim::
 	ld bc, wObject1Struct
 	farcall SpawnPokeballOpening
 	pop bc
+	ret
+
+MarkWarpPadTrip:
+	ld hl, wPlayerSpriteSetupFlags
+	set PLAYERSPRITESETUP_WARP_PAD_F, [hl]
 	ret
 
 FollowerIsOut::

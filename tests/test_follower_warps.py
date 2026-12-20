@@ -441,6 +441,67 @@ def test_off_a_warp_pad_the_follower_drops_from_the_ceiling_as_you_spin_down(gam
 	assert_falls_after_the_player(frames)
 
 
+@pytest.mark.parametrize("map_name, pad, direction", [
+	("TEAM_ROCKET_BASE_B1F", (5, 15), "up"),
+	("APRICORN_FOREST_CLEARING", (12, 6), "up"),
+], ids=["rocket_base", "apricorn_forest"])
+def test_off_a_warp_pad_onto_plain_floor_the_follower_still_drops_after_you(game, map_name, pad, direction):
+	"""Not every pad lands the player on another: the Rocket base's lands on the floor by its exit
+	ladder, the Apricorn Forest clearing's outside. The follower used to be standing there already
+	as the player spun down."""
+	from harness import followers as F
+	take_radio_items(game)
+	dx, dy = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}[direction]
+	px, py = pad
+	game.warp(map_name, px - 2 * dx, py - 2 * dy)
+	game.step(direction) # the follower behind
+	game.wait(20)
+	start = game.current_map()
+	game.pyboy.button_press(direction) # onto the pad
+	frames = []
+	for _ in range(400):
+		game.wait(1)
+		if game.current_map() != start or game.position() not in ((px, py), (px - dx, py - dy)):
+			game.pyboy.button_release(direction)
+			frames.append((
+				F.object_field(game, 0, OBJECT_SPRITE_Y_OFFSET),
+				F.object_field(game, F.FOLLOWER_STRUCT, OBJECT_SPRITE_Y_OFFSET),
+				game.peek("wObject1Facing")))
+			if game.peek("wScriptRunning") == 0 and game.peek("wMapStatus") == 2 and len(frames) > 60:
+				break
+	game.pyboy.button_release(direction)
+	game.wait(20)
+	assert frames, "the pad should take the player away"
+	px, py = game.position()
+	(fx, fy), shown = follower(game)
+	assert shown and abs(fx - px) + abs(fy - py) == 1, "beside the player: %s" % (follower(game),)
+	assert game.peek("wFollowerFlags") == 0, bin(game.peek("wFollowerFlags"))
+	assert_falls_after_the_player(frames)
+
+
+def test_after_a_warp_pad_the_next_door_places_the_follower_as_usual(game):
+	"""The pad trip's mark is used up on arrival: walking through a door next, the follower stands
+	beside the player at once rather than dropping."""
+	take_radio_items(game)
+	game.warp("SAFFRON_GYM", 11, 17)
+	game.step("up")
+	game.wait(20)
+	game.pyboy.button_press("up") # onto the pad at (11, 15)
+	for _ in range(400):
+		game.wait(1)
+		if game.position() not in ((11, 15), (11, 16)):
+			game.pyboy.button_release("up")
+			if game.peek("wScriptRunning") == 0 and game.peek("wMapStatus") == 2:
+				break
+	game.pyboy.button_release("up")
+	game.wait(30)
+	assert not game.peek("wPlayerSpriteSetupFlags") & (1 << 3)
+	name, x, y = CENTER_DOOR
+	game.warp(name, x, y + 1)
+	walk_through(game, "up", CENTER_MAT[0])
+	assert follower(game) == ((CENTER_MAT[1] + 1, CENTER_MAT[2]), True), follower(game)
+
+
 @pytest.mark.parametrize("after_warp", [False, True], ids=["got_on_here", "after_a_warp"])
 def test_surfing_straight_off_the_bike_plays_no_poke_ball(game, after_warp):
 	"""On the bike the follower is already in its ball: surfing from there, a ball used to close

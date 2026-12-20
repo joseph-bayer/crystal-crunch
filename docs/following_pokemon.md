@@ -221,8 +221,9 @@ covers four of the rules.
   player's tile instead, so it comes out of the door behind them as they are walked off. Riding and
   surfing still keep it in its ball. It is a map setup command, run after `RefreshMapSprites` in the
   warp, bad-warp and door setup scripts; `PlaceFollowerAt` (`engine/overworld/player_object.asm`)
-  does the placing. Through a pit or a hole (`MAPSETUP_FALL`), or arriving on a warp pad
-  (`COLL_WARP_PANEL`), it drops from the ceiling onto that
+  does the placing. Through a pit or a hole (`MAPSETUP_FALL`), or off a warp pad (`WarpPadScript` sets
+  `PLAYERSPRITESETUP_WARP_PAD_F` for the map setup, since a pad can land the player on plain floor,
+  as the Rocket base's and the Apricorn Forest clearing's do), it drops from the ceiling onto that
   same tile instead, a beat after the player: placed unseen and held there, then given the player's
   skyfall by `DropFollowerFromCeiling` from `FallIntoMapScript`, or by `DropFollowerOntoWarpPad`
   from `WarpPadScript`, timed to the player's spin down (the map's entry resets the follower's step
