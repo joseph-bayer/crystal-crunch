@@ -578,6 +578,7 @@ Ported from or based on [Polished Crystal](https://github.com/Rangi42/polishedcr
 - Stat change animation code and sounds
 - The random number generator (which Polished Crystal took from Pokémon Prism)
 - Smoother overworld frame pacing: marking a frame that ran long so the overworld loop catches up, and VBlank running all its jobs every frame (from its "Improve overworld performance" work)
+- Moving a held item between party members from the party menu (its party item swap)
 
 ### Sour Crystal
 Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal):

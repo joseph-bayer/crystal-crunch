@@ -35,6 +35,7 @@
 - **POKéDEX**: once you have the Pokédex, a Pokémon's party menu has POKéDEX, which opens its Pokédex entry in its own form and colors, with every tab. Up and Down step through your party (eggs are skipped), and B goes back to the party menu on the last one you looked at. Your Pokédex's shiny setting and list order stay as you left them.
 - **MOVES is now part of STATS**: on the STATS screen's moves page, press A for a cursor on the moves. The top half shows the move under it: its type, power, accuracy and description. To reorder moves, press A on one and A on another; B lets go, or goes back to the page. You can read the details from the PC and in battle too, but you can only reorder a party Pokémon's moves outside battle.
 - **No CANCEL**: B already backs out, so the party menu no longer has CANCEL.
+- **ITEM → MOVE**: a Pokémon's ITEM menu has MOVE beside GIVE and TAKE. Pick another party member and the held item goes to it, or the two swap items. Mail moves with its letter; an Egg can't take an item.
 
 ### Crane Game
 - **Cheaper to play**: 10 coins for two tries instead of 20.
@@ -106,6 +107,8 @@
 - **Pressing A on a wild Pokémon in the overworld makes no sound**, since nothing happens. Pokémon that talk still do.
 - **Prof. Oak no longer turns into garbage when he walks** at Mr. Pokémon's house.
 - **No more garbled flash over the tree as a Headbutt ends** with your follower out.
+- **Opening the map from the Select wheel in Kanto** no longer shows Johto's map for a moment first.
+- **No red flash in a text box over the party menu**: with your follower sixth in the party, a text box such as TAKE's no longer shows a red mark on its border where the follower's star was as it opens or closes.
 
 ## 2.1.1
 

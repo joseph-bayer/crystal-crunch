@@ -129,6 +129,7 @@ DEF FOLLOWER_MARK_PAL EQU 4
 	const PARTYMENUACTION_GIVE_MON_FEMALE ; unused
 	const PARTYMENUACTION_GIVE_ITEM
 	const PARTYMENUACTION_GEN1_TUTOR
+	const PARTYMENUACTION_MOVE_ITEM
 DEF NUM_PARTYMENUACTIONS EQU const_value
 ; PrintPartyMenuActionText arguments (see engine/pokemon/party_menu.asm)
 	const_next $f0

@@ -438,6 +438,7 @@ PlacePartyMonFollowerMark:
 	and a
 	ret z ; nobody follows you
 	ld b, a
+	push af
 
 	hlcoord FOLLOWER_MARK_X, FOLLOWER_MARK_Y
 	ld de, 2 * SCREEN_WIDTH
@@ -456,6 +457,46 @@ PlacePartyMonFollowerMark:
 	ld de, wAttrmap - wTilemap
 	add hl, de
 	ld [hl], FOLLOWER_MARK_PAL
+
+; The layout sends the colors a third of the screen a frame, and the tiles follow later still, so
+; the star's red showed on whatever tile the screen still had there, such as a closing text box's
+; border. Put the star's tile and color on the screen together first; the copies after only send
+; the same again.
+	pop af
+	dec a
+	swap a ; * 16 (slots 0-5 fit)
+	ld l, a
+	ld h, 0
+	add hl, hl
+	add hl, hl ; * 64: two BG map rows of 32 tiles a slot
+	ld de, FOLLOWER_MARK_Y * TILEMAP_WIDTH + FOLLOWER_MARK_X
+	add hl, de
+	ldh a, [hBGMapAddress]
+	ld e, a
+	ldh a, [hBGMapAddress + 1]
+	ld d, a
+	add hl, de
+	di
+	ldh a, [rLCDC]
+	bit B_LCDC_ENABLE, a
+	jr z, .write
+; from the start of a blank, both writes fit before the screen reads VRAM again
+.wait_busy
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr z, .wait_busy
+.wait_blank
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .wait_blank
+.write
+	ld a, 1
+	ldh [rVBK], a
+	ld [hl], FOLLOWER_MARK_PAL
+	xor a
+	ldh [rVBK], a
+	ld [hl], "★"
+	ei
 	ld b, SCGB_PARTY_MENU
 	jmp GetSGBLayout
 
@@ -816,6 +857,7 @@ PartyMenuStrings:
 	dw ChooseAMonString ; Probably used to be ChooseAMalePKMNString
 	dw ToWhichPKMNString
 	dw TeachWhichPKMNString ; PARTYMENUACTION_GEN1_TUTOR
+	dw MoveItemWhereString ; PARTYMENUACTION_MOVE_ITEM
 
 ChooseAMonString:
 	db "Choose a #MON.@"
@@ -831,6 +873,9 @@ TeachWhichPKMNString:
 
 MoveToWhereString:
 	db "Move to where?@"
+
+MoveItemWhereString:
+	db "Move item where?@"
 
 ToWhichPKMNString:
 	db "To which <PK><MN>?@"

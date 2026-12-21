@@ -19,6 +19,7 @@ PartyMenuQualityPointers:
 	dw .Gender   ; PARTYMENUACTION_GIVE_MON_FEMALE
 	dw .Default  ; PARTYMENUACTION_GIVE_ITEM
 	dw .Gen1Tutor ; PARTYMENUACTION_GEN1_TUTOR
+	dw .Default  ; PARTYMENUACTION_MOVE_ITEM
 	assert_table_length NUM_PARTYMENUACTIONS
 
 .Default:  partymenuqualities NICKNAMES, HP_BAR, HP_DIGITS, LEVEL, STATUS, FOLLOWER

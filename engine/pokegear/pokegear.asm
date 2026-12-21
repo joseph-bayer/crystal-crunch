@@ -262,7 +262,11 @@ Pokegear_InitJumptableIndices:
 	add hl, bc
 	ld a, [hl]
 	ld [wJumptableIndex], a
-	ret
+; Opening on the map card, pick its region now, so the first drawing is the player's region and not
+; Johto for a frame.
+	cp POKEGEARSTATE_MAPCHECKREGION
+	ret nz
+	jmp PokegearMap_CheckRegion
 
 InitPokegearTilemap:
 	xor a

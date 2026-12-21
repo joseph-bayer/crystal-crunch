@@ -165,8 +165,7 @@ SetUpTextbox::
 	push hl
 	call SpeechTextbox
 	call UpdateSprites
-	call ApplyTilemap
-	farcall ApplyTextboxAttrs
+	farcall ApplyTextboxTilemap
 	pop hl
 	ret
 

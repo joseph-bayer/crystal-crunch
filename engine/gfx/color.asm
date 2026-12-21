@@ -1641,18 +1641,31 @@ INCLUDE "gfx/beta_poker/beta_poker.pal"
 SlotMachinePals:
 INCLUDE "gfx/slots/slots.pal"
 
-ApplyTextboxAttrs::
-; For SetUpTextbox. With sprite updates off, ApplyTilemap sends tiles only, so a cell under the box
-; kept whatever colors it had (the follower star on the sixth party slot drew the box's border
-; red). Send the box's colors too: it fills the screen's bottom third, which one frame of
-; attributes covers.
+ApplyTextboxTilemap::
+; For SetUpTextbox: sends the screen with the box on it. With sprite updates off, ApplyTilemap sends
+; tiles only, so a cell under the box keeps whatever colors it had until the box's own colors follow.
+; Over the follower star on the sixth party slot, the box's border showed in the star's red until
+; then: there, send tiles and colors together.
 	assert TEXTBOX_X == 0 && TEXTBOX_Y == SCREEN_HEIGHT * 2 / 3 && TEXTBOX_HEIGHT == SCREEN_HEIGHT / 3
 	ldh a, [hCGB]
 	and a
-	ret z
+	jmp z, ApplyTilemap
 	ld a, [wSpriteUpdatesEnabled]
 	and a
-	ret nz
+	jmp nz, ApplyTilemap
+	ldh a, [rKEY1]
+	bit B_SPD_DOUBLE, a
+	jr z, .apart ; the tear-free copy is double speed's
+	call IsFollowerMarkUnderTextbox
+	jr nc, .apart
+	ld a, 1 ; tiles, which the text printing needs after
+	ldh [hBGMapMode], a
+	ld b, 3 ; whatever palette update is pending
+	farjp SafeCopyTilemapAtOnce
+
+.apart
+	call ApplyTilemap
+; Then the box's colors: it fills the screen's bottom third, which one frame of attributes covers.
 	ld a, 2 ; the bottom third
 	ldh [hBGMapThird], a
 	ld a, 2 ; attributes
@@ -1660,4 +1673,33 @@ ApplyTextboxAttrs::
 	call DelayFrame
 	ld a, 1 ; back to tiles, which the text printing needs
 	ldh [hBGMapMode], a
+	ret
+
+IsFollowerMarkUnderTextbox:
+; carry if the screen shows the follower star's palette where the box's top row goes: the star of the
+; sixth party slot, which sits on that row.
+	assert FOLLOWER_MARK_Y + (PARTY_LENGTH - 1) * 2 == TEXTBOX_Y
+	ldh a, [hBGMapAddress]
+	ld l, a
+	ldh a, [hBGMapAddress + 1]
+	ld h, a
+	ld de, TEXTBOX_Y * TILEMAP_WIDTH + FOLLOWER_MARK_X
+	add hl, de
+	di
+	ld a, 1
+	ldh [rVBK], a
+.wait_vram
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .wait_vram
+	ld b, [hl]
+	xor a
+	ldh [rVBK], a
+	ei
+	ld a, b
+	and OAM_PALETTE
+	cp FOLLOWER_MARK_PAL
+	scf
+	ret z
+	and a
 	ret

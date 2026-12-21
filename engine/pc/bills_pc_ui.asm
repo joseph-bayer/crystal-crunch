@@ -2687,7 +2687,7 @@ BillsPC_Item:
 	db BOXMENU_CANCEL
 	db -1
 
-BillsPC_EggsCantHoldItemsText:
+BillsPC_EggsCantHoldItemsText::
 	text "EGGs can't hold"
 	line "items."
 	prompt

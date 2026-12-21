@@ -387,3 +387,29 @@ def test_the_map_card_after_a_crane_round(game):
 	game.press("b", after=0)
 	wait_for_map(game)
 	open_map_card_and_leave(game)
+
+
+MAP_CHECK_REGION, JOHTO_MAP_INIT, KANTO_MAP_INIT = 2, 3, 5 # POKEGEARSTATE_*
+
+
+@pytest.mark.parametrize("spot, states", [
+	(("PALLET_TOWN", 5, 6), (KANTO_MAP_INIT, KANTO_MAP_JOYPAD)),
+	(ROUTE_SPOT, (JOHTO_MAP_INIT, JOHTO_MAP_JOYPAD)),
+])
+def test_the_map_card_is_drawn_in_the_players_region_from_the_start(game, spot, states):
+	"""Opened from the wheel in Kanto, the map card was drawn as Johto for a few frames before
+	switching to Kanto: its region was picked only after its first drawing."""
+	game.warp(*spot)
+	game.poke("wPokegearFlags", ALL_CARDS)
+	open_wheel(game)
+	game.press("left", after=0)
+	seen = set()
+	for _ in range(600):
+		game.wait(1)
+		if game.peek("wPokegearCard") == MAP and tile(game, 0, 0) == 0x46: # the Pokégear is drawn
+			seen.add(game.peek("wJumptableIndex"))
+			if game.peek("wJumptableIndex") == states[1]:
+				break
+	else:
+		raise AssertionError("the map card never took input; states seen %s" % sorted(seen))
+	assert seen <= set(states), "the map card was drawn in states %s, not only %s" % (sorted(seen), states)

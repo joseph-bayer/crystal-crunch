@@ -212,8 +212,9 @@ GiveTakePartyMonItem:
 	ld bc, MON_NAME_LENGTH
 	rst CopyBytes
 	ld a, [wMenuCursorY]
-	dec a
-	jr nz, .take
+	cp 2
+	jr z, .take
+	jmp nc, MovePartyItem
 
 	call LoadStandardMenuHeader
 	call ClearPalettes
@@ -422,17 +423,137 @@ TakePartyItem:
 	ld hl, ItemStorageFullText
 	jmp MenuTextboxBackup
 
+MovePartyItem:
+; ITEM -> MOVE: the held item goes to another party member, or the two swap items. A Mail moves with
+; its letter. The party menu's pick is SWITCH's.
+	call GetPartyItemLocation
+	ld a, [hl]
+	and a
+	jmp z, .not_holding
+	ld a, [wPartyCount]
+	cp 2
+	jmp c, .cancel
+
+	ld a, [wCurPartyMon]
+	inc a
+	ld [wSwitchMon], a
+	farcall HoldSwitchmonIcon
+	farcall InitPartyMenuNoCancel
+	ld a, PARTYMENUACTION_MOVE_ITEM
+	ld [wPartyMenuActionText], a
+	farcall WritePartyMenuTilemap
+	farcall PlacePartyMenuText
+	hlcoord 0, 1
+	ld bc, SCREEN_WIDTH * 2
+	ld a, [wSwitchMon]
+	dec a
+	rst AddNTimes
+	ld [hl], "▷"
+	call WaitBGMap
+	call SetDefaultBGPAndOBP
+	call DelayFrame
+	farcall PartyMenuSelect
+	jr c, .cancel ; B
+
+	ld a, [wSwitchMon]
+	dec a
+	ld hl, wCurPartyMon
+	cp [hl]
+	jr z, .cancel ; the same Pokémon
+	ld a, [wCurPartySpecies]
+	cp EGG
+	jr z, .egg
+
+	ld a, [wCurPartyMon]
+	inc a
+	ld c, a
+	ld a, [wSwitchMon]
+	ld e, a
+	farcall SwapPartyMonMail
+
+; Swap the two held items: the picked Pokémon is wCurPartyMon, the one moving its item wSwitchMon.
+	call GetPartyItemLocation
+	ld d, h
+	ld e, l
+	ld a, [wCurPartyMon]
+	push af
+	ld a, [wSwitchMon]
+	dec a
+	ld [wCurPartyMon], a
+	call GetPartyItemLocation
+	ld a, [de]
+	ld b, a
+	ld a, [hl]
+	ld [de], a
+	ld [hl], b
+	pop af
+	ld [wCurPartyMon], a
+
+; "Made <MON> hold <ITEM>." for each Pokémon that got an item.
+	call .SayHeld
+	ld a, [wSwitchMon]
+	dec a
+	ld [wCurPartyMon], a
+	call GetPartyItemLocation
+	ld a, [hl]
+	and a
+	call nz, .SayHeld
+
+	xor a
+	ld [wPartyMenuActionText], a
+	farcall LoadPartyMenuGFX
+	farcall InitPartyMenuWithCancel
+	farcall InitPartyMenuGFX
+	ld a, 1
+	ret
+
+.egg
+	call SpeechTextbox
+	ld hl, .EggsCantHoldItemsText
+	call MenuTextboxBackup
+.cancel
+	xor a
+	ld [wPartyMenuActionText], a
+	jmp CancelPokemonAction
+
+.not_holding
+	call SpeechTextbox
+	ld hl, PokemonNotHoldingText
+	call MenuTextboxBackup
+	ld a, 3
+	ret
+
+.SayHeld:
+; wCurPartyMon's held item
+	call GetPartyItemLocation
+	ld a, [hl]
+	ld [wCurItem], a
+	call PartyMonItemName
+	call GetCurNickname
+	ld hl, wStringBuffer1
+	ld de, wMonOrItemNameBuffer
+	ld bc, MON_NAME_LENGTH
+	rst CopyBytes
+	call SpeechTextbox
+	ld hl, PokemonHoldItemText
+	jmp MenuTextboxBackup
+
+.EggsCantHoldItemsText:
+	text_far BillsPC_EggsCantHoldItemsText
+	text_end
+
 GiveTakeItemMenuData:
 	db MENU_SPRITE_ANIMS | MENU_BACKUP_TILES ; flags
-	menu_coords 12, 12, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+	menu_coords 12, 10, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
 	dw .Items
 	db 1 ; default option
 
 .Items:
 	db STATICMENU_CURSOR ; flags
-	db 2 ; # items
+	db 3 ; # items
 	db "GIVE@"
 	db "TAKE@"
+	db "MOVE@"
 
 PokemonSwapItemText:
 	text_far _PokemonSwapItemText
