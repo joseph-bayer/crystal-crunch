@@ -7,6 +7,7 @@
 		"and every `contains` string inside the label's block (or the file, without a label).",
 		"An event without `days` happens every day. `time` hours are numbers or constants from constants/misc_constants.asm;",
 		"a window may wrap past midnight. `once`: it can only be done once, on that day.",
+		"`weekly`: the weekday its week starts on; it can be done on any day, once a week (it has no `days`).",
 		"`group`: events listed one after another with the same group show as one item, with a box for each.",
 		"`needs`: the game progress milestone (from `milestones`, in story order) the event waits on; the page collapses it until the player ticks that milestone."
 	],
@@ -106,6 +107,14 @@
 			"check": { "file": "maps/BluesHouse.asm", "label": "DaisyScript", "contains": ["ifequal 15, .ThreePM", "checkflag ENGINE_DAISYS_GROOMING"] }
 		},
 		{
+			"id": "lucky-number",
+			"name": "Lucky Number Show",
+			"what": "A new lucky number is drawn each Friday; check your Pokémon's ID numbers for a prize.",
+			"where": "Station 8.5; claim prizes at Radio Tower 1F, Goldenrod City",
+			"weekly": "FRIDAY",
+			"check": { "file": "engine/overworld/time.asm", "label": "RestartLuckyNumberCountdown", "contains": [".GetDaysUntilNextFriday"] }
+		},
+		{
 			"id": "haircut-older",
 			"name": "Haircut (older brother)",
 			"what": "A haircut makes a Pokémon happier. One haircut a day between the two brothers.",
@@ -137,14 +146,6 @@
 			"where": "Goldenrod Underground",
 			"days": ["SATURDAY", "SUNDAY"],
 			"check": { "file": "maps/GoldenrodUnderground.asm", "label": "BitterMerchantScript", "weekdays": "on" }
-		},
-		{
-			"id": "lucky-number",
-			"name": "Lucky Number Show",
-			"what": "A new lucky number is drawn each Friday; check your Pokémon's ID numbers for a prize.",
-			"where": "Station 8.5; claim prizes at Radio Tower 1F, Goldenrod City",
-			"days": ["FRIDAY"],
-			"check": { "file": "engine/overworld/time.asm", "label": "RestartLuckyNumberCountdown", "contains": [".GetDaysUntilNextFriday"] }
 		},
 		{
 			"id": "move-tutor",

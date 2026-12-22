@@ -169,8 +169,34 @@ def test_the_radio_events_name_their_stations():
 	assert where["day-swarm"].startswith("Station " + stations["LoadStation_SwarmRadio"])
 	assert where["evening-swarm"].startswith("Station " + stations["LoadStation_SwarmRadio"])
 	assert where["buena"].startswith("Station " + stations["BuenasPassword"])
-	# The Lucky Number Show isn't in the group (it's Fridays only), but gives its station too
+	# The Lucky Number Show isn't in the group (it's weekly), but gives its station too
 	assert where["lucky-number"].startswith("Station " + stations["LuckyChannel"] + ";")
+
+
+def test_a_weekly_event_names_the_day_its_week_starts_and_happens_every_day():
+	weekly = [e for e in ALL_EVENTS if "weekly" in e]
+	assert [e["id"] for e in weekly] == ["lucky-number"]
+	exported = {e["id"]: e for e in build("test")["events"]}
+	for e in weekly:
+		assert e["weekly"] in WEEKDAYS and "days" not in e, e["id"]
+		assert exported[e["id"]]["weekly"] == e["weekly"]
+		assert exported[e["id"]]["days"] == WEEKDAYS
+	assert not any("weekly" in e for e in exported.values() if e["id"] not in {w["id"] for w in weekly})
+
+
+def test_the_lucky_number_week_starts_on_the_day_the_game_counts_to():
+	"""The Lucky Number man takes one claim a week, counting down to the next Friday."""
+	lucky = next(e for e in ALL_EVENTS if e["id"] == "lucky-number")
+	text = block("engine/overworld/time.asm", "RestartLuckyNumberCountdown")
+	assert f"add {lucky['weekly']} + 1" in text, text
+	# Nothing in his script checks the weekday, so any day of the week will do
+	assert "VAR_WEEKDAY" not in block("maps/RadioTower1F.asm", "RadioTower1FLuckyNumberManScript")
+
+
+def test_weekly_events_come_last_among_the_every_day_events():
+	every_day = [e for e in ALL_EVENTS if "days" not in e]
+	weekly = [i for i, e in enumerate(every_day) if "weekly" in e]
+	assert weekly == list(range(len(every_day) - len(weekly), len(every_day)))
 
 
 def test_weekday_events_keep_goldenrod_together_and_once_events_last():

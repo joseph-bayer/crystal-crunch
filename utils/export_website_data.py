@@ -109,6 +109,10 @@ def build(release):
 			entry["time"] = {"from": hour(e["time"]["from"], known), "to": hour(e["time"]["to"], known)}
 		if e.get("once"):
 			entry["once"] = True
+		# A weekly event can be done any day, once a week; this is the weekday its week starts on
+		if "weekly" in e:
+			assert e["weekly"] in WEEKDAYS and "days" not in e, e["id"]
+			entry["weekly"] = e["weekly"]
 		out.append(entry)
 	return {
 		"format": FORMAT,
