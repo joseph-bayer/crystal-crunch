@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.2
+
+> **Back up your ROM and save before updating.** 2.1.1 and 2.0 saves carry straight over: save inside a Pokémon Center before you switch, and after updating, walk out of it before talking to anyone.
 
 ### Options
 - **Auto-run**: a new AUTO RUN setting, under EXP. ALL. While it's on you run without holding B, and holding B walks. It's off unless you turn it on.
@@ -45,6 +47,9 @@
 ### Blackjack
 - **A Lucky Egg for a winning streak**: win four hands in a row at either Game Corner's blackjack table and the dealer gives you a Lucky Egg as you leave. One per game; a push doesn't break the streak.
 
+### Buena's Password
+- **Prizes cost fewer points**, and a PP Up has been added for 5 points.
+
 ### Mystery Gift
 - **An item from Carrie, Kim or Charlie goes straight into your PACK**, so there's no trip to the Pokémon Center counter to collect it. With no room in your ITEMS pocket they won't start a Mystery Gift; make room and come back the same day. Decorations still go to your room.
 - **Evolution stones are about twice as common**: Water, Fire, Leaf, Thunder, Moon and Sun Stones replace the X items among the common gifts, from NPCs and between players alike.
@@ -61,6 +66,9 @@
 - **Your follower's happy hops and its jumps down ledges are slower**, matching Pikachu's in Yellow. Its ledge jump used to be four times as fast as yours; running, it still keeps up.
 - **Pokémon in the overworld no longer flick to another frame when a text box opens**, as a gym leader's Pokémon did when you talked to it.
 - **Coming off a ladder, your follower no longer stands on the rock face below it**, as though up on a ledge (in Ice Path, Union Cave, the Whirl Islands and Cerulean Cave). Down Tin Tower's 5F ladder it stands beside you instead of on top of you, and with nowhere free beside you it waits in its ball until your first step.
+- **Through a gate's east or west side**, such as the National Park's west gate, your follower stands on the carpet beside you instead of off it.
+- **When the Wise Trio's guard pushes you back** in Ecruteak, your follower goes with you.
+- **People in scripted scenes no longer step onto your follower**, in the Goldenrod Underground's switch room and Team Rocket's base.
 
 ### The Togepi egg
 - **Elm's aide's Togepi egg takes longer to hatch**: 3 step cycles instead of 1, so it no longer hatches almost the moment you get it.
@@ -79,6 +87,7 @@
 - **Route 33 has two wild Pokémon in its grass**, so both Raikou and Entei can turn up there at once.
 - **Slowpoke and Slowbro float on the water** in the Slowpoke Well, instead of sinking to the waist.
 - **In Ice Path, people, Pokémon and items keep their daytime colors at night**, matching the cave's icy walls, which never change with the time.
+- **Swarms are easier to hunt in Cianwood and on Route 42**: one of Cianwood's wandering Pokémon has moved, and one of Route 42's water Pokémon now wanders the grass.
 
 ### Shinies
 - **Shiny Arbok's two colors swap places**, giving it a gold body with purple markings. A shiny Rocket Arbok has shiny colors of its own now, the purple and gold a shiny Arbok had before.
@@ -89,7 +98,18 @@
 - **Rematch teams follow your progress through the story**, not how many times you've beaten the trainer. A trainer you first rematch after the Elite Four brings their after-the-Elite-Four team, not their first one.
 - **Rematch teams that were weak for the point you meet them are stronger**: Jack, Huey, Alan, Jose, Erin, Parry, Tully, Wade, Ralph, Todd, Gina, Arnie, Dana, Chad, Brent, Tiffany and Wilton, mostly in their after-the-Elite-Four teams.
 
+### Maps and colors
+- **New roofs to find your way by**: some of Goldenrod's buildings have roofs in other colors, and the Tin Tower entrance and the Dance Hall have roofs of their own.
+- **Cherrygrove, the city of flowers**, has flower pots and red cherry trees.
+- **Evergreens across Kanto**, on Routes 1 to 4, in Viridian City, Viridian Forest and Pewter City, and on the square outside Mt. Moon, with a new large evergreen.
+- **The Hidden Grove** has proper trees and an edge to its beach, and **Shipwreck Island's water** no longer has odd tiles.
+- **Krabby's icon** has the right colors, and **Rocket Charmeleon's** colors are tweaked.
+- **The lass in Goldenrod** stands further out of the way of your egg-hatching bike path.
+- **Olivine Gym's Steelix** is only there when Jasmine is.
+
 ### Fixes
+- **Pauses in scripted scenes are as short as in the original game**; they had been twice as long.
+- **Two Goldenrod Dept. Store shoppers tell the truth**: on 2F about your phone and the Pokégear map's views, and on 4F that Pokémon evolving by trade also evolve by level.
 - **Walking around is smoother**: a busy town no longer loses a frame now and then (when one runs long, the next makes up the distance), water and flowers no longer pause for a frame each time you take a step, and a wandering Pokémon coming into view loads its picture once instead of three times.
 - **The big dolls have their names back**: the Big Snorlax, Big Onix and Big Lapras dolls showed as "BIG ????? PLUSH" in your PC and in Mystery Gift messages.
 - **Answering while fishing no longer garbles a letter in the text box**: the "F" of "Fish again?" and the "A" of "Oh! A bite!" turned into a piece of your sprite for a moment. Choosing not to fish again no longer flashes the wrong picture on the rod tip either.

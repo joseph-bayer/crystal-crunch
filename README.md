@@ -67,6 +67,7 @@ Want to choose any starter or create your own custom one? Try the [Starter Injec
 - Press **Select** on a party member to make it your follower.
 - A fainted follower waits in its Poké Ball, and comes back out when you heal it.
 - Eggs can follow you too!
+- At a Pokémon Center, your follower hops onto the counter while you heal, like Pikachu in Yellow.
 
 </details>
 
@@ -110,6 +111,7 @@ Start the game with the partner you want, using the **[Crystal Crunch Starter In
 
 - Play blackjack with Meowth at the Goldenrod and Celadon Game Corners!
 - Meowth reacts to every hand.
+- Win four hands in a row for a special prize!
 - Some say there's another deck you can find and play with in Kanto...
 
 </details>
@@ -281,6 +283,17 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 
 </details>
 
+### Party Menu Upgrades
+<details>
+<summary>Show details</summary>
+
+- **POKéDEX** opens a party member's Pokédex entry in its own form.
+- On **STATS**, press **A** on the moves page to read a move's details or reorder moves.
+- **ITEM → MOVE** passes a held item to another party member, or swaps the two.
+- **FLY** appears for any Pokémon that can learn it, with HM02 in the pack.
+
+</details>
+
 ### Phone Upgrades
 <details>
 <summary>Show details</summary>
@@ -359,6 +372,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
   - Kim (Blackthorn City)
   - Charlie (Silph Co. 1F)
 - Limit once per day, per NPC.
+- Items go straight to your PACK instead of to the Pokecenter 2F guy.
 
 </details>
 
@@ -437,6 +451,10 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 - Legendaries and one-of-a-kind Pokémon you knock out or run from come back after you beat the Elite Four. One you catch never comes back.
 - Turn around after healing in the Pokémon Center so you don't accidentally heal again.
 - Healing at a Pokémon Center is faster: shorter pauses, and the balls go onto the machine three times as fast.
+- Gyms have a nurse and a Chansey by the entrance to heal your team, and a Chansey stands beside the nurse in every Pokémon Center.
+- Turn on AUTO RUN in the Options to run without holding **B** (hold **B** to walk).
+- The Start menu shows where you are, any swarm on your route and your money (START INFO in the Options).
+- TMs and HMs name their move: TM08 ROCK SMASH.
 - An EXP. ALL option (off by default) shares battle experience with the whole team: the Pokémon that fought split their experience as usual, the rest of the healthy team splits an equal amount between them (a Pokémon holding an Exp. Share gets what each fighter got instead), and all of them gain EVs.
 - Minor update to Goldenrod's layout so it's easier to get to the underground and the bike shop.
 - The Bug Catching Contest is rebalanced, and includes overworld encounters.
