@@ -350,6 +350,12 @@ Gen1TutorRelatives:
 	dw IGGLYBUFF, JIGGLYPUFF
 	dw CROBAT,    GOLBAT
 	dw KINGDRA,   SEADRA
+	dw CLEFFA,    CLEFAIRY
+	dw SMOOCHUM,  JYNX
+	dw ELEKID,    ELECTABUZZ
+	dw MAGBY,     MAGMAR
+	dw TYROGUE,   HITMONLEE  ; Hitmonlee's and Hitmonchan's lists are the same
+	dw HITMONTOP, HITMONLEE
 	dw 0 ; end
 
 GetGen1TutorMoveIndex:

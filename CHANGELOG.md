@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### The Odd Egg
+- **Beta babies**: the Odd Egg now holds a Pichu, Cleffa, Igglybuff, Smoochum, Magby, Elekid or Tyrogue in its look from the Spaceworld '97 demo. Smoochum, Magby, Elekid and Tyrogue are each twice as likely as the other three.
+- **Shiny about 14% of the time**, as in the original Crystal, instead of always.
+- **They grow up into Red/Blue forms**: beta Cleffa into RB Clefairy and Clefable, Smoochum into RB Jynx, Elekid into RB Electabuzz, Magby into RB Magmar, and Tyrogue into RB Hitmonlee, RB Hitmonchan or a beta Hitmontop. Like every Red/Blue and beta Pokémon, they have one Special stat and no gender, and the Pewter Museum's tutor teaches them.
+- **They breed true**: each Red/Blue form, and beta Hitmontop, produces its line's beta baby.
+- **Kanto's trainers use them**: Lt. Surge's Electabuzz, Sabrina's Jynx, Blaine's Magmar and the other Kanto trainers' Clefairy, Jynx, Electabuzz and Magmar are Red/Blue forms now, in the Open League too.
+
+### Swarms
+- **Seven new Kanto swarms** on channel 6.0 after the Elite Four: RB Clefairy on Mt. Moon, RB Electabuzz on Route 10, RB Magmar on Route 5, RB Jynx in Cerulean Cave, and RB Hitmonlee, RB Hitmonchan and beta Hitmontop on Victory Road.
+
 ## 2.2
 
 > **Back up your ROM and save before updating.** 2.1.1 and 2.0 saves carry straight over: save inside a Pokémon Center before you switch, and after updating, walk out of it before talking to anyone.

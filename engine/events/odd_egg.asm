@@ -45,6 +45,16 @@ _GiveOddEgg:
 	ld bc, NICKNAMED_MON_STRUCT_LENGTH + NAME_LENGTH
 	rst CopyBytes
 
+	; ODD_EGG_SHINY_NUMERATOR in 256 are shiny, never in alternate colors.
+	call Random
+	cp ODD_EGG_SHINY_NUMERATOR
+	jr nc, .not_shiny
+	ld hl, wOddEggForm
+	ld a, [hl]
+	or SHINY_MASK
+	ld [hl], a
+.not_shiny
+
 	; Loads the actual species and overwrites the zero in wOddEggSpecies
 	pop hl
 	add hl, hl

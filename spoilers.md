@@ -29,7 +29,7 @@
 - He's Old Amber Guy, on the first floor of the Pewter Museum. A ticket at the front desk is ¥60.
 - Talk to him to get the OLDER AMBER, have it revived at the Ruins of Alph Research Center, and show him the Red/Blue Aerodactyl that comes out of it. From then on he teaches, even if the Aerodactyl isn't with you.
 - He teaches Red/Blue and beta Pokémon for ¥10000 a move. You only pay once the move is learned.
-- The beta forms use a Red/Blue relative's moves: Pichu uses Pikachu's, Igglybuff Jigglypuff's, Crobat Golbat's and Kingdra Seadra's.
+- The beta forms use a Red/Blue relative's moves: Pichu uses Pikachu's, Igglybuff Jigglypuff's, Crobat Golbat's, Kingdra Seadra's, Cleffa Clefairy's, Smoochum Jynx's, Elekid Electabuzz's, Magby Magmar's, and Tyrogue and Hitmontop Hitmonlee's/Hitmonchan's.
 
 ## Breeding Red/Blue Pokémon
 A Red/Blue or beta Pokémon has no gender, so it breeds as whichever gender its partner lacks. The mother decides the egg's species, as usual.
@@ -44,7 +44,7 @@ A Red/Blue or beta Pokémon has no gender, so it breeds as whichever gender its 
 | Ditto | Yes | The RB Pokémon | Always |
 | A genderless Pokémon other than Ditto | No | — | — |
 
-- Evolved forms pass their form down their line: RB Pikachu and Raichu lay beta Pichu, RB Jigglypuff and Wigglytuff lay beta Igglybuff, beta Crobat lays RB Zubat, and beta Kingdra lays RB Horsea.
+- Evolved forms pass their form down their line: RB Pikachu and Raichu lay beta Pichu, RB Jigglypuff and Wigglytuff lay beta Igglybuff, beta Crobat lays RB Zubat, beta Kingdra lays RB Horsea, RB Clefairy and Clefable lay beta Cleffa, RB Jynx lays beta Smoochum, RB Electabuzz lays beta Elekid, RB Magmar lays beta Magby, and RB Hitmonlee, RB Hitmonchan and beta Hitmontop lay beta Tyrogue.
 - A baby inherits its father's Gen 1 TM tutor moves if its line learned them by TM in Red/Blue. For example, an RB Pikachu that knows Body Slam and a female Clefairy make a Cleffa that knows Body Slam.
 
 ## The Spaceworld Blackjack Deck
@@ -128,5 +128,20 @@ A Red/Blue or beta Pokémon has no gender, so it breeds as whichever gender its 
 | Charmeleon    | Team Rocket           | Tune into channel 6.0 after freeing the Radio Tower |
 | Arbok         | Team Rocket           | Tune into channel 6.0 after freeing the Radio Tower |
 | Electrode     | Team Rocket           | The six Electrode in the Mahogany hideout |
+| Clefairy      | Red/Blue              | Tune into channel 6.0 after beating the Elite Four (a Mt. Moon swarm) |
+| Clefable      | Red/Blue              | Evolve an RB Clefairy with a Moon Stone |
+| Electabuzz    | Red/Blue              | Tune into channel 6.0 after beating the Elite Four (a Route 10 swarm) |
+| Magmar        | Red/Blue              | Tune into channel 6.0 after beating the Elite Four (a Route 5 swarm) |
+| Jynx          | Red/Blue              | Tune into channel 6.0 after beating the Elite Four (a Cerulean Cave swarm) |
+| Hitmonlee     | Red/Blue              | Tune into channel 6.0 after beating the Elite Four (a Victory Road swarm) |
+| Hitmonchan    | Red/Blue              | Tune into channel 6.0 after beating the Elite Four (a Victory Road swarm) |
+| Hitmontop     | Beta                  | Tune into channel 6.0 after beating the Elite Four (a Victory Road swarm) |
+| Pichu         | Beta                  | Hatch from the Odd Egg |
+| Cleffa        | Beta                  | Hatch from the Odd Egg |
+| Igglybuff     | Beta                  | Hatch from the Odd Egg |
+| Smoochum      | Beta                  | Hatch from the Odd Egg |
+| Magby         | Beta                  | Hatch from the Odd Egg |
+| Elekid        | Beta                  | Hatch from the Odd Egg |
+| Tyrogue       | Beta                  | Hatch from the Odd Egg |
 
 *NOTE: There's one or two forms that aren't listed here. Good luck finding them!

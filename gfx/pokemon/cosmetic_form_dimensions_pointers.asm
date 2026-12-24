@@ -114,7 +114,7 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; CUBONE (68)
 	dw 0					; MAROWAK (69)
 	dw 0					; HITMONLEE (6a)
-	dw 0					; HITMONCHAN (6b)
+	dw HitmonchanDimensions					; HITMONCHAN (6b) - its RB form is smaller
 	dw 0					; LICKITUNG (6c)
 	dw 0					; KOFFING (6d)
 	dw 0					; WEEZING (6e)
@@ -245,8 +245,8 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; SMEARGLE (eb)
 	dw 0					; TYROGUE (ec)
 	dw 0					; HITMONTOP (ed)
-	dw 0					; SMOOCHUM (ee)
-	dw 0					; ELEKID (ef)
+	dw SmoochumDimensions					; SMOOCHUM (ee) - its beta form is smaller
+	dw ElekidDimensions					; ELEKID (ef) - its beta form is smaller
 	dw 0					; MAGBY (f0)
 	dw 0					; MILTANK (f1)
 	dw 0					; BLISSEY (f2)

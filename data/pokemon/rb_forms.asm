@@ -67,4 +67,17 @@ RBFormTable:
 	rb_form DRATINI,    DRATINI_RB_FORM,      0
 	rb_form DRAGONAIR,  DRAGONAIR_RB_FORM,    0
 	rb_form DRAGONITE,  DRAGONITE_RB_FORM,    0
-	assert NUM_RB_FORM_ROWS == 54, "RBFormTable should hold 50 RB forms and 4 beta forms"
+	rb_form CLEFFA,     CLEFFA_BETA_FORM,     48
+	rb_form CLEFAIRY,   CLEFAIRY_RB_FORM,     0
+	rb_form CLEFABLE,   CLEFABLE_RB_FORM,     0
+	rb_form SMOOCHUM,   SMOOCHUM_BETA_FORM,   68
+	rb_form JYNX,       JYNX_RB_FORM,         0
+	rb_form ELEKID,     ELEKID_BETA_FORM,     57
+	rb_form ELECTABUZZ, ELECTABUZZ_RB_FORM,   0
+	rb_form MAGBY,      MAGBY_BETA_FORM,      57
+	rb_form MAGMAR,     MAGMAR_RB_FORM,       0
+	rb_form TYROGUE,    TYROGUE_BETA_FORM,    17
+	rb_form HITMONLEE,  HITMONLEE_RB_FORM,    0
+	rb_form HITMONCHAN, HITMONCHAN_RB_FORM,   0
+	rb_form HITMONTOP,  HITMONTOP_BETA_FORM,  35
+	assert NUM_RB_FORM_ROWS == 67, "RBFormTable should hold 57 RB forms and 10 beta forms"

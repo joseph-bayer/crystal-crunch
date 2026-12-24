@@ -42,8 +42,8 @@ CosmeticFormFramePointersTable:
 	dw NidoranMFramesPointers		; NIDORAN_M (20) - has cosmetic forms
 	dw NidorinoFramesPointers		; NIDORINO (21) - has cosmetic forms
 	dw NidokingFramesPointers		; NIDOKING (22) - has cosmetic forms
-	dw 0					; CLEFAIRY (23) - no cosmetic forms
-	dw 0					; CLEFABLE (24) - no cosmetic forms
+	dw ClefairyFramesPointers					; CLEFAIRY (23) - has cosmetic forms
+	dw ClefableFramesPointers					; CLEFABLE (24) - has cosmetic forms
 	dw 0					; VULPIX (25) - no cosmetic forms
 	dw 0					; NINETALES (26) - no cosmetic forms
 	dw JigglypuffFramesPointers		; JIGGLYPUFF (27) - has cosmetic forms
@@ -113,8 +113,8 @@ CosmeticFormFramePointersTable:
 	dw ExeggutorFramesPointers	; EXEGGUTOR (67) - has cosmetic forms
 	dw CuboneFramesPointers	; CUBONE (68) - has cosmetic forms
 	dw MarowakFramesPointers	; MAROWAK (69) - has cosmetic forms
-	dw 0					; HITMONLEE (6a) - no cosmetic forms
-	dw 0					; HITMONCHAN (6b) - no cosmetic forms
+	dw HitmonleeFramesPointers					; HITMONLEE (6a) - has cosmetic forms
+	dw HitmonchanFramesPointers					; HITMONCHAN (6b) - has cosmetic forms
 	dw 0					; LICKITUNG (6c) - no cosmetic forms
 	dw KoffingFramesPointers		; KOFFING (6d) - has cosmetic forms
 	dw WeezingFramesPointers		; WEEZING (6e) - has cosmetic forms
@@ -131,9 +131,9 @@ CosmeticFormFramePointersTable:
 	dw StarmieFramesPointers		; STARMIE (79) - has cosmetic forms
 	dw 0					; MR__MIME (7a) - no cosmetic forms
 	dw 0					; SCYTHER (7b) - no cosmetic forms
-	dw 0					; JYNX (7c) - no cosmetic forms
-	dw 0					; ELECTABUZZ (7d) - no cosmetic forms
-	dw 0					; MAGMAR (7e) - no cosmetic forms
+	dw JynxFramesPointers					; JYNX (7c) - has cosmetic forms
+	dw ElectabuzzFramesPointers					; ELECTABUZZ (7d) - has cosmetic forms
+	dw MagmarFramesPointers					; MAGMAR (7e) - has cosmetic forms
 	dw 0					; PINSIR (7f) - no cosmetic forms
 	dw 0					; TAUROS (80) - no cosmetic forms
 	dw MagikarpFramesPointers		; MAGIKARP (81) - no cosmetic forms
@@ -180,7 +180,7 @@ CosmeticFormFramePointersTable:
 	dw 0					; CHINCHOU (aa) - no cosmetic forms
 	dw 0					; LANTURN (ab) - no cosmetic forms
 	dw PichuFramesPointers		; PICHU (ac) - has cosmetic forms
-	dw 0					; CLEFFA (ad) - no cosmetic forms
+	dw CleffaFramesPointers					; CLEFFA (ad) - has cosmetic forms
 	dw IgglybuffFramesPointers		; IGGLYBUFF (ae) - has cosmetic forms
 	dw TogepiFramesPointers		; TOGEPI (af) - has cosmetic forms
 	dw TogeticFramesPointers		; TOGETIC (b0) - has cosmetic forms
@@ -243,11 +243,11 @@ CosmeticFormFramePointersTable:
 	dw 0					; PORYGON2 (e9) - no cosmetic forms
 	dw 0					; STANTLER (ea) - no cosmetic forms
 	dw 0					; SMEARGLE (eb) - no cosmetic forms
-	dw 0					; TYROGUE (ec) - no cosmetic forms
-	dw 0					; HITMONTOP (ed) - no cosmetic forms
-	dw 0					; SMOOCHUM (ee) - no cosmetic forms
-	dw 0					; ELEKID (ef) - no cosmetic forms
-	dw 0					; MAGBY (f0) - no cosmetic forms
+	dw TyrogueFramesPointers					; TYROGUE (ec) - has cosmetic forms
+	dw HitmontopFramesPointers					; HITMONTOP (ed) - has cosmetic forms
+	dw SmoochumFramesPointers					; SMOOCHUM (ee) - has cosmetic forms
+	dw ElekidFramesPointers					; ELEKID (ef) - has cosmetic forms
+	dw MagbyFramesPointers					; MAGBY (f0) - has cosmetic forms
 	dw 0					; MILTANK (f1) - no cosmetic forms
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
@@ -701,3 +701,81 @@ TogeticFramesPointers:
 	dw TogeticPlainFrames
 	dw TogeticElekidFrames
 	assert_table_length NUM_TOGETIC_FORMS
+
+CleffaFramesPointers:
+	table_width 2
+	dw CleffaPlainFrames
+	dw CleffaBetaFrames
+	assert_table_length NUM_CLEFFA_FORMS
+
+ClefairyFramesPointers:
+	table_width 2
+	dw ClefairyPlainFrames
+	dw ClefairyRBFrames
+	assert_table_length NUM_CLEFAIRY_FORMS
+
+ClefableFramesPointers:
+	table_width 2
+	dw ClefablePlainFrames
+	dw ClefableRBFrames
+	assert_table_length NUM_CLEFABLE_FORMS
+
+SmoochumFramesPointers:
+	table_width 2
+	dw SmoochumPlainFrames
+	dw SmoochumBetaFrames
+	assert_table_length NUM_SMOOCHUM_FORMS
+
+JynxFramesPointers:
+	table_width 2
+	dw JynxPlainFrames
+	dw JynxRBFrames
+	assert_table_length NUM_JYNX_FORMS
+
+MagbyFramesPointers:
+	table_width 2
+	dw MagbyPlainFrames
+	dw MagbyBetaFrames
+	assert_table_length NUM_MAGBY_FORMS
+
+MagmarFramesPointers:
+	table_width 2
+	dw MagmarPlainFrames
+	dw MagmarRBFrames
+	assert_table_length NUM_MAGMAR_FORMS
+
+ElekidFramesPointers:
+	table_width 2
+	dw ElekidPlainFrames
+	dw ElekidBetaFrames
+	assert_table_length NUM_ELEKID_FORMS
+
+ElectabuzzFramesPointers:
+	table_width 2
+	dw ElectabuzzPlainFrames
+	dw ElectabuzzRBFrames
+	assert_table_length NUM_ELECTABUZZ_FORMS
+
+TyrogueFramesPointers:
+	table_width 2
+	dw TyroguePlainFrames
+	dw TyrogueBetaFrames
+	assert_table_length NUM_TYROGUE_FORMS
+
+HitmonleeFramesPointers:
+	table_width 2
+	dw HitmonleePlainFrames
+	dw HitmonleeRBFrames
+	assert_table_length NUM_HITMONLEE_FORMS
+
+HitmonchanFramesPointers:
+	table_width 2
+	dw HitmonchanPlainFrames
+	dw HitmonchanRBFrames
+	assert_table_length NUM_HITMONCHAN_FORMS
+
+HitmontopFramesPointers:
+	table_width 2
+	dw HitmontopPlainFrames
+	dw HitmontopBetaFrames
+	assert_table_length NUM_HITMONTOP_FORMS

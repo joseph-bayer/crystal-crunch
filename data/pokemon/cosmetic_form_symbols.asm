@@ -42,8 +42,8 @@ CosmeticFormSymbols::
 	dw NidoranMFormSymbols			; NIDORAN_M (20)
 	dw NidorinoFormSymbols			; NIDORINO (21)
 	dw NidokingFormSymbols			; NIDOKING (22)
-	dw 0					; CLEFAIRY (23)
-	dw 0					; CLEFABLE (24)
+	dw ClefairyFormSymbols					; CLEFAIRY (23)
+	dw ClefableFormSymbols					; CLEFABLE (24)
 	dw 0					; VULPIX (25)
 	dw 0					; NINETALES (26)
 	dw JigglypuffFormSymbols			; JIGGLYPUFF (27)
@@ -113,8 +113,8 @@ CosmeticFormSymbols::
 	dw ExeggutorFormSymbols	; EXEGGUTOR (67)
 	dw CuboneFormSymbols		; CUBONE (68)
 	dw MarowakFormSymbols		; MAROWAK (69)
-	dw 0					; HITMONLEE (6a)
-	dw 0					; HITMONCHAN (6b)
+	dw HitmonleeFormSymbols					; HITMONLEE (6a)
+	dw HitmonchanFormSymbols					; HITMONCHAN (6b)
 	dw 0					; LICKITUNG (6c)
 	dw KoffingFormSymbols			; KOFFING (6d)
 	dw WeezingFormSymbols			; WEEZING (6e)
@@ -131,9 +131,9 @@ CosmeticFormSymbols::
 	dw StarmieFormSymbols			; STARMIE (79)
 	dw 0					; MR__MIME (7a)
 	dw 0					; SCYTHER (7b)
-	dw 0					; JYNX (7c)
-	dw 0					; ELECTABUZZ (7d)
-	dw 0					; MAGMAR (7e)
+	dw JynxFormSymbols					; JYNX (7c)
+	dw ElectabuzzFormSymbols					; ELECTABUZZ (7d)
+	dw MagmarFormSymbols					; MAGMAR (7e)
 	dw 0					; PINSIR (7f)
 	dw 0					; TAUROS (80)
 	dw MagikarpFormSymbols			; MAGIKARP (81)
@@ -180,7 +180,7 @@ CosmeticFormSymbols::
 	dw 0					; CHINCHOU (aa)
 	dw 0					; LANTURN (ab)
 	dw PichuFormSymbols			; PICHU (ac)
-	dw 0					; CLEFFA (ad)
+	dw CleffaFormSymbols					; CLEFFA (ad)
 	dw IgglybuffFormSymbols			; IGGLYBUFF (ae)
 	dw 0					; TOGEPI (af)
 	dw 0					; TOGETIC (b0)
@@ -243,11 +243,11 @@ CosmeticFormSymbols::
 	dw 0					; PORYGON2 (e9)
 	dw 0					; STANTLER (ea)
 	dw 0					; SMEARGLE (eb)
-	dw 0					; TYROGUE (ec)
-	dw 0					; HITMONTOP (ed)
-	dw 0					; SMOOCHUM (ee)
-	dw 0					; ELEKID (ef)
-	dw 0					; MAGBY (f0)
+	dw TyrogueFormSymbols					; TYROGUE (ec)
+	dw HitmontopFormSymbols					; HITMONTOP (ed)
+	dw SmoochumFormSymbols					; SMOOCHUM (ee)
+	dw ElekidFormSymbols					; ELEKID (ef)
+	dw MagbyFormSymbols					; MAGBY (f0)
 	dw 0					; MILTANK (f1)
 	dw 0					; BLISSEY (f2)
 	dw 0					; RAIKOU (f3)
@@ -629,3 +629,80 @@ RaichuFormSymbols:
 	db "<CARTRIDGE>"
 	assert_table_length NUM_RAICHU_FORMS
 
+CleffaFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_CLEFFA_FORMS
+
+ClefairyFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_CLEFAIRY_FORMS
+
+ClefableFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_CLEFABLE_FORMS
+
+SmoochumFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SMOOCHUM_FORMS
+
+JynxFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_JYNX_FORMS
+
+MagbyFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MAGBY_FORMS
+
+MagmarFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MAGMAR_FORMS
+
+ElekidFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ELEKID_FORMS
+
+ElectabuzzFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ELECTABUZZ_FORMS
+
+TyrogueFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_TYROGUE_FORMS
+
+HitmonleeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_HITMONLEE_FORMS
+
+HitmonchanFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_HITMONCHAN_FORMS
+
+HitmontopFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_HITMONTOP_FORMS

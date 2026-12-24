@@ -58,9 +58,10 @@ _LoadOverworldMonIcon:
 	ld h, 0
 	add hl,hl
 	add hl, de
-	ld a, [hli]
-	ld e, a
-	ld d, [hl]
+	ld a, BANK(CosmeticFormIconPointersTable)
+	call GetFarWord
+	ld d, h
+	ld e, l
 	lb bc, BANK(CosmeticFormIconPointersTable), 8  ; The table, icon pointers, and icons are all in the same bank
 	pop hl
 	ret
@@ -676,9 +677,10 @@ endr
 	ld h, 0
 	add hl, hl
 	add hl, de
-	ld a, [hli]
-	ld e, a
-	ld d, [hl]
+	ld a, BANK(CosmeticFormIconPointersTable)
+	call GetFarWord
+	ld d, h
+	ld e, l
 	lb bc, BANK(CosmeticFormIconPointersTable), 8
 	pop hl
 

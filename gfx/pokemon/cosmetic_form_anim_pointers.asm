@@ -42,8 +42,8 @@ CosmeticFormAnimationPointerTable:
 	dw NidoranMAnimationPointers		; NIDORAN_M (20) - has cosmetic forms
 	dw NidorinoAnimationPointers		; NIDORINO (21) - has cosmetic forms
 	dw NidokingAnimationPointers		; NIDOKING (22) - has cosmetic forms
-	dw 0					; CLEFAIRY (23) - no cosmetic forms
-	dw 0					; CLEFABLE (24) - no cosmetic forms
+	dw ClefairyAnimationPointers					; CLEFAIRY (23) - has cosmetic forms
+	dw ClefableAnimationPointers					; CLEFABLE (24) - has cosmetic forms
 	dw 0					; VULPIX (25) - no cosmetic forms
 	dw 0					; NINETALES (26) - no cosmetic forms
 	dw JigglypuffAnimationPointers		; JIGGLYPUFF (27) - has cosmetic forms
@@ -113,8 +113,8 @@ CosmeticFormAnimationPointerTable:
 	dw ExeggutorAnimationPointers	; EXEGGUTOR (67) - has cosmetic forms
 	dw CuboneAnimationPointers	; CUBONE (68) - has cosmetic forms
 	dw MarowakAnimationPointers	; MAROWAK (69) - has cosmetic forms
-	dw 0					; HITMONLEE (6a) - no cosmetic forms
-	dw 0					; HITMONCHAN (6b) - no cosmetic forms
+	dw HitmonleeAnimationPointers					; HITMONLEE (6a) - has cosmetic forms
+	dw HitmonchanAnimationPointers					; HITMONCHAN (6b) - has cosmetic forms
 	dw 0					; LICKITUNG (6c) - no cosmetic forms
 	dw KoffingAnimationPointers		; KOFFING (6d) - has cosmetic forms
 	dw WeezingAnimationPointers		; WEEZING (6e) - has cosmetic forms
@@ -131,9 +131,9 @@ CosmeticFormAnimationPointerTable:
 	dw StarmieAnimationPointers		; STARMIE (79) - has cosmetic forms
 	dw 0					; MR__MIME (7a) - no cosmetic forms
 	dw 0					; SCYTHER (7b) - no cosmetic forms
-	dw 0					; JYNX (7c) - no cosmetic forms
-	dw 0					; ELECTABUZZ (7d) - no cosmetic forms
-	dw 0					; MAGMAR (7e) - no cosmetic forms
+	dw JynxAnimationPointers					; JYNX (7c) - has cosmetic forms
+	dw ElectabuzzAnimationPointers					; ELECTABUZZ (7d) - has cosmetic forms
+	dw MagmarAnimationPointers					; MAGMAR (7e) - has cosmetic forms
 	dw 0					; PINSIR (7f) - no cosmetic forms
 	dw 0					; TAUROS (80) - no cosmetic forms
 	dw MagikarpAnimationPointers		; MAGIKARP (81) - has cosmetic forms
@@ -180,7 +180,7 @@ CosmeticFormAnimationPointerTable:
 	dw 0					; CHINCHOU (aa) - no cosmetic forms
 	dw 0					; LANTURN (ab) - no cosmetic forms
 	dw PichuAnimationPointers		; PICHU (ac) - has cosmetic forms
-	dw 0					; CLEFFA (ad) - no cosmetic forms
+	dw CleffaAnimationPointers					; CLEFFA (ad) - has cosmetic forms
 	dw IgglybuffAnimationPointers		; IGGLYBUFF (ae) - has cosmetic forms
 	dw TogepiAnimationPointers		; TOGEPI (af) - has cosmetic forms
 	dw TogeticAnimationPointers		; TOGETIC (b0) - has cosmetic forms
@@ -243,11 +243,11 @@ CosmeticFormAnimationPointerTable:
 	dw 0					; PORYGON2 (e9) - no cosmetic forms
 	dw 0					; STANTLER (ea) - no cosmetic forms
 	dw 0					; SMEARGLE (eb) - no cosmetic forms
-	dw 0					; TYROGUE (ec) - no cosmetic forms
-	dw 0					; HITMONTOP (ed) - no cosmetic forms
-	dw 0					; SMOOCHUM (ee) - no cosmetic forms
-	dw 0					; ELEKID (ef) - no cosmetic forms
-	dw 0					; MAGBY (f0) - no cosmetic forms
+	dw TyrogueAnimationPointers					; TYROGUE (ec) - has cosmetic forms
+	dw HitmontopAnimationPointers					; HITMONTOP (ed) - has cosmetic forms
+	dw SmoochumAnimationPointers					; SMOOCHUM (ee) - has cosmetic forms
+	dw ElekidAnimationPointers					; ELEKID (ef) - has cosmetic forms
+	dw MagbyAnimationPointers					; MAGBY (f0) - has cosmetic forms
 	dw 0					; MILTANK (f1) - no cosmetic forms
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
@@ -303,8 +303,8 @@ CosmeticFormIdleAnimationPointers:
 	dw NidoranMAnimationIdlePointers		; NIDORAN_M (20) - has cosmetic forms
 	dw NidorinoAnimationIdlePointers		; NIDORINO (21) - has cosmetic forms
 	dw NidokingAnimationIdlePointers		; NIDOKING (22) - has cosmetic forms
-	dw 0                           		; CLEFAIRY (23) - no cosmetic forms
-	dw 0                           		; CLEFABLE (24) - no cosmetic forms
+	dw ClefairyAnimationIdlePointers                           		; CLEFAIRY (23) - has cosmetic forms
+	dw ClefableAnimationIdlePointers                           		; CLEFABLE (24) - has cosmetic forms
 	dw 0                           		; VULPIX (25) - no cosmetic forms
 	dw 0                           		; NINETALES (26) - no cosmetic forms
 	dw JigglypuffAnimationIdlePointers		; JIGGLYPUFF (27) - has cosmetic forms
@@ -374,8 +374,8 @@ CosmeticFormIdleAnimationPointers:
 	dw ExeggutorAnimationIdlePointers	; EXEGGUTOR (67) - has cosmetic forms
 	dw CuboneAnimationIdlePointers	; CUBONE (68) - has cosmetic forms
 	dw MarowakAnimationIdlePointers	; MAROWAK (69) - has cosmetic forms
-	dw 0                           		; HITMONLEE (6a) - no cosmetic forms
-	dw 0                           		; HITMONCHAN (6b) - no cosmetic forms
+	dw HitmonleeAnimationIdlePointers                           		; HITMONLEE (6a) - has cosmetic forms
+	dw HitmonchanAnimationIdlePointers                           		; HITMONCHAN (6b) - has cosmetic forms
 	dw 0                           		; LICKITUNG (6c) - no cosmetic forms
 	dw KoffingAnimationIdlePointers		; KOFFING (6d) - has cosmetic forms
 	dw WeezingAnimationIdlePointers		; WEEZING (6e) - has cosmetic forms
@@ -392,9 +392,9 @@ CosmeticFormIdleAnimationPointers:
 	dw StarmieAnimationIdlePointers		; STARMIE (79) - has cosmetic forms
 	dw 0                           		; MR__MIME (7a) - no cosmetic forms
 	dw 0                           		; SCYTHER (7b) - no cosmetic forms
-	dw 0                           		; JYNX (7c) - no cosmetic forms
-	dw 0                           		; ELECTABUZZ (7d) - no cosmetic forms
-	dw 0                           		; MAGMAR (7e) - no cosmetic forms
+	dw JynxAnimationIdlePointers                           		; JYNX (7c) - has cosmetic forms
+	dw ElectabuzzAnimationIdlePointers                           		; ELECTABUZZ (7d) - has cosmetic forms
+	dw MagmarAnimationIdlePointers                           		; MAGMAR (7e) - has cosmetic forms
 	dw 0                           		; PINSIR (7f) - no cosmetic forms
 	dw 0                           		; TAUROS (80) - no cosmetic forms
 	dw MagikarpAnimationIdlePointers        ; MAGIKARP (81) - no cosmetic forms
@@ -441,7 +441,7 @@ CosmeticFormIdleAnimationPointers:
 	dw 0                           		; CHINCHOU (aa) - no cosmetic forms
 	dw 0                           		; LANTURN (ab) - no cosmetic forms
 	dw PichuAnimationIdlePointers		; PICHU (ac) - has cosmetic forms
-	dw 0                           		; CLEFFA (ad) - no cosmetic forms
+	dw CleffaAnimationIdlePointers                           		; CLEFFA (ad) - has cosmetic forms
 	dw IgglybuffAnimationIdlePointers		; IGGLYBUFF (ae) - has cosmetic forms
 	dw TogepiAnimationIdlePointers	; TOGEPI (af) - has cosmetic forms
 	dw TogeticAnimationIdlePointers	; TOGETIC (b0) - has cosmetic forms
@@ -504,11 +504,11 @@ CosmeticFormIdleAnimationPointers:
 	dw 0                           		; PORYGON2 (e9) - no cosmetic forms
 	dw 0                           		; STANTLER (ea) - no cosmetic forms
 	dw 0                           		; SMEARGLE (eb) - no cosmetic forms
-	dw 0                           		; TYROGUE (ec) - no cosmetic forms
-	dw 0                           		; HITMONTOP (ed) - no cosmetic forms
-	dw 0                           		; SMOOCHUM (ee) - no cosmetic forms
-	dw 0                           		; ELEKID (ef) - no cosmetic forms
-	dw 0                           		; MAGBY (f0) - no cosmetic forms
+	dw TyrogueAnimationIdlePointers                           		; TYROGUE (ec) - has cosmetic forms
+	dw HitmontopAnimationIdlePointers                           		; HITMONTOP (ed) - has cosmetic forms
+	dw SmoochumAnimationIdlePointers                           		; SMOOCHUM (ee) - has cosmetic forms
+	dw ElekidAnimationIdlePointers                           		; ELEKID (ef) - has cosmetic forms
+	dw MagbyAnimationIdlePointers                           		; MAGBY (f0) - has cosmetic forms
 	dw 0                           		; MILTANK (f1) - no cosmetic forms
 	dw 0                           		; BLISSEY (f2) - no cosmetic forms
 	dw 0                           		; RAIKOU (f3) - no cosmetic forms
@@ -1400,3 +1400,159 @@ TogeticAnimationIdlePointers:
 	dw TogeticPlainAnimationIdle
 	dw TogeticElekidAnimationIdle
 	assert_table_length NUM_TOGETIC_FORMS
+
+CleffaAnimationPointers:
+	table_width 2
+	dw CleffaPlainAnimation
+	dw CleffaBetaAnimation
+	assert_table_length NUM_CLEFFA_FORMS
+
+ClefairyAnimationPointers:
+	table_width 2
+	dw ClefairyPlainAnimation
+	dw ClefairyRBAnimation
+	assert_table_length NUM_CLEFAIRY_FORMS
+
+ClefableAnimationPointers:
+	table_width 2
+	dw ClefablePlainAnimation
+	dw ClefableRBAnimation
+	assert_table_length NUM_CLEFABLE_FORMS
+
+SmoochumAnimationPointers:
+	table_width 2
+	dw SmoochumPlainAnimation
+	dw SmoochumBetaAnimation
+	assert_table_length NUM_SMOOCHUM_FORMS
+
+JynxAnimationPointers:
+	table_width 2
+	dw JynxPlainAnimation
+	dw JynxRBAnimation
+	assert_table_length NUM_JYNX_FORMS
+
+MagbyAnimationPointers:
+	table_width 2
+	dw MagbyPlainAnimation
+	dw MagbyBetaAnimation
+	assert_table_length NUM_MAGBY_FORMS
+
+MagmarAnimationPointers:
+	table_width 2
+	dw MagmarPlainAnimation
+	dw MagmarRBAnimation
+	assert_table_length NUM_MAGMAR_FORMS
+
+ElekidAnimationPointers:
+	table_width 2
+	dw ElekidPlainAnimation
+	dw ElekidBetaAnimation
+	assert_table_length NUM_ELEKID_FORMS
+
+ElectabuzzAnimationPointers:
+	table_width 2
+	dw ElectabuzzPlainAnimation
+	dw ElectabuzzRBAnimation
+	assert_table_length NUM_ELECTABUZZ_FORMS
+
+TyrogueAnimationPointers:
+	table_width 2
+	dw TyroguePlainAnimation
+	dw TyrogueBetaAnimation
+	assert_table_length NUM_TYROGUE_FORMS
+
+HitmonleeAnimationPointers:
+	table_width 2
+	dw HitmonleePlainAnimation
+	dw HitmonleeRBAnimation
+	assert_table_length NUM_HITMONLEE_FORMS
+
+HitmonchanAnimationPointers:
+	table_width 2
+	dw HitmonchanPlainAnimation
+	dw HitmonchanRBAnimation
+	assert_table_length NUM_HITMONCHAN_FORMS
+
+HitmontopAnimationPointers:
+	table_width 2
+	dw HitmontopPlainAnimation
+	dw HitmontopBetaAnimation
+	assert_table_length NUM_HITMONTOP_FORMS
+
+CleffaAnimationIdlePointers:
+	table_width 2
+	dw CleffaPlainAnimationIdle
+	dw CleffaBetaAnimationIdle
+	assert_table_length NUM_CLEFFA_FORMS
+
+ClefairyAnimationIdlePointers:
+	table_width 2
+	dw ClefairyPlainAnimationIdle
+	dw ClefairyRBAnimationIdle
+	assert_table_length NUM_CLEFAIRY_FORMS
+
+ClefableAnimationIdlePointers:
+	table_width 2
+	dw ClefablePlainAnimationIdle
+	dw ClefableRBAnimationIdle
+	assert_table_length NUM_CLEFABLE_FORMS
+
+SmoochumAnimationIdlePointers:
+	table_width 2
+	dw SmoochumPlainAnimationIdle
+	dw SmoochumBetaAnimationIdle
+	assert_table_length NUM_SMOOCHUM_FORMS
+
+JynxAnimationIdlePointers:
+	table_width 2
+	dw JynxPlainAnimationIdle
+	dw JynxRBAnimationIdle
+	assert_table_length NUM_JYNX_FORMS
+
+MagbyAnimationIdlePointers:
+	table_width 2
+	dw MagbyPlainAnimationIdle
+	dw MagbyBetaAnimationIdle
+	assert_table_length NUM_MAGBY_FORMS
+
+MagmarAnimationIdlePointers:
+	table_width 2
+	dw MagmarPlainAnimationIdle
+	dw MagmarRBAnimationIdle
+	assert_table_length NUM_MAGMAR_FORMS
+
+ElekidAnimationIdlePointers:
+	table_width 2
+	dw ElekidPlainAnimationIdle
+	dw ElekidBetaAnimationIdle
+	assert_table_length NUM_ELEKID_FORMS
+
+ElectabuzzAnimationIdlePointers:
+	table_width 2
+	dw ElectabuzzPlainAnimationIdle
+	dw ElectabuzzRBAnimationIdle
+	assert_table_length NUM_ELECTABUZZ_FORMS
+
+TyrogueAnimationIdlePointers:
+	table_width 2
+	dw TyroguePlainAnimationIdle
+	dw TyrogueBetaAnimationIdle
+	assert_table_length NUM_TYROGUE_FORMS
+
+HitmonleeAnimationIdlePointers:
+	table_width 2
+	dw HitmonleePlainAnimationIdle
+	dw HitmonleeRBAnimationIdle
+	assert_table_length NUM_HITMONLEE_FORMS
+
+HitmonchanAnimationIdlePointers:
+	table_width 2
+	dw HitmonchanPlainAnimationIdle
+	dw HitmonchanRBAnimationIdle
+	assert_table_length NUM_HITMONCHAN_FORMS
+
+HitmontopAnimationIdlePointers:
+	table_width 2
+	dw HitmontopPlainAnimationIdle
+	dw HitmontopBetaAnimationIdle
+	assert_table_length NUM_HITMONTOP_FORMS

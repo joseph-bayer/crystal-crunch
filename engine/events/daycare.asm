@@ -1033,6 +1033,7 @@ Daycare_CheckElekidEggTogepi:
 ; 1 time in ELEKID_EGG_TOGEPI_DENOMINATOR an Elekid egg holds a Togepi in Elekid's pattern instead,
 ; which still looks like an Elekid egg (SpecialEggPatterns). No Togepi-line parent can be in the day
 ; care with an Electabuzz, so the form inheritance after this leaves the form alone.
+; Never from a beta Elekid or RB Electabuzz parent: that egg is a beta Elekid.
 ; in: a = the egg's species
 ; out: a = the egg's species; wEggMonForm = TOGEPI_ELEKID_FORM if it's the Togepi
 ; clobbers hl
@@ -1044,6 +1045,16 @@ Daycare_CheckElekidEggTogepi:
 	ld a, h
 	cp HIGH(ELEKID)
 	jr nz, .keep
+	ld a, [wBreedMon1Species]
+	ld h, a
+	ld a, [wBreedMon1Form]
+	call .IsBetaElekidLine
+	jr c, .keep
+	ld a, [wBreedMon2Species]
+	ld h, a
+	ld a, [wBreedMon2Form]
+	call .IsBetaElekidLine
+	jr c, .keep
 	ld a, ELEKID_EGG_TOGEPI_DENOMINATOR
 	call RandomRange
 	and a
@@ -1056,6 +1067,36 @@ Daycare_CheckElekidEggTogepi:
 
 .keep
 	pop af
+	ret
+
+.IsBetaElekidLine:
+; h = a parent's species, a = its form byte. Returns carry if it's a beta Elekid or an RB Electabuzz.
+	assert NUM_ELEKID_FORMS == 2 && NUM_ELECTABUZZ_FORMS == 2
+	assert ELEKID_BETA_FORM == ELECTABUZZ_RB_FORM
+	and FORM_MASK
+	cp ELEKID_BETA_FORM
+	jr nz, .not_beta
+	ld a, h
+	call GetPokemonIndexFromID
+	ld a, l
+	cp LOW(ELEKID)
+	jr nz, .not_elekid
+	ld a, h
+	cp HIGH(ELEKID)
+	jr z, .beta
+.not_elekid
+	ld a, l
+	cp LOW(ELECTABUZZ)
+	jr nz, .not_beta
+	ld a, h
+	cp HIGH(ELECTABUZZ)
+	jr nz, .not_beta
+.beta
+	scf
+	ret
+
+.not_beta
+	and a
 	ret
 
 ; Check if egg species requires special form inheritance (Scyther/Pinsir)
@@ -1229,6 +1270,11 @@ MultiFormEggTable:
 	dwb HORSEA,     HORSEA_RB_FORM       ; from RB Horsea or Seadra, or beta Kingdra
 	dwb PSYDUCK,    PSYDUCK_RB_FORM
 	dwb MAGIKARP,   MAGIKARP_RB_FORM     ; not XS or XL: those come from size at hatch
+	dwb CLEFFA,     CLEFFA_BETA_FORM     ; from RB Clefairy or Clefable
+	dwb SMOOCHUM,   SMOOCHUM_BETA_FORM   ; from RB Jynx
+	dwb MAGBY,      MAGBY_BETA_FORM      ; from RB Magmar
+	dwb ELEKID,     ELEKID_BETA_FORM     ; from RB Electabuzz; never the Togepi
+	dwb TYROGUE,    TYROGUE_BETA_FORM    ; from RB Hitmonlee or Hitmonchan, or beta Hitmontop
 	dwb TOGEPI,     TOGEPI_ELEKID_FORM   ; from a Togepi or Togetic in Elekid's pattern
 	dwb STARYU,     STARYU_RB_FORM
 	dwb AERODACTYL, AERODACTYL_RB_FORM

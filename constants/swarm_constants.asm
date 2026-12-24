@@ -92,6 +92,13 @@ DEF FIRST_STUDIED_SWARM EQU const_value
 	const SWARM_FARFETCH_D_RB  ; 31
 	const SWARM_CUBONE_RB      ; 32
 	const SWARM_EXEGGCUTE_RB   ; 33
+	const SWARM_CLEFAIRY_RB    ; 34
+	const SWARM_ELECTABUZZ_RB  ; 35
+	const SWARM_MAGMAR_RB      ; 36
+	const SWARM_JYNX_RB        ; 37
+	const SWARM_HITMONLEE_RB   ; 38
+	const SWARM_HITMONCHAN_RB  ; 39
+	const SWARM_HITMONTOP_BETA ; 40
 DEF NUM_SWARMS EQU const_value - 1
 
 ; How much of a swarming map's encounters the swarm takes. It substitutes into the map's own

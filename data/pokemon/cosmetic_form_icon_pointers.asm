@@ -180,7 +180,7 @@ CosmeticFormIconPointersTable:
 	dw 0					; CHINCHOU (aa) - no cosmetic forms
 	dw 0					; LANTURN (ab) - no cosmetic forms
 	dw PichuIconPointers			; PICHU (ac) - has cosmetic forms
-	dw 0					; CLEFFA (ad) - no cosmetic forms
+	dw CleffaIconPointers					; CLEFFA (ad) - has cosmetic forms
 	dw IgglybuffIconPointers		; IGGLYBUFF (ae) - has cosmetic forms
 	dw TogepiIconPointers		; TOGEPI (af) - has cosmetic forms
 	dw TogeticIconPointers		; TOGETIC (b0) - has cosmetic forms
@@ -243,11 +243,11 @@ CosmeticFormIconPointersTable:
 	dw 0					; PORYGON2 (e9) - no cosmetic forms
 	dw 0					; STANTLER (ea) - no cosmetic forms
 	dw 0					; SMEARGLE (eb) - no cosmetic forms
-	dw 0					; TYROGUE (ec) - no cosmetic forms
-	dw 0					; HITMONTOP (ed) - no cosmetic forms
-	dw 0					; SMOOCHUM (ee) - no cosmetic forms
-	dw 0					; ELEKID (ef) - no cosmetic forms
-	dw 0					; MAGBY (f0) - no cosmetic forms
+	dw TyrogueIconPointers					; TYROGUE (ec) - has cosmetic forms
+	dw HitmontopIconPointers					; HITMONTOP (ed) - has cosmetic forms
+	dw SmoochumIconPointers					; SMOOCHUM (ee) - has cosmetic forms
+	dw ElekidIconPointers					; ELEKID (ef) - has cosmetic forms
+	dw MagbyIconPointers					; MAGBY (f0) - has cosmetic forms
 	dw 0					; MILTANK (f1) - no cosmetic forms
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
@@ -293,6 +293,42 @@ PichuIconPointers:
 	dw PichuPlainIcon
 	dw PichuBetaIcon
 	assert_table_length NUM_PICHU_FORMS
+
+CleffaIconPointers:
+	table_width 2, CleffaIconPointers
+	dw CleffaPlainIcon
+	dw CleffaBetaIcon
+	assert_table_length NUM_CLEFFA_FORMS
+
+SmoochumIconPointers:
+	table_width 2, SmoochumIconPointers
+	dw SmoochumPlainIcon
+	dw SmoochumBetaIcon
+	assert_table_length NUM_SMOOCHUM_FORMS
+
+MagbyIconPointers:
+	table_width 2, MagbyIconPointers
+	dw MagbyPlainIcon
+	dw MagbyBetaIcon
+	assert_table_length NUM_MAGBY_FORMS
+
+ElekidIconPointers:
+	table_width 2, ElekidIconPointers
+	dw ElekidPlainIcon
+	dw ElekidBetaIcon
+	assert_table_length NUM_ELEKID_FORMS
+
+TyrogueIconPointers:
+	table_width 2, TyrogueIconPointers
+	dw TyroguePlainIcon
+	dw TyrogueBetaIcon
+	assert_table_length NUM_TYROGUE_FORMS
+
+HitmontopIconPointers:
+	table_width 2, HitmontopIconPointers
+	dw HitmontopPlainIcon
+	dw HitmontopBetaIcon
+	assert_table_length NUM_HITMONTOP_FORMS
 
 CloysterIconPointers:
 	table_width 2, CloysterIconPointers

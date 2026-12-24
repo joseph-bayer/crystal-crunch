@@ -42,8 +42,8 @@ CosmeticFormBitmaskPointersTable:
 	dw NidoranMBitmasksPointers		; NIDORAN_M (20) - has cosmetic forms
 	dw NidorinoBitmasksPointers		; NIDORINO (21) - has cosmetic forms
 	dw NidokingBitmasksPointers		; NIDOKING (22) - has cosmetic forms
-	dw 0					; CLEFAIRY (23) - no cosmetic forms
-	dw 0					; CLEFABLE (24) - no cosmetic forms
+	dw ClefairyBitmasksPointers					; CLEFAIRY (23) - has cosmetic forms
+	dw ClefableBitmasksPointers					; CLEFABLE (24) - has cosmetic forms
 	dw 0					; VULPIX (25) - no cosmetic forms
 	dw 0					; NINETALES (26) - no cosmetic forms
 	dw JigglypuffBitmasksPointers		; JIGGLYPUFF (27) - has cosmetic forms
@@ -113,8 +113,8 @@ CosmeticFormBitmaskPointersTable:
 	dw ExeggutorBitmasksPointers	; EXEGGUTOR (67) - has cosmetic forms
 	dw CuboneBitmasksPointers	; CUBONE (68) - has cosmetic forms
 	dw MarowakBitmasksPointers	; MAROWAK (69) - has cosmetic forms
-	dw 0					; HITMONLEE (6a) - no cosmetic forms
-	dw 0					; HITMONCHAN (6b) - no cosmetic forms
+	dw HitmonleeBitmasksPointers					; HITMONLEE (6a) - has cosmetic forms
+	dw HitmonchanBitmasksPointers					; HITMONCHAN (6b) - has cosmetic forms
 	dw 0					; LICKITUNG (6c) - no cosmetic forms
 	dw KoffingBitmasksPointers		; KOFFING (6d) - has cosmetic forms
 	dw WeezingBitmasksPointers		; WEEZING (6e) - has cosmetic forms
@@ -131,9 +131,9 @@ CosmeticFormBitmaskPointersTable:
 	dw StarmieBitmasksPointers		; STARMIE (79) - has cosmetic forms
 	dw 0					; MR__MIME (7a) - no cosmetic forms
 	dw 0					; SCYTHER (7b) - no cosmetic forms
-	dw 0					; JYNX (7c) - no cosmetic forms
-	dw 0					; ELECTABUZZ (7d) - no cosmetic forms
-	dw 0					; MAGMAR (7e) - no cosmetic forms
+	dw JynxBitmasksPointers					; JYNX (7c) - has cosmetic forms
+	dw ElectabuzzBitmasksPointers					; ELECTABUZZ (7d) - has cosmetic forms
+	dw MagmarBitmasksPointers					; MAGMAR (7e) - has cosmetic forms
 	dw 0					; PINSIR (7f) - no cosmetic forms
 	dw 0					; TAUROS (80) - no cosmetic forms
 	dw MagikarpBitmasksPointers		; MAGIKARP (81) - no cosmetic forms
@@ -180,7 +180,7 @@ CosmeticFormBitmaskPointersTable:
 	dw 0					; CHINCHOU (aa) - no cosmetic forms
 	dw 0					; LANTURN (ab) - no cosmetic forms
 	dw PichuBitmasksPointers		; PICHU (ac) - has cosmetic forms
-	dw 0					; CLEFFA (ad) - no cosmetic forms
+	dw CleffaBitmasksPointers					; CLEFFA (ad) - has cosmetic forms
 	dw IgglybuffBitmasksPointers		; IGGLYBUFF (ae) - has cosmetic forms
 	dw TogepiBitmasksPointers		; TOGEPI (af) - has cosmetic forms
 	dw TogeticBitmasksPointers		; TOGETIC (b0) - has cosmetic forms
@@ -243,11 +243,11 @@ CosmeticFormBitmaskPointersTable:
 	dw 0					; PORYGON2 (e9) - no cosmetic forms
 	dw 0					; STANTLER (ea) - no cosmetic forms
 	dw 0					; SMEARGLE (eb) - no cosmetic forms
-	dw 0					; TYROGUE (ec) - no cosmetic forms
-	dw 0					; HITMONTOP (ed) - no cosmetic forms
-	dw 0					; SMOOCHUM (ee) - no cosmetic forms
-	dw 0					; ELEKID (ef) - no cosmetic forms
-	dw 0					; MAGBY (f0) - no cosmetic forms
+	dw TyrogueBitmasksPointers					; TYROGUE (ec) - has cosmetic forms
+	dw HitmontopBitmasksPointers					; HITMONTOP (ed) - has cosmetic forms
+	dw SmoochumBitmasksPointers					; SMOOCHUM (ee) - has cosmetic forms
+	dw ElekidBitmasksPointers					; ELEKID (ef) - has cosmetic forms
+	dw MagbyBitmasksPointers					; MAGBY (f0) - has cosmetic forms
 	dw 0					; MILTANK (f1) - no cosmetic forms
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
@@ -701,3 +701,81 @@ TogeticBitmasksPointers:
 	dw TogeticPlainBitmask
 	dw TogeticElekidBitmask
 	assert_table_length NUM_TOGETIC_FORMS
+
+CleffaBitmasksPointers:
+	table_width 2
+	dw CleffaPlainBitmask
+	dw CleffaBetaBitmask
+	assert_table_length NUM_CLEFFA_FORMS
+
+ClefairyBitmasksPointers:
+	table_width 2
+	dw ClefairyPlainBitmask
+	dw ClefairyRBBitmask
+	assert_table_length NUM_CLEFAIRY_FORMS
+
+ClefableBitmasksPointers:
+	table_width 2
+	dw ClefablePlainBitmask
+	dw ClefableRBBitmask
+	assert_table_length NUM_CLEFABLE_FORMS
+
+SmoochumBitmasksPointers:
+	table_width 2
+	dw SmoochumPlainBitmask
+	dw SmoochumBetaBitmask
+	assert_table_length NUM_SMOOCHUM_FORMS
+
+JynxBitmasksPointers:
+	table_width 2
+	dw JynxPlainBitmask
+	dw JynxRBBitmask
+	assert_table_length NUM_JYNX_FORMS
+
+MagbyBitmasksPointers:
+	table_width 2
+	dw MagbyPlainBitmask
+	dw MagbyBetaBitmask
+	assert_table_length NUM_MAGBY_FORMS
+
+MagmarBitmasksPointers:
+	table_width 2
+	dw MagmarPlainBitmask
+	dw MagmarRBBitmask
+	assert_table_length NUM_MAGMAR_FORMS
+
+ElekidBitmasksPointers:
+	table_width 2
+	dw ElekidPlainBitmask
+	dw ElekidBetaBitmask
+	assert_table_length NUM_ELEKID_FORMS
+
+ElectabuzzBitmasksPointers:
+	table_width 2
+	dw ElectabuzzPlainBitmask
+	dw ElectabuzzRBBitmask
+	assert_table_length NUM_ELECTABUZZ_FORMS
+
+TyrogueBitmasksPointers:
+	table_width 2
+	dw TyroguePlainBitmask
+	dw TyrogueBetaBitmask
+	assert_table_length NUM_TYROGUE_FORMS
+
+HitmonleeBitmasksPointers:
+	table_width 2
+	dw HitmonleePlainBitmask
+	dw HitmonleeRBBitmask
+	assert_table_length NUM_HITMONLEE_FORMS
+
+HitmonchanBitmasksPointers:
+	table_width 2
+	dw HitmonchanPlainBitmask
+	dw HitmonchanRBBitmask
+	assert_table_length NUM_HITMONCHAN_FORMS
+
+HitmontopBitmasksPointers:
+	table_width 2
+	dw HitmontopPlainBitmask
+	dw HitmontopBetaBitmask
+	assert_table_length NUM_HITMONTOP_FORMS

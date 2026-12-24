@@ -776,6 +776,99 @@ DEF NUM_TOGEPI_FORMS EQU const_value ; 2
 DEF NUM_TOGETIC_FORMS EQU const_value ; 2
 	assert TOGEPI_ELEKID_FORM == TOGETIC_ELEKID_FORM, "evolution keeps the form number"
 
+; Cleffa forms
+; Numbered in parallel with Clefairy's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const CLEFFA_PLAIN_FORM ; 0
+  const CLEFFA_BETA_FORM ; 1 -- its Spaceworld beta sprite
+DEF NUM_CLEFFA_FORMS EQU const_value ; 2
+
+; Clefairy forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const CLEFAIRY_PLAIN_FORM ; 0
+  const CLEFAIRY_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_CLEFAIRY_FORMS EQU const_value ; 2
+
+; Clefable forms
+; Numbered in parallel with Clefairy's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const CLEFABLE_PLAIN_FORM ; 0
+  const CLEFABLE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_CLEFABLE_FORMS EQU const_value ; 2
+
+; Smoochum forms
+; Numbered in parallel with Jynx's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const SMOOCHUM_PLAIN_FORM ; 0
+  const SMOOCHUM_BETA_FORM ; 1 -- its Spaceworld beta sprite
+DEF NUM_SMOOCHUM_FORMS EQU const_value ; 2
+
+; Jynx forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const JYNX_PLAIN_FORM ; 0
+  const JYNX_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_JYNX_FORMS EQU const_value ; 2
+
+; Magby forms
+; Numbered in parallel with Magmar's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const MAGBY_PLAIN_FORM ; 0
+  const MAGBY_BETA_FORM ; 1 -- its Spaceworld beta sprite
+DEF NUM_MAGBY_FORMS EQU const_value ; 2
+
+; Magmar forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MAGMAR_PLAIN_FORM ; 0
+  const MAGMAR_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MAGMAR_FORMS EQU const_value ; 2
+
+; Elekid forms
+; Numbered in parallel with Electabuzz's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const ELEKID_PLAIN_FORM ; 0
+  const ELEKID_BETA_FORM ; 1 -- its Spaceworld beta sprite
+DEF NUM_ELEKID_FORMS EQU const_value ; 2
+
+; Electabuzz forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const ELECTABUZZ_PLAIN_FORM ; 0
+  const ELECTABUZZ_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ELECTABUZZ_FORMS EQU const_value ; 2
+
+; Tyrogue forms
+; Numbered in parallel with its evolutions', so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const TYROGUE_PLAIN_FORM ; 0
+  const TYROGUE_BETA_FORM ; 1 -- its Spaceworld beta sprite
+DEF NUM_TYROGUE_FORMS EQU const_value ; 2
+
+; Hitmonlee forms
+; Numbered in parallel with Tyrogue's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const HITMONLEE_PLAIN_FORM ; 0
+  const HITMONLEE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_HITMONLEE_FORMS EQU const_value ; 2
+
+; Hitmonchan forms
+; Numbered in parallel with Tyrogue's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const HITMONCHAN_PLAIN_FORM ; 0
+  const HITMONCHAN_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_HITMONCHAN_FORMS EQU const_value ; 2
+
+; Hitmontop forms
+; Numbered in parallel with Tyrogue's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const HITMONTOP_PLAIN_FORM ; 0
+  const HITMONTOP_BETA_FORM ; 1 -- its Spaceworld beta sprite
+DEF NUM_HITMONTOP_FORMS EQU const_value ; 2
+
+	assert CLEFFA_BETA_FORM == CLEFAIRY_RB_FORM && CLEFAIRY_RB_FORM == CLEFABLE_RB_FORM, "evolution keeps the form number"
+	assert SMOOCHUM_BETA_FORM == JYNX_RB_FORM, "evolution keeps the form number"
+	assert MAGBY_BETA_FORM == MAGMAR_RB_FORM, "evolution keeps the form number"
+	assert ELEKID_BETA_FORM == ELECTABUZZ_RB_FORM, "evolution keeps the form number"
+	assert TYROGUE_BETA_FORM == HITMONLEE_RB_FORM && TYROGUE_BETA_FORM == HITMONCHAN_RB_FORM && TYROGUE_BETA_FORM == HITMONTOP_BETA_FORM, "evolution keeps the form number"
+
 ; Egg patterns: which egg graphics an egg is drawn with, picked by the species and form inside
 ; (see SpecialEggPatterns). A pattern stands where a form number would in the EGG rows of the cosmetic
 ; tables, so it must fit in FORM_MASK.

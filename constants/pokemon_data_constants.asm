@@ -215,6 +215,9 @@ assert !(HP_TYPE_MASK & HP_LEVEL_MASK), "HP_TYPE_MASK overlaps HP_LEVEL_MASK"
 ; An Elekid egg from the day care holds a Togepi in Elekid's pattern 1 time in this many.
 DEF ELEKID_EGG_TOGEPI_DENOMINATOR EQU 50
 
+; This many Odd Eggs in 256 are shiny (about 14%, as in Crystal), never in alternate colors.
+DEF ODD_EGG_SHINY_NUMERATOR EQU 36 ; 36/256 = 14.1%
+
 ; These numerators are used after a 1/256 check, resulting in a denominator of 65536.
 DEF SHINY_NUMERATOR EQU 8 ; 8/65536 = 1/8192
 DEF GIFT_SHINY_NUMERATOR EQU 128 ; 128/65536 = 1/512

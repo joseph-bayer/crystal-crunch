@@ -17,3 +17,15 @@ TentacruelDimensions:
 GravelerDimensions:
 	INCBIN "gfx/pokemon/graveler/front.dimensions"		; index 0: GRAVELER_PLAIN
 	INCBIN "gfx/pokemon/graveler_rb/front.dimensions"	; index 1: GRAVELER_RB
+
+SmoochumDimensions:
+	INCBIN "gfx/pokemon/smoochum/front.dimensions"	; index 0: SMOOCHUM_PLAIN
+	INCBIN "gfx/pokemon/smoochum_beta/front.dimensions"	; index 1: SMOOCHUM_BETA
+
+ElekidDimensions:
+	INCBIN "gfx/pokemon/elekid/front.dimensions"	; index 0: ELEKID_PLAIN
+	INCBIN "gfx/pokemon/elekid_beta/front.dimensions"	; index 1: ELEKID_BETA
+
+HitmonchanDimensions:
+	INCBIN "gfx/pokemon/hitmonchan/front.dimensions"	; index 0: HITMONCHAN_PLAIN
+	INCBIN "gfx/pokemon/hitmonchan_rb/front.dimensions"	; index 1: HITMONCHAN_RB

@@ -202,7 +202,7 @@ Start the game with the partner you want, using the **[Crystal Crunch Starter In
 
 <img src="screenshots/24-rb-mon-stats.png">
 
-Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like they came from Red and Blue - one special stat, no gender.
+Red/Blue and beta forms play like they came from Red and Blue - one special stat, no gender.
 - To see how breeding works with Red/Blue Pokémon, see [spoilers.md](spoilers.md#breeding-redblue-pokémon).
 
 </details>
@@ -390,7 +390,7 @@ Red/Blue forms, and the beta Pichu, Igglybuff, Crobat and Kingdra, play like the
 - The Day-Care Man stands outside the fence when an egg is ready.
 - Hatched Pokémon show a Poké Ball as the ball they were caught in.
 - Updated the Route 34 map to remove the grass patch in the egg hatching path.
-- The Odd Egg's odds of each kind of Pokémon are more even.
+- The Odd Egg holds a beta baby: Smoochum, Magby, Elekid and Tyrogue are each twice as likely as Pichu, Cleffa and Igglybuff.
 - Removed the trainer ID penalty (same trainer IDs no longer reduce egg generation chance).
 - Simplified and improved egg generation rates:
 
@@ -537,7 +537,7 @@ If you hit a bug, please mention which emulator you're using when you report it.
 - Bug Catching Contest **1/512**
 - Alternate shinies: when a Pokémon has been determined to be shiny, there is a 1/5 chance it will be an alternate shiny instead.
 - Celebi **1/512**, rolled just before it appears at the Ilex Forest shrine, so a shiny Celebi is shiny in the scene before the battle too.
-- Odd Egg **always shiny**
+- Odd Egg **9/64** (about 14%, as in the original Crystal), never an alternate shiny
 - Eggs
 
   | Parent Shininess | Odds |

@@ -51,3 +51,17 @@ TogeticElekidIcon:: INCBIN "gfx/icons/togetic_elekid.2bpp"
 EggPlainIcon::  INCBIN "gfx/icons/egg.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
 EggElekidIcon:: INCBIN "gfx/icons/egg_elekid.2bpp"
 EggTogepiIcon:: INCBIN "gfx/icons/egg_togepi.2bpp" ; for now a copy of the Elekid egg's
+
+; The Odd Egg's beta babies and their Red/Blue evolutions
+CleffaPlainIcon:: INCBIN "gfx/icons/cleffa.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
+CleffaBetaIcon::  INCBIN "gfx/icons/cleffa_beta.2bpp"
+SmoochumPlainIcon:: INCBIN "gfx/icons/smoochum.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
+SmoochumBetaIcon::  INCBIN "gfx/icons/smoochum_beta.2bpp"
+MagbyPlainIcon:: INCBIN "gfx/icons/magby.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
+MagbyBetaIcon::  INCBIN "gfx/icons/magby_beta.2bpp"
+ElekidPlainIcon:: INCBIN "gfx/icons/elekid.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
+ElekidBetaIcon::  INCBIN "gfx/icons/elekid_beta.2bpp"
+TyroguePlainIcon:: INCBIN "gfx/icons/tyrogue.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
+TyrogueBetaIcon::  INCBIN "gfx/icons/tyrogue_beta.2bpp"
+HitmontopPlainIcon:: INCBIN "gfx/icons/hitmontop.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
+HitmontopBetaIcon::  INCBIN "gfx/icons/hitmontop_beta.2bpp"

@@ -42,8 +42,8 @@ CosmeticFormPicPointersTable::
 	dw NidoranMPicPointers		; NIDORAN_M (20) - has cosmetic forms
 	dw NidorinoPicPointers		; NIDORINO (21) - has cosmetic forms
 	dw NidokingPicPointers		; NIDOKING (22) - has cosmetic forms
-	dw 0					; CLEFAIRY (23) - no cosmetic forms
-	dw 0					; CLEFABLE (24) - no cosmetic forms
+	dw ClefairyPicPointers					; CLEFAIRY (23) - has cosmetic forms
+	dw ClefablePicPointers					; CLEFABLE (24) - has cosmetic forms
 	dw 0					; VULPIX (25) - no cosmetic forms
 	dw 0					; NINETALES (26) - no cosmetic forms
 	dw JigglypuffPicPointers		; JIGGLYPUFF (27) - has cosmetic forms
@@ -113,8 +113,8 @@ CosmeticFormPicPointersTable::
 	dw ExeggutorPicPointers	; EXEGGUTOR (67) - has cosmetic forms
 	dw CubonePicPointers		; CUBONE (68) - has cosmetic forms
 	dw MarowakPicPointers		; MAROWAK (69) - has cosmetic forms
-	dw 0					; HITMONLEE (6a) - no cosmetic forms
-	dw 0					; HITMONCHAN (6b) - no cosmetic forms
+	dw HitmonleePicPointers					; HITMONLEE (6a) - has cosmetic forms
+	dw HitmonchanPicPointers					; HITMONCHAN (6b) - has cosmetic forms
 	dw 0					; LICKITUNG (6c) - no cosmetic forms
 	dw KoffingPicPointers		; KOFFING (6d) - has cosmetic forms
 	dw WeezingPicPointers			; WEEZING (6e) - has cosmetic forms
@@ -131,9 +131,9 @@ CosmeticFormPicPointersTable::
 	dw StarmiePicPointers		; STARMIE (79) - has cosmetic forms
 	dw 0					; MR__MIME (7a) - no cosmetic forms
 	dw 0					; SCYTHER (7b) - no cosmetic forms
-	dw 0					; JYNX (7c) - no cosmetic forms
-	dw 0					; ELECTABUZZ (7d) - no cosmetic forms
-	dw 0					; MAGMAR (7e) - no cosmetic forms
+	dw JynxPicPointers					; JYNX (7c) - has cosmetic forms
+	dw ElectabuzzPicPointers					; ELECTABUZZ (7d) - has cosmetic forms
+	dw MagmarPicPointers					; MAGMAR (7e) - has cosmetic forms
 	dw 0					; PINSIR (7f) - no cosmetic forms
 	dw 0					; TAUROS (80) - no cosmetic forms
 	dw MagikarpPicPointers			; MAGIKARP (81) - no cosmetic forms
@@ -180,7 +180,7 @@ CosmeticFormPicPointersTable::
 	dw 0					; CHINCHOU (aa) - no cosmetic forms
 	dw 0					; LANTURN (ab) - no cosmetic forms
 	dw PichuPicPointers		; PICHU (ac) - has cosmetic forms
-	dw 0					; CLEFFA (ad) - no cosmetic forms
+	dw CleffaPicPointers					; CLEFFA (ad) - has cosmetic forms
 	dw IgglybuffPicPointers		; IGGLYBUFF (ae) - has cosmetic forms
 	dw TogepiPicPointers		; TOGEPI (af) - has cosmetic forms
 	dw TogeticPicPointers		; TOGETIC (b0) - has cosmetic forms
@@ -243,11 +243,11 @@ CosmeticFormPicPointersTable::
 	dw 0					; PORYGON2 (e9) - no cosmetic forms
 	dw 0					; STANTLER (ea) - no cosmetic forms
 	dw 0					; SMEARGLE (eb) - no cosmetic forms
-	dw 0					; TYROGUE (ec) - no cosmetic forms
-	dw 0					; HITMONTOP (ed) - no cosmetic forms
-	dw 0					; SMOOCHUM (ee) - no cosmetic forms
-	dw 0					; ELEKID (ef) - no cosmetic forms
-	dw 0					; MAGBY (f0) - no cosmetic forms
+	dw TyroguePicPointers					; TYROGUE (ec) - has cosmetic forms
+	dw HitmontopPicPointers					; HITMONTOP (ed) - has cosmetic forms
+	dw SmoochumPicPointers					; SMOOCHUM (ee) - has cosmetic forms
+	dw ElekidPicPointers					; ELEKID (ef) - has cosmetic forms
+	dw MagbyPicPointers					; MAGBY (f0) - has cosmetic forms
 	dw 0					; MILTANK (f1) - no cosmetic forms
 	dw 0					; BLISSEY (f2) - no cosmetic forms
 	dw 0					; RAIKOU (f3) - no cosmetic forms
@@ -950,3 +950,120 @@ TogeticPicPointers::
 	dba TogeticElekidFrontpic
 	dba TogeticElekidBackpic
 	assert_table_length NUM_TOGETIC_FORMS
+
+CleffaPicPointers::
+; entries correspond to Cleffa's forms, two apiece
+	table_width 3 * 2
+	dba CleffaFrontpic
+	dba CleffaBackpic
+	dba CleffaBetaFrontpic
+	dba CleffaBetaBackpic
+	assert_table_length NUM_CLEFFA_FORMS
+
+ClefairyPicPointers::
+; entries correspond to Clefairy's forms, two apiece
+	table_width 3 * 2
+	dba ClefairyFrontpic
+	dba ClefairyBackpic
+	dba ClefairyRBFrontpic
+	dba ClefairyRBBackpic
+	assert_table_length NUM_CLEFAIRY_FORMS
+
+ClefablePicPointers::
+; entries correspond to Clefable's forms, two apiece
+	table_width 3 * 2
+	dba ClefableFrontpic
+	dba ClefableBackpic
+	dba ClefableRBFrontpic
+	dba ClefableRBBackpic
+	assert_table_length NUM_CLEFABLE_FORMS
+
+SmoochumPicPointers::
+; entries correspond to Smoochum's forms, two apiece
+	table_width 3 * 2
+	dba SmoochumFrontpic
+	dba SmoochumBackpic
+	dba SmoochumBetaFrontpic
+	dba SmoochumBetaBackpic
+	assert_table_length NUM_SMOOCHUM_FORMS
+
+JynxPicPointers::
+; entries correspond to Jynx's forms, two apiece
+	table_width 3 * 2
+	dba JynxFrontpic
+	dba JynxBackpic
+	dba JynxRBFrontpic
+	dba JynxRBBackpic
+	assert_table_length NUM_JYNX_FORMS
+
+MagbyPicPointers::
+; entries correspond to Magby's forms, two apiece
+	table_width 3 * 2
+	dba MagbyFrontpic
+	dba MagbyBackpic
+	dba MagbyBetaFrontpic
+	dba MagbyBetaBackpic
+	assert_table_length NUM_MAGBY_FORMS
+
+MagmarPicPointers::
+; entries correspond to Magmar's forms, two apiece
+	table_width 3 * 2
+	dba MagmarFrontpic
+	dba MagmarBackpic
+	dba MagmarRBFrontpic
+	dba MagmarRBBackpic
+	assert_table_length NUM_MAGMAR_FORMS
+
+ElekidPicPointers::
+; entries correspond to Elekid's forms, two apiece
+	table_width 3 * 2
+	dba ElekidFrontpic
+	dba ElekidBackpic
+	dba ElekidBetaFrontpic
+	dba ElekidBetaBackpic
+	assert_table_length NUM_ELEKID_FORMS
+
+ElectabuzzPicPointers::
+; entries correspond to Electabuzz's forms, two apiece
+	table_width 3 * 2
+	dba ElectabuzzFrontpic
+	dba ElectabuzzBackpic
+	dba ElectabuzzRBFrontpic
+	dba ElectabuzzRBBackpic
+	assert_table_length NUM_ELECTABUZZ_FORMS
+
+TyroguePicPointers::
+; entries correspond to Tyrogue's forms, two apiece
+	table_width 3 * 2
+	dba TyrogueFrontpic
+	dba TyrogueBackpic
+	dba TyrogueBetaFrontpic
+	dba TyrogueBetaBackpic
+	assert_table_length NUM_TYROGUE_FORMS
+
+HitmonleePicPointers::
+; entries correspond to Hitmonlee's forms, two apiece
+	table_width 3 * 2
+	dba HitmonleeFrontpic
+	dba HitmonleeBackpic
+	dba HitmonleeRBFrontpic
+	dba HitmonleeRBBackpic
+	assert_table_length NUM_HITMONLEE_FORMS
+
+HitmonchanPicPointers::
+; entries correspond to Hitmonchan's forms, two apiece
+	table_width 3 * 2
+	dba HitmonchanFrontpic
+	dba HitmonchanBackpic
+	dba HitmonchanRBFrontpic
+	dba HitmonchanRBBackpic
+	assert_table_length NUM_HITMONCHAN_FORMS
+
+HitmontopPicPointers::
+; entries correspond to Hitmontop's forms, two apiece
+	table_width 3 * 2
+	dba HitmontopFrontpic
+	dba HitmontopBackpic
+	dba HitmontopBetaFrontpic
+	dba HitmontopBetaBackpic
+	assert_table_length NUM_HITMONTOP_FORMS

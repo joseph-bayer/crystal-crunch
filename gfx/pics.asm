@@ -890,3 +890,34 @@ TogeticElekidBackpic:  INCBIN "gfx/pokemon/togetic_elekid/back.2bpp.lz"
 
 ; The Kimono Girls together, in the Open League
 KimonoGirlsPic: INCBIN "gfx/trainers/kimono_girls.2bpp.lz"
+
+
+SECTION "Pics 25", ROMX
+
+; The Odd Egg's beta babies and their Red/Blue evolutions
+CleffaBetaFrontpic: INCBIN "gfx/pokemon/cleffa_beta/front.animated.2bpp.lz"
+CleffaBetaBackpic:  INCBIN "gfx/pokemon/cleffa_beta/back.2bpp.lz"
+ClefairyRBFrontpic: INCBIN "gfx/pokemon/clefairy_rb/front.animated.2bpp.lz"
+ClefairyRBBackpic:  INCBIN "gfx/pokemon/clefairy_rb/back.2bpp.lz"
+ClefableRBFrontpic: INCBIN "gfx/pokemon/clefable_rb/front.animated.2bpp.lz"
+ClefableRBBackpic:  INCBIN "gfx/pokemon/clefable_rb/back.2bpp.lz"
+SmoochumBetaFrontpic: INCBIN "gfx/pokemon/smoochum_beta/front.animated.2bpp.lz"
+SmoochumBetaBackpic:  INCBIN "gfx/pokemon/smoochum_beta/back.2bpp.lz"
+JynxRBFrontpic: INCBIN "gfx/pokemon/jynx_rb/front.animated.2bpp.lz"
+JynxRBBackpic:  INCBIN "gfx/pokemon/jynx_rb/back.2bpp.lz"
+MagbyBetaFrontpic: INCBIN "gfx/pokemon/magby_beta/front.animated.2bpp.lz"
+MagbyBetaBackpic:  INCBIN "gfx/pokemon/magby_beta/back.2bpp.lz"
+MagmarRBFrontpic: INCBIN "gfx/pokemon/magmar_rb/front.animated.2bpp.lz"
+MagmarRBBackpic:  INCBIN "gfx/pokemon/magmar_rb/back.2bpp.lz"
+ElekidBetaFrontpic: INCBIN "gfx/pokemon/elekid_beta/front.animated.2bpp.lz"
+ElekidBetaBackpic:  INCBIN "gfx/pokemon/elekid_beta/back.2bpp.lz"
+ElectabuzzRBFrontpic: INCBIN "gfx/pokemon/electabuzz_rb/front.animated.2bpp.lz"
+ElectabuzzRBBackpic:  INCBIN "gfx/pokemon/electabuzz_rb/back.2bpp.lz"
+TyrogueBetaFrontpic: INCBIN "gfx/pokemon/tyrogue_beta/front.animated.2bpp.lz"
+TyrogueBetaBackpic:  INCBIN "gfx/pokemon/tyrogue_beta/back.2bpp.lz"
+HitmonleeRBFrontpic: INCBIN "gfx/pokemon/hitmonlee_rb/front.animated.2bpp.lz"
+HitmonleeRBBackpic:  INCBIN "gfx/pokemon/hitmonlee_rb/back.2bpp.lz"
+HitmonchanRBFrontpic: INCBIN "gfx/pokemon/hitmonchan_rb/front.animated.2bpp.lz"
+HitmonchanRBBackpic:  INCBIN "gfx/pokemon/hitmonchan_rb/back.2bpp.lz"
+HitmontopBetaFrontpic: INCBIN "gfx/pokemon/hitmontop_beta/front.animated.2bpp.lz"
+HitmontopBetaBackpic:  INCBIN "gfx/pokemon/hitmontop_beta/back.2bpp.lz"

@@ -1,8 +1,10 @@
 DEF NUM_ODD_EGGS EQU 7
+DEF ODD_EGG_WEIGHT_TOTAL EQU 11
 
 MACRO prob
+; a species' weight, out of ODD_EGG_WEIGHT_TOTAL
 	DEF prob_total += \1
-	dw prob_total * $ffff / 100
+	dw prob_total * $ffff / ODD_EGG_WEIGHT_TOTAL
 ENDM
 
 OddEggProbabilities:
@@ -10,21 +12,21 @@ OddEggProbabilities:
 	table_width 2
 DEF prob_total = 0
 ; Pichu
-	prob 14
+	prob 1
 ; Cleffa
-	prob 14
+	prob 1
 ; Igglybuff
-	prob 14
+	prob 1
 ; Smoochum
-	prob 14
+	prob 2
 ; Magby
-	prob 14
+	prob 2
 ; Elekid
-	prob 15
+	prob 2
 ; Tyrogue
-	prob 15
+	prob 2
 	assert_table_length NUM_ODD_EGGS
-	assert prob_total == 100, "OddEggProbabilities do not sum to 100%!"
+	assert prob_total == ODD_EGG_WEIGHT_TOTAL, "OddEggProbabilities do not add up to ODD_EGG_WEIGHT_TOTAL"
 
 OddEggSpecies:
 	table_width 2
@@ -49,7 +51,7 @@ OddEggMoves:
 OddEggs:
 	table_width NICKNAMED_MON_STRUCT_LENGTH
 
-  ; Shiny Pichu
+  ; Beta Pichu
 	db 0 ; Species, will be filled on load
 	db NO_ITEM
 	db 0, 0, 0, 0 ; Moves, will be filled on load
@@ -57,7 +59,7 @@ OddEggs:
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
 	db 0, 0; padding
-	db %10000000 ; form - shiny
+	db PICHU_BETA_FORM ; form; _GiveOddEgg rolls its shininess
 	db %00000011 ; caught ball TODO: change to something fun!
 	dn 2, 10, 10, 10 ; DVs
 	db 30, 20, 10, 0 ; PP
@@ -74,7 +76,7 @@ OddEggs:
 	bigdw 9 ; SDef
 	db "EGG@@@@@@@@"
 
-  ; Shiny Cleffa
+  ; Beta Cleffa
 	db 0 ; Species, will be filled on load
 	db NO_ITEM
 	db 0, 0, 0, 0 ; Moves, will be filled on load
@@ -82,7 +84,7 @@ OddEggs:
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
 	db 0, 0; padding
-	db %10000000 ; form byte - shiny
+	db CLEFFA_BETA_FORM ; form; _GiveOddEgg rolls its shininess
 	db %00000011 ; caught ball TODO: change to something fun!
 	dn 2, 10, 10, 10 ; DVs
 	db 35, 20, 10, 0 ; PP
@@ -99,7 +101,7 @@ OddEggs:
 	bigdw 11 ; SDef
 	db "EGG@@@@@@@@"
 
-  ; Shiny Igglybuff
+  ; Beta Igglybuff
 	db 0 ; Species, will be filled on load
 	db NO_ITEM
 	db 0, 0, 0, 0 ; Moves, will be filled on load
@@ -107,7 +109,7 @@ OddEggs:
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
 	db 0, 0; padding
-	db %10000000 ; form - shiny
+	db IGGLYBUFF_BETA_FORM ; form; _GiveOddEgg rolls its shininess
 	db %00000011 ; caught ball TODO: change to something fun!
 	dn 2, 10, 10, 10 ; DVs
 	db 15, 20, 10, 0 ; PP
@@ -124,7 +126,7 @@ OddEggs:
 	bigdw 8 ; SDef
 	db "EGG@@@@@@@@"
 
-  ; Shiny Smoochum
+  ; Beta Smoochum
 	db 0 ; Species, will be filled on load
 	db NO_ITEM
 	db 0, 0, 0, 0 ; Moves, will be filled on load
@@ -132,7 +134,7 @@ OddEggs:
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
 	db 0, 0; padding
-	db %10000000 ; form - shiny
+	db SMOOCHUM_BETA_FORM ; form; _GiveOddEgg rolls its shininess
 	db %00000011 ; caught ball TODO: change to something fun!
 	dn 2, 10, 10, 10 ; DVs
 	db 35, 30, 10, 0 ; PP
@@ -149,7 +151,7 @@ OddEggs:
 	bigdw 12 ; SDef
 	db "EGG@@@@@@@@"
 
-  ; Shiny Magby
+  ; Beta Magby
 	db 0 ; Species, will be filled on load
 	db NO_ITEM
 	db 0, 0, 0, 0 ; Moves, will be filled on load
@@ -157,7 +159,7 @@ OddEggs:
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
 	db 0, 0; padding
-	db %10000000 ; form - shiny
+	db MAGBY_BETA_FORM ; form; _GiveOddEgg rolls its shininess
 	db %00000011 ; caught ball TODO: change to something fun!
 	dn 2, 10, 10, 10 ; DVs
 	db 25, 10, 0, 0 ; PP
@@ -174,7 +176,7 @@ OddEggs:
 	bigdw 11 ; SDef
 	db "EGG@@@@@@@@"
 
-  ; Shiny Elekid
+  ; Beta Elekid
 	db 0 ; Species, will be filled on load
 	db NO_ITEM
 	db 0, 0, 0, 0 ; Moves, will be filled on load
@@ -182,7 +184,7 @@ OddEggs:
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
 	db 0, 0; padding
-	db %10000000 ; form - shiny
+	db ELEKID_BETA_FORM ; form; _GiveOddEgg rolls its shininess
 	db %00000011 ; caught ball TODO: change to something fun!
 	dn 2, 10, 10, 10 ; DVs
 	db 30, 30, 10, 0 ; PP
@@ -199,7 +201,7 @@ OddEggs:
 	bigdw 11 ; SDef
 	db "EGG@@@@@@@@"
 
-  ; Shiny Tyrogue
+  ; Beta Tyrogue
 	db 0 ; Species, will be filled on load
 	db NO_ITEM
 	db 0, 0, 0, 0 ; Moves, will be filled on load
@@ -207,7 +209,7 @@ OddEggs:
 	bigdt 125 ; Exp
 	db 0, 0, 0, 0, 0, 0 ; EVs
 	db 0, 0; padding
-	db %10000000 ; form - shiny
+	db TYROGUE_BETA_FORM ; form; _GiveOddEgg rolls its shininess
 	db %00000011 ; caught ball TODO: change to something fun!
 	dn 2, 10, 10, 10 ; DVs
 	db 35, 10, 0, 0 ; PP

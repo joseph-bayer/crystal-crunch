@@ -33,10 +33,11 @@ KANTO_RB_TRAINERS = {
 	"VermilionGym": [("GENTLEMAN", "GREGORY"), ("LT_SURGE", "LT_SURGE1")],
 	"CeladonGym": [("BEAUTY", "JULIA"), ("ERIKA", "ERIKA1"), ("PICNICKER", "TANYA")],
 	"FuchsiaGym": [("CAMPER", "BARRY"), ("JANINE", "JANINE1"), ("PICNICKER", "CINDY")],
-	"SaffronGym": [("PSYCHIC_T", "JARED")],
+	"SaffronGym": [("PSYCHIC_T", "JARED"), ("SABRINA", "SABRINA1"), ("MEDIUM", "REBECCA")],
+	"SeafoamGym": [("BLAINE", "BLAINE1")],
 	"ViridianGym": [("BLUE", "BLUE1")],
 	"ViridianForest": [("BUG_CATCHER", "ABNER")],
-	"Route1": [("COOLTRAINERF", "QUINN")],
+	"Route1": [("COOLTRAINERF", "QUINN"), ("SCHOOLBOY", "DANNY")],
 	"Route3": [("BLACKBELT_T", "ANDER"), ("FIREBREATHER", "BURT"), ("FIREBREATHER", "OTIS"),
 		("HIKER", "BRUCE"), ("YOUNGSTER", "REGIS")],
 	"Route8": [("BIKER", "DWAYNE"), ("BIKER", "ZEKE")],
@@ -46,8 +47,8 @@ KANTO_RB_TRAINERS = {
 	"Route12": [("FISHER", "BARNEY"), ("FISHER", "KYLER"), ("FISHER", "STEPHEN")],
 	"Route13": [("BIRD_KEEPER", "PERRY"), ("HIKER", "KENNY"), ("POKEFANM", "ALEX"), ("POKEFANM", "JOSHUA")],
 	"Route14": [("SCHOOLBOY", "TORIN")],
-	"Route15": [("TEACHER", "HILLARY")],
-	"Route17": [("BIKER", "CHARLES"), ("BIKER", "GLENN"), ("BIKER", "RILEY")],
+	"Route15": [("TEACHER", "HILLARY"), ("TEACHER", "COLETTE")],
+	"Route17": [("BIKER", "CHARLES"), ("BIKER", "GLENN"), ("BIKER", "RILEY"), ("BIKER", "JOEL")],
 	"Route19": [("SWIMMERM", "HAROLD"), ("SWIMMERM", "JEROME"), ("SWIMMERM", "TUCKER")],
 	"Route20": [("SWIMMERF", "LORI"), ("SWIMMERF", "NICOLE")],
 	"Route21": [("BIRD_KEEPER", "KINSLEY"), ("SWIMMERF", "NIKKI"), ("SWIMMERM", "SETH")],
@@ -62,6 +63,8 @@ OPEN_LEAGUE_RB_SEATS = [
 	("MISTY", "MISTY_ELITE_FOUR", "E4_ROSTER_MISTY", "STARMIE_RB_FORM"),
 	("LT_SURGE", "LT_SURGE_ELITE_FOUR", "E4_ROSTER_LT_SURGE", "RAICHU_RB_FORM"),
 	("ERIKA", "ERIKA_ELITE_FOUR", "E4_ROSTER_ERIKA", None),
+	("SABRINA", "SABRINA_ELITE_FOUR", "E4_ROSTER_SABRINA", None),
+	("BLAINE", "BLAINE_ELITE_FOUR", "E4_ROSTER_BLAINE", None),
 	("JANINE", "JANINE_ELITE_FOUR", "E4_ROSTER_JANINE", "VENOMOTH_RB_FORM"),
 	("BLUE", "BLUE_ELITE_FOUR", "E4_ROSTER_BLUE", None),
 	("LORELEI", "LORELEI_ELITE_FOUR", "E4_ROSTER_LORELEI", "LAPRAS_RB_FORM"),
@@ -95,9 +98,9 @@ def all_parties():
 	return found
 
 
-def test_the_lists_are_54_and_10_parties():
-	assert len(KANTO_RB_PARTIES) == len(set(KANTO_RB_PARTIES)) == 54
-	assert len(OPEN_LEAGUE_RB_PARTIES) == len(set(OPEN_LEAGUE_RB_PARTIES)) == 10
+def test_the_lists_are_60_and_12_parties():
+	assert len(KANTO_RB_PARTIES) == len(set(KANTO_RB_PARTIES)) == 60
+	assert len(OPEN_LEAGUE_RB_PARTIES) == len(set(OPEN_LEAGUE_RB_PARTIES)) == 12
 
 
 @pytest.mark.parametrize("trainer_class, trainer", KANTO_RB_PARTIES + OPEN_LEAGUE_RB_PARTIES)

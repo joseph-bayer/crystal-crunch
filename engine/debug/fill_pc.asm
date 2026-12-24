@@ -390,6 +390,19 @@ endc
 	dwb DRAGONITE,  NUM_DRAGONITE_FORMS   ; 2, running total 151
 	dwb TOGEPI,     NUM_TOGEPI_FORMS      ; 2, running total 153
 	dwb TOGETIC,    NUM_TOGETIC_FORMS     ; 2, running total 155
+	dwb CLEFFA,     NUM_CLEFFA_FORMS      ; 2, running total 157
+	dwb CLEFAIRY,   NUM_CLEFAIRY_FORMS    ; 2, running total 159
+	dwb CLEFABLE,   NUM_CLEFABLE_FORMS    ; 2, running total 161
+	dwb SMOOCHUM,   NUM_SMOOCHUM_FORMS    ; 2, running total 163
+	dwb JYNX,       NUM_JYNX_FORMS        ; 2, running total 165
+	dwb ELEKID,     NUM_ELEKID_FORMS      ; 2, running total 167
+	dwb ELECTABUZZ, NUM_ELECTABUZZ_FORMS  ; 2, running total 169
+	dwb MAGBY,      NUM_MAGBY_FORMS       ; 2, running total 171
+	dwb MAGMAR,     NUM_MAGMAR_FORMS      ; 2, running total 173
+	dwb TYROGUE,    NUM_TYROGUE_FORMS     ; 2, running total 175
+	dwb HITMONLEE,  NUM_HITMONLEE_FORMS   ; 2, running total 177
+	dwb HITMONCHAN, NUM_HITMONCHAN_FORMS  ; 2, running total 179
+	dwb HITMONTOP,  NUM_HITMONTOP_FORMS   ; 2, running total 181
 if FILL_PC_ALL_UNOWN_LETTERS
 	dwb UNOWN,    NUM_UNOWN
 endc

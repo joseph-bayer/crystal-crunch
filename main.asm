@@ -317,6 +317,10 @@ INCLUDE "engine/events/field_moves.asm"
 INCLUDE "engine/sprite_anims/core.asm"
 INCLUDE "engine/gfx/mon_icons.asm"
 
+
+SECTION "Cosmetic Form Icons", ROMX
+
+; The form icon tables and the icons they point to share one bank, which mon_icons.asm reads far
 INCLUDE "data/pokemon/cosmetic_form_icon_pointers.asm"
 INCLUDE "gfx/cosmetic_icons.asm"
 
@@ -330,7 +334,7 @@ INCLUDE "engine/battle/battlestart_copytilemapatonce.asm"
 
 SECTION "Time of Day Pals", ROMX
 
-; Out of bank23, to make room for the cosmetic form icons, which must share a bank with their loader
+; Out of bank23, to make room there
 INCLUDE "engine/tilesets/timeofday_pals.asm"
 
 

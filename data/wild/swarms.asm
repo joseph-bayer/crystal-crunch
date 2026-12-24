@@ -76,5 +76,15 @@ SwarmTable::
 	swarm_def CUBONE,     CUBONE_RB_FORM,         ROUTE_8,         SWARM_GRASS
 	swarm_def EXEGGCUTE,  EXEGGCUTE_RB_FORM,      ROUTE_18,        SWARM_GRASS
 
+	; Kanto, post Elite Four, added after the rows above
+	; - Grass
+	swarm_def CLEFAIRY,   CLEFAIRY_RB_FORM,       MOUNT_MOON,       SWARM_GRASS
+	swarm_def ELECTABUZZ, ELECTABUZZ_RB_FORM,     ROUTE_10_NORTH,   SWARM_GRASS
+	swarm_def MAGMAR,     MAGMAR_RB_FORM,         ROUTE_5,          SWARM_GRASS
+	swarm_def JYNX,       JYNX_RB_FORM,           CERULEAN_CAVE_1F, SWARM_GRASS
+	swarm_def HITMONLEE,  HITMONLEE_RB_FORM,      VICTORY_ROAD,     SWARM_GRASS
+	swarm_def HITMONCHAN, HITMONCHAN_RB_FORM,     VICTORY_ROAD,     SWARM_GRASS
+	swarm_def HITMONTOP,  HITMONTOP_BETA_FORM,    VICTORY_ROAD,     SWARM_GRASS
+
 
 	assert_table_length NUM_SWARMS

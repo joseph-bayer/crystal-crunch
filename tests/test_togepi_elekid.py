@@ -169,4 +169,5 @@ def test_the_surprised_line():
 def test_the_pokedex_rows_come_last():
 	"""New form flags go at the end, so a save's earlier flags stay put."""
 	rows = re.findall(r"^\tdex_form_flags (\w+),\s*(\d+),\s*(\d+)", data.read("engine/pokedex/dex_forms.asm"), re.M)
-	assert rows[-2:] == [("TOGEPI", "1", "1"), ("TOGETIC", "1", "1")]
+	togepi = rows.index(("TOGEPI", "1", "1"))
+	assert rows[togepi - 1:togepi + 2] == [("SUICUNE", "1", "1"), ("TOGEPI", "1", "1"), ("TOGETIC", "1", "1")]
