@@ -24,6 +24,7 @@ ObjectActionPairPointers:
 	dw SetFacingFollowerRun,           SetFacingCurrent
 	dw SetFacingFollowerIdle,          SetFacingCurrent
 	dw SetFacingCurrent,               SetFacingCurrent ; OBJECT_ACTION_MON_JUMP
+	dw SetFacingFruitTree,             SetFacingFruitTree ; OBJECT_ACTION_FRUIT_TREE
 	assert_table_length NUM_OBJECT_ACTIONS
 
 SetFacingStanding:
@@ -456,6 +457,56 @@ _SetFacingFollowerIdleFrame:
 	ld d, a
 	call GetSpriteDirection
 	or d
+	ld hl, OBJECT_FACING
+	add hl, bc
+	ld [hl], a
+	ret
+
+SetFacingFruitTree:
+; A fruit tree's object shows its berry or apricorn until it is picked, and nothing after (the tree
+; itself is map tiles). Picked is the tree's bit in wFruitTreeFlags, looked at every frame, so the
+; fruit goes the moment it is picked and comes back the moment the day turns. The radius byte holds
+; the tree's FRUITTREE_* id minus one (fruittree_event).
+	push bc
+	ld hl, OBJECT_RADIUS
+	add hl, bc
+	ld a, [hl]
+	ld e, a
+	and %111
+	ld b, a
+	ld a, 1
+	jr z, .got_mask
+.shift
+	add a
+	dec b
+	jr nz, .shift
+.got_mask
+	ld d, a ; the tree's bit in its byte
+	ld a, e
+	rrca
+	rrca
+	rrca
+	and %11111
+	ld c, a
+	ld b, 0 ; the tree's byte
+; The flags have a WRAM bank of their own; this can run with another one switched in.
+	ld hl, wFruitTreeFlags
+	add hl, bc
+	ld a, BANK(wFruitTreeFlags)
+	call GetFarWRAMByte
+	and d
+	ld a, FACING_FRUIT_TREE_BARE
+	jr nz, .got_facing
+	ld hl, FruitTreeApricorns
+	add hl, bc
+	ld a, BANK(FruitTreeApricorns)
+	call GetFarByte
+	and d
+	ld a, FACING_FRUIT_TREE_BERRY
+	jr z, .got_facing
+	ld a, FACING_FRUIT_TREE_APRICORN
+.got_facing
+	pop bc
 	ld hl, OBJECT_FACING
 	add hl, bc
 	ld [hl], a

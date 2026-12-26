@@ -28,11 +28,14 @@ BLOCKS = [("wPlayerData", "sPlayerData"), ("wCurMapData", "sCurMapData"), ("wPok
 # and Elm's lab's injected-starter scene do; for the same reason each map object takes its script
 # address from the map's object_events again (wMapNObjectScript). And a save from before the swarms had SRAM blocks of
 # their own has its swarms moved out of wPlayerData's old bytes (wV1*), which are zeroed
-# (test_swarm_radio.test_a_v1_save_keeps_its_swarms). A save from before the Berries pocket has its berries and apricorns moved out of the ITEMS pocket (wItems,
+# (test_swarm_radio.test_a_v1_save_keeps_its_swarms). Older saves cleared the fruit trees the next
+# time one was talked to; one whose all-trees flag is still clear has them cleared and the flag set
+# by the first daily check (wDailyFlags1, wFruitTreeFlags; test_fruit_trees). A save from before
+# the Berries pocket has its berries and apricorns moved out of the ITEMS pocket (wItems,
 # wNumItems), which saved_bag_migrated checks on its own.
 CHANGES_ON_CONTINUE = ("wGameTime", "wObject", "wPlayerFacing", "wRoamMons_CurMap",
 	"wCurMapWarpEventsPointer", "wCurMapCoordEventsPointer", "wCurMapBGEventsPointer",
-	"wCurMapSceneScriptsPointer", "wCurMapCallbacksPointer", "wV1")
+	"wCurMapSceneScriptsPointer", "wCurMapCallbacksPointer", "wV1", "wDailyFlags1", "wFruitTreeFlags")
 
 CHERRYGROVE = ["v1.0_cherrygrove.sav", "1.1_cherrygrove.sav"]
 
@@ -227,7 +230,8 @@ def test_a_saved_object_past_the_end_of_the_maps_list_is_cleared(tmp_path, close
 	the extra saved object, whose script address means nothing now, is cleared, as entering the map
 	would. Made here by writing a stray object into the Route 44 save, past the end of its list."""
 	data = bytearray((SAVES / "2.1.1_route44_wilton.sav").read_bytes())
-	count = len(re.findall(r"^\s*object_event", (constants.ROOT / "maps" / "Route44.asm").read_text(encoding="utf-8"), re.M))
+	count = len(re.findall(r"^\s*(?:object_event|fruittree_event)\b",
+		(constants.ROOT / "maps" / "Route44.asm").read_text(encoding="utf-8"), re.M))
 	probe = Game(rom_path(), save=SAVES / "2.1.1_route44_wilton.sav")
 	close_after(probe)
 	length = probe._address("wMap2Object")[1] - probe._address("wMap1Object")[1]

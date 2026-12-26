@@ -174,6 +174,78 @@ MACRO object_event
 	endc
 ENDM
 
+MACRO fruittree_event
+;\1: x: left to right, starts at 0
+;\2: y: top to bottom, starts at 0
+;\3: tree: a FRUITTREE_* constant
+;\4: script pointer: its fruittree command names the same tree
+; The tree itself is map tiles; this object is its fruit, standing on the tree's square, which
+; makes the tree talkable. It shows the fruit until it is picked (SetFacingFruitTree), in the
+; fruit's color, and finds which tree it is in its radius byte, which a tree never walks by. The
+; object struct gets that byte with each nibble one more (CopyTempObjectToObjectStruct.InitRadius),
+; so each is stored one less, for the struct to hold \3 - 1.
+	assert 1 <= (\3) && (\3) <= NUM_FRUIT_TREES, "fruittree_event needs a FRUITTREE_* constant"
+	DEF _FRUIT_TREE_INDEX = (\3) - 1
+	fruit_tree_fruit FRUITTREE_ITEM_{d:\3}
+	object_event \1, \2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_FRUIT_TREE, \
+		(_FRUIT_TREE_INDEX - 1) & $f, ((_FRUIT_TREE_INDEX >> 4) - 1) & $f, \
+		-1, -1, FRUIT_TREE_PAL, OBJECTTYPE_SCRIPT, 0, \4, -1
+ENDM
+
+MACRO fruit_tree_fruit
+;\1: item: what a fruit tree gives, a berry or an apricorn
+; Sets FRUIT_TREE_IS_APRICORN, and FRUIT_TREE_PAL, the PAL_NPC_* color of the tree's fruit: each
+; berry a color chosen for it, an apricorn its own color.
+	if (\1) == BERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_BLUE
+	elif (\1) == MINT_BERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_AZURE
+	elif (\1) == MYSTERYBERRY || (\1) == BURNT_BERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_RED
+	elif (\1) == PRZCUREBERRY || (\1) == GOLD_BERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_YELLOW
+	elif (\1) == PSNCUREBERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_PURPLE
+	elif (\1) == BITTER_BERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_PINK
+	elif (\1) == ICE_BERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_TEAL
+	elif (\1) == MIRACLEBERRY
+		DEF FRUIT_TREE_IS_APRICORN = 0
+		DEF FRUIT_TREE_PAL = PAL_NPC_GREEN
+	elif (\1) == RED_APRICORN
+		DEF FRUIT_TREE_IS_APRICORN = 1
+		DEF FRUIT_TREE_PAL = PAL_NPC_RED
+	elif (\1) == BLU_APRICORN
+		DEF FRUIT_TREE_IS_APRICORN = 1
+		DEF FRUIT_TREE_PAL = PAL_NPC_BLUE
+	elif (\1) == YLW_APRICORN
+		DEF FRUIT_TREE_IS_APRICORN = 1
+		DEF FRUIT_TREE_PAL = PAL_NPC_YELLOW
+	elif (\1) == GRN_APRICORN
+		DEF FRUIT_TREE_IS_APRICORN = 1
+		DEF FRUIT_TREE_PAL = PAL_NPC_GREEN
+	elif (\1) == PNK_APRICORN
+		DEF FRUIT_TREE_IS_APRICORN = 1
+		DEF FRUIT_TREE_PAL = PAL_NPC_PINK
+	elif (\1) == WHT_APRICORN
+		DEF FRUIT_TREE_IS_APRICORN = 1
+		DEF FRUIT_TREE_PAL = PAL_NPC_WHITE
+	elif (\1) == BLK_APRICORN
+		DEF FRUIT_TREE_IS_APRICORN = 1
+		DEF FRUIT_TREE_PAL = PAL_NPC_BLACK
+	else
+		fail STRFMT("a fruit tree gives a berry or an apricorn, not item $%04x", \1)
+	endc
+ENDM
+
 MACRO trainer
 ;\1: trainer group
 ;\2: trainer id

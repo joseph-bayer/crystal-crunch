@@ -98,3 +98,11 @@
 	tilecoll WALL, WARP_CARPET_UP, WALL, FLOOR ; 61
 	tilecoll WARP_CARPET_UP, WALL, WALL, WALL ; 62
 	tilecoll WALL, WALL, WALL, WALL ; 63
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 64
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 65
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 66
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 67
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 68
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 69
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 6a
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 6b

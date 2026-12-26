@@ -15,6 +15,9 @@
 ### Bag
 - **A Berries pocket**, second in the bag, holds every berry and apricorn, up to 99 of each, always in the same order: the berries, then the apricorns. Berries and apricorns already in your Items pocket move there when you load your save. Kurt takes apricorns straight from it.
 
+### Fruit trees
+- **You can see which trees have fruit**: berry bushes and apricorn trees in the style of Sour Crystal, with the fruit on top in its own color. Once you pick it, the fruit is gone until the next day.
+
 ### Shops
 - **See how many you have**: while you choose what to buy, a box beside your money shows how many of that item are in your bag ("BAG×12").
 

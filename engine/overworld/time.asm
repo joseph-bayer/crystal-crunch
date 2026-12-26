@@ -120,7 +120,7 @@ ClearTodaysSwarms::
 CheckDailyResetTimer::
 	ld hl, wDailyResetTimer
 	call CheckDayDependentEventHL
-	ret nc
+	jr nc, .same_day
 	call ShiftSwarmHistory
 	call ClearTodaysSwarms
 	xor a
@@ -143,6 +143,7 @@ rept 3
 	ld [hli], a
 endr
 	ld [hl], a
+	call ResetFruitTrees
 	ld hl, wKenjiBreakTimer
 	ld a, [hl]
 	and a
@@ -152,6 +153,26 @@ endr
 .RestartKenjiBreakCountdown:
 	call SampleKenjiBreakCountdown
 	jr RestartDailyResetTimer
+
+.same_day
+; Older saves cleared the trees the next time one was talked to, so one may still hold the trees of
+; a day that has passed: its all-trees flag is clear.
+	ld hl, wDailyFlags1
+	bit DAILYFLAGS1_ALL_FRUIT_TREES_F, [hl]
+	ret nz
+; fallthrough
+ResetFruitTrees:
+; The trees bear fruit again at once, so the tree objects show it without waiting for a tree to be
+; talked to.
+	xor a
+	ld hl, wFruitTreeFlags
+rept (NUM_FRUIT_TREES + 7) / 8 - 1
+	ld [hli], a
+endr
+	ld [hl], a
+	ld hl, wDailyFlags1
+	set DAILYFLAGS1_ALL_FRUIT_TREES_F, [hl]
+	ret
 
 SampleKenjiBreakCountdown:
 ; Generate a random number between 3 and 6

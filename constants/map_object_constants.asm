@@ -157,6 +157,7 @@ DEF MAPOBJECT_SCREEN_HEIGHT EQU (SCREEN_HEIGHT / 2) + 2
 	const SPRITEMOVEDATA_POKEBALL_CLOSING     ; 27
 	const SPRITEMOVEDATA_WANDER_NOCLIP        ; 28
 	const SPRITEMOVEDATA_SWIM_WANDER_NOCLIP   ; 29
+	const SPRITEMOVEDATA_FRUIT_TREE           ; 2a
 DEF NUM_SPRITEMOVEDATA EQU const_value
 
 ; StepFunction_FromMovement.Pointers indexes (see engine/overworld/map_objects.asm)
@@ -193,6 +194,7 @@ DEF NUM_SPRITEMOVEDATA EQU const_value
 	const SPRITEMOVEFN_POKEBALL_OPENING      ; 1d
 	const SPRITEMOVEFN_POKEBALL_CLOSING      ; 1e
 	const SPRITEMOVEFN_MON_WANDER            ; 1f
+	const SPRITEMOVEFN_FRUIT_TREE            ; 20
 DEF NUM_SPRITEMOVEFN EQU const_value
 
 ; StepTypesJumptable indexes (see engine/overworld/map_objects.asm)
@@ -257,6 +259,7 @@ DEF JUMP_IN_PLACE_HALF_FRAMES EQU 8 ; each half of a jump_in_place hop, up then 
 	const OBJECT_ACTION_FOLLOWER_RUN  ; 13
 	const OBJECT_ACTION_FOLLOWER_IDLE ; 14
 	const OBJECT_ACTION_MON_JUMP      ; 15 ; a Pokémon in the air: its standing frame, held
+	const OBJECT_ACTION_FRUIT_TREE    ; 16
 DEF NUM_OBJECT_ACTIONS EQU const_value
 
 ; Facings indexes (see data/sprites/facings.asm)
@@ -294,6 +297,13 @@ DEF NUM_OBJECT_ACTIONS EQU const_value
 	const FACING_GRASS_1        ; 1e
 	const FACING_GRASS_2        ; 1f
 DEF NUM_FACINGS EQU const_value
+
+; A fruit tree's fruit object has three frames (gfx/sprites/fruit_tree.png, top to bottom): a berry,
+; an apricorn and nothing, once the fruit is picked. They are a standing sprite's down, up and left
+; frames.
+DEF FACING_FRUIT_TREE_BERRY    EQU FACING_STEP_DOWN_0
+DEF FACING_FRUIT_TREE_APRICORN EQU FACING_STEP_UP_0
+DEF FACING_FRUIT_TREE_BARE     EQU FACING_STEP_LEFT_0
 
 ; DoPlayerMovement.DoStep arguments (see engine/overworld/player_movement.asm)
 ; TODO: fix STEP_RUN constant to have a value of $3

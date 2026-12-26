@@ -163,6 +163,11 @@ def read_map_file(filename):
 			if words[:1] == ['object_event']:
 				args = [arg.strip() for arg in line[len('object_event'):].split(',')]
 				objects.append(args)
+			elif words[:1] == ['fruittree_event']:
+				# x, y, tree, script: the object_event the macro makes
+				x, y, _, script = [arg.strip() for arg in line[len('fruittree_event'):].split(',')]
+				objects.append([x, y, 'SPRITE_FRUIT_TREE', 'SPRITEMOVEDATA_FRUIT_TREE', '0', '0',
+					'-1', '-1', '0', 'OBJECTTYPE_SCRIPT', '0', script, '-1'])
 	return consts, objects
 
 def palette_is_default(arg):

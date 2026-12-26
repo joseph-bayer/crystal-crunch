@@ -71,13 +71,13 @@ ApricornForest_MapEvents:
 	object_event 25, 23, SPRITE_OW_MON_3, SPRITEMOVEDATA_WANDER_NOCLIP, 2, 2, -1, -1, 0, OBJECTTYPE_WILDMON, 0, ObjectEvent, -1
 	object_event  9, 46, SPRITE_OW_MON_4, SPRITEMOVEDATA_WANDER_NOCLIP, 2, 2, -1, -1, 0, OBJECTTYPE_WILDMON, 0, ObjectEvent, -1
 ; Parked on the open ground in the bottom-right corner, all of them, to be placed properly.
-	object_event  4, 48, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestFruitTreeRed, -1
-	object_event 11, 39, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestFruitTreeBlu, -1
-	object_event  3, 23, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestFruitTreeBlk, -1
-	object_event 10,  8, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestFruitTreeWht, -1
-	object_event  7, 26, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestFruitTreePnk, -1
-	object_event 22, 36, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestFruitTreeGrn, -1
-	object_event 11, 44, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestFruitTreeYlw, -1
+	fruittree_event  4, 48, FRUITTREE_APRICORN_FOREST_RED, ApricornForestFruitTreeRed
+	fruittree_event 11, 39, FRUITTREE_APRICORN_FOREST_BLU, ApricornForestFruitTreeBlu
+	fruittree_event  3, 23, FRUITTREE_APRICORN_FOREST_BLK, ApricornForestFruitTreeBlk
+	fruittree_event 10,  8, FRUITTREE_APRICORN_FOREST_WHT, ApricornForestFruitTreeWht
+	fruittree_event  7, 26, FRUITTREE_APRICORN_FOREST_PNK, ApricornForestFruitTreePnk
+	fruittree_event 22, 36, FRUITTREE_APRICORN_FOREST_GRN, ApricornForestFruitTreeGrn
+	fruittree_event 11, 44, FRUITTREE_APRICORN_FOREST_YLW, ApricornForestFruitTreeYlw
 	object_event  5, 46, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ApricornForestNugget1, EVENT_APRICORN_FOREST_NUGGET_1
 	object_event 11, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ApricornForestBerry, EVENT_APRICORN_FOREST_BERRY
 	object_event  8, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ApricornForestHPUp, EVENT_APRICORN_FOREST_HP_UP

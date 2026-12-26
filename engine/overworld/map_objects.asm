@@ -248,7 +248,7 @@ HandleObjectAction:
 	ld hl, OBJECT_FLAGS2
 	add hl, bc
 	bit OFF_SCREEN_F, [hl]
-	jr nz, SetFacingStanding
+	jmp nz, SetFacingStanding
 	bit FROZEN_F, [hl]
 	jr nz, _CallFrozenObjectAction
 ; use first column (normal)
@@ -852,6 +852,7 @@ StepFunction_FromMovement:
 	dw MovementFunction_Pokeball_Opening     ; 1d
 	dw MovementFunction_Pokeball_Closing     ; 1e
 	dw MovementFunction_MonWander            ; 1f
+	dw MovementFunction_FruitTree            ; 20
 	assert_table_length NUM_SPRITEMOVEFN
 
 MovementFunction_RandomWalkY:
@@ -1240,6 +1241,19 @@ MovementFunction_BigStanding:
 	ld hl, OBJECT_ACTION
 	add hl, bc
 	ld [hl], OBJECT_ACTION_BIG_DOLL_SYM
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_STANDING
+	ret
+
+MovementFunction_FruitTree:
+	call EndSpriteMovement
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld [hl], STANDING
+	ld hl, OBJECT_ACTION
+	add hl, bc
+	ld [hl], OBJECT_ACTION_FRUIT_TREE
 	ld hl, OBJECT_STEP_TYPE
 	add hl, bc
 	ld [hl], STEP_TYPE_STANDING

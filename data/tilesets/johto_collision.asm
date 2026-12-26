@@ -164,3 +164,12 @@
 	tilecoll WALL, WALL, WALL, WALL ; a3
 	tilecoll WALL, WALL, WALL, WALL ; a4
 	tilecoll WALL, WALL, DOOR, WALL ; a5
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; a6
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; a7
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; a8
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; a9
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; aa
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; ab
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; ac
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; ad
+	tilecoll WALL, WALL, FLOOR, FLOOR ; ae

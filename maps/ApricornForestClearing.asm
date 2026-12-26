@@ -93,12 +93,12 @@ ApricornForestClearing_MapEvents:
 
 	def_object_events
 ; One apricorn tree of each colour (data/items/fruit_trees.asm).
-	object_event  6, 13, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingFruitTreeRed, -1
-	object_event  6, 10, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingFruitTreeBlu, -1
-	object_event 11, 10, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingFruitTreeBlk, -1
-	object_event 11, 13, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingFruitTreeWht, -1
-	object_event  7,  9, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingFruitTreePnk, -1
-	object_event 10,  9, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingFruitTreeGrn, -1
-	object_event 10, 14, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingFruitTreeYlw, -1
+	fruittree_event  6, 13, FRUITTREE_APRICORN_FOREST_CLEARING_RED, ApricornForestClearingFruitTreeRed
+	fruittree_event  6, 10, FRUITTREE_APRICORN_FOREST_CLEARING_BLU, ApricornForestClearingFruitTreeBlu
+	fruittree_event 11, 10, FRUITTREE_APRICORN_FOREST_CLEARING_BLK, ApricornForestClearingFruitTreeBlk
+	fruittree_event 11, 13, FRUITTREE_APRICORN_FOREST_CLEARING_WHT, ApricornForestClearingFruitTreeWht
+	fruittree_event  7,  9, FRUITTREE_APRICORN_FOREST_CLEARING_PNK, ApricornForestClearingFruitTreePnk
+	fruittree_event 10,  9, FRUITTREE_APRICORN_FOREST_CLEARING_GRN, ApricornForestClearingFruitTreeGrn
+	fruittree_event 10, 14, FRUITTREE_APRICORN_FOREST_CLEARING_YLW, ApricornForestClearingFruitTreeYlw
 ; Big sprite: this is its top-left tile, it covers 2x2.
 	object_event  8,  2, SPRITE_BIG_SNORLAX_APRICORN, SPRITEMOVEDATA_BIGDOLLSYM, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ApricornForestClearingSnorlax, EVENT_APRICORN_FOREST_CLEARING_SNORLAX

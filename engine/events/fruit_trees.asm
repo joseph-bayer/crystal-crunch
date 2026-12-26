@@ -5,7 +5,6 @@ FruitTreeScript::
 	getitemname STRING_BUFFER_3, USE_SCRIPT_VAR
 	writetext FruitBearingTreeText
 	promptbutton
-	callasm TryResetFruitTrees
 	callasm CheckFruitTree
 	iffalse .fruit
 	writetext NothingHereText
@@ -40,12 +39,6 @@ GetCurTreeFruit:
 	ld [wCurFruit], a
 	ret
 
-TryResetFruitTrees:
-	ld hl, wDailyFlags1
-	bit DAILYFLAGS1_ALL_FRUIT_TREES_F, [hl]
-	ret nz
-	jr ResetFruitTrees
-
 CheckFruitTree:
 	ld b, 2
 	call GetFruitTreeFlag
@@ -55,18 +48,9 @@ CheckFruitTree:
 
 PickedFruitTree:
 	ld b, 1
-	jr GetFruitTreeFlag
-
-ResetFruitTrees:
-	xor a
-	ld hl, wFruitTreeFlags
-rept (NUM_FRUIT_TREES + 7) / 8 - 1
-	ld [hli], a
-endr
-	ld [hl], a
-	ld hl, wDailyFlags1
-	set DAILYFLAGS1_ALL_FRUIT_TREES_F, [hl]
-	ret
+	call GetFruitTreeFlag
+; Show the bare tree now, not once the jingle ends
+	jmp UpdateSprites
 
 GetFruitTreeFlag:
 	push hl

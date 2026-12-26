@@ -255,6 +255,12 @@ the palette the tile will use. Make regenerates everything downstream.
   sheet silently animates whatever moved into its old slot.
 - **Bank 0 `$8800` is sprites.** Tilesets get three 128-tile blocks, not four.
 - **The last 28 sheet tiles are the map name sign's.** 356 tiles, not 384; the build checks.
+- **Tiles an object stands on need a block tile id below `$7F`.** While a script runs, an object
+  whose sprite covers a tile id of `$7F` or above is taken for being under a text box and isn't
+  drawn (`CheckObjectCoveredByTextbox`), whatever the VRAM bank. So sheet tiles 127, 255 and
+  256-355 (ids `$7F` and `$80`-`$E3`) can't go under an NPC or an item. The fruit trees use sheet tiles 232-235 and
+  248-251 (bank 1, ids `$68`-`$6B` and `$78`-`$7B`) in Johto, Johto Modern, Kanto and Forest for
+  this reason: their fruit is an object on the tree.
 - **Generated files are gitignored.** `.2bpp`, `.vtiles[245]`, `.lz` all come from Make; commit the
   `.png`, the two `.bin`s and the `.asm`.
 

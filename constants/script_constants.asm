@@ -216,52 +216,59 @@ DEF EMOTE_FROM_MEM EQU -1
 DEF EMOTE_LENGTH EQU 6
 
 ; fruittree arguments
-; FruitTreeItems indexes (see data/items/fruit_trees.asm)
+; FruitTreeItems indexes (see data/items/fruit_trees.asm), each with the item its tree gives
+MACRO fruittree_const
+;\1: name: FRUITTREE_\1
+;\2: item: the berry or apricorn the tree gives, as FRUITTREE_ITEM_<n>
+	DEF FRUITTREE_ITEM_{d:const_value} EQU \2
+	const FRUITTREE_\1
+ENDM
+
 	const_def 1
-	const FRUITTREE_ROUTE_29      ; 01
-	const FRUITTREE_ROUTE_30_1    ; 02
-	const FRUITTREE_ROUTE_38      ; 03
-	const FRUITTREE_ROUTE_46_1    ; 04
-	const FRUITTREE_ROUTE_30_2    ; 05
-	const FRUITTREE_ROUTE_33      ; 06
-	const FRUITTREE_ROUTE_31      ; 07
-	const FRUITTREE_ROUTE_43      ; 08
-	const FRUITTREE_VIOLET_CITY   ; 09
-	const FRUITTREE_ROUTE_46_2    ; 0a
-	const FRUITTREE_ROUTE_35      ; 0b
-	const FRUITTREE_ROUTE_45      ; 0c
-	const FRUITTREE_ROUTE_36      ; 0d
-	const FRUITTREE_ROUTE_26      ; 0e
-	const FRUITTREE_ROUTE_39      ; 0f
-	const FRUITTREE_ROUTE_44      ; 10
-	const FRUITTREE_ROUTE_37_1    ; 11
-	const FRUITTREE_ROUTE_37_2    ; 12
-	const FRUITTREE_ROUTE_37_3    ; 13
-	const FRUITTREE_AZALEA_TOWN   ; 14
-	const FRUITTREE_ROUTE_42_1    ; 15
-	const FRUITTREE_ROUTE_42_2    ; 16
-	const FRUITTREE_ROUTE_42_3    ; 17
-	const FRUITTREE_ROUTE_11      ; 18
-	const FRUITTREE_ROUTE_2       ; 19
-	const FRUITTREE_ROUTE_1       ; 1a
-	const FRUITTREE_ROUTE_8       ; 1b
-	const FRUITTREE_PEWTER_CITY_1 ; 1c
-	const FRUITTREE_PEWTER_CITY_2 ; 1d
-	const FRUITTREE_FUCHSIA_CITY  ; 1e
-	const FRUITTREE_APRICORN_FOREST_CLEARING_RED ; 1f
-	const FRUITTREE_APRICORN_FOREST_CLEARING_BLU ; 20
-	const FRUITTREE_APRICORN_FOREST_CLEARING_BLK ; 21
-	const FRUITTREE_APRICORN_FOREST_CLEARING_WHT ; 22
-	const FRUITTREE_APRICORN_FOREST_CLEARING_PNK ; 23
-	const FRUITTREE_APRICORN_FOREST_CLEARING_GRN ; 24
-	const FRUITTREE_APRICORN_FOREST_CLEARING_YLW ; 25
-	const FRUITTREE_APRICORN_FOREST_RED ; 26
-	const FRUITTREE_APRICORN_FOREST_BLU ; 27
-	const FRUITTREE_APRICORN_FOREST_BLK ; 28
-	const FRUITTREE_APRICORN_FOREST_WHT ; 29
-	const FRUITTREE_APRICORN_FOREST_PNK ; 2a
-	const FRUITTREE_APRICORN_FOREST_GRN ; 2b
-	const FRUITTREE_APRICORN_FOREST_YLW ; 2c
+	fruittree_const ROUTE_29,                     BERRY        ; 01
+	fruittree_const ROUTE_30_1,                   BERRY        ; 02
+	fruittree_const ROUTE_38,                     BERRY        ; 03
+	fruittree_const ROUTE_46_1,                   BERRY        ; 04
+	fruittree_const ROUTE_30_2,                   PSNCUREBERRY ; 05
+	fruittree_const ROUTE_33,                     PSNCUREBERRY ; 06
+	fruittree_const ROUTE_31,                     BITTER_BERRY ; 07
+	fruittree_const ROUTE_43,                     BITTER_BERRY ; 08
+	fruittree_const VIOLET_CITY,                  PRZCUREBERRY ; 09
+	fruittree_const ROUTE_46_2,                   PRZCUREBERRY ; 0a
+	fruittree_const ROUTE_35,                     MYSTERYBERRY ; 0b
+	fruittree_const ROUTE_45,                     MYSTERYBERRY ; 0c
+	fruittree_const ROUTE_36,                     ICE_BERRY    ; 0d
+	fruittree_const ROUTE_26,                     ICE_BERRY    ; 0e
+	fruittree_const ROUTE_39,                     MINT_BERRY   ; 0f
+	fruittree_const ROUTE_44,                     BURNT_BERRY  ; 10
+	fruittree_const ROUTE_37_1,                   RED_APRICORN ; 11
+	fruittree_const ROUTE_37_2,                   BLU_APRICORN ; 12
+	fruittree_const ROUTE_37_3,                   BLK_APRICORN ; 13
+	fruittree_const AZALEA_TOWN,                  WHT_APRICORN ; 14
+	fruittree_const ROUTE_42_1,                   PNK_APRICORN ; 15
+	fruittree_const ROUTE_42_2,                   GRN_APRICORN ; 16
+	fruittree_const ROUTE_42_3,                   YLW_APRICORN ; 17
+	fruittree_const ROUTE_11,                     BERRY        ; 18
+	fruittree_const ROUTE_2,                      PSNCUREBERRY ; 19
+	fruittree_const ROUTE_1,                      BITTER_BERRY ; 1a
+	fruittree_const ROUTE_8,                      PRZCUREBERRY ; 1b
+	fruittree_const PEWTER_CITY_1,                ICE_BERRY    ; 1c
+	fruittree_const PEWTER_CITY_2,                MINT_BERRY   ; 1d
+	fruittree_const FUCHSIA_CITY,                 BURNT_BERRY  ; 1e
+	fruittree_const APRICORN_FOREST_CLEARING_RED, RED_APRICORN ; 1f
+	fruittree_const APRICORN_FOREST_CLEARING_BLU, BLU_APRICORN ; 20
+	fruittree_const APRICORN_FOREST_CLEARING_BLK, BLK_APRICORN ; 21
+	fruittree_const APRICORN_FOREST_CLEARING_WHT, WHT_APRICORN ; 22
+	fruittree_const APRICORN_FOREST_CLEARING_PNK, PNK_APRICORN ; 23
+	fruittree_const APRICORN_FOREST_CLEARING_GRN, GRN_APRICORN ; 24
+	fruittree_const APRICORN_FOREST_CLEARING_YLW, YLW_APRICORN ; 25
+	fruittree_const APRICORN_FOREST_RED,          RED_APRICORN ; 26
+	fruittree_const APRICORN_FOREST_BLU,          BLU_APRICORN ; 27
+	fruittree_const APRICORN_FOREST_BLK,          BLK_APRICORN ; 28
+	fruittree_const APRICORN_FOREST_WHT,          WHT_APRICORN ; 29
+	fruittree_const APRICORN_FOREST_PNK,          PNK_APRICORN ; 2a
+	fruittree_const APRICORN_FOREST_GRN,          GRN_APRICORN ; 2b
+	fruittree_const APRICORN_FOREST_YLW,          YLW_APRICORN ; 2c
 DEF NUM_FRUIT_TREES EQU const_value - 1
 
 ; describedecoration arguments

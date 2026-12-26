@@ -132,3 +132,11 @@
 	tilecoll WALL, WALL, WALL, WALL ; 83
 	tilecoll WALL, WALL, WALL, WALL ; 84
 	tilecoll WALL, WALL, WALL, WALL ; 85
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 86
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 87
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 88
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 89
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 8a
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8b
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 8c
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 8d

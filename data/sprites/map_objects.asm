@@ -349,6 +349,17 @@ SpriteMovementData::
 	db OVERHEAD ; flags2
 	db SWIMMING ; palette flags
 
+; SPRITEMOVEDATA_FRUIT_TREE
+; Stands still like SPRITEMOVEDATA_STILL, on a fruit tree drawn in the map, and shows the tree's
+; fruit until it is picked. The tree's FRUITTREE_* id is in the object's radius byte
+; (fruittree_event).
+	db SPRITEMOVEFN_FRUIT_TREE ; movement function
+	db DOWN ; facing
+	db OBJECT_ACTION_FRUIT_TREE ; action
+	db FIXED_FACING | SLIDING ; flags1
+	db 0 ; flags2
+	db 0 ; palette flags
+
 	assert_table_length NUM_SPRITEMOVEDATA
 
 ; unused

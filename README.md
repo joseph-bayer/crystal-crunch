@@ -598,6 +598,7 @@ Ported from or based on [Polished Crystal](https://github.com/Rangi42/polishedcr
 - Smoother overworld frame pacing: marking a frame that ran long so the overworld loop catches up, and VBlank running all its jobs every frame (from its "Improve overworld performance" work)
 - Moving a held item between party members from the party menu (its party item swap)
 - The shop's box showing how many of an item you have in your bag
+- Fruit tree fruit as the tree's own object: placed on the tree by `fruittree_event`, and shown until picked by checking the tree's flag every frame
 
 ### Sour Crystal
 Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal):
@@ -637,6 +638,7 @@ Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal
   - Most Pokémon party menu icons
   - New and redrawn move animation graphics
   - Most Pokémon front and back sprites, with their animations and many of their normal and shiny colors, by SoupPotato
+  - The fruit trees, berry and apricorn, and the berries and apricorns on them
 - **Game Freak**
   - The truck at Vermilion Port, from Pokémon Red and Blue, via [pret/pokered](https://github.com/pret/pokered)
   - The blackjack cards, from the unfinished poker game in the Spaceworld '97 Gold demo, via [pret/pokegold-spaceworld](https://github.com/pret/pokegold-spaceworld)

@@ -96,7 +96,6 @@ RockSpriteGFX::                INCBIN "gfx/sprites/rock.2bpp"
 BoulderSpriteGFX::             INCBIN "gfx/sprites/boulder.2bpp"
 SnesSpriteGFX::                INCBIN "gfx/sprites/snes.2bpp"
 FamicomSpriteGFX::             INCBIN "gfx/sprites/famicom.2bpp"
-FruitTreeSpriteGFX::           INCBIN "gfx/sprites/fruit_tree.2bpp"
 GoldTrophySpriteGFX::          INCBIN "gfx/sprites/gold_trophy.2bpp"
 SilverTrophySpriteGFX::        INCBIN "gfx/sprites/silver_trophy.2bpp"
 KrisSpriteGFX::                INCBIN "gfx/sprites/kris.2bpp"
@@ -128,3 +127,4 @@ KrisMopedSpriteGFX::           INCBIN "gfx/sprites/kris_moped.2bpp"
 OldAmberSpriteGFX::            INCBIN "gfx/sprites/old_amber.2bpp" ; Yellow's
 OldAmberGuySpriteGFX::         INCBIN "gfx/sprites/old_amber_guy.2bpp"
 JugglerSpriteGFX::             INCBIN "gfx/sprites/juggler.2bpp" ; FrenchOrange's
+FruitTreeSpriteGFX::           INCBIN "gfx/sprites/fruit_tree.2bpp"
