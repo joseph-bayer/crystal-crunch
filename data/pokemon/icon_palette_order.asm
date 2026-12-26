@@ -158,7 +158,7 @@ IconPaletteOrders:
 	db ICON_PAL_NORMAL                   ; STARMIE
 	db ICON_PAL_NORMAL                   ; MR__MIME
 	db ICON_PAL_SWAP | ICON_PAL_OFFWHITE ; SCYTHER
-	db ICON_PAL_SWAP                     ; JYNX
+	db ICON_PAL_OFFWHITE 		     ; JYNX
 	db ICON_PAL_SWAP | ICON_PAL_OFFWHITE ; ELECTABUZZ
 	db ICON_PAL_NORMAL                   ; MAGMAR
 	db ICON_PAL_OFFWHITE                 ; PINSIR
