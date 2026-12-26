@@ -15,6 +15,13 @@ PlaceMenuItemBallName:
 	ld l, a
 	jr _PlaceSimpleMenuQuantity16bit
 
+PlaceMenuBerryName:
+	push de
+	ld a, [wMenuSelection]
+	ld h, 0 ; every berry's and apricorn's index has a high byte of 0
+	ld l, a
+	jr _PlaceSimpleMenuQuantity16bit
+
 PlaceMenuKeyItemName:
 	push de
 	ld a, [wMenuSelection]
@@ -33,6 +40,13 @@ PlaceMenuItemBallQuantity:
 	push de
 	ld a, [wMenuSelection]
 	ld h, HIGH(FIRST_BALL_ITEM)
+	ld l, a
+	jr _PlaceMenuQuantity16bit
+
+PlaceMenuBerryQuantity:
+	push de
+	ld a, [wMenuSelection]
+	ld h, 0 ; every berry's and apricorn's index has a high byte of 0
 	ld l, a
 	jr _PlaceMenuQuantity16bit
 

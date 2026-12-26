@@ -2,8 +2,8 @@ _DudeAutoInput_A::
 	ld hl, DudeAutoInput_A
 	jr _DudeAutoInput
 
-_DudeAutoInput_RightA:
-	ld hl, DudeAutoInput_RightA
+_DudeAutoInput_RightRightA:
+	ld hl, DudeAutoInput_RightRightA
 	jr _DudeAutoInput
 
 _DudeAutoInput_DownA:
@@ -20,7 +20,10 @@ DudeAutoInput_A:
 	db PAD_A, $00
 	db NO_INPUT, $ff ; end
 
-DudeAutoInput_RightA:
+; from the ITEMS pocket past the BERRIES pocket to the BALLS pocket, and throw a ball
+DudeAutoInput_RightRightA:
+	db NO_INPUT, $08
+	db PAD_RIGHT,  $00
 	db NO_INPUT, $08
 	db PAD_RIGHT,  $00
 	db NO_INPUT, $08

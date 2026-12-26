@@ -624,6 +624,12 @@ SECTION "Start Menu Info", ROMX
 INCLUDE "engine/menus/start_menu_info.asm"
 
 
+SECTION "Berry Pocket", ROMX
+
+INCLUDE "engine/items/berry_pocket.asm"
+INCLUDE "engine/items/mart_owned_count.asm"
+
+
 SECTION "bank5B", ROMX
 
 INCLUDE "engine/link/link_trade.asm"

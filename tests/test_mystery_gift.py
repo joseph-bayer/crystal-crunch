@@ -11,6 +11,7 @@ import pytest
 
 from harness import Game, constants, rom_path
 from harness import alt_shiny as A
+from harness import bag as B
 from test_old_saves import SAVES, continue_game
 
 PSNCUREBERRY_SLOT = 5 # its place in MysteryGiftItems, which is what the partner's game sends
@@ -81,10 +82,12 @@ def collect_from_deliveryman(game):
 
 
 def bag_items(game):
-	"""The Items pocket as {16-bit index: quantity}."""
-	count = game.peek("wNumItems")
-	raw = game.peek("wItems", 0, count * 3)
-	return {raw[i] << 8 | raw[i + 1]: raw[i + 2] for i in range(0, len(raw), 3)}
+	"""The ITEMS and Berries pockets as {16-bit index: quantity}."""
+	items = B.bag_items(game)
+	for name, count in B.berry_counts(game).items():
+		if count:
+			items[B.item_index(name)] = count
+	return items
 
 
 def test_gift_from_the_main_menu_is_the_item_collected(saved_game):
@@ -353,6 +356,30 @@ def test_a_full_pack_stops_an_npc_gift_before_it_starts(saved_game):
 	press_until_idle(game)
 
 	fill_items_pocket(game, MAX_ITEMS - 1)
+	open_carries_gift_screen(game)
+
+
+def test_a_full_berry_stops_an_npc_gift_before_it_starts(saved_game):
+	"""Room in the ITEMS pocket, but a berry the gift could be has a full count in the Berries
+	pocket: Carrie says the pack is full, as she does for a full ITEMS pocket."""
+	game = saved_game
+	continue_game(game)
+	fill_items_pocket(game, MAX_ITEMS - 1)
+	B.set_berry_count(game, "GOLD_BERRY", B.MAX_BERRY_COUNT)
+	game.warp(*CARRIE_SPOT)
+	game.press("up", after=20)
+	game.press("a", after=20)
+	for _ in range(40):
+		text = game.screen_text()
+		assert "Press A to" not in text, "the gift screen opened with a full berry"
+		if "PACK is full" in text:
+			break
+		game.press("a", after=20)
+	else:
+		raise AssertionError("no full-pack line:\n" + game.screen_text())
+	press_until_idle(game)
+
+	B.set_berry_count(game, "GOLD_BERRY", B.MAX_BERRY_COUNT - 1)
 	open_carries_gift_screen(game)
 
 

@@ -8,6 +8,14 @@ HasNoItems:
 	ld a, [wNumBalls]
 	and a
 	ret nz
+	ld hl, wBerryCounts
+	ld b, NUM_BERRY_POCKET
+.berries_loop
+	ld a, [hli]
+	and a
+	jr nz, .done
+	dec b
+	jr nz, .berries_loop
 	ld hl, wTMsHMs
 	ld b, NUM_TMS + NUM_HMS
 .loop

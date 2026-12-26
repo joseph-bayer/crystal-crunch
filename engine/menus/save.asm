@@ -352,6 +352,7 @@ SaveOptions:
 
 SavePlayerData:
 	farcall SaveSwarmState ; the swarms go with the player data
+	farcall SaveBerryPocket ; and so does the Berries pocket
 	ld a, BANK(sPlayerData)
 	call OpenSRAM
 	ld hl, wPlayerData
@@ -447,6 +448,7 @@ SaveBackupOptions:
 
 SaveBackupPlayerData:
 	farcall SaveBackupSwarmState
+	farcall SaveBackupBerryPocket
 	ld a, BANK(sBackupPlayerData)
 	call OpenSRAM
 	ld hl, wPlayerData
@@ -681,6 +683,7 @@ LoadPlayerData:
 	rst CopyBytes
 	call CloseSRAM
 	farcall LoadSwarmState ; after the player data, where an older save keeps its swarms
+	farcall LoadBerryPocket ; and its berries and apricorns
 	ld a, BANK(sBattleTowerChallengeState)
 	call OpenSRAM
 	ld a, [sBattleTowerChallengeState]
@@ -797,7 +800,8 @@ LoadBackupPlayerData:
 	ld bc, wCurMapDataEnd - wCurMapData
 	rst CopyBytes
 	call CloseSRAM
-	farjp LoadBackupSwarmState ; after the player data, where an older save keeps its swarms
+	farcall LoadBackupSwarmState ; after the player data, where an older save keeps its swarms
+	farjp LoadBackupBerryPocket ; and its berries and apricorns
 
 LoadBackupPokemonData:
 	farcall LoadBackupDexForms ; the Pokédex's forms record goes with the Pokémon data

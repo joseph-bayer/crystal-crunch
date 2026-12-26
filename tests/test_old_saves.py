@@ -9,6 +9,7 @@ import re
 import pytest
 
 from harness import Game, constants, rom_path
+from harness import bag as B
 from harness import followers as F
 
 SAVES = constants.ROOT / "tests" / "fixtures" / "saves"
@@ -27,7 +28,8 @@ BLOCKS = [("wPlayerData", "sPlayerData"), ("wCurMapData", "sCurMapData"), ("wPok
 # and Elm's lab's injected-starter scene do; for the same reason each map object takes its script
 # address from the map's object_events again (wMapNObjectScript). And a save from before the swarms had SRAM blocks of
 # their own has its swarms moved out of wPlayerData's old bytes (wV1*), which are zeroed
-# (test_swarm_radio.test_a_v1_save_keeps_its_swarms).
+# (test_swarm_radio.test_a_v1_save_keeps_its_swarms). A save from before the Berries pocket has its berries and apricorns moved out of the ITEMS pocket (wItems,
+# wNumItems), which saved_bag_migrated checks on its own.
 CHANGES_ON_CONTINUE = ("wGameTime", "wObject", "wPlayerFacing", "wRoamMons_CurMap",
 	"wCurMapWarpEventsPointer", "wCurMapCoordEventsPointer", "wCurMapBGEventsPointer",
 	"wCurMapSceneScriptsPointer", "wCurMapCallbacksPointer", "wV1")
@@ -107,9 +109,44 @@ def test_saved_data_comes_back(name, close_after):
 		saved = saved_block(data, game, sram, length)
 		loaded = wram_block(game, wram, length)
 		changed = sorted({label_at(game, wram, i) for i, (a, b) in enumerate(zip(saved, loaded)) if a != b})
+		if wram == "wPlayerData":
+			saved_bag_migrated(game, saved)
+			changed = [label for label in changed if label not in ("wItems", "wNumItems")]
 		unexpected = [label for label in changed if not label.startswith(CHANGES_ON_CONTINUE)
 			and not re.fullmatch(r"wMap\d+ObjectScript", label)]
 		assert not unexpected, "%s: %s changed on loading" % (wram, unexpected)
+
+
+def saved_stacks(game, player_data):
+	"""The ITEMS pocket's (index, quantity) stacks in a saved copy of wPlayerData."""
+	start = game._address("wNumItems")[1] - game._address("wPlayerData")[1]
+	count = player_data[start]
+	raw = player_data[start + 1:start + 1 + count * 3]
+	return [(raw[i] << 8 | raw[i + 1], raw[i + 2]) for i in range(0, len(raw), 3)]
+
+
+def saved_bag_migrated(game, player_data):
+	"""An older save's berries and apricorns left the ITEMS pocket for the Berries pocket, and
+	nothing else in the pocket changed."""
+	kept, counts = B.migrated_bag(saved_stacks(game, player_data))
+	assert B.items_pocket(game) == kept
+	assert B.berry_counts(game) == counts
+
+
+@pytest.mark.parametrize("name", CHERRYGROVE)
+def test_an_old_saves_berries_go_to_the_berries_pocket(name, close_after):
+	"""The debug radio's items include berries and apricorns, saved in the ITEMS pocket: on
+	loading they're in the Berries pocket, and the ITEMS pocket has closed up behind them."""
+	game, data = load(name)
+	close_after(game)
+	stacks = saved_stacks(game, saved_block(data, game, "sPlayerData",
+		game._address("wPlayerDataEnd")[1] - game._address("wPlayerData")[1]))
+	kept, counts = B.migrated_bag(stacks)
+	assert len(kept) < len(stacks), "the save should have some berries or apricorns to move"
+	continue_game(game)
+	assert B.items_pocket(game) == kept
+	assert B.berry_counts(game) == counts
+	assert any(counts.values())
 
 
 @pytest.mark.parametrize("name", CHERRYGROVE)

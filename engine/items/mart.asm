@@ -725,7 +725,7 @@ MenuHeader_Buy:
 	dbw 0, wCurMartCount
 	dba .PlaceItemName
 	dba .PrintBCDPrices
-	dba UpdateItemDescription
+	dba MartBuyUpdateItemDescription
 
 .PlaceItemName:
 ; a TM names its move, "TM08 ROCK SMASH", which fits the list's line

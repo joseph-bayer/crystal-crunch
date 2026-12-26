@@ -12,6 +12,12 @@
 ### Swarms
 - **Seven new Kanto swarms** on channel 6.0 after the Elite Four: RB Clefairy on Mt. Moon, RB Electabuzz on Route 10, RB Magmar on Route 5, RB Jynx in Cerulean Cave, and RB Hitmonlee, RB Hitmonchan and beta Hitmontop on Victory Road.
 
+### Bag
+- **A Berries pocket**, second in the bag, holds every berry and apricorn, up to 99 of each, always in the same order: the berries, then the apricorns. Berries and apricorns already in your Items pocket move there when you load your save. Kurt takes apricorns straight from it.
+
+### Shops
+- **See how many you have**: while you choose what to buy, a box beside your money shows how many of that item are in your bag ("BAG×12").
+
 ## 2.2
 
 > **Back up your ROM and save before updating.** 2.1.1 and 2.0 saves carry straight over: save inside a Pokémon Center before you switch, and after updating, walk out of it before talking to anyone.

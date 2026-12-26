@@ -179,6 +179,22 @@ sBackupPlushes:: ds wPlushesEnd - wPlushes
 sBackupPlushesChecksum:: dw
 
 
+SECTION "Berry Pocket Save", SRAM
+
+; wBerryCounts, guarded by its own magic and checksum like the forms record: older saves have
+; neither, and their bag's berries and apricorns are brought across from wItems
+sBerryPocketMagic:: dw
+sBerryCounts:: ds wBerryCountsEnd - wBerryCounts
+sBerryPocketChecksum:: dw
+
+
+SECTION "Berry Pocket Backup", SRAM
+
+sBackupBerryPocketMagic:: dw
+sBackupBerryCounts:: ds wBerryCountsEnd - wBerryCounts
+sBackupBerryPocketChecksum:: dw
+
+
 SECTION "Swarm State Backup", SRAM
 
 sBackupSwarmStateMagic:: dw

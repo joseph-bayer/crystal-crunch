@@ -16,6 +16,12 @@ UpdateItemBallDescription:
 	ld l, a
 	jr UpdateDescription16bit
 
+UpdateBerryDescription:
+	ld a, [wMenuSelection]
+	ld h, 0 ; every berry's and apricorn's index has a high byte of 0
+	ld l, a
+	jr UpdateDescription16bit
+
 UpdateKeyItemDescription:
 	ld a, [wMenuSelection]
 	ld h, HIGH(FIRST_KEY_ITEM)

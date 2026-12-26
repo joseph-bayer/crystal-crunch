@@ -31,13 +31,18 @@ CheckNPCMysteryGiftToday:
 	ret
 
 CheckNPCMysteryGiftPackFull:
-; special: before an NPC's gift screen. An item gift goes straight into the ITEMS pocket, so the
-; gift doesn't start without a free slot there, even for an item that would have stacked.
-; out: wScriptVar = TRUE if the pocket is full
+; special: before an NPC's gift screen. An item gift goes straight into the bag, so the gift
+; doesn't start without a free slot in the ITEMS pocket, even for an item that would have stacked,
+; and room in the BERRIES pocket for every berry it could be.
+; out: wScriptVar = TRUE if the bag is full
 	ld a, [wNumItems]
 	cp MAX_ITEMS
-	sbc a ; -1 if there's room, else 0
-	inc a
+	ccf
+	jr c, .got_full ; the ITEMS pocket is
+	farcall CheckMysteryGiftBerriesFull
+.got_full
+	sbc a ; -1 if the bag is full, else 0
+	and TRUE
 	ld [wScriptVar], a
 	ret
 

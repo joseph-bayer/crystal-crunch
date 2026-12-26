@@ -127,6 +127,7 @@ ROMX $22
 	"Crystal Features 2"
 	"Battle Tower"
 	"Start Menu Info"
+	"Berry Pocket"
 ROMX $23
 	"bank23"
 ROMX $24
@@ -430,6 +431,7 @@ SRAM $00
 	"Remembered Shinies Backup"
 	"Swarm State Backup"
 	"Plushes Backup"
+	"Berry Pocket Backup"
 SRAM $01
 	"Save"
 	"Box Metadata"
@@ -443,6 +445,7 @@ SRAM $01
 	"Remembered Shinies Save"
 	"Swarm State Save"
 	"Plushes Save"
+	"Berry Pocket Save"
 SRAM $02
 	"PokeDB Bank 1"
 SRAM $03

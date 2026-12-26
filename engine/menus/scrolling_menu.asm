@@ -502,8 +502,24 @@ ScrollingMenu_GetListItemCoordAndFunctionArgs:
 	ld a, [wMenuData_ItemsPointerBank]
 	call GetFarByte
 	ld [wMenuSelectionQuantity], a
+	call ScrollingMenu_GetBerryQuantity
 	pop hl
 	pop de
+	ret
+
+ScrollingMenu_GetBerryQuantity:
+; The Berries pocket's list holds only each item's index's low byte; its quantity is its count.
+	ld a, [wItemFlags]
+	bit IN_BAG_F, a
+	ret z
+	ld a, [wCurPocket]
+	cp BERRY_POCKET
+	ret nz
+	ld a, [wMenuSelection]
+	cp -1
+	ret z
+	farcall GetBerryCountFromLowIndex
+	ld [wMenuSelectionQuantity], a
 	ret
 
 ScrollingMenu_GetListItemCoordAndFunctionArgs16bit:
@@ -556,10 +572,19 @@ CheckItemPocketConversion:
 
 .not_ball_pocket
 	cp KEY_ITEM_POCKET
+	jr z, .key_item_pocket
+	cp BERRY_POCKET
 	ret nz
 	ld a, [wCurItem]
 	push hl
+	ld h, 0 ; every berry's and apricorn's index has a high byte of 0
+	jr .convert
+
+.key_item_pocket
+	ld a, [wCurItem]
+	push hl
 	ld h, HIGH(FIRST_KEY_ITEM)
+.convert
 	ld l, a
 	call GetItemIDFromIndex
 	pop hl

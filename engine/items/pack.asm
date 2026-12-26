@@ -9,8 +9,15 @@
 	const PACKSTATE_KEYITEMSPOCKETMENU ;  6
 	const PACKSTATE_INITTMHMPOCKET     ;  7
 	const PACKSTATE_TMHMPOCKETMENU     ;  8
-	const PACKSTATE_QUITNOSCRIPT       ;  9
-	const PACKSTATE_QUITRUNSCRIPT      ; 10
+	const PACKSTATE_INITBERRIESPOCKET  ;  9
+	const PACKSTATE_BERRIESPOCKETMENU  ; 10
+	const PACKSTATE_QUITNOSCRIPT       ; 11
+	const PACKSTATE_QUITRUNSCRIPT      ; 12
+; InitPackBuffers goes from a pocket's number to its init state
+	assert PACKSTATE_INITBALLSPOCKET == BALL_POCKET * 2 + 1
+	assert PACKSTATE_INITKEYITEMSPOCKET == KEY_ITEM_POCKET * 2 + 1
+	assert PACKSTATE_INITTMHMPOCKET == TM_HM_POCKET * 2 + 1
+	assert PACKSTATE_INITBERRIESPOCKET == BERRY_POCKET * 2 + 1
 
 Pack:
 	ld hl, wItemFlags
@@ -53,8 +60,10 @@ Pack:
 	dw .KeyItemsPocketMenu ;  6
 	dw .InitTMHMPocket     ;  7
 	dw .TMHMPocketMenu     ;  8
-	dw Pack_QuitNoScript   ;  9
-	dw Pack_QuitRunScript  ; 10
+	dw .InitBerriesPocket  ;  9
+	dw .BerriesPocketMenu  ; 10
+	dw Pack_QuitNoScript   ; 11
+	dw Pack_QuitRunScript  ; 12
 
 .InitGFX:
 	xor a
@@ -85,7 +94,7 @@ Pack:
 	ld [wItemsPocketScrollPosition], a
 	ld a, [wMenuCursorY]
 	ld [wItemsPocketCursor], a
-	lb bc, PACKSTATE_INITTMHMPOCKET, PACKSTATE_INITBALLSPOCKET ; left / right
+	lb bc, PACKSTATE_INITTMHMPOCKET, PACKSTATE_INITBERRIESPOCKET ; left / right
 	call Pack_InterpretJoypad
 	ret c
 	jmp .ItemBallsKey_LoadSubmenu
@@ -208,6 +217,23 @@ Pack:
 	call WaitBGMap_DrawPackGFX
 	jmp Pack_InitColors
 
+.InitBerriesPocket:
+	ld a, BERRY_POCKET
+	ld [wCurPocket], a
+	call ClearPocketList
+	call DrawPocketName
+	call DrawPocketGFX
+	call WaitBGMap_DrawPackGFX
+	jmp Pack_JumptableNext
+
+.BerriesPocketMenu:
+	ld hl, BerriesPocketMenuHeader
+	call BerriesPocketScrollingMenu
+	lb bc, PACKSTATE_INITITEMSPOCKET, PACKSTATE_INITBALLSPOCKET ; left / right
+	call Pack_InterpretJoypad
+	ret c
+	jr .ItemBallsKey_LoadSubmenu
+
 .InitBallsPocket:
 	ld a, BALL_POCKET
 	ld [wCurPocket], a
@@ -229,7 +255,7 @@ Pack:
 	ld [wBallsPocketScrollPosition], a
 	ld a, [wMenuCursorY]
 	ld [wBallsPocketCursor], a
-	lb bc, PACKSTATE_INITITEMSPOCKET, PACKSTATE_INITKEYITEMSPOCKET ; left / right
+	lb bc, PACKSTATE_INITBERRIESPOCKET, PACKSTATE_INITKEYITEMSPOCKET ; left / right
 	call Pack_InterpretJoypad
 	ret c
 ; fallthrough
@@ -492,6 +518,10 @@ RegisterItem:
 	and a
 	jr nz, .cant_register
 	ld a, [wCurPocket]
+	; REGISTERED_POCKET has room for the first four pockets only
+	assert BERRY_POCKET > REGISTERED_POCKET >> 6
+	cp BERRY_POCKET
+	jr z, .cant_register
 	rrca
 	rrca
 	and REGISTERED_POCKET
@@ -614,8 +644,10 @@ BattlePack:
 	dw .KeyItemsPocketMenu ;  6
 	dw .InitTMHMPocket     ;  7
 	dw .TMHMPocketMenu     ;  8
-	dw Pack_QuitNoScript   ;  9
-	dw Pack_QuitRunScript  ; 10
+	dw .InitBerriesPocket  ;  9
+	dw .BerriesPocketMenu  ; 10
+	dw Pack_QuitNoScript   ; 11
+	dw Pack_QuitRunScript  ; 12
 
 .InitGFX:
 	xor a
@@ -646,7 +678,7 @@ BattlePack:
 	ld [wItemsPocketScrollPosition], a
 	ld a, [wMenuCursorY]
 	ld [wItemsPocketCursor], a
-	lb bc, PACKSTATE_INITTMHMPOCKET , PACKSTATE_INITBALLSPOCKET ; left / right
+	lb bc, PACKSTATE_INITTMHMPOCKET, PACKSTATE_INITBERRIESPOCKET ; left / right
 	call Pack_InterpretJoypad
 	ret c
 	jmp ItemSubmenu
@@ -675,7 +707,7 @@ BattlePack:
 	lb bc, PACKSTATE_INITBALLSPOCKET, PACKSTATE_INITTMHMPOCKET ; left / right
 	call Pack_InterpretJoypad
 	ret c
-	jr ItemSubmenu
+	jmp ItemSubmenu
 
 .InitTMHMPocket:
 	ld a, TM_HM_POCKET
@@ -698,6 +730,23 @@ BattlePack:
 	xor a
 	jr TMHMSubmenu
 
+.InitBerriesPocket:
+	ld a, BERRY_POCKET
+	ld [wCurPocket], a
+	call ClearPocketList
+	call DrawPocketName
+	call DrawPocketGFX
+	call WaitBGMap_DrawPackGFX
+	jmp Pack_JumptableNext
+
+.BerriesPocketMenu:
+	ld hl, BerriesPocketMenuHeader
+	call BerriesPocketScrollingMenu
+	lb bc, PACKSTATE_INITITEMSPOCKET, PACKSTATE_INITBALLSPOCKET ; left / right
+	call Pack_InterpretJoypad
+	ret c
+	jr ItemSubmenu
+
 .InitBallsPocket:
 	ld a, BALL_POCKET
 	ld [wCurPocket], a
@@ -719,7 +768,7 @@ BattlePack:
 	ld [wBallsPocketScrollPosition], a
 	ld a, [wMenuCursorY]
 	ld [wBallsPocketCursor], a
-	lb bc, PACKSTATE_INITITEMSPOCKET, PACKSTATE_INITKEYITEMSPOCKET ; left / right
+	lb bc, PACKSTATE_INITBERRIESPOCKET, PACKSTATE_INITKEYITEMSPOCKET ; left / right
 	call Pack_InterpretJoypad
 	ret c
 ; fallthrough
@@ -842,7 +891,10 @@ InitPackBuffers:
 	ld [wJumptableIndex], a
 	; pocket id -> jumptable index
 	ld a, [wLastPocket]
-	maskbits NUM_POCKETS
+	cp NUM_POCKETS
+	jr c, .got_pocket
+	xor a ; ITEM_POCKET
+.got_pocket
 	ld [wCurPocket], a
 	inc a
 	add a
@@ -880,10 +932,13 @@ DepositSellPack:
 
 .Jumptable:
 ; entries correspond to *_POCKET constants
+	table_width 2
 	dw .ItemsPocket
 	dw .BallsPocket
 	dw .KeyItemsPocket
 	dw .TMHMPocket
+	dw .BerriesPocket
+	assert_table_length NUM_POCKETS
 
 .ItemsPocket:
 	xor a ; ITEM_POCKET
@@ -941,6 +996,12 @@ DepositSellPack:
 	ld [wBallsPocketCursor], a
 	ret
 
+.BerriesPocket:
+	ld a, BERRY_POCKET
+	call InitPocket
+	ld hl, BerriesPocketMenuHeader
+	jr BerriesPocketScrollingMenu
+
 InitPocket:
 	ld [wCurPocket], a
 	call ClearPocketList
@@ -978,35 +1039,68 @@ DepositSellTutorial_InterpretJoypad:
 	ret
 
 .d_left
-	ld a, [wJumptableIndex]
-	dec a
-	maskbits NUM_POCKETS
-	ld [wJumptableIndex], a
+	ld hl, PocketToTheLeft
+	jr .switch_pocket
+
+.d_right
+	ld hl, PocketToTheRight
+.switch_pocket
 	push de
+	ld a, [wJumptableIndex]
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
+	ld [wJumptableIndex], a
 	ld de, SFX_SWITCH_POCKETS
 	call PlaySFX
 	pop de
 	scf
 	ret
 
-.d_right
-	ld a, [wJumptableIndex]
-	inc a
-	maskbits NUM_POCKETS
-	ld [wJumptableIndex], a
-	push de
-	ld de, SFX_SWITCH_POCKETS
-	call PlaySFX
-	pop de
-	scf
-	ret
+; The bag shows the pockets in the order ITEMS, BERRIES, BALLS, KEY ITEMS, TM/HM.
+PocketToTheLeft:
+; entries correspond to *_POCKET constants
+	table_width 1
+	db TM_HM_POCKET    ; ITEM_POCKET
+	db BERRY_POCKET    ; BALL_POCKET
+	db BALL_POCKET     ; KEY_ITEM_POCKET
+	db KEY_ITEM_POCKET ; TM_HM_POCKET
+	db ITEM_POCKET     ; BERRY_POCKET
+	assert_table_length NUM_POCKETS
+
+PocketToTheRight:
+; entries correspond to *_POCKET constants
+	table_width 1
+	db BERRY_POCKET    ; ITEM_POCKET
+	db KEY_ITEM_POCKET ; BALL_POCKET
+	db TM_HM_POCKET    ; KEY_ITEM_POCKET
+	db ITEM_POCKET     ; TM_HM_POCKET
+	db BALL_POCKET     ; BERRY_POCKET
+	assert_table_length NUM_POCKETS
+
+BerriesPocketScrollingMenu:
+; hl = the menu header. The Berries pocket's list is made from the counts just before its menu
+; runs, in RAM it shares with the key items list, which is rebuilt the moment the menu returns.
+	farcall BuildBerriesList
+	call CopyMenuHeader
+	ld a, [wBerriesPocketCursor]
+	ld [wMenuCursorPosition], a
+	ld a, [wBerriesPocketScrollPosition]
+	ld [wMenuScrollPosition], a
+	call ScrollingMenu
+	ld a, [wMenuScrollPosition]
+	ld [wBerriesPocketScrollPosition], a
+	ld a, [wMenuCursorY]
+	ld [wBerriesPocketCursor], a
+	farjp RefreshKeyItemsList
 
 TutorialPack:
 	call DepositSellInitPackBuffers
 	ld a, [wInputType]
 	or a
 	jr z, .loop
-	farcall _DudeAutoInput_RightA
+	farcall _DudeAutoInput_RightRightA
 .loop
 	call .RunJumptable
 	call DepositSellTutorial_InterpretJoypad
@@ -1023,15 +1117,18 @@ TutorialPack:
 
 .dw
 ; entries correspond to *_POCKET constants
+	table_width 2
 	dw .Items
 	dw .Balls
 	dw .KeyItems
 	dw .TMHM
+	dw .Berries
+	assert_table_length NUM_POCKETS
 
 .Items:
 	xor a ; ITEM_POCKET
 	ld hl, .ItemsMenuHeader
-	jr .DisplayPocket
+	jmp .DisplayPocket
 
 .ItemsMenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -1096,6 +1193,29 @@ TutorialPack:
 	dba PlaceMenuItemBallQuantity
 	dba UpdateItemBallDescription
 
+.Berries:
+	ld a, BERRY_POCKET
+	ld hl, .BerriesMenuHeader
+	jr .DisplayPocket
+
+.BerriesMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 7, 1, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
+	dw .BerriesMenuData
+	db 1 ; default option
+
+.BerriesMenuData:
+	db SCROLLINGMENU_CALL_FUNCTION3_NO_SWITCH | SCROLLINGMENU_ENABLE_RIGHT | SCROLLINGMENU_ENABLE_LEFT | SCROLLINGMENU_ENABLE_FUNCTION3 ; flags
+	db 5, 8 ; rows, columns
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dbw BANK(@), .NoBerries ; the dude has none
+	dba PlaceMenuBerryName
+	dba PlaceMenuBerryQuantity
+	dba UpdateBerryDescription
+
+.NoBerries:
+	db 0, -1
+
 .DisplayPocket:
 	push hl
 	call InitPocket
@@ -1146,7 +1266,6 @@ WaitBGMap_DrawPackGFX:
 	call WaitBGMap
 DrawPackGFX:
 	ld a, [wCurPocket]
-	maskbits NUM_POCKETS
 	ld e, a
 	ld d, 0
 	ld a, [wBattleType]
@@ -1169,10 +1288,14 @@ DrawPackGFX:
 	farjp DrawKrisPackGFX
 
 PackGFXPointers:
+; entries correspond to *_POCKET constants
+	table_width 2
 	dw PackGFX + (15 tiles) * 1 ; ITEM_POCKET
 	dw PackGFX + (15 tiles) * 3 ; BALL_POCKET
 	dw PackGFX + (15 tiles) * 0 ; KEY_ITEM_POCKET
 	dw PackGFX + (15 tiles) * 2 ; TM_HM_POCKET
+	dw PackGFX + (15 tiles) * 4 ; BERRY_POCKET
+	assert_table_length NUM_POCKETS
 
 Pack_InterpretJoypad:
 	ld hl, wMenuJoypad
@@ -1313,9 +1436,9 @@ PlacePackGFX:
 
 DrawPocketGFX:
 	ld a, [wCurPocket]
-	; * 6
+	; * 7
 	push bc
-	ld c, 5
+	ld c, 6
 	ld b, a
 .multloop
 	add b
@@ -1330,7 +1453,7 @@ DrawPocketGFX:
 	ld d, h
 	ld e, l
 	hlcoord 9, 0
-	ld b, 6
+	ld b, 7
 .col
 	ld a, [de]
 	inc de
@@ -1340,14 +1463,14 @@ DrawPocketGFX:
 	ret
 
 .tilemap
-	; Regular Items
-	db $2d, $4c, $2c, $2c, $2c, $2e
-	; Balls
-	db $2d, $2c, $4d, $2c, $2c, $2e
-	; TMs
-	db $2d, $2c, $2c, $4e, $2c, $2e
-	; Key Items
-	db $2d, $2c, $2c, $2c, $4f, $2e
+; entries correspond to *_POCKET constants; each pocket's tab is where the bag shows it
+	table_width 7
+	db $2d, $4c, $2c, $2c, $2c, $2c, $2e ; ITEM_POCKET
+	db $2d, $2c, $2c, $4d, $2c, $2c, $2e ; BALL_POCKET
+	db $2d, $2c, $2c, $2c, $4e, $2c, $2e ; KEY_ITEM_POCKET
+	db $2d, $2c, $2c, $2c, $2c, $4f, $2e ; TM_HM_POCKET
+	db $2d, $2c, $1f, $2c, $2c, $2c, $2e ; BERRY_POCKET
+	assert_table_length NUM_POCKETS
 
 DrawPocketName:
 	ld a, [wCurPocket]
@@ -1402,6 +1525,8 @@ DrawPocketName:
 	; db $00, $04, $04, $04, $01 ; top border
 	db $10, $11, $12, $13, $14 ; TM/HM
 	; db $02, $05, $05, $05, $03 ; bottom border
+; BERRY_POCKET
+	db $1a, $1b, $1c, $1d, $1e ; Berries
 
 Pack_GetItemName:
 	ld a, [wCurItem]
@@ -1510,6 +1635,22 @@ PC_Mart_BallsPocketMenuHeader:
 	dba PlaceMenuItemBallName
 	dba PlaceMenuItemBallQuantity
 	dba UpdateItemBallDescription
+
+; Every pack mode's Berries pocket. It sorts itself, so SELECT doesn't move its entries.
+BerriesPocketMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 7, 1, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db SCROLLINGMENU_CALL_FUNCTION3_NO_SWITCH | SCROLLINGMENU_ENABLE_RIGHT | SCROLLINGMENU_ENABLE_LEFT | SCROLLINGMENU_ENABLE_FUNCTION3 ; flags
+	db 5, 8 ; rows, columns
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dbw 0, wNumBerries
+	dba PlaceMenuBerryName
+	dba PlaceMenuBerryQuantity
+	dba UpdateBerryDescription
 
 AskThrowAwayText:
 	text_far _AskThrowAwayText

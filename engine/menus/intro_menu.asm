@@ -109,6 +109,7 @@ _ResetWRAM:
 	farcall ClearRememberedShinies
 	farcall ClearSwarmState ; past wGameDataEnd too
 	farcall ClearPlushes ; and so are the plushes won
+	farcall ClearBerryPocket ; and so is the Berries pocket
 
 	ld hl, wShadowOAM
 	ld bc, wOptions - wShadowOAM

@@ -2075,7 +2075,6 @@ wUnownPuzzleCornerTile::
 wKeepSevenBiasChance::
 wPokeFluteCuredSleep::
 wTempRestorePPItem::
-wApricorns::
 wSuicuneFrame::
 	db
 
@@ -3672,6 +3671,19 @@ wDexFormsEnd::
 wDexFormsHold:: db ; nonzero while a mon is added that mustn't count as met (GiveEgg)
 
 
+SECTION "Berry Pocket RAM", WRAMX, BANK[1]
+
+; The Berries pocket: how many of each berry and apricorn the player has, MAX_BERRY_COUNT at most,
+; in BerryPocketItems' order. Saved to SRAM copies of its own rather than inside wPlayerData, so an
+; older save loads unchanged and brings its bag's berries and apricorns across (LoadBerryPocket).
+; Out here past wGameDataEnd, so a new game clears it itself (ClearBerryPocket).
+wBerryCounts:: ds NUM_BERRY_POCKET
+wBerryCountsEnd::
+
+wBerriesPocketCursor::         db
+wBerriesPocketScrollPosition:: db
+
+
 SECTION "Plushes", WRAMX
 
 ; The plushes won from the CRANE GAME, one bit a species. Saved to SRAM copies of
@@ -3720,10 +3732,19 @@ ENDSECTION
 
 SECTION "Key Items List", WRAM0
 
+UNION
 ; The key items the player has, in item order, laid out like a pocket for the bag's menus. Not
 ; saved: RefreshKeyItemsList rebuilds it from wKeyItemFlags whenever one is gained or lost, and on load.
 wNumKeyItems:: db
 wKeyItems:: ds NUM_KEY_ITEM_POCKET + 1
+NEXTU
+; The Berries pocket's list, for its scrolling menu only: the low byte of each index the player has
+; any of, in wBerryCounts' order. BuildBerriesList fills it just before the menu runs, and the bag
+; rebuilds the key items list over it as soon as the menu returns, so the key items list is the one
+; anything else ever sees here.
+wNumBerries:: db
+wBerries:: ds NUM_BERRY_POCKET + 1
+ENDU
 
 
 SECTION "Rocket Mon", WRAM0

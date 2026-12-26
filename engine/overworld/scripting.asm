@@ -541,7 +541,6 @@ GetPocketName:
 	ld a, [wItemAttributeValue]
 	dec a
 	ld hl, ItemPocketNames
-	maskbits NUM_POCKETS
 	add a
 	ld e, a
 	ld d, 0

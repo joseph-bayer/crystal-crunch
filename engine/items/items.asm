@@ -11,15 +11,21 @@ _ReceiveItem::
 
 .Pockets:
 ; entries correspond to item types
+	table_width 2
 	dw .Item
 	dw .KeyItem
 	dw .Ball
 	dw .TMHM
+	dw .Berries
+	assert_table_length NUM_ITEM_TYPES
 
 .Item:
 	ld h, d
 	ld l, e
 	jmp PutItemInPocket
+
+.Berries:
+	farjp ReceiveBerry
 
 .KeyItem:
 	ld h, d
@@ -51,14 +57,20 @@ _TossItem::
 
 .Pockets:
 ; entries correspond to item types
+	table_width 2
 	dw .Item
 	dw .KeyItem
 	dw .Ball
 	dw .TMHM
+	dw .Berries
+	assert_table_length NUM_ITEM_TYPES
 
 .Ball:
 	ld hl, wNumBalls
 	jmp RemoveItemFromPocketLow
+
+.Berries:
+	farjp TossBerry
 
 .TMHM:
 	ld h, d
@@ -93,14 +105,20 @@ _CheckItem::
 
 .Pockets:
 ; entries correspond to item types
+	table_width 2
 	dw .Item
 	dw .KeyItem
 	dw .Ball
 	dw .TMHM
+	dw .Berries
+	assert_table_length NUM_ITEM_TYPES
 
 .Ball:
 	ld hl, wNumBalls
 	jmp CheckTheItemLow
+
+.Berries:
+	farjp CheckBerry
 
 .TMHM:
 	ld h, d
