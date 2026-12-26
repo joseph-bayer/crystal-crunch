@@ -7,7 +7,7 @@ if DEF(_DEBUG)
 
 DebugStoryScript::
 ; The Scientist: ELM's lab (the beasts menu's FORCE SHINY covers the starters too), the beasts and
-; Unown, the Open League, swarms, warps (the Rocket Base, Cerulean Cave 1F, the Radio Tower), the legendaries'
+; Unown, the Open League, swarms, warps (the Rocket Base, Cerulean Cave 1F, the Radio Tower, the Fast Ship), the legendaries'
 ; respawn, and Kurt's two places at home.
 	faceplayer
 	opentext
@@ -58,6 +58,7 @@ DebugStoryScript::
 	ifequal 1, .RocketBase
 	ifequal 2, .CeruleanCave1F
 	ifequal 3, .RadioTower
+	ifequal 4, .FastShip
 	closetext
 	end
 
@@ -123,6 +124,22 @@ DebugStoryScript::
 .TowerWarp:
 	closetext
 	warp RADIO_TOWER_3F, 7, 5
+	end
+
+.FastShip:
+; The first trip to Vermilion as it stands before the captain's granddaughter is found: she's in the
+; captain's room, her grandfather in his cabin, the ship still at sea. Then a warp onto Fast Ship 1F
+; below the captain's room door.
+	clearevent EVENT_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_2
+	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
+	clearevent EVENT_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN
+	clearevent EVENT_FAST_SHIP_FOUND_GIRL
+	clearevent EVENT_GOT_METAL_COAT_FROM_GRANDPA_ON_SS_AQUA
+	clearevent EVENT_FAST_SHIP_HAS_ARRIVED
+	clearevent EVENT_FAST_SHIP_DESTINATION_OLIVINE
+	setmapscene FAST_SHIP_1F, SCENE_FASTSHIP1F_NOOP
+	closetext
+	warp FAST_SHIP_1F, 3, 14
 	end
 
 .Legends:
@@ -383,16 +400,17 @@ DebugStoryScript::
 
 .WarpsMenuHeader:
 	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 0, 14, 9
+	menu_coords 0, 0, 14, 11
 	dw .WarpsMenuData
 	db 1 ; default option
 
 .WarpsMenuData:
 	db STATICMENU_CURSOR ; flags
-	db 4 ; items
+	db 5 ; items
 	db "ROCKET BASE@"
 	db "CERULEAN 1F@"
 	db "RADIO TOWER@"
+	db "FAST SHIP@"
 	db "CANCEL@"
 
 .RadioTowerMenuHeader:

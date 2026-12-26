@@ -56,9 +56,25 @@ StartMenu_DrawInfo::
 	ld b, a
 	ld a, [wMapNumber]
 	ld c, a
-	call GetWorldMapLocationOrBackup
+	; The Mystery Islands are LANDMARK_SPECIAL only to keep their names off the arrival banner: here
+	; they're MYSTERY ISLAND
+	ld a, b
+	cp GROUP_APRICORN_FOREST_OUTSIDE ; the Mystery Islands' group
+	jr nz, .not_island
+	ld hl, .MysteryIslandName
+	ld de, wStringBuffer1
+	ld bc, .MysteryIslandNameEnd - .MysteryIslandName
+	rst CopyBytes
+	jr .got_name
+
+.not_island
+	; a hidden landmark names itself, as its sign does; a LANDMARK_SPECIAL map is the backup's place
+	call GetWorldMapLocation
+	cp HIDDEN_LANDMARK
+	call c, GetWorldMapLocationOrBackup
 	ld e, a
 	farcall GetLandmarkName
+.got_name
 	ld hl, wStringBuffer1
 	ld c, 0
 .count
@@ -86,6 +102,10 @@ StartMenu_DrawInfo::
 	call .CopyLine
 .Place_Line:
 	jmp .PlaceLine
+
+.MysteryIslandName:
+	db "MYSTERY<BSP>ISLAND@"
+.MysteryIslandNameEnd:
 
 .Swarms:
 ; Each swarm on this map, unless it would read the same as the one before (the small font has no

@@ -208,9 +208,9 @@ class Game:
 			self.wait(step)
 		raise HarnessTimeout("%r never appeared on screen. The screen:\n%s" % (text, self.screen_text()))
 
-	def choose(self, item, tries=20):
-		"""Move a menu's cursor to the row showing `item`, then press A. `item` must stand on its own,
-		not inside a longer word: "NO" is not the NO in "SNORLAX"."""
+	def choose(self, item, tries=20, after=SETTLE_FRAMES):
+		"""Move a menu's cursor to the row showing `item`, then press A, and run `after` frames more.
+		`item` must stand on its own, not inside a longer word: "NO" is not the NO in "SNORLAX"."""
 		alone = re.compile(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(item))
 		for _ in range(tries):
 			lines = self.screen_lines()
@@ -223,7 +223,7 @@ class Game:
 			# then, and in the bag, after switching pockets, a 3-frame press every 28 frames was missed
 			# every time (causes not pinned down); 6 frames work.
 			if cursor == target:
-				self.press("a", hold=6)
+				self.press("a", hold=6, after=after)
 				return
 			self.press("down" if cursor < target else "up", hold=6, after=30)
 		raise HarnessTimeout("couldn't choose %r. The screen:\n%s" % (item, self.screen_text()))

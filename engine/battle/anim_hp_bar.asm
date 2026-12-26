@@ -43,7 +43,7 @@ _AnimateHPBar:
 	ld a, e
 	; because HP bar calculations are doubled for 60 to 30fps conversion,
 	; the last pixel is set to 2px/2, not 1px/2
-	cp 1
+	dec e ; e is reloaded below
 	jr nz, .ok
 	inc a
 .ok
@@ -61,7 +61,7 @@ _AnimateHPBar:
 	rl b
 	call ComputeHPBarPixels
 	ld a, e
-	cp 1
+	dec e ; e is reloaded below
 	jr nz, .ok2
 	inc a
 .ok2
@@ -220,19 +220,29 @@ HPBarAnim_BGMapUpdate:
 	jr z, .player_hp_bar
 	xor a
 	ldh [hCGBPalUpdate], a
-	inc a
-	ld b, a
-	ldh [hBGMapMode], a
 
+; The party menu: VBlank copies the screen a third at a time. c: the third of the HP digits' row,
+; b: the third of the bar's row, a row below; they differ for the third and sixth Pokémon.
 	ld a, [wCurPartyMon]
-	ld c, a
-	cp 4
-	jr nc, .lowerHalf
-	dec b
-.lowerHalf
-	ld a, b
-	ldh [hBGMapHalf], a
-	ld a, c
+	add a
+	inc a
+	ld c, -1
+.digits_third
+	inc c
+	sub SCREEN_HEIGHT / 3
+	jr nc, .digits_third
+	ld a, [wCurPartyMon]
+	add a
+	add 2
+	ld b, -1
+.bar_third
+	inc b
+	sub SCREEN_HEIGHT / 3
+	jr nc, .bar_third
+	push bc
+
+; The bar's colors go straight into the attribute map
+	ld a, [wCurPartyMon]
 	hlbgcoord 12, 2, vBGMap2
 	ld bc, TILEMAP_WIDTH * 2
 	rst AddNTimes
@@ -257,6 +267,18 @@ HPBarAnim_BGMapUpdate:
 	xor a
 	ldh [rVBK], a
 	ei
+
+; The tiles, a frame for each third
+	pop bc
+	ld a, c
+	ldh [hBGMapThird], a
+	ld a, 1
+	ldh [hBGMapMode], a
+	call DelayFrame
+	ld a, b
+	cp c
+	ret z
+	ldh [hBGMapThird], a
 	jmp DelayFrame
 
 .enemy_hp_bar

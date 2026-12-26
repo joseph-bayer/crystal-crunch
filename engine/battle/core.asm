@@ -8734,6 +8734,7 @@ CleanUpBattleRAM:
 	ld [wTempWildMonSpecies], a
 	ld [wOtherTrainerClass], a
 	ld [wEliteFourSeatBattle], a
+	ld [wChampionBattle], a
 	ld [wFailedToFlee], a
 	ld [wNumFleeAttempts], a
 	ld [wForcedSwitch], a

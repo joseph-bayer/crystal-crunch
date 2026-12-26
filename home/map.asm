@@ -2054,6 +2054,9 @@ GetWorldMapLocationOrBackup::
 ; The landmark of the map in bc, except that a map with no place of its own -- LANDMARK_SPECIAL,
 ; or a hidden landmark -- answers with the backup map's landmark instead, and leaves bc on the
 ; backup map. This is where the Town Map, Fly and the region checks should take the player to be.
+; Before anything has set a backup (a new game that has had no warpmod or warp to -1 yet), the map's
+; own landmark stands: the backup's map group is still 0, which isn't a map, and its "landmark"
+; would be whatever byte lies before the map tables.
 	call GetWorldMapLocation
 	and a ; cp LANDMARK_SPECIAL
 	jr z, .backup
@@ -2061,6 +2064,8 @@ GetWorldMapLocationOrBackup::
 	ret c
 .backup
 	ld a, [wBackupMapGroup]
+	and a
+	jr z, GetWorldMapLocation ; no backup set yet (map group 0 isn't a map): the map's own after all
 	ld b, a
 	ld a, [wBackupMapNumber]
 	ld c, a

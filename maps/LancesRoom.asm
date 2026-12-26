@@ -70,6 +70,7 @@ LancesRoomLanceScript:
 	winlosstext LanceBattleWinText, 0
 	setlasttalked LANCESROOM_LANCE
 	loadtrainer CHAMPION, LANCE
+	callasm SetChampionBattle
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
@@ -164,6 +165,7 @@ LancesRoomLanceScript:
 	callasm LoadEliteFourSeatTrainer
 	winlosstext 0, 0 ; the seat holder's beaten text (PrintWinLossText); a loss blacks out
 	setlasttalked LANCESROOM_LANCE
+	callasm SetChampionBattle
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle

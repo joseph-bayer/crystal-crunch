@@ -40,7 +40,9 @@ def talk_to_chansey(game, direction, answer):
 		game.press("a", after=0)
 	else:
 		raise AssertionError("Chansey never asked. The screen:\n" + game.screen_text())
-	game.choose(answer.upper())
+	# Counting starts as A is let go: with the press's settling frames first, a jingle that starts
+	# within them would be counted from the first frame after, shorter than it played.
+	game.choose(answer.upper(), after=0)
 	start = back = None
 	for frame in range(900):
 		game.wait(1)
@@ -50,11 +52,11 @@ def talk_to_chansey(game, direction, answer):
 		elif start is not None and back is None and music != MUSIC_HEAL:
 			back = frame
 		playing = start is not None and back is None
-		if frame % 30 == 29 and not playing: # a press here would take frames the count misses
+		if frame % 30 == 29 and not playing:
 			if F.script_done(game):
 				break
 			seen.append(game.screen_text())
-			game.press("a", after=0)
+			game.pyboy.button("a", 3) # let go 3 frames on, while this loop goes on counting
 	else:
 		raise AssertionError("Chansey's text never closed. The screen:\n" + game.screen_text())
 	return seen, start, back

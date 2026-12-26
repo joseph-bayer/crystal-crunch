@@ -10,7 +10,10 @@
   GetSpriteVTile, which threw the result away, by GetUsedSprite for real, and again just to work
   out its colors.
 * With nobody following, every NPC step still scanned every object to see if it bumped into the
-  follower. Nothing to observe there beyond the follower tests still passing."""
+  follower. Nothing to observe there beyond the follower tests still passing.
+* DelayFrame slept through a whole frame when another interrupt (the timer's, 32 times a second)
+  woke its halt just before VBlank: VBlank ran between its check and the halt, so the halt waited
+  for the next one. Running around Goldenrod lost a frame that way."""
 
 import pytest
 
@@ -115,3 +118,65 @@ def test_a_wanderer_coming_into_view_loads_its_picture_once(game):
 	assert colored, "a wanderer should have come into view"
 	assert len(expanded) == len(colored), \
 		"each wanderer's picture should load once (%d loads for %d wanderers)" % (len(expanded), len(colored))
+
+
+# A timer that interrupts at the same points of every frame: at double speed, 262144 Hz ticks 8778
+# times a frame, 38 periods of 231.
+rTIMA, rTMA, rTAC, rIF, rIE = 0xff05, 0xff06, 0xff07, 0xff0f, 0xffff
+rLY = 0xff44
+TAC_START_262144 = 0b101
+TIMER_PERIOD = 231
+IE_TIMER = 1 << 2
+VBLANK_VECTOR, TIMER_VECTOR = 0x40, 0x50
+LAST_LINE = 143
+
+
+def test_a_timer_interrupt_just_before_vblank_costs_no_frame(game):
+	"""The timer's interrupt is placed at each point of its period in turn, so that at one of them
+	it lands just before VBlank while DelayFrame waits. Its last interrupt of a frame turns it off
+	until the next pass of the overworld loop, as the game's own 32-a-second timer leaves nothing
+	else to wake DelayFrame before the next VBlank. Standing in town, every frame should get its
+	pass: a frame without one is a frame the screen stood still, even when the next one catches up."""
+	followers.take_radio_items(game)
+	game.warp(*TOWNS[0])
+	game.wait(120)
+	pb = game.pyboy
+	mem = pb.memory
+	start = game.save_state()
+	pass_hook = pb.symbol_lookup("HandleMap")
+	stood_still = []
+	for phase in range(TIMER_PERIOD):
+		game.load_state(start)
+		mem[rTMA] = 256 - TIMER_PERIOD
+		mem[rTAC] = TAC_START_262144
+		armed = [True]
+		passes = [0]
+
+		def vblank(_, phase=phase):
+			if armed[0]: # once: the period comes back to the same point every frame
+				mem[rTIMA] = 256 - (TIMER_PERIOD - phase)
+				armed[0] = False
+
+		def timer(_):
+			if mem[rLY] >= LAST_LINE:
+				mem[rIE] &= ~IE_TIMER
+
+		def overworld_pass(_):
+			passes[0] += 1
+			mem[rIF] &= ~IE_TIMER
+			mem[rIE] |= IE_TIMER
+
+		hooks = [((0, VBLANK_VECTOR), vblank), ((0, TIMER_VECTOR), timer), (pass_hook, overworld_pass)]
+		for hook, callback in hooks:
+			pb.hook_register(*hook, callback, None)
+		game.wait(2)
+		frames = 0
+		for _ in range(30):
+			passes[0] = 0
+			game.wait(1)
+			frames += passes[0] == 0
+		for hook, _ in hooks:
+			pb.hook_deregister(*hook)
+		if frames:
+			stood_still.append((phase, frames))
+	assert stood_still == [], "timer phase, frames of 30 with no overworld pass: %s" % stood_still

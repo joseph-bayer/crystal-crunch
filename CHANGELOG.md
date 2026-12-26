@@ -21,6 +21,19 @@
 ### Shops
 - **See how many you have**: while you choose what to buy, a box beside your money shows how many of that item are in your bag ("BAG×12").
 
+### Field moves
+- **Cut, Surf, Whirlpool and Rock Smash without the question**: press A at a tree, water, a whirlpool or a rock and your Pokémon uses the move right away. Waterfall, Strength, Headbutt and Flash still ask.
+
+### Battles
+- **The champion battle always shows move animations**, even with BATTLE SCENE off.
+
+### Fixes
+- On the Fast Ship, when you take the granddaughter back to her grandfather, your follower no longer ends up under you.
+- Healing a Pokémon from the party screen animates its HP bar again, in every slot.
+- Wandering Pokémon and your follower no longer flicker between their two frames after you close the Start menu.
+- The overworld no longer skips a frame now and then.
+- The Start menu's box names Apricorn Forest and its Clearing while you're there, and says MYSTERY ISLAND on the Mystery Islands instead of Cianwood City.
+
 ## 2.2
 
 > **Back up your ROM and save before updating.** 2.1.1 and 2.0 saves carry straight over: save inside a Pokémon Center before you switch, and after updating, walk out of it before talking to anyone.

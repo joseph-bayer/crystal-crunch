@@ -7,14 +7,22 @@ DelayFrame::
 	ld a, 1
 	ld [wVBlankOccurred], a
 
-; Wait for the next VBlank, halting to conserve battery
+; Wait for the next VBlank, halting to conserve battery. The check and the halt go with interrupts
+; off: checked with them on, an interrupt that woke the halt just before VBlank (the timer's) could
+; let VBlank run between the read and the halt, which would then sleep through a whole frame. Halted
+; with them off, any interrupt still wakes it, and runs once they're back on.
 .halt
-	halt
-	nop ; no-optimize nops
+	di
 	ld a, [wVBlankOccurred]
 	and a
-	jr nz, .halt
-	ret
+	jr z, .done
+	halt
+	nop ; no-optimize nops (an interrupt already pending runs the byte after halt twice)
+	ei
+	jr .halt ; the interrupt that woke it runs before the di
+
+.done
+	reti ; interrupts back on
 
 ApplyTilemapInVBlank::
 ; Tell VBlank to update BG Map

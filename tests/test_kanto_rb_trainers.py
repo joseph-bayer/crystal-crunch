@@ -7,8 +7,8 @@ Mt. Moon keeps his whole team plain.
 
 So do the Open League's Kanto and Gen 1 seats, and their room partners take the form too. The
 Johto leaders' Open League parties stay plain, and so does the first-round Elite Four, whose
-parties the Open League reuses, but for Lance: a surprise, his Gyarados and first Dragonite are
-alternate shinies, and his Aerodactyl and his ace Dragonite are Red/Blue.
+parties the Open League reuses, but for Lance: a surprise, his Gyarados is an alternate shiny, his
+first Dragonite a shiny, and his Aerodactyl and his ace Dragonite are Red/Blue.
 
 A badge-scaled party names one species and grows or shrinks it to the stage its level reaches. Each
 Red/Blue line numbers its forms the same at every stage, so the form byte still fits the stage the
@@ -240,7 +240,7 @@ def test_picked_gen1_tm_moves(trainer_class, trainer, slot, species):
 # Lance's party, in order: the form bytes
 LANCE_FORMS = [
 	("GYARADOS", "SHINY_MASK | ALT_SHINY_MASK"),
-	("DRAGONITE", "SHINY_MASK | ALT_SHINY_MASK"),
+	("DRAGONITE", "SHINY_MASK"),
 	("CHARIZARD", "PLAIN_FORM"),
 	("DRAGONITE", "PLAIN_FORM"),
 	("DRAGONITE", "DRAGONITE_RB_FORM"),
@@ -255,14 +255,14 @@ def test_lances_surprises():
 
 
 def test_reader_gives_lance_his_surprises(game):
-	"""Read as the champion battle reads it: the alternate shinies keep both bits, and the Red/Blue
-	Aerodactyl and Dragonite have one Special."""
+	"""Read as the champion battle reads it: the alternate shiny keeps both bits, the shiny only its
+	one, and the Red/Blue Aerodactyl and Dragonite have one Special."""
 	from harness import alt_shiny as A
 	classes = [name for name, _ in data.trainer_classes()]
 	game.poke("wOtherTrainerClass", classes.index("CHAMPION"))
 	game.poke("wOtherTrainerID", dict(data.trainer_classes())["CHAMPION"]["LANCE"])
 	call(game, "ReadTrainerParty")
 	alt = A.SHINY_MASK | A.ALT_SHINY_MASK
-	assert [ot_party_field(game, slot, "Form") for slot in range(6)] == 		[alt, alt, 0, 0, form_constant("DRAGONITE_RB_FORM"), form_constant("AERODACTYL_RB_FORM")]
+	assert [ot_party_field(game, slot, "Form") for slot in range(6)] == 		[alt, A.SHINY_MASK, 0, 0, form_constant("DRAGONITE_RB_FORM"), form_constant("AERODACTYL_RB_FORM")]
 	for slot in (4, 5):
 		assert ot_party_stat(game, slot, "SpclAtk") == ot_party_stat(game, slot, "SpclDef")

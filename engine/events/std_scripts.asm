@@ -314,7 +314,7 @@ StrengthBoulderScript:
 	farsjump AskStrengthScript
 
 SmashRockScript:
-	farsjump AskRockSmashScript
+	farsjump RockSmashFromOverworldScript
 
 PokecenterSignScript:
 	farjumptext PokecenterSignText

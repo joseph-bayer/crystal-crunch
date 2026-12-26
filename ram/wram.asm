@@ -2627,6 +2627,9 @@ wOtherTrainerID::
 ; The Elite Four seat being fought, plus 1, or 0 for any other battle
 ; (engine/events/elite_four_lineup.asm); cleared with the battle RAM
 wEliteFourSeatBattle:: db
+; TRUE during a champion battle, which shows move animations whatever the option says
+; (CheckBattleScene); set by the champion's script, cleared with the battle RAM
+wChampionBattle:: db
 ; The seat of the Elite Four room (or Hall of Fame) the player is in, set by ApplyEliteFourRoom
 wEliteFourRoomSeat:: db
 ; EliteFourSeatFinishParty's working copy of the seat's minimum DV and EVs

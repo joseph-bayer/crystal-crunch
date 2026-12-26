@@ -48,7 +48,7 @@ SSAquaGranddaughterBefore:
 	callasm DisableDynPalUpdates
 	disappear FASTSHIPCABINS_SE_SSE_CAPTAINSCABIN_TWIN2
 	applymovement PLAYER, SSAquaCaptainsCabinWarpsToGrandpasCabinMovement
-	applymovement FOLLOWER, SSAquaCaptainsCabinWarpFollower
+	applymovement FOLLOWER, SSAquaCaptainsCabinFollowerBesidePlayerMovement
 	moveobject FASTSHIPCABINS_SE_SSE_CAPTAINSCABIN_TWIN1, 3, 19
 	appear FASTSHIPCABINS_SE_SSE_CAPTAINSCABIN_TWIN1
 	turnobject PLAYER, UP
@@ -229,8 +229,12 @@ SSAquaCaptainsCabinWarpsToGrandpasCabinMovement:
 	big_step UP
 	step_end
 
-SSAquaCaptainsCabinWarpFollower:
+SSAquaCaptainsCabinFollowerBesidePlayerMovement:
+; The follower trails the player onto the wall below the cabin's doorway; while the screen is black,
+; it goes round to the player's left instead.
+	big_step LEFT
 	big_step UP
+	turn_head UP
 	step_end
 
 SSAquaGranddaughterEntersCabinMovement:

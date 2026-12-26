@@ -317,11 +317,6 @@ _AlreadySurfingText::
 	line "SURFING."
 	prompt
 
-_AskSurfText::
-	text "The water is calm."
-	line "Want to SURF?"
-	done
-
 _UseWaterfallText::
 	text_ram wStringBuffer2
 	text " used"
@@ -415,14 +410,6 @@ _MayPassWhirlpoolText::
 	line "able to pass it."
 	done
 
-_AskWhirlpoolText::
-	text "A whirlpool is in"
-	line "the way."
-
-	para "Want to use"
-	line "WHIRLPOOL?"
-	done
-
 _UseHeadbuttText::
 	text_ram wStringBuffer2
 	text " did a"
@@ -450,14 +437,6 @@ _UseRockSmashText::
 _MaySmashText::
 	text "Maybe a #MON"
 	line "can break this."
-	done
-
-_AskRockSmashText::
-	text "This rock looks"
-	line "breakable."
-
-	para "Want to use ROCK"
-	line "SMASH?"
 	done
 
 _RodBiteText::
@@ -491,13 +470,6 @@ _GotOffBikeText::
 	line "the @"
 	text_ram wStringBuffer2
 	text "."
-	done
-
-_AskCutText::
-	text "This tree can be"
-	line "CUT!"
-
-	para "Want to use CUT?"
 	done
 
 _CanCutText::

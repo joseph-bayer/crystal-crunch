@@ -527,7 +527,7 @@ TrySurfOW::
 ; Checking a tile in the overworld.
 ; Return carry if fail is allowed.
 
-; Don't ask to surf if already fail.
+; Don't surf if already surfing.
 	ld a, [wPlayerState]
 	cp PLAYER_SURF_PIKA
 	jr z, .quit
@@ -560,8 +560,8 @@ TrySurfOW::
 	ld [wSurfingPlayerState], a
 	call GetPartyNickname
 
-	ld a, BANK(AskSurfScript)
-	ld hl, AskSurfScript
+	ld a, BANK(SurfFromOverworldScript)
+	ld hl, SurfFromOverworldScript
 	call CallScript
 
 	scf
@@ -571,17 +571,10 @@ TrySurfOW::
 	xor a
 	ret
 
-AskSurfScript:
+SurfFromOverworldScript:
+; A on the water surfs at once, with no yes/no
 	opentext
-	writetext AskSurfText
-	yesorno
-	iftrue UsedSurfScript
-	closetext
-	end
-
-AskSurfText:
-	text_far _AskSurfText
-	text_end
+	sjump UsedSurfScript
 
 TryFlashOW::
 ; In the dark, pressing A with nothing else to interact with offers Flash, the way Polished
@@ -1290,8 +1283,8 @@ TryWhirlpoolOW::
 	jr c, .failed
 	call TryWhirlpoolMenu
 	jr c, .failed
-	ld a, BANK(Script_AskWhirlpoolOW)
-	ld hl, Script_AskWhirlpoolOW
+	ld a, BANK(Script_WhirlpoolFromOverworld)
+	ld hl, Script_WhirlpoolFromOverworld
 	call CallScript
 	scf
 	ret
@@ -1310,17 +1303,10 @@ Script_MightyWhirlpool:
 	text_far _MayPassWhirlpoolText
 	text_end
 
-Script_AskWhirlpoolOW:
+Script_WhirlpoolFromOverworld:
+; A on a whirlpool clears it at once, with no yes/no
 	opentext
-	writetext AskWhirlpoolText
-	yesorno
-	iftrue Script_UsedWhirlpool
-	closetext
-	end
-
-AskWhirlpoolText:
-	text_far _AskWhirlpoolText
-	text_end
+	sjump Script_UsedWhirlpool
 
 HeadbuttFunction:
 	call TryHeadbuttFromMenu
@@ -1479,25 +1465,18 @@ UseRockSmashText:
 	text_far _UseRockSmashText
 	text_end
 
-AskRockSmashScript:
+RockSmashFromOverworldScript:
+; A on a rock smashes it at once, with no yes/no
 	callasm HasRockSmash
 	ifequal 1, .no
 
 	opentext
-	writetext AskRockSmashText
-	yesorno
-	iftrue RockSmashScript
-	closetext
-	end
+	sjump RockSmashScript
 .no
 	jumptext MaySmashText
 
 MaySmashText:
 	text_far _MaySmashText
-	text_end
-
-AskRockSmashText:
-	text_far _AskRockSmashText
 	text_end
 
 HasRockSmash:
@@ -1941,8 +1920,8 @@ TryCutOW::
 	call CheckEngineFlag
 	jr c, .cant_cut
 
-	ld a, BANK(AskCutScript)
-	ld hl, AskCutScript
+	ld a, BANK(CutFromOverworldScript)
+	ld hl, CutFromOverworldScript
 	call CallScript
 	scf
 	ret
@@ -1954,15 +1933,14 @@ TryCutOW::
 	scf
 	ret
 
-AskCutScript:
-	opentext
-	writetext AskCutText
-	yesorno
-	iffalse .declined
+CutFromOverworldScript:
+; A on a tree cuts it at once, with no yes/no
 	callasm .CheckMap
-	iftrue Script_Cut
-.declined
-	closetext
+	iffalse .nothing_to_cut
+	opentext
+	sjump Script_Cut
+
+.nothing_to_cut
 	end
 
 .CheckMap:
@@ -1973,10 +1951,6 @@ AskCutScript:
 	ld a, TRUE
 	ld [wScriptVar], a
 	ret
-
-AskCutText:
-	text_far _AskCutText
-	text_end
 
 CantCutScript:
 	jumptext CanCutText

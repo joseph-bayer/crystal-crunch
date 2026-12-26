@@ -6,7 +6,7 @@ a sign that's still up away."""
 
 import pytest
 
-from harness import followers as F
+from harness import constants, followers as F
 from harness.data import global_constants
 from test_crane_game import rom_bytes
 from test_map_sign import sign_visible, walk_onto_route_40, MAPSIGNSTAGE_2_LOADGFX
@@ -223,3 +223,52 @@ def test_the_sign_works_after_the_menu(game):
 	close_menu(game)
 	visible_frames, _ = walk_onto_route_40(game)
 	assert visible_frames > 30, "the sign hardly showed"
+
+
+@pytest.mark.parametrize("backup", [None, "CIANWOOD_CITY"])
+@pytest.mark.parametrize("map_name, x, y", [
+	("APRICORN_FOREST", 13, 6),
+	("APRICORN_FOREST_CLEARING", 8, 17),
+	("APRICORN_FOREST_OUTSIDE", 14, 9),
+])
+def test_the_menu_opens_and_closes_in_apricorn_forest(game, map_name, x, y, backup):
+	"""Their landmarks (hidden, or LANDMARK_SPECIAL) once sent the box's place to the backup map. With
+	none set yet -- map group 0, as in a new game the harness warps from -- the box read a landmark
+	off the end of the table, copied a string with no end over its own scratch and reset the game.
+	Sailing there sets the backup to Cianwood."""
+	if backup:
+		group, number = constants.maps()[backup]
+		game.poke("wBackupMapGroup", group)
+		game.poke("wBackupMapNumber", number)
+	onto(game, map_name, x, y)
+	set_money(game, 3000)
+	open_menu(game)
+	assert game.in_map(map_name), "the game reset"
+	assert game.peek("wWindowStackSize") > 0, "the Start menu isn't up"
+	lines = box_lines(game)
+	assert len(lines) >= 2 and lines[-1] == "¥3000"
+	game.press("b", hold=8) # a 3-frame press can go unread by the menu
+	game.wait(30)
+	assert game.in_map(map_name) and game.position() == (x, y)
+	assert game.peek("wWindowStackSize") == 0, "the Start menu didn't close"
+
+
+@pytest.mark.parametrize("map_name, x, y, place", [
+	("APRICORN_FOREST", 13, 6, ["APRICORN FOREST"]),
+	("APRICORN_FOREST_CLEARING", 8, 17, ["APRICORN", "CLEARING"]),
+	("APRICORN_FOREST_OUTSIDE", 14, 9, ["MYSTERY ISLAND"]),
+	("HIDDEN_GROVE", 4, 10, ["MYSTERY ISLAND"]),
+	("SHIPWRECK_BEACH", 14, 17, ["MYSTERY ISLAND"]),
+])
+def test_a_hidden_landmark_names_itself(game, map_name, x, y, place):
+	"""The forest and its clearing have hidden landmarks: the box gives their own names, as their
+	signs do, not the backup map's (Cianwood, where the boat leaves from). The shore outside, like
+	the other Mystery Islands, is LANDMARK_SPECIAL to keep the island's name off its arrival banner;
+	the box reads MYSTERY ISLAND there rather than Cianwood."""
+	group, number = constants.maps()["CIANWOOD_CITY"]
+	game.poke("wBackupMapGroup", group)
+	game.poke("wBackupMapNumber", number)
+	onto(game, map_name, x, y)
+	set_money(game, 3000)
+	open_menu(game)
+	assert box_lines(game) == place + ["¥3000"]

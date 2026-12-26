@@ -198,16 +198,38 @@ TilesetJohtoAnim::
 
 ## Bank room
 
-Tileset data lives in eleven `Tileset Data N` sections, pinned to banks by `layout.link`. Measured
-from `pokecrystal.map` on 2026-09-16, after a build:
+Tileset data lives in eleven `Tileset Data N` sections, pinned to banks by `layout.link`. A
+section's room to grow is its bank's headroom: the bank's 16,384 bytes less every section
+`layout.link` pins there. Measured on 2026-12-24 (the smaller of the release and debug ROMs, which
+differ only in bank 4):
 
-| Section | Bank | Free |
-|---|---|---|
-| Tileset Data 1, 2, 3, 4, 9, 10, 11 | 6, 7, 8, 12, 2, 1, 4 | none to speak of (0-6 bytes) |
-| Tileset Data 5 | 45 | 4,721 bytes |
-| Tileset Data 6 | 55 | 4,193 bytes |
-| Tileset Data 7 | 119 | 5,945 bytes |
-| Tileset Data 8 | 120 | 14,997 bytes |
+| Section | Bank | Also pinned there | Headroom |
+|---|---|---|---|
+| Tileset Data 1 | 6 (`$06`) | Prism tilemap copy functions | 2,752 bytes |
+| Tileset Data 2 | 7 (`$07`) | Roofs, Extra Songs 1 | 2,643 bytes |
+| Tileset Data 3 | 8 (`$08`) | Clock Reset, Egg Move Pointers, Egg Moves 1 | 3,296 bytes |
+| Tileset Data 4 | 12 (`$0c`) | | 7,991 bytes |
+| Tileset Data 5 | 45 (`$2d`) | | 4,489 bytes |
+| Tileset Data 6 | 55 (`$37`) | | 3,667 bytes |
+| Tileset Data 7 | 119 (`$77`) | Unown Font, Print Party, bank77, Pokégear GFX, European Mail | 5,810 bytes |
+| Tileset Data 8 | 120 (`$78`) | | 8,056 bytes |
+| Tileset Data 9 | 2 (`$02`) | bank2, Battle Weather Images | 12,071 bytes |
+| Tileset Data 10 | 24 (`$18`) | Map Scripts 4 | 5,970 bytes |
+| Tileset Data 11 | 4 (`$04`) | bank4 | 921 bytes |
+
+To measure it again, add up the sizes the `.map` gives for the sections `layout.link` lists under
+the bank, and take them from `$4000`.
+
+**The `.map`'s free space for these banks is not their headroom.** Sections that `layout.link`
+doesn't name (`SECTION "...", ROMX` with no bank, such as trainer parties, `Cosmetic Form Icons`
+or `Move Animation Framesets`) are floating: the linker places the pinned sections first, then
+packs floating ones into whatever is left anywhere in the ROM. So banks 2, 4, 6, 7, 8, 12 and 24
+show only a few bytes free, all of it filled by floating sections. When pinned data grows, the
+linker moves those floating sections to other banks on its own; the link fails only when the
+pinned sections themselves pass 16 KB, or when the ROM as a whole has no room left for a floating
+section. A side effect: growing a tileset can move unrelated floating data, and with it anything
+that depended on where it happened to land (such as whether a graphic is 16-byte aligned, which
+decides if it can be copied by GDMA).
 
 A full Johto-sized tileset compresses to about 3.1 KB (graphics 2.0 KB, blocks 0.9 KB, attributes
 0.3 KB) plus 532 bytes of uncompressed collision. **Tileset Data 8** takes a new one with room to

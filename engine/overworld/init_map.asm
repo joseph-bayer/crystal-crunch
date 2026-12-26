@@ -84,6 +84,13 @@ HoldMonObjectFrames:
 	bit 0, [hl] ; the second frame
 	jr z, .next
 	res 0, [hl] ; held on the standing frame, which now shows it
+; Restart its idle cycle too: closing the text puts the first frame back, and a step frame left
+; on the second would flick back to it for the rest of its count.
+	ld hl, OBJECT_STEP_FRAME
+	add hl, bc
+	ld [hl], 0
+	ld hl, OBJECT_FACING
+	add hl, bc
 	push bc
 	push de
 	call .CopyFrame

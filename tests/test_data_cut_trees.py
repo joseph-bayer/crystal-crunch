@@ -1,7 +1,7 @@
-"""Every block that a tileset marks as a cut tree can be cut. Cut asks about any tile with
-COLL_CUT_TREE, but only cuts blocks listed in CutTreeBlockPointers (data/collision/field_move_blocks.asm),
-and with no entry, nothing happens after you say yes. Two cut-tree blocks added to the Kanto
-tileset ($88, $8e) did just that."""
+"""Every block that a tileset marks as a cut tree can be cut. A on any tile with COLL_CUT_TREE
+tries Cut, but only cuts blocks listed in CutTreeBlockPointers (data/collision/field_move_blocks.asm),
+and with no entry, nothing happens. Two cut-tree blocks added to the Kanto tileset ($88, $8e) did
+just that (when Cut still asked first, nothing happened after you said yes)."""
 
 import re
 from pathlib import Path
