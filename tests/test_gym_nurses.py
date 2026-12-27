@@ -25,7 +25,7 @@ GYMS = {
 }
 CENTERS = sorted(os.path.basename(p)[:-4] for p in glob.glob(str(constants.ROOT / "maps/*Pokecenter1F.asm")))
 
-OBJECT = re.compile(r"object_event\s+(\d+),\s*(\d+),\s*(\w+),.*OBJECTTYPE_SCRIPT, 0, (\w+), -1")
+OBJECT = re.compile(r"object_event\s+(\d+),\s*(\d+),\s*(\w+),.*OBJECTTYPE_SCRIPT, 0, (\w+), [\w-]+")
 
 # Violet Gym: the player below the nurse, facing up
 VIOLET_TALK_SPOT = (2, 14)

@@ -27,6 +27,10 @@
 ### Battles
 - **The champion battle always shows move animations**, even with BATTLE SCENE off.
 
+### Gyms
+- **A way back out of Saffron Gym**: once you beat Sabrina, a red warp pad appears in her room that takes you straight back to the door.
+- Misty's Starmie and Blue's Pidgeot are only in their gyms while Misty and Blue are.
+
 ### Fixes
 - On the Fast Ship, when you take the granddaughter back to her grandfather, your follower no longer ends up under you.
 - Healing a Pokémon from the party screen animates its HP bar again, in every slot.

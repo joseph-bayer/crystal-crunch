@@ -11,6 +11,16 @@ SaffronGym_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SaffronGymReturnPadCallback
+
+SaffronGymReturnPadCallback:
+; Once Sabrina is beaten, a pad in her room leads back to the door. Its warp is always there, but
+; only a pad's tile sets a warp off.
+	checkevent EVENT_BEAT_SABRINA
+	iffalse .done
+	changeblock 8, 10, $40 ; the red return pad at (8, 10)
+.done
+	endcallback
 
 SaffronGymSabrinaScript:
 	faceplayer
@@ -39,6 +49,10 @@ SaffronGymSabrinaScript:
 	writetext SabrinaEliteFourInviteText ; the Open League: only right after the battle
 	waitbutton
 	closetext
+	changeblock 8, 10, $40 ; the return pad (SaffronGymReturnPadCallback)
+	playsound SFX_WARP_FROM
+	refreshmap
+	waitsfx
 	end
 
 .FightDone:
@@ -357,6 +371,7 @@ SaffronGym_MapEvents:
 	warp_event 15,  3, SAFFRON_GYM, 15
 	warp_event  1,  3, SAFFRON_GYM, 16
 	warp_event 11,  9, SAFFRON_GYM, 17
+	warp_event  8, 10, SAFFRON_GYM, 1 ; the return pad, once Sabrina is beaten
 
 	def_coord_events
 
