@@ -632,6 +632,7 @@ ParsePlayerAction:
 	call MoveSelectionScreen
 	push af
 	call SafeLoadTempTilemapToTilemap
+	farcall RestoreBattleBackpicBankAfterMoveInfo
 	call UpdateBattleHuds
 	ld a, [wCurPlayerMove]
 	call GetMoveIndexFromID
@@ -5794,6 +5795,7 @@ MoveInfoBox:
 	lb bc, 3, 9
 	call Textbox
 	call MobileTextBorder
+	farcall ClearBattleBackpicBankUnderMoveInfo
 
 	ld a, [wPlayerDisableCount]
 	and a
@@ -8449,11 +8451,33 @@ DropPlayerSub:
 	ld [wCurPartySpecies], a
 	ld a, [wBattleMonForm]
 	ld [wForm], a
-	ld de, vTiles2 tile $31
-	predef GetMonBackpic
+	call LoadBattleMonBackpic
 	pop af
 	ld [wCurPartySpecies], a
 	ret
+
+LoadBattleMonBackpic:
+; wCurPartySpecies and wForm's back pic into VRAM bank 1, with a blank tile at " " there for the
+; cleared cells around it, then point the pic's cells at bank 1.
+	ld de, TextboxSpaceGFX
+	ld hl, vTiles2 tile " "
+	lb bc, BANK(TextboxSpaceGFX), 1
+	call Get2bppWithVRAMBank1
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
+	inc a
+	ldh [rVBK], a
+	ld de, vTiles4 tile (BATTLE_BACKPIC_TILE - $80)
+	predef GetMonBackpic
+	ld a, [wBackpicDimension]
+	ld [wBattleBackpicDimension], a
+	xor a
+	ldh [rVBK], a
+	pop af
+	ldh [hBGMapMode], a
+	farjp ShowBattleBackpicFromBank1
 
 GetBattleMonBackpic_DoAnim:
 	ldh a, [hBattleTurn]
@@ -9340,7 +9364,10 @@ InitBattleDisplay:
 	call LoadStandardFont
 	call _LoadBattleFontsHPBar
 	call .BlankBGMap
+	ld a, 6
+	ld [wBattleBackpicDimension], a
 	xor a
+	ld [wBattleBackpicInBank1], a
 	ldh [hMapAnims], a
 	ldh [hSCY], a
 	ld a, $90

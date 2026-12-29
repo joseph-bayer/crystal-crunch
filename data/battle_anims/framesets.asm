@@ -201,6 +201,9 @@ BattleAnimFrameData:
 	dw .Frameset_Flamethrower_Alt        ; BATTLE_ANIM_FRAMESET_FLAMETHROWER_ALT
 	dw .Frameset_StatUp                  ; BATTLE_ANIM_FRAMESET_STAT_UP
 	dw .Frameset_StatDown                ; BATTLE_ANIM_FRAMESET_STAT_DOWN
+	dw .Frameset_PlayerHead7x7_2Row      ; BATTLE_ANIM_FRAMESET_PLAYERHEAD_7X7_2ROW
+	dw .Frameset_PlayerHead7x7_3Row      ; BATTLE_ANIM_FRAMESET_PLAYERHEAD_7X7_3ROW
+	dw .Frameset_EnemyFeet3Row           ; BATTLE_ANIM_FRAMESET_ENEMYFEET_3ROW
 	assert_table_length NUM_BATTLE_ANIM_FRAMESETS
 
 .Frameset_HitBig:
@@ -1337,3 +1340,15 @@ BattleAnimFrameData:
 .Frameset_StatDown:
 	battleoamframe BATTLE_ANIM_OAMSET_STAT, 16, B_OAM_YFLIP
 	battleoamdelete
+
+.Frameset_PlayerHead7x7_2Row:
+	battleoamframe BATTLE_ANIM_OAMSET_PLAYERHEAD_7X7_2ROW,  8
+	battleoamend
+
+.Frameset_PlayerHead7x7_3Row:
+	battleoamframe BATTLE_ANIM_OAMSET_PLAYERHEAD_7X7_3ROW,  8
+	battleoamend
+
+.Frameset_EnemyFeet3Row:
+	battleoamframe BATTLE_ANIM_OAMSET_ENEMYFEET_3ROW,  8
+	battleoamend

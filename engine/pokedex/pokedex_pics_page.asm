@@ -79,8 +79,15 @@ Pokedex_PlaceBackPic:
 	predef GetMonBackpic
 	ld a, DEXPICS_BACKPIC_TILE
 	ldh [hGraphicStartTile], a
+; a 7x7 pic fills the box; a 6x6 one sits in its bottom left
 	lb bc, 6, 6
 	hlcoord 11, 2
+	ld a, [wBackpicDimension]
+	cp 7
+	jr nz, .got_coords
+	lb bc, 7, 7
+	hlcoord 11, 1
+.got_coords
 	predef PlaceGraphic
 
 	xor a

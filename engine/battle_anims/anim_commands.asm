@@ -759,57 +759,44 @@ BattleAnimCmd_SetObj:
 	ret
 
 BattleAnimCmd_BattlerGFX_1Row:
-	ld hl, wBattleAnimTileDict
-.loop
-	ld a, [hl]
-	and a
-	jr z, .okay
-	inc hl
-	inc hl
-	jr .loop
-
-.okay
-	ld a, BATTLE_ANIM_GFX_PLAYERHEAD
-	ld [hli], a
-	ld a, ($80 - 6 - 7) - BATTLEANIM_BASE_TILE
-	ld [hli], a
-	ld a, BATTLE_ANIM_GFX_ENEMYFEET
-	ld [hli], a
-	ld [hl], ($80 - 6) - BATTLEANIM_BASE_TILE
-
-	ld hl, vTiles0 tile ($80 - 6 - 7)
-	ld de, vTiles2 tile $06 ; Enemy feet start tile
-	ld a, 7 tiles ; Enemy pic height
-	ld [wBattleAnimGFXTempPicHeight], a
-	ld a, 7 ; Copy 7x1 tiles
-	call .LoadFeet
-	ld de, vTiles2 tile $31 ; Player head start tile
-	ld a, 6 tiles ; Player pic height
-	ld [wBattleAnimGFXTempPicHeight], a
-	ld a, 6 ; Copy 6x1 tiles
-; fallthrough
-.LoadFeet:
-	push af
-	push hl
-	push de
-	lb bc, BANK(@), 1
-	call Request2bpp
-	pop de
-	ld a, [wBattleAnimGFXTempPicHeight]
-	ld l, a
-	ld h, 0
-	add hl, de
-	ld e, l
-	ld d, h
-	pop hl
-	ld bc, 1 tiles
-	add hl, bc
-	pop af
-	dec a
-	jr nz, .LoadFeet
-	ret
+	ld a, 1
+	jr LoadBattlerRowsGFX
 
 BattleAnimCmd_BattlerGFX_2Row:
+	ld a, 2
+	; fallthrough
+
+LoadBattlerRowsGFX:
+; Copy the enemy pic's bottom a rows and the player's back pic's top a rows into object tiles, for
+; the effects that turn them into sprites. A 7x7 back pic reaches a row further into the enemy's
+; lines, so both get one more row.
+	ld b, a
+	ld a, [wBattleBackpicDimension]
+	cp 7
+	jr nz, .got_rows
+	inc b
+.got_rows
+	ld a, b
+	ld [wBattleAnimGFXTempRows], a
+
+; d = the player's head tiles (pic width * rows), e = those plus the enemy's feet (7 * rows)
+	ld a, [wBattleBackpicDimension]
+	ld c, a
+	xor a
+.head_tiles
+	add c
+	dec b
+	jr nz, .head_tiles
+	ld d, a
+	ld a, [wBattleAnimGFXTempRows]
+	ld b, a
+	ld a, d
+.feet_tiles
+	add 7
+	dec b
+	jr nz, .feet_tiles
+	ld e, a
+
 	ld hl, wBattleAnimTileDict
 .loop
 	ld a, [hl]
@@ -820,30 +807,132 @@ BattleAnimCmd_BattlerGFX_2Row:
 	jr .loop
 
 .okay
+; The enemy's feet come first, then the player's head.
 	ld a, BATTLE_ANIM_GFX_PLAYERHEAD
 	ld [hli], a
-	ld a, ($80 - 6 * 2 - 7 * 2) - BATTLEANIM_BASE_TILE
+	ld a, $80 - BATTLEANIM_BASE_TILE
+	sub e
 	ld [hli], a
 	ld a, BATTLE_ANIM_GFX_ENEMYFEET
 	ld [hli], a
-	ld [hl], ($80 - 6 * 2) - BATTLEANIM_BASE_TILE
+	ld a, $80 - BATTLEANIM_BASE_TILE
+	sub d
+	ld [hl], a
 
-	ld hl, vTiles0 tile ($80 - 6 * 2 - 7 * 2)
-	ld de, vTiles2 tile $05 ; Enemy feet start tile
-	ld a, 7 tiles ; Enemy pic height
+	ld a, $80
+	sub e
+	call GetBattlerGFXTile
+; The enemy pic is 7 tiles a column: its feet start rows tiles from the bottom.
+	ld a, [wBattleAnimGFXTempRows]
+	cpl
+	add 7 + 1
+	swap a
+	ld e, a
+	ld d, HIGH(vTiles2)
+	ld a, 7 tiles
 	ld [wBattleAnimGFXTempPicHeight], a
-	ld a, 7 ; Copy 7x2 tiles
-	call .LoadHead
-	ld de, vTiles2 tile $31 ; Player head start tile
-	ld a, 6 tiles ; Player pic height
+	push hl
+	ld hl, wBattlerRowsBlankEnemy
+	ld b, 7
+	call .MakeBlankMask
+	pop hl
+	ld a, 7
+	call .LoadColumns
+	push hl
+	call CopyBattleBackpicToScratch
+	pop hl
+	ld de, sScratch
+	ld a, [wBattleBackpicDimension]
+	swap a ; the back pic's column, in tiles
 	ld [wBattleAnimGFXTempPicHeight], a
-	ld a, 6 ; Copy 6x2 tiles
-; fallthrough
-.LoadHead:
+	push hl
+	ld hl, wBattlerRowsBlankHead
+	ld a, [wBattleBackpicDimension]
+	ld b, a
+	call .MakeBlankMask
+	pop hl
+	ld a, [wBattleBackpicDimension]
+	call .LoadColumns
+	jmp CloseSRAM
+
+.MakeBlankMask:
+; Beside a 7x7 back pic, set bit n of the 3 bytes at hl when the stand-in rows' tile n is blank.
+; de = the first column's first tile (kept), b = columns; the column stride is
+; wBattleAnimGFXTempPicHeight bytes. Tiles are read when VRAM is accessible, so de can be VRAM.
+	ld a, [wBattleBackpicDimension]
+	cp 7
+	ret nz
+	push de
+	xor a
+	ld [hli], a
+	ld [hli], a
+	ld [hld], a
+	dec hl
+	ld c, 1 ; the next tile's bit
+.mask_column
+	push de
+	ld a, [wBattleAnimGFXTempRows]
+.mask_tile
+	push af
+	call .IsTileBlank
+	jr nz, .next_tile
+	ld a, [hl]
+	or c
+	ld [hl], a
+.next_tile
+	ld a, e
+	add 1 tiles
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	rlc c
+	jr nc, .same_byte
+	inc hl
+.same_byte
+	pop af
+	dec a
+	jr nz, .mask_tile
+	pop de
+	ld a, [wBattleAnimGFXTempPicHeight]
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	dec b
+	jr nz, .mask_column
+	pop de
+	ret
+
+.IsTileBlank:
+; z if the tile at de is all zero; stops at its first non-zero byte
+	push de
+	push bc
+	ld b, 1 tiles
+.tile_byte
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .tile_byte
+	ld a, [de]
+	and a
+	jr nz, .tile_done
+	inc de
+	dec b
+	jr nz, .tile_byte
+.tile_done
+	pop bc
+	pop de
+	ret
+
+.LoadColumns:
+; Copy the top rows tiles of a columns from de to hl.
 	push af
 	push hl
 	push de
-	lb bc, BANK(@), 2
+	ld a, [wBattleAnimGFXTempRows]
+	ld c, a
+	ld b, BANK(@)
 	call Request2bpp
 	pop de
 	ld a, [wBattleAnimGFXTempPicHeight]
@@ -853,11 +942,47 @@ BattleAnimCmd_BattlerGFX_2Row:
 	ld e, l
 	ld d, h
 	pop hl
-	ld bc, 2 tiles
-	add hl, bc
+	ld a, [wBattleAnimGFXTempRows]
+	swap a
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
 	pop af
 	dec a
-	jr nz, .LoadHead
+	jr nz, .LoadColumns
+	ret
+
+GetBattlerGFXTile:
+; hl = vTiles0 tile a (a < $80)
+	swap a
+	ld l, a
+	and $f
+	or HIGH(vTiles0)
+	ld h, a
+	ld a, l
+	and $f0
+	ld l, a
+	ret
+
+CopyBattleBackpicToScratch:
+; The battle mon's back pic, from VRAM bank 1, into sScratch, to copy pieces of it into bank 0.
+; Leaves SRAM open.
+	xor a ; BANK(sScratch)
+	call OpenSRAM
+	call GetBattleBackpicTileCount
+	ld de, vTiles4 tile (BATTLE_BACKPIC_TILE - $80)
+	ld hl, sScratch
+	jmp Get2bppWithVRAMBank1
+
+GetBattleBackpicTileCount:
+; c = the tile count of the back pic the battle shows for the player's side (6x6 or 7x7)
+	ld a, [wBattleBackpicDimension]
+	ld c, 6 * 6
+	cp 7
+	ret nz
+	ld c, 7 * 7
 	ret
 
 BattleAnimCmd_CheckPokeball:
@@ -914,9 +1039,49 @@ BattleAnimCmd_UpdateActorPic:
 	jmp Request2bpp
 
 .player
-	ld hl, vTiles2 tile $31
-	lb bc, 0, 6 * 6
-	jmp Request2bpp
+; through sScratch, since the pic is in the other VRAM bank
+	xor a ; BANK(sScratch)
+	call OpenSRAM
+	ld a, [wBackpicDimension]
+	ld c, 6 * 6
+	cp 7
+	jr nz, .got_count
+	ld c, 7 * 7
+.got_count
+	push bc
+	ld hl, sScratch
+	ld b, 0
+	call Request2bpp
+	pop bc
+	ld de, sScratch
+	ld hl, vTiles4 tile (BATTLE_BACKPIC_TILE - $80)
+	ld b, 0
+	call Get2bppWithVRAMBank1
+	call CloseSRAM
+	ld a, [wBackpicDimension]
+	; fallthrough
+
+UpdateBattleBackpicDimension:
+; a = the size (6 or 7) of the pic now in VRAM bank 1 for the player's side. If the pic was
+; showing at another size, place it anew at this one.
+	ld hl, wBattleBackpicDimension
+	cp [hl]
+	ret z
+	ld b, [hl]
+	ld [hl], a
+	hlcoord 2, 6
+	ld a, b
+	cp 7
+	jr nz, .got_corner
+	hlcoord 1, 5
+.got_corner
+	ld a, [hl] ; a showing pic has its first tile in its top-left cell
+	cp BATTLE_BACKPIC_TILE
+	ret nz
+	hlcoord 1, 5
+	lb bc, 7, 7
+	call ClearBox
+	farjp AppearUser
 
 BattleAnimCmd_RaiseSub:
 	ldh a, [rWBK]
@@ -975,10 +1140,12 @@ GetSubstitutePic: ; used only for BANK(GetSubstitutePic)
 	ld de, sScratch + (3 * 6 + 5) tiles
 	call .CopyTile
 
-	ld hl, vTiles2 tile $31
+	ld hl, vTiles4 tile (BATTLE_BACKPIC_TILE - $80)
 	ld de, sScratch
 	lb bc, BANK(GetSubstitutePic), 6 * 6
-	call Request2bpp
+	call Get2bppWithVRAMBank1
+	ld a, 6
+	call UpdateBattleBackpicDimension
 
 .done
 	call CloseSRAM
@@ -1001,7 +1168,16 @@ BattleAnimCmd_MinimizeOpp:
 	xor a ; BANK(sScratch)
 	call OpenSRAM
 	call GetMinimizePic
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy
+	call Get2bppWithVRAMBank1
+	ld a, 6
+	call UpdateBattleBackpicDimension
+	jr .done
+.enemy
 	call Request2bpp
+.done
 	call CloseSRAM
 
 	pop af
@@ -1033,7 +1209,7 @@ GetMinimizePic:
 .player
 	ld de, sScratch + (3 * 6 + 4) tiles
 	call CopyMinimizePic
-	ld hl, vTiles2 tile $31
+	ld hl, vTiles4 tile (BATTLE_BACKPIC_TILE - $80)
 	ld de, sScratch
 	lb bc, BANK(GetMinimizePic), 6 * 6
 	ret
@@ -1502,6 +1678,38 @@ BattleAnim_SetOBPals:
 BattleAnim_UpdateOAM_All:
 	xor a
 	ld [wBattleAnimOAMPointerLo], a
+	ld [wBattlerRowsSkipMask], a
+	ld [wBattlerRowsSkipMask + 1], a
+; Beside a 7x7 back pic, the sprites standing in for a battler's rows go after every other object,
+; so a move's own sprites show in front of them: d = 1 skips them, then d = 2 draws only them.
+	ld a, [wBattleBackpicDimension]
+	cp 7
+	ld d, 0
+	jr nz, .got_pass
+	inc d
+.got_pass
+	call .DrawObjects
+	ret c
+	ld a, d
+	and a
+	jr z, .clear_rest
+	inc d
+	call .DrawObjects
+	ret c
+.clear_rest
+	ld a, [wBattleAnimOAMPointerLo]
+	ld l, a
+	ld h, HIGH(wShadowOAM)
+.loop2
+	ld a, l
+	cp LOW(wShadowOAMEnd)
+	ret nc
+	xor a
+	ld [hli], a
+	jr .loop2
+
+.DrawObjects:
+; d = 0: every object; 1: all but the battler rows; 2: only the battler rows
 	ld hl, wActiveAnimObjects
 	ld e, NUM_BATTLE_ANIM_STRUCTS
 .loop
@@ -1510,6 +1718,21 @@ BattleAnim_UpdateOAM_All:
 	jr z, .next
 	ld c, l
 	ld b, h
+	ld a, d
+	and a
+	jr z, .draw
+	call .IsBattlerRowsObject
+	ld a, d
+	jr z, .rows
+	cp 2
+	jr z, .next
+	jr .draw
+
+.rows
+	dec a
+	jr z, .next
+	call .SetSkipMask
+.draw
 	push hl
 	push de
 	call DoBattleAnimFrame
@@ -1523,13 +1746,50 @@ BattleAnim_UpdateOAM_All:
 	add hl, bc
 	dec e
 	jr nz, .loop
-	ld a, [wBattleAnimOAMPointerLo]
-	ld l, a
-	ld h, HIGH(wShadowOAM)
-.loop2
+	and a
+	ret
+
+.IsBattlerRowsObject:
+; z if the object at bc is a 7x7 back pic's battler rows (the enemy's 2 or 3, or the head's)
+	push hl
+	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID + 1
+	add hl, bc
+	ld a, [hld]
+	and a
+	jr nz, .not_rows
+	ld a, [hl]
+	cp BATTLE_ANIM_FRAMESET_ENEMYFEET_2ROW
+	jr z, .done
+	cp BATTLE_ANIM_FRAMESET_ENEMYFEET_3ROW
+	jr z, .done
+	cp BATTLE_ANIM_FRAMESET_PLAYERHEAD_7X7_2ROW
+	jr z, .done
+	cp BATTLE_ANIM_FRAMESET_PLAYERHEAD_7X7_3ROW
+	jr .done
+
+.not_rows
+	or 1 ; nz
+.done
+	pop hl
+	ret
+
+.SetSkipMask:
+; Leave out the blank tiles of the stand-in rows at bc: the enemy's, or the back pic's.
+	push hl
+	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID
+	add hl, bc
+	ld a, [hl]
+	ld hl, wBattlerRowsBlankEnemy
+	cp BATTLE_ANIM_FRAMESET_ENEMYFEET_2ROW
+	jr z, .got_mask
+	cp BATTLE_ANIM_FRAMESET_ENEMYFEET_3ROW
+	jr z, .got_mask
+	ld hl, wBattlerRowsBlankHead
+.got_mask
 	ld a, l
-	cp LOW(wShadowOAMEnd)
-	ret nc
-	xor a
-	ld [hli], a
-	jr .loop2
+	ld [wBattlerRowsSkipMask], a
+	ld a, h
+	ld [wBattlerRowsSkipMask + 1], a
+	pop hl
+	ret
+	assert NUM_BATTLE_ANIM_FRAMESETS <= $100, "battler row framesets are checked by their low byte"

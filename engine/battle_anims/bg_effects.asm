@@ -366,8 +366,7 @@ BattleBGEffect_HideMon:
 	jr .got_pointer
 
 .player_side
-	hlcoord 2, 6
-	lb bc, 6, 6
+	call BGEffect_GetPlayerBackpicBox
 .got_pointer
 	call ClearBox
 	pop bc
@@ -392,6 +391,9 @@ BattleBGEffect_ShowMon:
 
 .player_side
 	ld de, .PlayerData
+	call BGEffect_IsPlayerBackpic7x7
+	jr nz, .got_pointer
+	ld de, .PlayerData7x7
 .got_pointer
 	ld a, e
 	ld [wBattlePicResizeTempPointer], a
@@ -400,7 +402,10 @@ BattleBGEffect_ShowMon:
 	jmp BattleBGEffect_RunPicResizeScript
 
 .PlayerData:
-	db  0, $31, 0
+	db  0, BATTLE_BACKPIC_TILE, 0
+	db -1
+.PlayerData7x7:
+	db  3, BATTLE_BACKPIC_TILE, 6
 	db -1
 .EnemyData:
 	db  3, $00, 3
@@ -417,58 +422,12 @@ BattleBGEffect_BattlerObj_1Row:
 	dw .five
 
 .zero
-	call BGEffect_CheckFlyDigStatus
-	jr z, .not_flying_digging
-	ld hl, wLastAnimObjectIndex
-	inc [hl]
-	jmp EndBattleBGEffect
-
-.not_flying_digging
-	call BattleBGEffects_IncAnonJumptableIndex
-	push bc
-	call BGEffect_CheckBattleTurn
-	jr nz, .player_side
-	ld a, LOW(BATTLE_ANIM_OBJ_ENEMYFEET_1ROW)
-	ld [wBattleObjectTempID], a
-	ld a, HIGH(BATTLE_ANIM_OBJ_ENEMYFEET_1ROW)
-	ld [wBattleObjectTempID + 1], a
-	ld a, 16 * TILE_WIDTH + 4
-	jr .okay
-
-.player_side
-	ld a, LOW(BATTLE_ANIM_OBJ_PLAYERHEAD_1ROW)
-	ld [wBattleObjectTempID], a
-	ld a, HIGH(BATTLE_ANIM_OBJ_ENEMYFEET_1ROW)
-	ld [wBattleObjectTempID + 1], a
-	ld a, 6 * TILE_WIDTH
-.okay
-	ld [wBattleObjectTempXCoord], a
-	ld a, 8 * TILE_WIDTH
-	ld [wBattleObjectTempYCoord], a
-	xor a
-	ld [wBattleObjectTempParam], a
-	call _QueueBattleAnimation
-	pop bc
-	ret
+	ld a, 1
+	jr BGEffect_QueueBattlerRowsObj
 
 .one
-	call BattleBGEffects_IncAnonJumptableIndex
-	push bc
-	call BGEffect_CheckBattleTurn
-	jr nz, .player_side_2
-	hlcoord 12, 6
-	lb bc, 1, 7
-	jr .okay2
-
-.player_side_2
-	hlcoord 2, 6
-	lb bc, 1, 6
-.okay2
-	call ClearBox
-	ld a, $1
-	ldh [hBGMapMode], a
-	pop bc
-	ret
+	ld a, 1
+	jmp BGEffect_ClearBattlerRows
 
 .five
 	xor a
@@ -486,63 +445,134 @@ BattleBGEffect_BattlerObj_2Row:
 	dw .five
 
 .zero
+	ld a, 2
+	jr BGEffect_QueueBattlerRowsObj
+
+.one
+	ld a, 2
+	jr BGEffect_ClearBattlerRows
+
+.five
+	xor a
+	ldh [hBGMapMode], a
+	jmp EndBattleBGEffect
+
+BGEffect_QueueBattlerRowsObj:
+; Queue the sprite that stands in for the rows of the other battler's pic that the line effect
+; would move: a rows, or one more beside a 7x7 back pic.
+	push af
 	call BGEffect_CheckFlyDigStatus
 	jr z, .not_flying_digging
+	pop af
 	ld hl, wLastAnimObjectIndex
 	inc [hl]
 	jmp EndBattleBGEffect
 
 .not_flying_digging
 	call BattleBGEffects_IncAnonJumptableIndex
+	pop af
 	push bc
+	call BGEffect_GetBattlerRows
+	push af
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_side
-	ld a, LOW(BATTLE_ANIM_OBJ_ENEMYFEET_2ROW)
-	ld [wBattleObjectTempID], a
-	ld a, HIGH(BATTLE_ANIM_OBJ_ENEMYFEET_2ROW)
-	ld [wBattleObjectTempID + 1], a
+	pop af
+	ld de, BATTLE_ANIM_OBJ_ENEMYFEET_1ROW
+	dec a
+	jr z, .got_feet
+	ld de, BATTLE_ANIM_OBJ_ENEMYFEET_2ROW
+	dec a
+	jr z, .got_feet
+	ld de, BATTLE_ANIM_OBJ_ENEMYFEET_3ROW
+.got_feet
 	ld a, 16 * TILE_WIDTH + 4
+	ld [wBattleObjectTempXCoord], a
+	ld a, 8 * TILE_WIDTH
 	jr .okay
 
 .player_side
-	ld a, LOW(BATTLE_ANIM_OBJ_PLAYERHEAD_2ROW)
-	ld [wBattleObjectTempID], a
-	ld a, HIGH(BATTLE_ANIM_OBJ_PLAYERHEAD_2ROW)
-	ld [wBattleObjectTempID + 1], a
-	ld a, 6 * TILE_WIDTH
-.okay
-	ld [wBattleObjectTempXCoord], a
+; a 7x7 pic's head is a tile wider and a row higher
+	pop af
+	ld b, a
+	call BGEffect_IsPlayerBackpic7x7
+	ld a, b
+	jr z, .seven
+	ld de, BATTLE_ANIM_OBJ_PLAYERHEAD_1ROW
+	dec a
+	jr z, .got_6x6_head
+	ld de, BATTLE_ANIM_OBJ_PLAYERHEAD_2ROW
+.got_6x6_head
 	ld a, 8 * TILE_WIDTH
+	jr .got_head
+
+.seven
+	ld de, BATTLE_ANIM_OBJ_PLAYERHEAD_7X7_2ROW
+	cp 2
+	jr z, .got_7x7_head
+	ld de, BATTLE_ANIM_OBJ_PLAYERHEAD_7X7_3ROW
+.got_7x7_head
+	ld a, 7 * TILE_WIDTH
+.got_head
+	push af
+	ld a, 6 * TILE_WIDTH
+	ld [wBattleObjectTempXCoord], a
+	pop af
+.okay
 	ld [wBattleObjectTempYCoord], a
+	ld a, e
+	ld [wBattleObjectTempID], a
+	ld a, d
+	ld [wBattleObjectTempID + 1], a
 	xor a
 	ld [wBattleObjectTempParam], a
 	call _QueueBattleAnimation
 	pop bc
 	ret
 
-.one
+BGEffect_ClearBattlerRows:
+; Clear the rows that BGEffect_QueueBattlerRowsObj's sprite stands in for: a rows, or one more
+; beside a 7x7 back pic.
 	call BattleBGEffects_IncAnonJumptableIndex
 	push bc
+	call BGEffect_GetBattlerRows
+	push af
 	call BGEffect_CheckBattleTurn
-	jr nz, .player_side_2
-	hlcoord 12, 5
-	lb bc, 2, 7
-	jr .okay2
+	jr nz, .player_side
+; the enemy pic's bottom rows
+	pop af
+	push af
+	cpl
+	add 7 + 1
+	hlcoord 12, 0
+	ld bc, SCREEN_WIDTH
+	rst AddNTimes
+	pop bc
+	ld c, 7
+	jr .clear
 
-.player_side_2
-	hlcoord 2, 6
-	lb bc, 2, 6
-.okay2
+.player_side
+	call BGEffect_GetPlayerBackpicBox
+	pop af
+	ld b, a
+.clear
 	call ClearBox
 	ld a, $1
 	ldh [hBGMapMode], a
 	pop bc
 	ret
 
-.five
-	xor a
-	ldh [hBGMapMode], a
-	jmp EndBattleBGEffect
+BGEffect_GetBattlerRows:
+; a = a, plus one if the player's back pic is 7x7
+	push af
+	call BGEffect_IsPlayerBackpic7x7
+	jr nz, .done
+	pop af
+	inc a
+	ret
+
+.done
+	pop af
+	ret
 
 _QueueBattleAnimation:
 	farjp QueueBattleAnimation
@@ -582,6 +612,10 @@ BattleBGEffect_RemoveMon:
 	jr z, .user_2
 	hlcoord 0, 6
 	lb de, 8, 6
+	call BGEffect_IsPlayerBackpic7x7
+	jr nz, .row1
+	hlcoord 0, 5
+	lb de, 8, 7
 .row1
 	push de
 	push hl
@@ -652,6 +686,9 @@ BattleBGEffect_EnterMon:
 
 .player_turn
 	ld de, .PlayerData
+	call BGEffect_IsPlayerBackpic7x7
+	jr nz, .okay
+	ld de, .PlayerData7x7
 .okay
 	ld a, e
 	ld [wBattlePicResizeTempPointer], a
@@ -660,9 +697,14 @@ BattleBGEffect_EnterMon:
 	jr BattleBGEffect_RunPicResizeScript
 
 .PlayerData:
-	db  2, $31, 2
-	db  1, $31, 1
-	db  0, $31, 0
+	db  2, BATTLE_BACKPIC_TILE, 2
+	db  1, BATTLE_BACKPIC_TILE, 1
+	db  0, BATTLE_BACKPIC_TILE, 0
+	db -1
+.PlayerData7x7:
+	db  5, BATTLE_BACKPIC_TILE, 8
+	db  4, BATTLE_BACKPIC_TILE, 7
+	db  3, BATTLE_BACKPIC_TILE, 6
 	db -1
 .EnemyData:
 	db  5, $00, 5
@@ -678,6 +720,9 @@ BattleBGEffect_ReturnMon:
 
 .player_turn
 	ld de, .PlayerData
+	call BGEffect_IsPlayerBackpic7x7
+	jr nz, .okay
+	ld de, .PlayerData7x7
 .okay
 	ld a, e
 	ld [wBattlePicResizeTempPointer], a
@@ -685,12 +730,21 @@ BattleBGEffect_ReturnMon:
 	ld [wBattlePicResizeTempPointer + 1], a
 	jr BattleBGEffect_RunPicResizeScript
 
+.PlayerData7x7:
+	db  3, BATTLE_BACKPIC_TILE, 6
+	db -2, $77, 6
+	db  4, BATTLE_BACKPIC_TILE, 7
+	db -2, $55, 7
+	db  5, BATTLE_BACKPIC_TILE, 8
+	db -2, $33, 8
+	db -3, $00, 0
+	db -1
 .PlayerData:
-	db  0, $31, 0
+	db  0, BATTLE_BACKPIC_TILE, 0
 	db -2, $66, 0
-	db  1, $31, 1
+	db  1, BATTLE_BACKPIC_TILE, 1
 	db -2, $44, 1
-	db  2, $31, 2
+	db  2, BATTLE_BACKPIC_TILE, 2
 	db -2, $22, 2
 	db -3, $00, 0
 	db -1
@@ -847,6 +901,10 @@ BattleBGEffect_RunPicResizeScript:
 	dwcoord 12,  0
 	dwcoord 13,  2
 	dwcoord 14,  4
+	; a 7x7 player back pic, shrinking toward the same bottom row
+	dwcoord  1,  5
+	dwcoord  2,  7
+	dwcoord  3,  9
 
 .BGSquares:
 MACRO bgsquare
@@ -1258,8 +1316,8 @@ BattleBGEffect_AcidArmor:
 	ldh a, [hLYOverrideEnd]
 	ld l, a
 	ld a, [hl]
-	cp $1
-	jr c, .okay
+	and a
+	jr z, .okay
 	cp $90
 	jr z, .okay
 	ld [hl], $0
@@ -2615,6 +2673,7 @@ BattleBGEffect_SetLCDStatCustoms1:
 
 .player_turn
 	lb de, $2f, $5e
+	call BGEffect_RaiseLYStartFor7x7
 .okay
 	ld a, d
 	ldh [hLYOverrideStart], a
@@ -2631,6 +2690,7 @@ BattleBGEffect_SetLCDStatCustoms2:
 
 .player_turn
 	lb de, $2d, $5e
+	call BGEffect_RaiseLYStartFor7x7
 .okay
 	ld a, d
 	ldh [hLYOverrideStart], a
@@ -2851,6 +2911,34 @@ BGEffect_DisplaceLYOverridesBackup:
 	ld [hli], a
 	dec d
 	jr nz, .loop2
+	ret
+
+BGEffect_IsPlayerBackpic7x7:
+; z if the battle shows a 7x7 back pic for the player's side
+	ld a, [wBattleBackpicDimension]
+	cp 7
+	ret
+
+BGEffect_RaiseLYStartFor7x7:
+; A 7x7 back pic's top row is a tile higher: start the player's lines (d) a tile higher too.
+	call BGEffect_IsPlayerBackpic7x7
+	ret nz
+	ld a, d
+	sub TILE_WIDTH
+	ld d, a
+	ret
+
+BGEffect_GetPlayerBackpicBox:
+; The player's back pic's box: a 7x7 one sits a tile up and left of a 6x6 one.
+	call BGEffect_IsPlayerBackpic7x7
+	jr z, .seven
+	hlcoord 2, 6
+	lb bc, 6, 6
+	ret
+
+.seven
+	hlcoord 1, 5
+	lb bc, 7, 7
 	ret
 
 BGEffect_CheckBattleTurn:

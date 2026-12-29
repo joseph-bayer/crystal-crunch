@@ -168,7 +168,6 @@ ROMX $32
 	"Crane Game"
 ROMX $33
 	"Move Animations"
-	"Extra Songs 2"
 ROMX $34
 	"Pic Animations 1"
 ROMX $35
@@ -322,6 +321,7 @@ ROMX $73
 	"Pokedex Entries 129-192"
 ROMX $74
 	"Pokedex Entries 193-251"
+	"Extra Songs 2"
 ROMX $75
 	"16-bit ID stuff"
 	"Pics 24"

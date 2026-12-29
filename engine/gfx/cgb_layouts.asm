@@ -173,6 +173,7 @@ _CGB_FinishBattleScreenLayout:
 	lb bc, 8, 9
 	ld a, PAL_BATTLE_BG_PLAYER
 	call FillBoxCGB
+	call SetBattleBackpicBankAttrs
 	hlcoord 11, 0, wAttrmap
 	lb bc, 7, 9
 	ld a, PAL_BATTLE_BG_ENEMY
@@ -199,6 +200,67 @@ _CGB_FinishBattleScreenLayout:
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
 	farcall ApplyEnemyTrainerPicAttrs
+	jmp ApplyAttrmap
+
+SetBattleBackpicBankAttrs:
+; Once the battle mon's back pic is in VRAM bank 1, its cells read from there: the box the player's
+; pic can be in, including column 0, which the pic passes through as it slides out.
+	ld a, [wBattleBackpicInBank1]
+	and a
+	ret z
+	hlcoord 0, 5, wAttrmap
+	lb bc, 7, 9
+	ld a, PAL_BATTLE_BG_PLAYER | BG_BANK1
+	jmp FillBoxCGB
+
+DEF MOVE_INFO_BOX_BANK1_ROWS EQU 4 ; rows 8-11: the box's rows that the back pic's cells share
+
+ClearBattleBackpicBankUnderMoveInfo::
+; The move menu's info box at (0,8) covers the lower rows of the back pic's cells. Its tiles are in
+; bank 0, so those cells read from there while it's up. Call with its border drawn: Textbox has
+; already given its cells the text palette, in bank 0, in wAttrmap, and this puts that on screen with
+; the tiles, so neither is seen without the other. Once per opening of the menu.
+	ld a, [wBattleBackpicInBank1]
+	cp BATTLE_BACKPIC_IN_BANK1
+	ret nz
+	inc a ; BATTLE_BACKPIC_IN_BANK1_UNDER_MOVE_INFO
+	ld [wBattleBackpicInBank1], a
+	hlcoord 0, 8, wAttrmap
+	lb bc, MOVE_INFO_BOX_BANK1_ROWS, 9
+	ld a, PAL_BATTLE_BG_TEXT
+	call FillBoxCGB
+	jmp CopyTilemapAtOnce
+
+RestoreBattleBackpicBankAfterMoveInfo::
+; The move menu has closed and the battle tilemap is back: point the back pic's cells at bank 1 again.
+	ld a, [wBattleBackpicInBank1]
+	cp BATTLE_BACKPIC_IN_BANK1_UNDER_MOVE_INFO
+	ret nz
+	dec a ; BATTLE_BACKPIC_IN_BANK1
+	ld [wBattleBackpicInBank1], a
+	call SetBattleBackpicBankAttrs
+; The info box is 11 cells wide, so Textbox gave the text palette to columns 9 and 10 as well, under
+; the HP bar: put them back as _CGB_FinishBattleScreenLayout set them.
+	hlcoord 9, 8, wAttrmap
+	lb bc, MOVE_INFO_BOX_BANK1_ROWS, 1
+	ld a, PAL_BATTLE_BG_ENEMY_HP
+	call FillBoxCGB
+	hlcoord 10, 8, wAttrmap
+	lb bc, MOVE_INFO_BOX_BANK1_ROWS - 1, 1
+	ld a, PAL_BATTLE_BG_PLAYER_HP
+	call FillBoxCGB
+	ld a, PAL_BATTLE_BG_EXP
+	ldcoord_a 10, 11, wAttrmap
+	jmp CopyTilemapAtOnce
+
+ShowBattleBackpicFromBank1::
+; The battle mon's back pic has just gone into VRAM bank 1: point its cells there, if they aren't yet.
+	ld a, [wBattleBackpicInBank1]
+	and a
+	ret nz
+	inc a ; BATTLE_BACKPIC_IN_BANK1
+	ld [wBattleBackpicInBank1], a
+	call SetBattleBackpicBankAttrs
 	jmp ApplyAttrmap
 
 InitPartyMenuBGPal7:

@@ -322,8 +322,21 @@ GetMonBackpic:
 	ld de, wDecompressScratch
 	pop af
 	call FarDecompress
+	; its size, from where it ends; requires wDecompressScratch to be at the beginning of the bank
+	swap e
+	swap d
+	ld a, d
+	and $f0
+	or e
+	ld c, a
+	ld b, 7
+	cp 7 * 7
+	jr z, .got_dimension
+	ld b, 6
+.got_dimension
+	ld a, b
+	ld [wBackpicDimension], a
 	ld hl, wDecompressScratch
-	ld c, 6 * 6
 	call FixBackpicAlignment
 	pop hl
 	ld de, wDecompressScratch

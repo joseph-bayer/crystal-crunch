@@ -141,9 +141,15 @@ Pokedex_PicsPageAttrmap:
 	lb bc, 9, 9
 	ld a, 0 | VRAM_BANK_1
 	call FillBoxWithByte
-; ; back pic
+; ; back pic: a 7x7 one fills the box, a 6x6 one sits in its bottom left
 	hlcoord 11, 2, wAttrmap
 	lb bc, 6, 6
+	ld a, [wBackpicDimension]
+	cp 7
+	jr nz, .got_backpic_box
+	hlcoord 11, 1, wAttrmap
+	lb bc, 7, 7
+.got_backpic_box
 	ld a, 1 | VRAM_BANK_1
 	call FillBoxWithByte
 

@@ -116,10 +116,10 @@ LoadFontsExtra::
 
 DecompressRequest2bpp::
 ; Load compressed 2bpp at b:hl to occupy c tiles of de.
-	ld a, [rSVBK]
+	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDecompressScratch)
-	ld [rSVBK], a
+	ldh [rSVBK], a
 
 	push de
 	push bc
@@ -135,7 +135,7 @@ DecompressRequest2bpp::
 	call Request2bpp
 
 	pop af
-	ld [rSVBK], a
+	ldh [rSVBK], a
 	ret
 
 ; copy bc bytes from a:hl to de
@@ -327,6 +327,22 @@ Copy2bpp:
 	pop af
 
 	jmp FarCopyBytes
+
+Get2bppWithVRAMBank1::
+; Get2bpp with VRAM bank 1 for the VRAM side of the copy. UpdateBGMap is the one VBlank job that
+; resets rVBK, and it waits while hBGMapMode is 0, so that stays 0 until the copy is done.
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
+	inc a
+	ldh [rVBK], a
+	call Get2bpp
+	xor a
+	ldh [rVBK], a
+	pop af
+	ldh [hBGMapMode], a
+	ret
 
 GetMaybeOpaque1bpp::
 	ldh a, [rLCDC]

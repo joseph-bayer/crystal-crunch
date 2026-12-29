@@ -104,6 +104,23 @@ BattleAnimOAMUpdate:
 	ld d, HIGH(wShadowOAM)
 
 .loop
+	ld a, [wBattlerRowsSkipMask + 1]
+	and a
+	jr z, .draw_entry
+	call IsBlankBattlerRowEntry
+	jr z, .draw_entry
+	ld a, l
+	add 4 ; the next entry
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	dec c
+	jr nz, .loop
+	pop bc
+	jr .done
+
+.draw_entry
 	; Y Coord
 	ld a, [wBattleAnimTempYCoord]
 	ld b, a
@@ -191,6 +208,44 @@ BattleAnimOAMUpdate:
 .exit_set_carry
 	pop bc
 	scf
+	ret
+
+IsBlankBattlerRowEntry:
+; nz if the OAM data entry at hl uses a tile wBattlerRowsSkipMask marks as blank
+	push hl
+	push de
+	inc hl
+	inc hl
+	ld e, [hl] ; tile offset
+	ld hl, wBattlerRowsSkipMask
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, e
+	rrca
+	rrca
+	rrca
+	and %00011111
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld a, e
+	and %111
+	ld e, a
+	ld a, [hl]
+	inc e
+.shift
+	dec e
+	jr z, .got_bit
+	rrca
+	jr .shift
+
+.got_bit
+	and 1
+	pop de
+	pop hl
 	ret
 
 InitBattleAnimBuffer:

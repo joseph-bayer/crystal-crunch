@@ -111,7 +111,17 @@ wDontPlayMapMusicOnReload:: db
 
 SECTION "WRAM", WRAM0
 
-	ds 4
+; nonzero once the battle mon's back pic is in VRAM bank 1, so the battle screen's attributes read
+; its cells from there; zero while the trainer's back pic (bank 0) is shown. BATTLE_BACKPIC_IN_BANK1,
+; or BATTLE_BACKPIC_IN_BANK1_UNDER_MOVE_INFO while the move menu's info box covers part of it
+wBattleBackpicInBank1:: db
+
+; the size, in tiles a side, of the back pic GetMonBackpic last loaded (6 or 7), and of the one the
+; battle shows for the player's side (6 while a substitute or Minimize stands in for it)
+wBackpicDimension:: db
+wBattleBackpicDimension:: db
+
+	ds 1
 
 wBoxAlignment:: db
 
@@ -3609,6 +3619,12 @@ wBattleAnimVar:: db
 wBattleAnimByte:: db
 wBattleAnimOAMPointerLo:: db
 
+; Beside a 7x7 back pic: bit n set when tile n of the enemy's or the back pic's stand-in rows is
+; blank, and the mask BattleAnimOAMUpdate is skipping by (0 for none)
+wBattlerRowsBlankEnemy:: ds 3
+wBattlerRowsBlankHead:: ds 3
+wBattlerRowsSkipMask:: dw
+
 UNION
 wBattleObjectTempID:: dw
 wBattleObjectTempXCoord:: db
@@ -3635,6 +3651,7 @@ wBattleAnimTempPalette:: db
 NEXTU
 wBattleAnimGFXTempTileID::
 wBattleAnimGFXTempPicHeight:: db
+wBattleAnimGFXTempRows:: db
 
 NEXTU
 wBattleSineWaveTempProgress:: db

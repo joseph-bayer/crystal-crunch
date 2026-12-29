@@ -253,12 +253,19 @@ AnimateHOFMonEntrance:
 	ld bc, SCREEN_AREA
 	ld a, " "
 	rst ByteFill
-	ld de, vTiles2 tile $31
+	ld de, vTiles2 tile $00
 	predef GetMonBackpic
-	ld a, $31
+	xor a
 	ldh [hGraphicStartTile], a
+; a 7x7 pic sits a tile up and left of a 6x6 one, on the same bottom row
 	hlcoord 6, 6
 	lb bc, 6, 6
+	ld a, [wBackpicDimension]
+	cp 7
+	jr nz, .got_backpic_coords
+	hlcoord 5, 5
+	lb bc, 7, 7
+.got_backpic_coords
 	predef PlaceGraphic
 	ld a, $d0
 	ldh [hSCY], a

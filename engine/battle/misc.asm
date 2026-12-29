@@ -19,7 +19,7 @@ _AppearUserRaiseSub:
 _AppearUserLowerSub:
 	farcall BattleCommand_LowerSubNoAnim
 
-AppearUser:
+AppearUser::
 	xor a
 	ldh [hBGMapMode], a
 	ldh a, [hBattleTurn]
@@ -30,7 +30,7 @@ AppearUser:
 	jr .okay
 .player
 	call GetPlayerBackpicCoords
-	ld a, $31
+	ld a, BATTLE_BACKPIC_TILE
 .okay
 	ldh [hGraphicStartTile], a
 	predef PlaceGraphic
@@ -45,8 +45,17 @@ GetEnemyFrontpicCoords:
 	ret
 
 GetPlayerBackpicCoords:
+; A 7x7 back pic sits a tile up and left of a 6x6 one, on the same bottom row.
+	ld a, [wBattleBackpicDimension]
+	cp 7
+	jr z, .seven
 	hlcoord 2, 6
 	lb bc, 6, 6
+	ret
+
+.seven
+	hlcoord 1, 5
+	lb bc, 7, 7
 	ret
 
 DoWeatherModifiers:

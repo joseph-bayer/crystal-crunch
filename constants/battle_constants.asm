@@ -87,6 +87,15 @@ DEF STAT_MIN_HP EQU 10
 
 DEF MAX_STAT_VALUE EQU 999
 
+; The battle mon's back pic: its tiles in VRAM bank 1 (vTiles4), which nothing else uses in a
+; battle, so that the screen's bank 0 tiles can stay as they are. The trainer's back pic stays in
+; bank 0 at tile $31.
+DEF BATTLE_BACKPIC_TILE EQU $80
+
+; wBattleBackpicInBank1 values, once nonzero
+DEF BATTLE_BACKPIC_IN_BANK1 EQU 1
+DEF BATTLE_BACKPIC_IN_BANK1_UNDER_MOVE_INFO EQU 2
+
 ; battle classes (wBattleMode values)
 	const_def 1
 	const WILD_BATTLE

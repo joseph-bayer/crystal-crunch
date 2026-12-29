@@ -1350,8 +1350,8 @@ Pokedex_PicsSwapForm:
 	hlcoord 1, 1
 	lb bc, 7, 7
 	call ClearBox
-	hlcoord 11, 2
-	lb bc, 6, 6
+	hlcoord 11, 1
+	lb bc, 7, 7
 	call ClearBox
 	hlcoord 6, 14
 	lb bc, 1, 13

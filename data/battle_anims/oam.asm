@@ -237,6 +237,9 @@ BattleAnimOAMData:
 	battleanimoam $18, 16, .OAMData_e0 ; BATTLE_ANIM_OAMSET_E3
 	battleanimoam $12,  8, .OAMData_48 ; BATTLE_ANIM_OAMSET_E4
 	battleanimoam $00, 16, .OAMData_Stats ; BATTLE_ANIM_OAMSET_STAT
+	battleanimoam $00, 14, .OAMData_PlayerHead7x7_2Row ; BATTLE_ANIM_OAMSET_PLAYERHEAD_7X7_2ROW
+	battleanimoam $00, 21, .OAMData_PlayerHead7x7_3Row ; BATTLE_ANIM_OAMSET_PLAYERHEAD_7X7_3ROW
+	battleanimoam $00, 21, .OAMData_EnemyFeet3Row ; BATTLE_ANIM_OAMSET_ENEMYFEET_3ROW
 	assert_table_length NUM_BATTLE_ANIM_OAMSETS
 
 .OAMData_11:
@@ -1158,3 +1161,67 @@ BattleAnimOAMData:
 	dbsprite   2,   0, 0, 0, $01, 0
 	dbsprite   3,   0, 0, 0, $01, 0
 	dbsprite   4,   0, 0, 0, $01, 0
+
+; The top rows of a 7x7 back pic, one tile left of a 6x6 one's
+.OAMData_PlayerHead7x7_2Row:
+	dbsprite  -4,   0, 0, 0, $00, $1 | OAM_PAL1
+	dbsprite  -4,   1, 0, 0, $01, $1 | OAM_PAL1
+	dbsprite  -3,   0, 0, 0, $02, $1 | OAM_PAL1
+	dbsprite  -3,   1, 0, 0, $03, $1 | OAM_PAL1
+	dbsprite  -2,   0, 0, 0, $04, $1 | OAM_PAL1
+	dbsprite  -2,   1, 0, 0, $05, $1 | OAM_PAL1
+	dbsprite  -1,   0, 0, 0, $06, $1 | OAM_PAL1
+	dbsprite  -1,   1, 0, 0, $07, $1 | OAM_PAL1
+	dbsprite   0,   0, 0, 0, $08, $1 | OAM_PAL1
+	dbsprite   0,   1, 0, 0, $09, $1 | OAM_PAL1
+	dbsprite   1,   0, 0, 0, $0a, $1 | OAM_PAL1
+	dbsprite   1,   1, 0, 0, $0b, $1 | OAM_PAL1
+	dbsprite   2,   0, 0, 0, $0c, $1 | OAM_PAL1
+	dbsprite   2,   1, 0, 0, $0d, $1 | OAM_PAL1
+
+.OAMData_PlayerHead7x7_3Row:
+	dbsprite  -4,   0, 0, 0, $00, $1 | OAM_PAL1
+	dbsprite  -4,   1, 0, 0, $01, $1 | OAM_PAL1
+	dbsprite  -4,   2, 0, 0, $02, $1 | OAM_PAL1
+	dbsprite  -3,   0, 0, 0, $03, $1 | OAM_PAL1
+	dbsprite  -3,   1, 0, 0, $04, $1 | OAM_PAL1
+	dbsprite  -3,   2, 0, 0, $05, $1 | OAM_PAL1
+	dbsprite  -2,   0, 0, 0, $06, $1 | OAM_PAL1
+	dbsprite  -2,   1, 0, 0, $07, $1 | OAM_PAL1
+	dbsprite  -2,   2, 0, 0, $08, $1 | OAM_PAL1
+	dbsprite  -1,   0, 0, 0, $09, $1 | OAM_PAL1
+	dbsprite  -1,   1, 0, 0, $0a, $1 | OAM_PAL1
+	dbsprite  -1,   2, 0, 0, $0b, $1 | OAM_PAL1
+	dbsprite   0,   0, 0, 0, $0c, $1 | OAM_PAL1
+	dbsprite   0,   1, 0, 0, $0d, $1 | OAM_PAL1
+	dbsprite   0,   2, 0, 0, $0e, $1 | OAM_PAL1
+	dbsprite   1,   0, 0, 0, $0f, $1 | OAM_PAL1
+	dbsprite   1,   1, 0, 0, $10, $1 | OAM_PAL1
+	dbsprite   1,   2, 0, 0, $11, $1 | OAM_PAL1
+	dbsprite   2,   0, 0, 0, $12, $1 | OAM_PAL1
+	dbsprite   2,   1, 0, 0, $13, $1 | OAM_PAL1
+	dbsprite   2,   2, 0, 0, $14, $1 | OAM_PAL1
+
+; The enemy pic's bottom three rows, for a 7x7 back pic's line effects
+.OAMData_EnemyFeet3Row:
+	dbsprite  -4,  -2, 4, 0, $00, OAM_PAL1
+	dbsprite  -4,  -1, 4, 0, $01, OAM_PAL1
+	dbsprite  -4,   0, 4, 0, $02, OAM_PAL1
+	dbsprite  -3,  -2, 4, 0, $03, OAM_PAL1
+	dbsprite  -3,  -1, 4, 0, $04, OAM_PAL1
+	dbsprite  -3,   0, 4, 0, $05, OAM_PAL1
+	dbsprite  -2,  -2, 4, 0, $06, OAM_PAL1
+	dbsprite  -2,  -1, 4, 0, $07, OAM_PAL1
+	dbsprite  -2,   0, 4, 0, $08, OAM_PAL1
+	dbsprite  -1,  -2, 4, 0, $09, OAM_PAL1
+	dbsprite  -1,  -1, 4, 0, $0a, OAM_PAL1
+	dbsprite  -1,   0, 4, 0, $0b, OAM_PAL1
+	dbsprite   0,  -2, 4, 0, $0c, OAM_PAL1
+	dbsprite   0,  -1, 4, 0, $0d, OAM_PAL1
+	dbsprite   0,   0, 4, 0, $0e, OAM_PAL1
+	dbsprite   1,  -2, 4, 0, $0f, OAM_PAL1
+	dbsprite   1,  -1, 4, 0, $10, OAM_PAL1
+	dbsprite   1,   0, 4, 0, $11, OAM_PAL1
+	dbsprite   2,  -2, 4, 0, $12, OAM_PAL1
+	dbsprite   2,  -1, 4, 0, $13, OAM_PAL1
+	dbsprite   2,   0, 4, 0, $14, OAM_PAL1
