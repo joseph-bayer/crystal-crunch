@@ -25,6 +25,7 @@
 - **Cut, Surf, Whirlpool and Rock Smash without the question**: press A at a tree, water, a whirlpool or a rock and your Pokémon uses the move right away. Waterfall, Strength, Headbutt and Flash still ask.
 
 ### Battles
+- **Red/Blue back sprites**: every Red/Blue form now shows its own back sprite from Red and Blue, doubled to keep the blocky look, so it's a little bigger than other back sprites. You see it in battle, in the Hall of Fame and on the Pokédex's PICS page.
 - **The champion battle always shows move animations**, even with BATTLE SCENE off.
 
 ### Gyms
