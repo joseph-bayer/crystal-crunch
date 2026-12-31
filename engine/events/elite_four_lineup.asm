@@ -246,14 +246,23 @@ EliteFourSeatMonLevel::
 
 EliteFourSeatFinishParty::
 ; ReadTrainerParty, once the party is loaded: in a seat battle, give every Pokemon the seat's DVs
-; and EVs, recalculate its stats at full HP, and apply the character's nicknames.
+; and EVs, recalculate its stats at full HP, and apply the character's nicknames. RED's team gets
+; RedStats the same way, with no nicknames.
 	ld a, [wEliteFourSeatBattle]
 	and a
-	ret z
+	jr nz, .seat
+	ld a, [wOtherTrainerClass]
+	cp RED
+	ret nz
+	ld hl, RedStats
+	jr .got_stats
+
+.seat
 	dec a
 	ld c, a
 	call GetEliteFourSeatStats
 	inc hl
+.got_stats
 	ld a, [hli]
 	ld [wEliteFourSeatMinDV], a
 	ld a, [hl]
@@ -361,6 +370,8 @@ EliteFourSeatFinishParty::
 
 	; Nicknames
 	ld a, [wEliteFourSeatBattle]
+	and a
+	ret z ; RED
 	dec a
 	ld e, a
 	ld d, 0
@@ -451,6 +462,10 @@ EliteFourSeatStats:
 	db E4_SEAT_4_LEVEL,   E4_SEAT_MIN_DV,     E4_SEAT_4_EVS
 	db E4_CHAMPION_LEVEL, E4_CHAMPION_MIN_DV, E4_CHAMPION_EVS
 	assert_table_length NUM_E4_SEATS
+
+RedStats:
+; minimum DV (none: TrainerClassDVs has his), EVs
+	db 0, RED_EVS
 
 EliteFourSeatLevelOffsets:
 ; added to the seat's base level, by party slot; the last is the ace

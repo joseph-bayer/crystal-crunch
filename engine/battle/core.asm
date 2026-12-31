@@ -6217,16 +6217,20 @@ LoadEnemyMon:
 	bit IN_BATTLE_TOWER_BATTLE_F, a
 	jmp nz, InitEnemyMon
 
-; or an Elite Four seat battle, whose party stats already include the seat's EVs. Like any other
-; trainer's, its Pokemon count as seen.
+; or an Elite Four seat battle or RED's, whose party stats already include their EVs. Like any other
+; trainer's, their Pokemon count as seen.
 	ld a, [wEliteFourSeatBattle]
 	and a
-	jr z, .not_seat_battle
+	jr nz, .party_has_evs
+	ld a, [wOtherTrainerClass]
+	cp RED
+	jr nz, .no_party_evs
+.party_has_evs
 	call InitEnemyMon
 	ld a, [wEnemyMonSpecies]
 	jmp SetSeenMon
 
-.not_seat_battle
+.no_party_evs
 
 ; Make sure everything knows what species we're working with
 	ld a, [wTempEnemyMonSpecies]

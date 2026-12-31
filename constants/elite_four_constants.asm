@@ -99,3 +99,5 @@ DEF E4_CHAMPION_MIN_DV EQU 15
 DEF E4_SEAT_EVS      EQU MAX_EV * 3 / 4 ; seats 1-3
 DEF E4_SEAT_4_EVS    EQU MAX_EV
 DEF E4_CHAMPION_EVS  EQU MAX_EV
+; RED on Mt. Silver isn't in the Open League, but his team gets EVs the same way
+DEF RED_EVS          EQU MAX_EV

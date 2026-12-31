@@ -27,6 +27,7 @@
 ### Battles
 - **Red/Blue back sprites**: every Red/Blue form now shows its own back sprite from Red and Blue, doubled to keep the blocky look, so it's a little bigger than other back sprites. You see it in battle, in the Hall of Fame and on the Pokédex's PICS page.
 - **The champion battle always shows move animations**, even with BATTLE SCENE off.
+- **Red is tougher**: every Pokémon on his Mt. Silver team now has perfect DVs and maximum EVs.
 
 ### Gyms
 - **A way back out of Saffron Gym**: once you beat Sabrina, a red warp pad appears in her room that takes you straight back to the door.
