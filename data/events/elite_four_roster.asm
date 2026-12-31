@@ -64,7 +64,7 @@ EliteFourRoster:
 	e4_roster .Agatha,   AGATHA,   AGATHA_ELITE_FOUR,   0,                 0, SPRITE_AGATHA,        PAL_OW_PURPLE, E4_LAYOUT_KOGA,  GENGAR,     GENGAR_RB_FORM,     AgathaEliteFourBeforeText,     AgathaEliteFourBeatenText,     AgathaEliteFourAfterText,      0, -1
 	e4_roster .Giovanni, GIOVANNI, GIOVANNI_ELITE_FOUR, 0,                 0, SPRITE_GIOVANNI,      PAL_OW_GRAY,   E4_LAYOUT_KAREN, PERSIAN,    PLAIN_FORM,         GiovanniEliteFourBeforeText,   GiovanniEliteFourBeatenText,   GiovanniEliteFourAfterText,    GiovanniEliteFourHallOfFameText, -1
 	e4_roster .Toru,     TORU,     TORU_ELITE_FOUR,     0,                 0, SPRITE_COOLTRAINER_M, PAL_NPC_BLUE,  E4_LAYOUT_WILL,  KANGASKHAN, KANGASKHAN_RB_FORM, ToruEliteFourBeforeText,       ToruEliteFourBeatenText,       ToruEliteFourAfterText,        0, -1
-	e4_roster .Eusine,   MYSTICALMAN, EUSINE_ELITE_FOUR, .EusineNicknames, 0, SPRITE_SUPER_NERD,    PAL_NPC_BLUE,  E4_LAYOUT_WILL,  SUICUNE,    SUICUNE_DITTO_FORM, EusineEliteFourBeforeText,     EusineEliteFourBeatenText,     EusineEliteFourAfterText,      0, EVENT_EUSINE_JOINED_OPEN_LEAGUE
+	e4_roster .Eusine,   MYSTICALMAN, EUSINE_ELITE_FOUR, .EusineNicknames, 0, SPRITE_EUSINE,        PAL_NPC_PURPLE, E4_LAYOUT_WILL,  SUICUNE,    SUICUNE_DITTO_FORM, EusineEliteFourBeforeText,     EusineEliteFourBeatenText,     EusineEliteFourAfterText,      0, EVENT_EUSINE_JOINED_OPEN_LEAGUE
 	e4_roster .KimonoGirls, KIMONO, KIMONO_GIRLS_ELITE_FOUR, 0,              0, SPRITE_KIMONO_GIRL,   PAL_NPC_RED,   E4_LAYOUT_KOGA,  ESPEON,     PLAIN_FORM,         KimonoGirlsEliteFourBeforeText, KimonoGirlsEliteFourBeatenText, KimonoGirlsEliteFourAfterText, KimonoGirlsEliteFourHallOfFameText, -1
 	assert_table_length NUM_E4_ROSTER
 

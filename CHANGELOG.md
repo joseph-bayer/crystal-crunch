@@ -38,6 +38,9 @@
 ### Mystery Gift
 - **Carrie is on the ground floor** of the Goldenrod Dept. Store now, beside the service counter, instead of up on 5F.
 
+### Characters
+- **DJ Mary and Eusine have their own overworld sprites**, from Polished Crystal. Mary's is by MauveSea and Eusine's is by Sylvie.
+
 ### Field moves
 - **Cut, Surf, Whirlpool and Rock Smash without the question**: press A at a tree, water, a whirlpool or a rock and your Pokémon uses the move right away. Waterfall, Strength, Headbutt and Flash still ask.
 

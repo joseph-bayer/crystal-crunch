@@ -626,6 +626,9 @@ Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal
   - Juggler overworld sprite
 - **MauveSea**
   - Giovanni's trainer sprite
+  - DJ Mary's overworld sprite, from Polished Crystal
+- **Sylvie**
+  - Eusine's overworld sprite, from Polished Crystal
 - **piaCRT**
   - Togepi, Pichu, Cleffa, Igglybuff, Smoochum and Magby egg sprites
 - **[Nayru62](https://github.com/Nayru62)**
@@ -635,6 +638,7 @@ Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal
   - Unown party menu icons, recolored here so a shiny Unown stands out. I could not find specific artist credits for these icons. If you made them, please let me know and I'll update this!
   - Campfire sprite and fire-pit tiles in the Shaman's cave
   - Stat change arrows
+  - DJ Mary's overworld sprite, by MauveSea, and Eusine's, by Sylvie
 - **[Sour Crystal](https://github.com/SoupPotato/sourcrystal)**
   - Most Pokémon party menu icons
   - New and redrawn move animation graphics

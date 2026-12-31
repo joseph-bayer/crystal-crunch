@@ -127,4 +127,6 @@ KrisMopedSpriteGFX::           INCBIN "gfx/sprites/kris_moped.2bpp"
 OldAmberSpriteGFX::            INCBIN "gfx/sprites/old_amber.2bpp" ; Yellow's
 OldAmberGuySpriteGFX::         INCBIN "gfx/sprites/old_amber_guy.2bpp"
 JugglerSpriteGFX::             INCBIN "gfx/sprites/juggler.2bpp" ; FrenchOrange's
+MarySpriteGFX::                INCBIN "gfx/sprites/mary.2bpp" ; MauveSea's, from Polished Crystal
+EusineSpriteGFX::              INCBIN "gfx/sprites/eusine.2bpp" ; Sylvie's, from Polished Crystal
 FruitTreeSpriteGFX::           INCBIN "gfx/sprites/fruit_tree.2bpp"
