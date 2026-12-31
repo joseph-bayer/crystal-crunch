@@ -44,6 +44,9 @@
 - **A way back out of Saffron Gym**: once you beat Sabrina, a red warp pad appears in her room that takes you straight back to the door.
 - Misty's Starmie and Blue's Pidgeot are only in their gyms while Misty and Blue are.
 
+### Items
+- **Vitamins work all the way to the max**: HP Up, Protein, Iron, Carbos, Calcium and Zinc keep working until a stat has the most EVs it can hold (252), instead of stopping at 100. The last one tops the stat up, even if that's less than its usual 10.
+
 ### Fixes
 - On the Fast Ship, when you take the granddaughter back to her grandfather, your follower no longer ends up under you.
 - Healing a Pokémon from the party screen animates its HP bar again, in every slot.

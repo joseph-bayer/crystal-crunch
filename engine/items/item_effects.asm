@@ -1235,10 +1235,16 @@ VitaminEffect:
 
 	add hl, bc
 	ld a, [hl]
-	cp 100
+	cp MAX_EV
 	jr nc, NoEffectMessage
 
 	add e
+	jr c, .cap
+	cp MAX_EV + 1
+	jr c, .got_evs
+.cap
+	ld a, MAX_EV ; the last vitamin tops the stat up
+.got_evs
 	ld [hl], a
 	call UpdateStatsAfterItem
 
