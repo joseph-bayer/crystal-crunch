@@ -18,6 +18,7 @@ Two features, built in that order, sharing one mechanism.
 - [Meeting one](#meeting-one)
 - [Saving and loading](#saving-and-loading)
 - [Populations](#populations)
+- [Wild Red/Blue forms](#wild-redblue-forms)
 - [Swarms](#swarms)
 - [Roaming beasts](#roaming-beasts)
 - [Checks](#checks)
@@ -137,6 +138,11 @@ takes one, not only the wandering mon.
 - **Past it:** no crash and no wrong graphics, but the fifth pair's mon is drawn in palette 0,
   **flat red**. A beast that misses keeps its classic sprite-table color, which looks normal. Which
   object misses depends on spawn order.
+
+A wanderer that rolled its Red/Blue form (`OW_PERK_RB_ROLLED`) is the one exception to the red:
+`GetOverworldMonSlot` checks with `CanClaimOverworldMonPalette` before its sprite loads, and if its
+colours don't fit it turns plain first (shininess kept, the perk cleared), so the sprite and the
+battle both show the plain form. See [Wild Red/Blue forms](#wild-redblue-forms).
 
 Two wanderers of one species share an entry, but the roll can't promise that, so each slot is
 budgeted as one. A map's slots plus its other Pokémon sprites must come to four or fewer, which is
@@ -384,6 +390,10 @@ until it is battled. Leaving a map doesn't lose a shiny you haven't reached yet.
   | A swarm | its `SWARM_*` id (9 bits) and the time-of-day roster | species, form and move from its `SwarmTable` row, whether or not the swarm is still running; the level from the roster's heaviest row, the first row a swarm takes |
   | A population | its `pop_mon` row (6 bits) and the form it rolled | species and perks from the row, a level rolled in its range; the form is its own, so a contest Scyther keeps its colour and an Unown its letter |
 
+  A route entry also keeps whether the mon rolled its 1/32 Red/Blue form
+  (`REMEMBERED_ROUTE_RB_F`, the first of the kind's high bits); it comes back in that form. An
+  entry saved before that bit existed has it clear and comes back in the row's form.
+
   Levels scale to today's badges where the row scales. The DVs and the held item are rolled again
   every time. Because entries point at rows by position, rows in the area tables, `SwarmTable` and
   `MonPopulations` can only be added at the end once players have saves; reordering or editing one
@@ -463,7 +473,11 @@ How it differs from a route roster, in one line each:
 - **Two modes.** `POP_REROLL_STATS`: one species for the visit, every battle rerolls level, DVs,
   shininess, item and form. `POP_REROLL_SPECIES`: every battle rerolls species too.
 - **Per-row form and perks.** `POP_WILD_FORM` in the form column takes the random variant a grass
-  encounter gets, at roll time, so sprite and battle agree. The engine imposes no perk.
+  encounter gets, at roll time, so sprite and battle agree: the 1/32 Red/Blue or beta form first
+  (see [Wild Red/Blue forms](#wild-redblue-forms)), then `WildFormTable`'s colours. The Bug Contest's
+  rows all use it. A population row that names a form, `PLAIN_FORM` included, keeps it, which is
+  why Hidden Grove's starters never roll. The engine imposes no perk
+  of its own on the row (`OW_PERK_RB_ROLLED` is a marker, not a perk a row may name).
 - **The contest** runs on `NATIONAL_PARK_BUG_CONTEST`, so no gate is needed; while the contest
   timer runs a member battle takes `BATTLETYPE_CONTEST` and the contest's out-of-balls tail.
 - **The Inner Chamber** holds four Unown, level 5, anywhere on its floor, alongside its floor
@@ -472,6 +486,31 @@ How it differs from a route roster, in one line each:
   which drops you into the chamber, already populated — and every battle reshuffles the letters
   too. In debug builds the Super Nerd in the player's room unlocks the next letter group, relocks
   them all, or warps you to the chamber's door.
+
+
+## Wild Red/Blue forms
+
+A wild mon whose species has a row in `RBFormTable` comes out in that Red/Blue or beta form
+`WILD_RB_FORM_NUMERATOR` times in 256 (8, so 1/32). The code is in
+`engine/overworld/wild_rb_forms.asm`.
+
+- **The roll.** `RollWildRBForm` (in: species index; out: carry and the form) says no for a species
+  without a row, on a missed roll, and for a species swarming the current map in any active swarm
+  (`IsSpeciesSwarmingHere`): the swarm's odds stand instead, in its swarm slots and its ordinary
+  ones alike. Other species on that map still roll.
+- **Battles.** `LoadEnemyMon`'s `.CheckMultipleWildFormPokemon` rolls it first, unless
+  `wBattleScriptFlags` has `BATTLESCRIPT_SCRIPTED_F` (set by `loadwildmon`, so Snorlax, the
+  legendaries and the red Gyarados never roll). A hit skips `WildFormTable` and Magikarp's sizes; a
+  miss falls through to them. A form settled before the battle (a swarm slot, a wandering mon)
+  never reaches it.
+- **Wandering mon.** A route roster row with `PLAIN_FORM` rolls it when its slot is filled; a row
+  that names a form keeps it. `POP_WILD_FORM` population rows roll it (see
+  [Populations](#populations)). Swarm wanderers don't; Hidden Grove doesn't, since its rows are
+  `PLAIN_FORM`, not `POP_WILD_FORM`. A rolled one carries `OW_PERK_RB_ROLLED` in its encounter's perks byte, which drives
+  the colour fallback (see [Four Pokémon colors per map](#four-pokémon-colors-per-map)) and the
+  remembered-shiny bit (see [Remembered shinies](#remembered-shinies)).
+- **Tests.** `tests/test_wild_rb_forms.py` forces the roll both ways by reseeding `Random` at
+  `RollWildRBForm`'s entry.
 
 
 ## Swarms

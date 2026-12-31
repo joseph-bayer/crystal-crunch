@@ -15,6 +15,7 @@ import pytest
 
 from harness import data, overworld
 from harness.forms import take_radio_items
+from test_moped import pin_wanderers_aside
 
 # wFollowerFlags bits (constants/ram_constants.asm)
 FOLLOWER_INVISIBLE = 1 << 0
@@ -587,6 +588,7 @@ def test_surfing_straight_off_the_bike_plays_no_poke_ball(game, after_warp):
 		queue_script(game, "FollowerJoinsRideScript")
 		game.wait(60)
 	assert game.peek("wFollowerFlags") & FOLLOWER_RIDING
+	pin_wanderers_aside(game) # none on the pond's edge in the player's way
 	game.press("right") # face the pond
 	game.wait(10)
 	balls = []

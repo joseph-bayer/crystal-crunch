@@ -218,6 +218,11 @@ assert !(HP_TYPE_MASK & HP_LEVEL_MASK), "HP_TYPE_MASK overlaps HP_LEVEL_MASK"
 ; An Elekid egg from the day care holds a Togepi in Elekid's pattern 1 time in this many.
 DEF ELEKID_EGG_TOGEPI_DENOMINATOR EQU 50
 
+; A wild mon whose species has a Red/Blue or beta form (RBFormTable) comes out in it this many times
+; in 256: grass, water, fishing, headbutt, rock smash and wandering mon, but not a scripted
+; encounter, Hidden Grove, or a species while it swarms the map (the swarm's odds stand instead).
+DEF WILD_RB_FORM_NUMERATOR EQU 8 ; 8/256 = 1/32
+
 ; This many Odd Eggs in 256 are shiny (about 14%, as in Crystal), never in alternate colors.
 DEF ODD_EGG_SHINY_NUMERATOR EQU 36 ; 36/256 = 14.1%
 

@@ -36,6 +36,7 @@ DEF OW_MON_TRIGGER_DISTANCE EQU 0
 	shift_const OW_PERK_ALWAYS_ITEM ; skip the held item roll and always hold one
 	shift_const OW_PERK_EXTRA_SHINY ; a better shiny rate again, on top of the one they all get
 	shift_const OW_PERK_ROCKET      ; one of Team Rocket's: ROCKET_MON_SWARM in the battle. Set by a Rocket swarm
+	shift_const OW_PERK_RB_ROLLED   ; set by the engine, not the tables: its RB/beta form came from the 1/32 roll
 
 ; Area tables (see data/wild/overworld_mons.asm). Fixed width, like the grass tables, so a time of
 ; day can be indexed rather than walked.
@@ -80,7 +81,8 @@ DEF REMEMBERED_HIGH_MASK   EQU %11100000 ; the kind's own high bits
 
 ; What each kind keeps, in the index byte and the source byte's high bits:
 ; - A route's grass or water roster: index = time-of-day roster * NUM_OW_WILDMON + row, the row's
-;   place in the area table. The high bits are unused.
+;   place in the area table. High bit 0 = it rolled its RB/beta form (an old save's entry has it
+;   clear, and comes back in the row's form); high bits 1-2 are unused.
 ; - A swarm: index = the low 8 bits of its SWARM_* id; high bit 0 = the id's bit 8; high bits 1-2 =
 ;   the time-of-day roster it rolled from, whose heaviest row gives the level.
 ; - A population: index bits 0-4 = the form number it rolled (a wild colour, an Unown letter);
@@ -92,6 +94,7 @@ DEF REMEMBERED_HIGH_MASK   EQU %11100000 ; the kind's own high bits
 	const REMEMBERED_POPULATION  ; 3
 assert const_value <= 1 << (REMEMBERED_ALT_SHINY_F - REMEMBERED_KIND_SHIFT), "too many remembered kinds"
 DEF REMEMBERED_SWARM_ID_HIGH_F   EQU REMEMBERED_HIGH_SHIFT     ; the swarm id's bit 8
+DEF REMEMBERED_ROUTE_RB_F        EQU REMEMBERED_HIGH_SHIFT     ; a route's own: it rolled its RB/beta form
 DEF REMEMBERED_SWARM_ROSTER_SHIFT EQU REMEMBERED_HIGH_SHIFT + 1
 DEF REMEMBERED_SWARM_ROSTER_MASK EQU %11000000
 DEF REMEMBERED_POP_ROW_LOW_SHIFT EQU 5
@@ -129,9 +132,10 @@ DEF POP_MON_FORM      rb ; 5
 DEF POP_MON_PERKS     rb ; 6 ; OW_PERK_* flags, or 0; the engine adds none of its own
 DEF POP_MON_LENGTH EQU _RS
 
-; In a pop_mon form column: not a form, but "roll one the way a grass encounter does", from
-; WildFormTable in the battle core. A species with no entry there comes out plain. Bit 6 is free
-; between FORM_MASK and SHINY_MASK, so this cannot be mistaken for either.
+; In a pop_mon form column: not a form, but "roll one the way a grass encounter does": the 1/32
+; Red/Blue or beta form (RollWildRBForm) first, then WildFormTable in the battle core. A species with
+; neither comes out plain. Bit 6 is free between FORM_MASK and SHINY_MASK, so this cannot be mistaken
+; for either.
 DEF POP_WILD_FORM_F EQU 6
 DEF POP_WILD_FORM EQU 1 << POP_WILD_FORM_F
 

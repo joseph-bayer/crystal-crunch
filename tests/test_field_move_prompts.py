@@ -60,6 +60,8 @@ def press_a(game, frames=600):
 			if "YES" in text and "NO" in text:
 				asked = True
 				game.choose("NO")
+			elif box.endswith("?"):
+				pass # a question: its YES/NO box is about to open, and an A now would answer YES
 			elif text.strip():
 				game.press("a", hold=6, after=0)
 	return " / ".join(screens), asked

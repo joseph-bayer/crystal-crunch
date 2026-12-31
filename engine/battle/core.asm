@@ -6447,10 +6447,22 @@ LoadEnemyMon:
 	ld a, [wTempWildMonForm]
 	and a
 	jr nz, .Magikarp
-; Check if this Pokémon has multiple forms using the table
 	ld a, [wTempEnemyMonSpecies]
 	call GetPokemonIndexFromID
 	; hl = pokemon index
+; The 1/32 Red/Blue or beta form comes first, and skips the colour and size rolls below. A scripted
+; encounter (loadwildmon) is as its script wrote it.
+	ld a, [wBattleScriptFlags]
+	bit BATTLESCRIPT_SCRIPTED_F, a
+	jr nz, .no_rb_form
+	farcall RollWildRBForm ; preserves hl
+	jr nc, .no_rb_form
+	ld [wForm], a
+	ld [wEnemyMonForm], a
+	jmp .Happiness
+
+.no_rb_form
+; Check if this Pokémon has multiple forms using the table
 	call CheckForMultipleWildForms
 	jr nc, .Magikarp ; not in table, continue with original logic
 
@@ -6513,7 +6525,7 @@ LoadEnemyMon:
 ;If length is 5'3" or more, try again
 	ld a, [wMagikarpLength + 1]
 	cp 3
-	jr nc, .GenerateDVs
+	jmp nc, .GenerateDVs
 
 .CheckMagikarpArea:
 	ld a, [wMapGroup]

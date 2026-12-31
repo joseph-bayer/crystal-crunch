@@ -16,10 +16,18 @@ GetOverworldMonSlot::
 	ld c, a
 	ld a, [hli]
 	ld b, a ; bc = the rolled species, 0 when nothing has been rolled into this slot
-	ld d, [hl] ; and its form
-	ld a, b
 	or c
 	jr z, .static_table
+	assert OW_MON_FORM == 2
+	push hl
+	ld de, OW_MON_PERKS - OW_MON_FORM
+	add hl, de
+	bit OW_PERK_RB_ROLLED_F, [hl]
+	pop hl
+	ld d, [hl] ; its form
+	jr z, .got_rolled_form
+	farcall OverworldMonFitRBForm ; d = its form, turned plain if its colors have no room
+.got_rolled_form
 	ld h, b
 	ld l, c
 	ld a, d
@@ -84,7 +92,7 @@ GetOverworldMonSlot::
 ; One of Elm's starters: shiny exactly when the lab rolled it so. The marker itself is no form.
 	xor ELMS_STARTER_FORM
 	push af
-	call IsStarterShiny ; preserves hl
+	farcall IsStarterShiny ; preserves hl
 	jr nc, .starter_plain
 	pop af
 	or SHINY_MASK
@@ -109,60 +117,6 @@ GetOverworldMonSlot::
 	sub l
 	ld h, a
 	ret
-
-IsStarterShiny::
-; in:  hl = a species index
-; out: carry if it is one of Elm's starters or their evolutions, and the lab rolled that starter
-;      shiny. Preserves hl.
-	push hl
-	ld d, h
-	ld e, l
-	ld hl, StarterShinyFlags
-.loop
-	ld a, [hli]
-	ld c, a
-	ld a, [hli]
-	ld b, a
-	or c
-	jr z, .done ; the end; `or` has cleared carry
-	ld a, c
-	cp e
-	jr nz, .next
-	ld a, b
-	cp d
-	jr z, .found
-.next
-	inc hl
-	inc hl
-	jr .loop
-
-.found
-	ld a, [hli]
-	ld e, a
-	ld d, [hl]
-	ld b, CHECK_FLAG
-	call EventFlagAction
-	ld a, c
-	and a ; clears carry
-	jr z, .done
-	scf
-.done
-	pop hl
-	ret
-
-StarterShinyFlags:
-; Each of Elm's starters' lines, and the lab flag that says whether that starter was rolled shiny:
-; read for the starters on the lab's table, and for Silver's stolen line.
-	dw CHIKORITA,  EVENT_ELMS_LAB_CHIKORITA_SHINY
-	dw BAYLEEF,    EVENT_ELMS_LAB_CHIKORITA_SHINY
-	dw MEGANIUM,   EVENT_ELMS_LAB_CHIKORITA_SHINY
-	dw CYNDAQUIL,  EVENT_ELMS_LAB_CYNDAQUIL_SHINY
-	dw QUILAVA,    EVENT_ELMS_LAB_CYNDAQUIL_SHINY
-	dw TYPHLOSION, EVENT_ELMS_LAB_CYNDAQUIL_SHINY
-	dw TOTODILE,   EVENT_ELMS_LAB_TOTODILE_SHINY
-	dw CROCONAW,   EVENT_ELMS_LAB_TOTODILE_SHINY
-	dw FERALIGATR, EVENT_ELMS_LAB_TOTODILE_SHINY
-	dw 0 ; end
 
 GetOverworldMonStaticCount:
 ; How many of this map's SPRITE_OW_MON_* slots its static entries already own.
@@ -660,6 +614,9 @@ RollOverworldMons::
 	sub l
 	ld h, a
 	call .CopyRosterRow ; preserves bc
+	bit REMEMBERED_ROUTE_RB_F, c
+	jmp z, .restored
+	farcall OverworldMonRestoreRBForm ; preserves bc
 	jmp .restored
 
 .restore_swarm
@@ -767,6 +724,7 @@ RollOverworldMons::
 	ld a, b
 	and REMEMBERED_POP_FORM_MASK
 	ld [wOverworldMonRollBuffer + OW_MON_FORM], a
+	farcall OverworldMonMarkPopulationRBForm ; preserves bc
 	ld a, SWARM_GRASS ; a population stands on land
 	ld [wOverworldMonSwarmTerrain], a
 
@@ -912,7 +870,11 @@ RollOverworldMons::
 ; the species it displaces, so neither carries over. .RollForm still rolls shininess.
 	ld a, b
 	and a
-	jr z, .FinishRoll
+	jr nz, .take_swarm_row
+	farcall OverworldMonRollRBForm
+	jr .FinishRoll
+
+.take_swarm_row
 	ld a, [wOverworldMonSwarmSpecies]
 	ld [wOverworldMonRollBuffer + OW_MON_SPECIES], a
 	ld a, [wOverworldMonSwarmSpecies + 1]
@@ -1336,6 +1298,10 @@ endc
 	ld a, [wOverworldMonRollRow]
 	add b
 	ld b, a
+	ld a, [wOverworldMonRollBuffer + OW_MON_PERKS]
+	bit OW_PERK_RB_ROLLED_F, a
+	jr z, .remember_source
+	ld e, 1 << REMEMBERED_ROUTE_RB_F
 	jr .remember_source
 
 .remember_swarm
@@ -1773,6 +1739,9 @@ endc
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+; The 1/32 RB/beta form first, as a grass encounter rolls it; then the colours.
+	farcall RollWildRBForm ; preserves hl
+	jr c, .got_pop_rb_form
 	farcall CheckForMultipleWildForms ; hl = the species index; carry and a = a form when it has any
 	jr c, .got_wild_form
 	xor a ; PLAIN_FORM
@@ -1783,6 +1752,10 @@ endc
 	ld a, OW_ROLL_FROM_POPULATION ; so .RollForm rolls at a population's odds
 	ld [wOverworldMonRollFromSwarm], a
 	jmp .FinishRoll
+
+.got_pop_rb_form
+	farcall OverworldMonMarkRBRolled ; keeps a
+	jr .got_wild_form
 
 .CopyPopulationRow:
 ; Copy a pop_mon row into the buffer: species, a level rolled in its range, perks, and no extra

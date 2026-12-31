@@ -13,6 +13,7 @@
 - **Every one of the original 151 has a Red/Blue form now**, and the Gen 2 evolutions of the new lines have their beta look from the Spaceworld '97 demo: Bellossom, Politoed, Slowking, Steelix, Scizor, Blissey, Espeon, Umbreon and Porygon2. A Red/Blue Pokémon keeps its form when it evolves, so a Sun Stone turns an RB Gloom into a beta Bellossom. Like every Red/Blue and beta Pokémon they have one Special stat and no gender, their babies keep the form, and the Pewter Museum's tutor teaches them.
 - **RB Porygon** is a Celadon Game Corner prize, 6500 coins for a Lv 25, in place of Wobbuffet.
 - **Bill's Eevee** is a Red/Blue Eevee.
+- **Wild Red/Blue forms**: any wild Pokémon with a Red/Blue or beta form is in it 1 time in 32: in grass, on water, fishing, headbutting, smashing rocks, and wandering the overworld, in the Bug Catching Contest too. A species that's swarming keeps the swarm's odds instead. Scripted Pokémon (Snorlax, the legendaries, the red Gyarados and the like) and the Hidden Grove's are never affected.
 
 ### Swarms
 - **Seven new Kanto swarms** on channel 6.0 after the Elite Four: RB Clefairy on Mt. Moon, RB Electabuzz on Route 10, RB Magmar on Route 5, RB Jynx in Cerulean Cave, and RB Hitmonlee, RB Hitmonchan and beta Hitmontop on Victory Road.

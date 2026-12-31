@@ -83,6 +83,11 @@ def press_select(game):
 def ride(game, item, start=ROUTE_30):
 	"""Warp to `start` and get on `item` with SELECT."""
 	game.poke("wRepelEffect", 250) # no wild battles mid-measurement
+	# Repel compares against the first party slot with HP. The party here is empty, so give that
+	# slot HP and level 100 (the count stays 0) or Repel stops nothing and the ride relies on luck.
+	game.poke("wPartyMon1HP", 0, 0)
+	game.poke("wPartyMon1HP", 1, 1)
+	game.poke("wPartyMon1Level", 100)
 	game.warp(*start)
 	give_key_items(game, item)
 	register(game, item)

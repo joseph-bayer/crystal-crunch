@@ -19,21 +19,22 @@ MonPopulations:
 	end_population
 
 ; The Bug Catching Contest, on the park as it is during the contest. The contest's own roster,
-; weights and level ranges, line for line; Scyther and Pinsir take a random wild colour the way a
-; grass encounter of theirs does. Species mode: every battle reshuffles what is out.
+; weights and level ranges, line for line. Each rolls its form the way a grass encounter of its
+; species does: the 1/32 Red/Blue form, and Scyther and Pinsir's random wild colours. Species mode:
+; every battle reshuffles what is out.
 	def_population NATIONAL_PARK_BUG_CONTEST, POP_REROLL_SPECIES, 4
 	spawn_area 5,  3,  12, 4  ; top really tall grass 1
 	spawn_area 4,  10, 31, 17 ; top really tall grass 2
 	spawn_area 4,  20, 31, 27 ; bottom tall grass 1
 	spawn_area 10, 28, 25, 31 ; bottom tall grass 2
-	pop_mon 20, CATERPIE,    7, 18, PLAIN_FORM,    0
-	pop_mon 20, WEEDLE,      7, 18, PLAIN_FORM,    0
-	pop_mon 10, METAPOD,     9, 18, PLAIN_FORM,    0
-	pop_mon 10, KAKUNA,      9, 18, PLAIN_FORM,    0
-	pop_mon  5, BUTTERFREE, 12, 15, PLAIN_FORM,    0
-	pop_mon  5, BEEDRILL,   12, 15, PLAIN_FORM,    0
-	pop_mon 10, VENONAT,    10, 16, PLAIN_FORM,    0
-	pop_mon 10, PARAS,      10, 17, PLAIN_FORM,    0
+	pop_mon 20, CATERPIE,    7, 18, POP_WILD_FORM, 0
+	pop_mon 20, WEEDLE,      7, 18, POP_WILD_FORM, 0
+	pop_mon 10, METAPOD,     9, 18, POP_WILD_FORM, 0
+	pop_mon 10, KAKUNA,      9, 18, POP_WILD_FORM, 0
+	pop_mon  5, BUTTERFREE, 12, 15, POP_WILD_FORM, 0
+	pop_mon  5, BEEDRILL,   12, 15, POP_WILD_FORM, 0
+	pop_mon 10, VENONAT,    10, 16, POP_WILD_FORM, 0
+	pop_mon 10, PARAS,      10, 17, POP_WILD_FORM, 0
 	pop_mon  5, SCYTHER,    13, 14, POP_WILD_FORM, 0
 	pop_mon  5, PINSIR,     13, 14, POP_WILD_FORM, 0
 	end_population

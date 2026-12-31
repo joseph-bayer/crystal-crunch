@@ -203,6 +203,7 @@ Start the game with the partner you want, using the **[Crystal Crunch Starter In
 <img src="screenshots/24-rb-mon-stats.png">
 
 Red/Blue and beta forms play like they came from Red and Blue - one special stat, no gender.
+- Any wild Pokémon that has a Red/Blue or beta form has a 1 in 32 chance of being that form.
 - To see how breeding works with Red/Blue Pokémon, see [spoilers.md](spoilers.md#breeding-redblue-pokémon).
 
 </details>

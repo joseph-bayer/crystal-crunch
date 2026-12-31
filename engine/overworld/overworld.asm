@@ -921,6 +921,51 @@ ClaimOverworldMonPalette::
 	ld h, a
 	ret
 
+CanClaimOverworldMonPalette::
+; Whether ClaimOverworldMonPalette would find a mon-color index for these two colors, without
+; claiming one: there is still a free index, or an entry already holds them.
+; in:  bc = the light color, de = the dark color
+; out: carry if it would not. Preserves bc, de and hl.
+	ld a, [wNumOverworldMonPals]
+	cp NUM_OW_MON_PALS
+	ccf
+	ret nc ; room for one more
+	push hl
+	ld hl, wOverworldMonPals
+	assert OW_MON_PAL_LENGTH == 4
+	ld a, NUM_OW_MON_PALS
+.loop
+	push af
+	ld a, [hli]
+	cp c
+	jr nz, .skip3
+	ld a, [hli]
+	cp b
+	jr nz, .skip2
+	ld a, [hli]
+	cp e
+	jr nz, .skip1
+	ld a, [hl]
+	cp d
+	jr nz, .skip1
+	pop af
+	pop hl
+	and a ; already there
+	ret
+
+.skip3
+	inc hl
+.skip2
+	inc hl
+.skip1
+	inc hl
+	pop af
+	dec a
+	jr nz, .loop
+	pop hl
+	scf
+	ret
+
 InvalidateFollowerPalette::
 ; Drop the loaded copy of every palette that comes from a Pokemon rather than a table -- the
 ; follower's and the overworld mon's alike -- so the allocator fetches them again. MarkUsedPal

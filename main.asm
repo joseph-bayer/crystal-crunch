@@ -578,6 +578,16 @@ SECTION "Overworld Mons", ROMX
 INCLUDE "engine/overworld/overworld_mons.asm"
 
 
+SECTION "Wild RB Forms", ROMX
+
+INCLUDE "engine/overworld/wild_rb_forms.asm"
+
+
+SECTION "Starter Shiny Flags", ROMX
+
+INCLUDE "engine/overworld/starter_shiny.asm"
+
+
 SECTION "Remembered Shinies Saving", ROMX
 
 INCLUDE "engine/overworld/remembered_shinies_save.asm"
