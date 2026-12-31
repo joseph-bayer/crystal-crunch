@@ -145,6 +145,63 @@ def test_closing_the_move_menu_puts_back_every_cells_attributes(game, lead):
 	assert not changed, "cells whose attributes changed (cell, before, after): %r" % changed
 
 
+# The battle's yes/no box ("Use next POKeMON?", "Will ... change POKeMON?") is drawn at (1,7), over
+# the back pic's cells. Its tiles are in bank 0, so its cells must read from there while it's up, and
+# go back to the pic's bank 1 when it closes.
+YES_NO_BOX = [(x, y) for y in range(7, 12) for x in range(1, 7)]
+
+
+def check_yes_no_box_reads_bank_0(game):
+	for x, y in YES_NO_BOX:
+		assert not bg_cell(game, 1, x, y) & BG_BANK1, "yes/no box cell (%d, %d) reads from bank 0" % (x, y)
+	for x, y in BACKPIC_BOX:
+		if (x, y) not in YES_NO_BOX:
+			assert bg_cell(game, 1, x, y) & BG_BANK1, "cell (%d, %d) still reads from bank 1" % (x, y)
+
+
+def faint_to_the_use_next_mon_box(game, lead):
+	"""The lead faints to the enemy's Peck (which hits a Ghost too) and the game asks to use the next."""
+	start_battle(game, lead)
+	splash, peck = move_id(game, "SPLASH"), move_id(game, "PECK")
+	for slot in range(4):
+		game.poke("wBattleMonMoves", splash if slot == 0 else 0, slot)
+		game.poke("wBattleMonPP", 10 if slot == 0 else 0, slot)
+		game.poke("wEnemyMonMoves", peck if slot == 0 else 0, slot)
+		game.poke("wEnemyMonPP", 10 if slot == 0 else 0, slot)
+	game.poke("wBattleMonHP", 0, 0)
+	game.poke("wBattleMonHP", 1, 1)
+	game.press("a") # FIGHT
+	wait_until(game, lambda: "TYPE/" in game.screen_text(), "the move menu")
+	game.press("a", after=0)
+	for _ in range(3000):
+		game.wait(1)
+		text = game.screen_text()
+		if "YES" in text and "next" in text:
+			game.wait(10)
+			return
+		if "\u25bc" in text: # the text's prompt
+			game.press("a", after=0)
+	raise AssertionError("the game never asked to use the next POKeMON. The screen:\n" + game.screen_text())
+
+
+@pytest.mark.parametrize("lead", [MEWTWO, GENGAR_RB], ids=["6x6", "7x7"])
+def test_the_use_next_mon_box_reads_its_tiles_from_bank_0(game, lead):
+	faint_to_the_use_next_mon_box(game, lead)
+	check_yes_no_box_reads_bank_0(game)
+
+
+@pytest.mark.parametrize("lead", [MEWTWO, GENGAR_RB], ids=["6x6", "7x7"])
+def test_closing_the_battle_yes_no_box_points_its_cells_at_bank_1_again(game, lead):
+	"""Answer NO: once the box is gone, its cells are the back pic's again, reading from bank 1."""
+	faint_to_the_use_next_mon_box(game, lead)
+	game.press("down")
+	game.press("a")
+	wait_until(game, lambda: "YES" not in game.screen_text(), "the yes/no box closing")
+	game.wait(2)
+	for x, y in BACKPIC_BOX:
+		assert bg_cell(game, 1, x, y) & BG_BANK1, "cell (%d, %d) reads from bank 1" % (x, y)
+
+
 # Moves whose effect shifts screen lines first turn the other Pokemon's rows that share those lines
 # into sprites, taking them off the background. A 7x7 back pic shares a tile row more with the
 # enemy's pic, so each turns one row more: on the enemy's base (rows 4-6 of its pic's box at (12,0))

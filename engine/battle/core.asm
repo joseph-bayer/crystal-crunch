@@ -2807,8 +2807,7 @@ AskUseNextPokemon:
 	ld hl, BattleText_UseNextMon
 	call StdBattleTextbox
 .loop
-	lb bc, 1, 7
-	call PlaceYesNoBox
+	call PlaceBattleYesNoBox
 	ld a, [wMenuCursorY]
 	jr c, .pressed_b
 	and a
@@ -3579,6 +3578,22 @@ PluralTrainerClasses:
 	db KIMONO ; the Kimono Girls together
 	db -1
 
+PlaceBattleYesNoBox:
+; The battle's yes/no box at (1,7) sits over the back pic's cells, which read from VRAM bank 1. The
+; menu sends cell attributes to the screen with its tiles only while sprite updates are on, so they
+; are on while it's up: its cells read its tiles from bank 0, and on closing the pic's from bank 1.
+; Return nc (yes) or c (no), as PlaceYesNoBox.
+	ld a, [wSpriteUpdatesEnabled]
+	push af
+	ld a, TRUE
+	ld [wSpriteUpdatesEnabled], a
+	lb bc, 1, 7
+	call PlaceYesNoBox
+	pop bc ; b = the flag as it was; keeps the carry
+	ld a, b
+	ld [wSpriteUpdatesEnabled], a
+	ret
+
 OfferSwitch:
 	ld a, [wCurPartyMon]
 	push af
@@ -3587,8 +3602,7 @@ OfferSwitch:
 	ld de, BattleText_EnemiesAreAboutToUseWillPlayerChangeMon
 	call PluralTrainerText
 	call StdBattleTextbox
-	lb bc, 1, 7
-	call PlaceYesNoBox
+	call PlaceBattleYesNoBox
 	ld a, [wMenuCursorY]
 	dec a
 	jr nz, .said_no
