@@ -187,13 +187,13 @@ def test_an_npc_can_give_every_stone_from_the_common_tier(saved_game):
 	missing = set(COMMON_STONES) - rolled
 	assert not missing, "never rolled: %s" % [COMMON_STONES[p] for p in sorted(missing)]
 
-# The reported case: Carrie's gift in Goldenrod Dept. Store 5F, then a save, then the deliveryman.
+# The reported case: Carrie's gift in Goldenrod Dept. Store, then a save, then the deliveryman.
 # Her gift used to be saved as an 8-bit item ID, which the item ID collector didn't count as in
 # use: once a few newer IDs had been claimed, the collection every save runs freed it, and the
 # deliveryman handed over an emptied or reused slot. Her gift goes straight into the pack now, as a
 # 16-bit index, and still has to come through the same churn and save.
 
-CARRIE_SPOT = ("GOLDENROD_DEPT_STORE_5F", 9, 2) # below Carrie
+CARRIE_SPOT = ("GOLDENROD_DEPT_STORE_1F", 7, 2) # below Carrie
 # Items whose IDs the game claims as the player shops, uses the bag and so on: enough of them, all
 # new to the table, to push the gift's ID out of the few most recent claims a collection spares.
 CHURN = ["POTION", "SUPER_POTION", "HYPER_POTION", "ANTIDOTE", "BURN_HEAL", "ICE_HEAL",
@@ -401,7 +401,7 @@ def test_a_gift_at_the_counter_doesnt_stop_an_npc(saved_game):
 # link version's buffers, which share their RAM with wOverworldMapBlocks; the link version only
 # runs from the main menu, but the NPCs run it with a map loaded. The first fix rebuilt the blocks
 # but left the ROM bank on a connected map's blocks, so talking to Kim crashed: Blackthorn City
-# has connections, Goldenrod Dept. Store 5F doesn't. Both are tested.
+# has connections, Goldenrod Dept. Store 1F doesn't. Both are tested.
 
 KIM = 7 # Kim's map object in Blackthorn City
 KIM_ROW = 25 # she walks left and right along it

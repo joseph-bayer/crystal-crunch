@@ -69,8 +69,8 @@
 			"group": "Mystery Gifts",
 			"name": "Carrie",
 			"what": "A Mystery Gift, once a day.",
-			"where": "Goldenrod Dept. Store 5F",
-			"check": { "file": "maps/GoldenrodDeptStore5F.asm", "contains": ["special CheckNPCMysteryGiftToday"] }
+			"where": "Goldenrod Dept. Store 1F",
+			"check": { "file": "maps/GoldenrodDeptStore1F.asm", "contains": ["special CheckNPCMysteryGiftToday"] }
 		},
 		{
 			"id": "mystery-gift-kim",

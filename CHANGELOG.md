@@ -33,6 +33,9 @@
 ### Shops
 - **See how many you have**: while you choose what to buy, a box beside your money shows how many of that item are in your bag ("BAG×12").
 
+### Mystery Gift
+- **Carrie is on the ground floor** of the Goldenrod Dept. Store now, beside the service counter, instead of up on 5F.
+
 ### Field moves
 - **Cut, Surf, Whirlpool and Rock Smash without the question**: press A at a tree, water, a whirlpool or a rock and your Pokémon uses the move right away. Waterfall, Strength, Headbutt and Flash still ask.
 

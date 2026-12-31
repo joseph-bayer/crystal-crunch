@@ -3,7 +3,6 @@
 	const GOLDENRODDEPTSTORE5F_LASS
 	const GOLDENRODDEPTSTORE5F_MIKE
 	const GOLDENRODDEPTSTORE5F_POKEFAN_M
-	const GOLDENRODDEPTSTORE5F_CARRIE
 	const GOLDENRODDEPTSTORE5F_RECEPTIONIST
 
 GoldenrodDeptStore5F_MapScripts:
@@ -101,38 +100,6 @@ GoldenrodDeptStore5FReceptionistScript:
 	closetext
 	end
 
-Carrie:
-	faceplayer
-	setval NPC_MYSTERY_GIFT_NPC_CARRIE
-	special CheckNPCMysteryGiftToday
-	iftrue .AlreadyGiftedToday
-	special CheckNPCMysteryGiftPackFull
-	iftrue .PackFull
-	opentext
-	writetext GoldenrodDeptStore5FCarrieMysteryGiftExplanationText
-	waitbutton
-	closetext
-	domysterygift NPC_MYSTERY_GIFT_NPC_CARRIE
-  opentext
-  writetext GoldenrodDeptStore5FCarrieMysteryGiftExitText
-  waitbutton
-  closetext
-	end
-
-.PackFull:
-	opentext
-	farwritetext _NPCMysteryGiftPackFullText
-	waitbutton
-	closetext
-	end
-
-.AlreadyGiftedToday:
-	opentext
-	farwritetext _NPCMysteryGiftAlreadyTodayText
-	waitbutton
-	closetext
-	end
-
 GoldenrodDeptStore5FLassScript:
 	jumptextfaceplayer GoldenrodDeptStore5FLassText
 
@@ -188,21 +155,6 @@ GoldenrodDeptStore5FReceptionistThereAreTMsPerfectForMonText:
 	line "your #MON."
 	done
 
-GoldenrodDeptStore5FCarrieMysteryGiftExplanationText:
-	text "MYSTERY GIFT."
-
-	para "With just a"
-	line "little beep, you"
-	cont "get a gift."
-	done
-
-GoldenrodDeptStore5FCarrieMysteryGiftExitText:
-  text "Get anything good?"
-
-  para "Come back again"
-  line "tomorrow!"
-  done
-
 GoldenrodDeptStore5FLassText:
 	text "On Sundays, a lady"
 	line "comes to check out"
@@ -250,5 +202,4 @@ GoldenrodDeptStore5F_MapEvents:
 	object_event  3,  6, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore5FLassScript, -1
 	object_event  6,  3, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Mike, -1
 	object_event 13,  5, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore5FPokefanMScript, -1
-	object_event  9,  1, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Carrie, -1
 	object_event  7,  5, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore5FReceptionistScript, EVENT_GOLDENROD_DEPT_STORE_5F_HAPPINESS_EVENT_LADY

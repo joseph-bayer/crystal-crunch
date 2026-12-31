@@ -3,6 +3,7 @@
 	const GOLDENRODDEPTSTORE1F_POKEFAN_F
 	const GOLDENRODDEPTSTORE1F_BUG_CATCHER
 	const GOLDENRODDEPTSTORE1F_GENTLEMAN
+	const GOLDENRODDEPTSTORE1F_CARRIE
 
 GoldenrodDeptStore1F_MapScripts:
 	def_scene_scripts
@@ -20,6 +21,38 @@ GoldenrodDeptStore1FPokefanFScript:
 
 GoldenrodDeptStore1FBugCatcherScript:
 	jumptextfaceplayer GoldenrodDeptStore1FBugCatcherText
+
+Carrie:
+	faceplayer
+	setval NPC_MYSTERY_GIFT_NPC_CARRIE
+	special CheckNPCMysteryGiftToday
+	iftrue .AlreadyGiftedToday
+	special CheckNPCMysteryGiftPackFull
+	iftrue .PackFull
+	opentext
+	writetext GoldenrodDeptStore1FCarrieMysteryGiftExplanationText
+	waitbutton
+	closetext
+	domysterygift NPC_MYSTERY_GIFT_NPC_CARRIE
+	opentext
+	writetext GoldenrodDeptStore1FCarrieMysteryGiftExitText
+	waitbutton
+	closetext
+	end
+
+.PackFull:
+	opentext
+	farwritetext _NPCMysteryGiftPackFullText
+	waitbutton
+	closetext
+	end
+
+.AlreadyGiftedToday:
+	opentext
+	farwritetext _NPCMysteryGiftAlreadyTodayText
+	waitbutton
+	closetext
+	end
 
 GoldenrodDeptStore1FDirectory:
 	jumptext GoldenrodDeptStore1FDirectoryText
@@ -56,6 +89,21 @@ GoldenrodDeptStore1FBugCatcherText:
 	para "She always buys"
 	line "stuff at lower"
 	cont "prices."
+	done
+
+GoldenrodDeptStore1FCarrieMysteryGiftExplanationText:
+	text "MYSTERY GIFT."
+
+	para "With just a"
+	line "little beep, you"
+	cont "get a gift."
+	done
+
+GoldenrodDeptStore1FCarrieMysteryGiftExitText:
+	text "Get anything good?"
+
+	para "Come back again"
+	line "tomorrow!"
 	done
 
 GoldenrodDeptStore1FDirectoryText:
@@ -96,3 +144,4 @@ GoldenrodDeptStore1F_MapEvents:
 	object_event  5,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore1FPokefanFScript, -1
 	object_event  5,  5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore1FBugCatcherScript, -1
 	object_event 11,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore1FGentlemanScript, -1
+	object_event  7,  1, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Carrie, -1

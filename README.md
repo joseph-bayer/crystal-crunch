@@ -369,7 +369,7 @@ Red/Blue and beta forms play like they came from Red and Blue - one special stat
 - Improved rarity distribution - uncommon, rare, and super rare items appear more often.
 - Upgraded rewards - all evolution items can be obtained by Mystery Gifting with NPCs.
 - Locations
-  - Carrie (Goldenrod Dept. Store 5F)
+  - Carrie (Goldenrod Dept. Store 1F)
   - Kim (Blackthorn City)
   - Charlie (Silph Co. 1F)
 - Limit once per day, per NPC.
