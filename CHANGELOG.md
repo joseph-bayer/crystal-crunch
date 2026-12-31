@@ -52,6 +52,7 @@
 - The Start menu's box names Apricorn Forest and its Clearing while you're there, and says MYSTERY ISLAND on the Mystery Islands instead of Cianwood City.
 - Red/Blue Farfetch'd's front sprite is no longer scrambled.
 - Route 21's Bird Keeper is now KINLEY, whose name fits on one line when he challenges you.
+- Route 21's fisherman on the dock now notices you when you're right in front of him.
 
 ## 2.2
 
