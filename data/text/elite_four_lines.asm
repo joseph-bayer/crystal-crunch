@@ -17,8 +17,8 @@ FalknerEliteFourBeatenText:
 FalknerEliteFourAfterText:
 	text "FALKNER: I won't"
 	line "stop training"
-	cont "until I'm"
-	cont "the greatest bird"
+	cont "until I'm the"
+	cont "greatest bird"
 	cont "master!"
 	done
 
