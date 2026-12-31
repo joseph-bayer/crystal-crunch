@@ -1613,7 +1613,7 @@
 	const EVENT_BEAT_SCHOOLBOY_CONNOR
 	const EVENT_BEAT_SCHOOLBOY_TRAVIS
 	const EVENT_BEAT_FISHER_GIDEON
-	const EVENT_BEAT_BIRD_KEEPER_KINSLEY
+	const EVENT_BEAT_BIRD_KEEPER_KINLEY
 ; New Kanto trainers: end
 
 ; The Older Amber and the Gen 1 tutor (Pewter Museum)

@@ -209,7 +209,7 @@ DEF KRIS EQU __trainer_class__
 	const BIRD_KEEPER_JUSTIN
 	const GAIL
 	const BIRD_KEEPER_JOSH
-	const KINSLEY
+	const KINLEY
 ; New Kanto trainers: end
 
 	trainerclass LASS ; 19

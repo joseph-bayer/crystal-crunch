@@ -61,3 +61,7 @@ ChanseyDimensions:
 BellossomDimensions:
 	INCBIN "gfx/pokemon/bellossom/front.dimensions"	; index 0: BELLOSSOM_PLAIN
 	INCBIN "gfx/pokemon/bellossom_beta/front.dimensions"	; index 1: BELLOSSOM_BETA
+
+FarfetchDDimensions:
+	INCBIN "gfx/pokemon/farfetch_d/front.dimensions"	; index 0: FARFETCH_D_PLAIN
+	INCBIN "gfx/pokemon/farfetch_d_rb/front.dimensions"	; index 1: FARFETCH_D_RB

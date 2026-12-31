@@ -51,7 +51,7 @@ KANTO_RB_TRAINERS = {
 	"Route17": [("BIKER", "CHARLES"), ("BIKER", "GLENN"), ("BIKER", "RILEY"), ("BIKER", "JOEL")],
 	"Route19": [("SWIMMERM", "HAROLD"), ("SWIMMERM", "JEROME"), ("SWIMMERM", "TUCKER")],
 	"Route20": [("SWIMMERF", "LORI"), ("SWIMMERF", "NICOLE")],
-	"Route21": [("BIRD_KEEPER", "KINSLEY"), ("SWIMMERF", "NIKKI"), ("SWIMMERM", "SETH")],
+	"Route21": [("BIRD_KEEPER", "KINLEY"), ("SWIMMERF", "NIKKI"), ("SWIMMERM", "SETH")],
 	"Route25": [("CAMPER", "LLOYD"), ("COOLTRAINERM", "KEVIN"), ("LASS", "ELLEN")],
 }
 KANTO_RB_PARTIES = [trainer for trainers in KANTO_RB_TRAINERS.values() for trainer in trainers]

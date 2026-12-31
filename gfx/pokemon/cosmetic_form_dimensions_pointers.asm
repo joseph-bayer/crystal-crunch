@@ -90,7 +90,7 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; SLOWBRO (50)
 	dw 0					; MAGNEMITE (51)
 	dw MagnetonDimensions		; MAGNETON (52) - its RB form is smaller
-	dw 0					; FARFETCHD (53)
+	dw FarfetchDDimensions		; FARFETCHD (53) - its RB form is smaller
 	dw 0					; DODUO (54)
 	dw 0					; DODRIO (55)
 	dw 0					; SEEL (56)

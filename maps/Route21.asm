@@ -4,7 +4,7 @@
 	const ROUTE21_FISHER
 ; New Kanto trainers: begin
 	const ROUTE21_FISHER_GIDEON
-	const ROUTE21_BIRD_KEEPER_KINSLEY
+	const ROUTE21_BIRD_KEEPER_KINLEY
 ; New Kanto trainers: end
 	const ROUTE21_WILD_MON_1
 	const ROUTE21_WILD_MON_2
@@ -61,13 +61,13 @@ TrainerFisherGideon:
 	closetext
 	end
 
-TrainerBirdKeeperKinsley:
-	trainer BIRD_KEEPER, KINSLEY, EVENT_BEAT_BIRD_KEEPER_KINSLEY, BirdKeeperKinsleySeenText, BirdKeeperKinsleyBeatenText, 0, .Script
+TrainerBirdKeeperKinley:
+	trainer BIRD_KEEPER, KINLEY, EVENT_BEAT_BIRD_KEEPER_KINLEY, BirdKeeperKinleySeenText, BirdKeeperKinleyBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext BirdKeeperKinsleyAfterBattleText
+	writetext BirdKeeperKinleyAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -141,7 +141,7 @@ FisherGideonAfterBattleText:
 	cont "#MON TRAINER?"
 	done
 
-BirdKeeperKinsleySeenText:
+BirdKeeperKinleySeenText:
 	text "Surrounding"
 	line "yourself with bird"
 	cont "#MON makes you"
@@ -149,11 +149,11 @@ BirdKeeperKinsleySeenText:
 	cont "you may fly, too!"
 	done
 
-BirdKeeperKinsleyBeatenText:
+BirdKeeperKinleyBeatenText:
 	text "I couldn't fly…"
 	done
 
-BirdKeeperKinsleyAfterBattleText:
+BirdKeeperKinleyAfterBattleText:
 	text "I guess I just"
 	line "need to practice"
 	cont "flapping my wings!"
@@ -175,7 +175,7 @@ Route21_MapEvents:
 	object_event 14, 22, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherArnold, -1
 ; New Kanto trainers: begin
 	object_event  5, 14, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerFisherGideon, -1
-	object_event  4, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperKinsley, -1
+	object_event  4, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperKinley, -1
 ; New Kanto trainers: end
 ; Wandering Pokemon. The species, form, shininess, level, DVs and held item are all rolled by
 ; RollOverworldMons when the map is entered; the sprite id only names which rolled slot this is.
