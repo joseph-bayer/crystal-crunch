@@ -5,8 +5,9 @@ midnight. Each starts when heard and runs until midnight. Neither repeats a pick
 days, the other pick of the day, or the other pick's map and terrain. Arnie's and Anthony's phone
 swarms and both picks can all run at once.
 
-The swarms are saved in SRAM blocks of their own (sSwarmState). A save from before them keeps its
-swarms in wPlayerData's old bytes (wV1*), which loading brings across."""
+The swarms are saved in SRAM blocks of their own (sSwarmState). A save from before the swarm rows
+last changed, or from before the blocks (whose swarms were in wPlayerData's old bytes, wV1*), loads
+with no swarms: its ids name other rows now."""
 
 import pytest
 
@@ -206,7 +207,7 @@ def test_a_pick_skips_the_last_two_days_and_the_other_pick(game):
 	unlock_every_row(game)
 	every = set(picks_over_seeds(game))
 	n = ids()
-	history = [n["SWARM_GOLBAT_ROCKET"], n["SWARM_MAGIKARP_RB"], n["SWARM_GEODUDE_RB"], n["SWARM_STARYU_RB"]]
+	history = [n["SWARM_GOLBAT_ROCKET"], n["SWARM_PSYDUCK_RB"], n["SWARM_HORSEA_RB"], n["SWARM_STARYU_RB"]]
 	other = n["SWARM_NIDORAN_M_RB"]
 	same_place = n["SWARM_NIDORAN_F_RB"]
 	assert places()[other] == places()[same_place]
@@ -217,7 +218,7 @@ def test_a_pick_skips_the_last_two_days_and_the_other_pick(game):
 
 
 @pytest.mark.parametrize("first, second", [("SWARM_GOLBAT_ROCKET", "SWARM_MARILL_ALT_SHINY"),
-	("SWARM_MAGIKARP_RB", "SWARM_MAGIKARP_ALT_SHINY")])
+	("SWARM_SCYTHER_RB", "SWARM_SCYTHER_ALT_SHINY")])
 def test_the_evening_skips_the_days_map_and_terrain(game, first, second):
 	"""Rows sharing a map and terrain: once one is the day's pick, the evening never rolls the other,
 	which StartSwarm would refuse."""
@@ -332,7 +333,7 @@ def test_the_report_names_the_floor(game):
 	"""For every row the radio can pick, the place line is the landmark plus the floor, and it fits
 	the line with its "!"."""
 	places = expected_places()
-	assert places[ids()["SWARM_ZUBAT_RB"]] == "UNION CAVE 1F"
+	assert places[ids()["SWARM_ONIX_RB"]] == "UNION CAVE B1F"
 	assert places[ids()["SWARM_GASTLY_RB"]] == "SPROUT TOWER 2F"
 	assert places[ids()["SWARM_MACHOP_RB"]] == "ROUTE 45", "a map with one floor names none"
 	set_hour(game, 10)
@@ -359,23 +360,30 @@ def test_the_swarms_save_and_load(game):
 		assert swarm_state(game) == (STATE["active"], STATE["picks"], STATE["history"]), load
 
 
-@pytest.mark.parametrize("damage", ["magic", "checksum"])
-def test_a_save_without_the_block_brings_its_old_swarms_across(game, damage):
-	"""A save from before the block (no magic) or a damaged copy (bad checksum): its three active
-	slots, its one pick as the day's and its two days of history come from wPlayerData's old bytes,
-	which are zeroed after."""
+PREVIOUS_SWARM_STATE_MAGIC = 0x5a7e # before the swarm rows last changed
+
+
+@pytest.mark.parametrize("damage", ["magic", "checksum", "previous"])
+def test_an_older_or_damaged_save_loads_with_no_swarms(game, damage):
+	"""A save from before the blocks (no magic), from before the swarm rows last changed (the
+	previous magic), or a damaged copy (bad checksum): no swarms, and wPlayerData's old bytes are
+	zeroed rather than brought across."""
 	set_swarm_state(game, **STATE)
 	call(game, "SaveSwarmState")
-	symbol = "sSwarmStateMagic" if damage == "magic" else "sSwarmStateChecksum"
+	symbol = "sSwarmStateChecksum" if damage == "checksum" else "sSwarmStateMagic"
 	bank, address = game.pyboy.symbol_lookup(symbol)
 	call(game, "OpenSRAM", a=bank)
-	game.pyboy.memory[bank, address] ^= 0xff
+	if damage == "previous":
+		game.pyboy.memory[bank, address] = PREVIOUS_SWARM_STATE_MAGIC & 0xff
+		game.pyboy.memory[bank, address + 1] = PREVIOUS_SWARM_STATE_MAGIC >> 8
+	else:
+		game.pyboy.memory[bank, address] ^= 0xff
 	call(game, "CloseSRAM")
 	old = [11, 12, 13, 14, 15, 16] # three slots, the pick, two days of history
 	for i, value in enumerate(old):
 		game.poke("wV1ActiveSwarms", value, i)
 	call(game, "LoadSwarmState")
-	assert swarm_state(game) == ([11, 12, 13, 0], [14, 0], [15, 16, 0, 0])
+	assert swarm_state(game) == ([0] * 4, [0] * 2, [0] * 4)
 	assert game.peek("wV1ActiveSwarms", 0, len(old)) == [0] * len(old), "the old bytes are spare now"
 
 
@@ -400,16 +408,15 @@ def test_a_new_game_starts_with_no_swarms(rom):
 
 
 @pytest.mark.parametrize("name", ["v1.0_cherrygrove.sav", "1.1_cherrygrove.sav"])
-def test_a_v1_save_keeps_its_swarms(name):
+def test_an_old_save_loads_with_no_swarms(name):
 	"""Both Cherrygrove saves were made with Dunsparce's and Yanma's swarms running."""
 	from test_old_saves import continue_game, load
 
 	game, data = load(name)
 	try:
 		continue_game(game)
-		n = ids()
 		active, picks, history = swarm_state(game)
-		assert active == [n["SWARM_DUNSPARCE"], n["SWARM_YANMA"], 0, 0]
+		assert active == [0] * 4
 		assert picks == [0, 0] and history == [0] * 4
 	finally:
 		game.close()

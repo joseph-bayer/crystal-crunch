@@ -32,7 +32,8 @@ def test_every_form_has_one_flag():
 
 
 def test_flags_fit_the_save():
-	assert sum(count for _, _, count in D.form_rows()) <= capacity("DEX_FORM_FLAG_CAPACITY")
+	for label, _, limit in D.FORM_BLOCKS:
+		assert sum(count for _, _, count in D.block_rows(label)) <= capacity(limit)
 	assert len(D.alt_species()) <= capacity("DEX_ALT_SHINY_CAPACITY")
 
 

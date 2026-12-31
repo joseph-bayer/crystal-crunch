@@ -195,6 +195,9 @@ DEF DEX_FORM_FLAG_CAPACITY EQU 160 ; one flag per non-plain form, numbered by De
 DEF DEX_ALT_SHINY_CAPACITY EQU 256 ; one flag per AltShinyPalettes row
 assert DEX_ALT_SHINY_CAPACITY <= 256, "alt shiny flags are numbered by a byte"
 DEF DEX_FORMS_SAVE_MAGIC EQU $d3f2 ; marks a saved copy of the record; anything else loads as nothing met
+DEF DEX_FORM_FLAG_CAPACITY_2 EQU 160 ; the second block of form flags, numbered by DexFormFlagRows2
+DEF DEX_FORMS_2_SAVE_MAGIC EQU $d3f3 ; marks a saved copy of the second block
+assert HIGH(DEX_FORMS_2_SAVE_MAGIC) == HIGH(DEX_FORMS_SAVE_MAGIC), "the save code shares the magics' high byte"
 
 ; Hidden Power level byte (MON_HP_LEVEL): the level raises Hidden Power's power, in even steps
 ; rounded down, from HIDDEN_POWER_MIN_POWER at 0 to the max at MAX_HP_LEVEL. A wild mon's Hidden

@@ -9,8 +9,19 @@
 - **They breed true**: each Red/Blue form, and beta Hitmontop, produces its line's beta baby.
 - **Kanto's trainers use them**: Lt. Surge's Electabuzz, Sabrina's Jynx, Blaine's Magmar and the other Kanto trainers' Clefairy, Jynx, Electabuzz and Magmar are Red/Blue forms now, in the Open League too.
 
+### Red/Blue forms for the whole 151
+- **Every one of the original 151 has a Red/Blue form now**, and the Gen 2 evolutions of the new lines have their beta look from the Spaceworld '97 demo: Bellossom, Politoed, Slowking, Steelix, Scizor, Blissey, Espeon, Umbreon and Porygon2. A Red/Blue Pokémon keeps its form when it evolves, so a Sun Stone turns an RB Gloom into a beta Bellossom. Like every Red/Blue and beta Pokémon they have one Special stat and no gender, their babies keep the form, and the Pewter Museum's tutor teaches them.
+- **RB Porygon** is a Celadon Game Corner prize, 6500 coins for a Lv 25, in place of Wobbuffet.
+- **Bill's Eevee** is a Red/Blue Eevee.
+
 ### Swarms
 - **Seven new Kanto swarms** on channel 6.0 after the Elite Four: RB Clefairy on Mt. Moon, RB Electabuzz on Route 10, RB Magmar on Route 5, RB Jynx in Cerulean Cave, and RB Hitmonlee, RB Hitmonchan and beta Hitmontop on Victory Road.
+- **22 new Johto swarms** from the start: RB Bulbasaur and RB Paras in Ilex Forest, RB Charmander in Mt. Mortar, RB Squirtle on Cianwood's water, RB Pidgey on Route 29, RB Spearow on Route 46, RB Ekans on Route 33, RB Vulpix on Route 37, RB Mankey and RB Abra on Route 34, RB Growlithe on Route 36, RB Bellsprout on Route 32, RB Slowpoke on Slowpoke Well's water, RB Magnemite and RB Tauros on Route 38, RB Seel on Route 41's water, RB Onix in Union Cave, RB Krabby on Olivine's water, RB Lickitung and RB Tangela on Route 44, and RB Scyther and RB Pinsir in the National Park.
+- **14 more Kanto swarms** after the Elite Four: RB Sandshrew on Route 4, RB Oddish on Route 15, RB Diglett in Diglett's Cave, RB Meowth on Route 7, RB Ponyta on Route 28, RB Doduo on Route 22, RB Grimer on Route 16, RB Drowzee on Route 11, RB Voltorb on Route 10, RB Chansey on Route 13, RB Mr. Mime on Route 21, RB Ditto in Cerulean Cave, and RB Kabuto and RB Omanyte in Mt. Moon, the only place to find them.
+- **Gone**: the RB Magikarp, Tentacool, Zubat, Geodude and Lapras swarms, and the alternate-shiny Weedle swarm on Route 30.
+- **Team Rocket's and alternate-shiny swarms come up more often** on the radio. Red/Blue and beta swarms are still the most common.
+- **More wandering Pokémon on swarm routes**: a second one on Route 39 and on Route 10, a swimming one on Route 45's pond, and one of Route 6's moves onto the water.
+- *Loading a save from an earlier version* forgets the day's swarms and the last two days' picks, and any remembered shiny from a swarm.
 
 ### Bag
 - **A Berries pocket**, second in the bag, holds every berry and apricorn, up to 99 of each, always in the same order: the berries, then the apricorns. Berries and apricorns already in your Items pocket move there when you load your save. Kurt takes apricorns straight from it.

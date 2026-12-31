@@ -1,10 +1,11 @@
 ; The forms and alternate shinies the Pokédex has recorded, and how the PICS page shows them.
 ;
-; Each non-plain form of a form species has a flag in wDexFormsCaught, numbered by DexFormFlagRows.
+; Each non-plain form of a form species has a flag in wDexFormsCaught, numbered by DexFormFlagRows,
+; or in wDexFormsCaught2, numbered by DexFormFlagRows2.
 ; Each species in AltShinyPalettes has a flag in wDexAltShiniesCaught, numbered by its row there. A
 ; form or alternate shiny shows only once one has been caught. A plain form needs no flag: it shows
 ; whenever its species has been seen. The record lives in WRAMX bank BANK(wDexForms) and is saved
-; to SRAM copies of its own (sDexForms, sBackupDexForms).
+; to SRAM copies of its own (sDexForms and sDexForms2, sBackupDexForms and sBackupDexForms2).
 
 DEF NUM_UNOWN_FORMS EQU NUM_UNOWN
 
@@ -107,6 +108,117 @@ DexFormFlagRows:
 	assert DEX_FORM_FLAGS <= DEX_FORM_FLAG_CAPACITY, "DexFormFlagRows needs more than DEX_FORM_FLAG_CAPACITY"
 	assert DEX_FORM_FLAG_CAPACITY <= 256, "flag numbers are a byte"
 
+DexFormFlagRows2:
+; The second block, flags in wDexFormsCaught2, saved apart from the first so that a save's first
+; block loads unchanged. The order is the save's, as for DexFormFlagRows; new rows go here.
+	DEF DEX_FORM_FLAGS = 0
+	dex_form_flags BULBASAUR,  1, 1
+	dex_form_flags IVYSAUR,    1, 1
+	dex_form_flags VENUSAUR,   1, 1
+	dex_form_flags CHARMANDER, 1, 2
+	dex_form_flags CHARMELEON, 2, 1
+	dex_form_flags CHARIZARD,  2, 1
+	dex_form_flags SQUIRTLE,   1, 1
+	dex_form_flags WARTORTLE,  1, 1
+	dex_form_flags BLASTOISE,  1, 1
+	dex_form_flags CATERPIE,   1, 1
+	dex_form_flags METAPOD,    1, 1
+	dex_form_flags BUTTERFREE, 1, 1
+	dex_form_flags WEEDLE,     1, 1
+	dex_form_flags KAKUNA,     1, 1
+	dex_form_flags BEEDRILL,   1, 1
+	dex_form_flags PIDGEY,     1, 1
+	dex_form_flags PIDGEOTTO,  1, 1
+	dex_form_flags PIDGEOT,    1, 1
+	dex_form_flags RATTATA,    1, 1
+	dex_form_flags RATICATE,   1, 1
+	dex_form_flags SPEAROW,    1, 1
+	dex_form_flags FEAROW,     1, 1
+	dex_form_flags EKANS,      1, 2
+	dex_form_flags ARBOK,      2, 1
+	dex_form_flags SANDSHREW,  1, 1
+	dex_form_flags SANDSLASH,  1, 1
+	dex_form_flags VULPIX,     1, 1
+	dex_form_flags NINETALES,  1, 1
+	dex_form_flags ODDISH,     1, 1
+	dex_form_flags GLOOM,      1, 1
+	dex_form_flags VILEPLUME,  1, 1
+	dex_form_flags PARAS,      1, 1
+	dex_form_flags PARASECT,   1, 1
+	dex_form_flags DIGLETT,    1, 1
+	dex_form_flags DUGTRIO,    1, 1
+	dex_form_flags MEOWTH,     1, 1
+	dex_form_flags PERSIAN,    1, 1
+	dex_form_flags MANKEY,     1, 1
+	dex_form_flags PRIMEAPE,   1, 1
+	dex_form_flags GROWLITHE,  1, 1
+	dex_form_flags ARCANINE,   1, 1
+	dex_form_flags POLIWAG,    1, 1
+	dex_form_flags POLIWHIRL,  1, 1
+	dex_form_flags POLIWRATH,  1, 1
+	dex_form_flags ABRA,       1, 1
+	dex_form_flags KADABRA,    1, 1
+	dex_form_flags ALAKAZAM,   1, 1
+	dex_form_flags BELLSPROUT, 1, 1
+	dex_form_flags WEEPINBELL, 1, 1
+	dex_form_flags VICTREEBEL, 1, 1
+	dex_form_flags PONYTA,     1, 1
+	dex_form_flags RAPIDASH,   1, 1
+	dex_form_flags SLOWPOKE,   1, 1
+	dex_form_flags SLOWBRO,    1, 1
+	dex_form_flags MAGNEMITE,  1, 1
+	dex_form_flags MAGNETON,   1, 1
+	dex_form_flags DODUO,      1, 1
+	dex_form_flags DODRIO,     1, 1
+	dex_form_flags SEEL,       1, 1
+	dex_form_flags DEWGONG,    1, 1
+	dex_form_flags GRIMER,     1, 1
+	dex_form_flags MUK,        1, 1
+	dex_form_flags ONIX,       1, 1
+	dex_form_flags DROWZEE,    1, 1
+	dex_form_flags HYPNO,      1, 1
+	dex_form_flags KRABBY,     1, 1
+	dex_form_flags KINGLER,    1, 1
+	dex_form_flags VOLTORB,    1, 2
+	dex_form_flags ELECTRODE,  2, 1
+	dex_form_flags LICKITUNG,  1, 1
+	dex_form_flags CHANSEY,    1, 1
+	dex_form_flags TANGELA,    1, 1
+	dex_form_flags GOLDEEN,    1, 1
+	dex_form_flags SEAKING,    1, 1
+	dex_form_flags MR__MIME,   1, 1
+	dex_form_flags SCYTHER,    3, 1
+	dex_form_flags PINSIR,     3, 1
+	dex_form_flags TAUROS,     1, 1
+	dex_form_flags DITTO,      1, 1
+	dex_form_flags EEVEE,      1, 1
+	dex_form_flags VAPOREON,   1, 1
+	dex_form_flags JOLTEON,    1, 1
+	dex_form_flags FLAREON,    1, 1
+	dex_form_flags PORYGON,    1, 1
+	dex_form_flags OMANYTE,    1, 1
+	dex_form_flags OMASTAR,    1, 1
+	dex_form_flags KABUTO,     1, 1
+	dex_form_flags KABUTOPS,   1, 1
+	dex_form_flags SNORLAX,    2, 1
+	dex_form_flags ARTICUNO,   1, 1
+	dex_form_flags ZAPDOS,     1, 1
+	dex_form_flags MOLTRES,    1, 1
+	dex_form_flags MEWTWO,     1, 1
+	dex_form_flags MEW,        1, 1
+	dex_form_flags BELLOSSOM,  1, 1
+	dex_form_flags POLITOED,   1, 1
+	dex_form_flags SLOWKING,   1, 1
+	dex_form_flags STEELIX,    1, 1
+	dex_form_flags SCIZOR,     3, 1
+	dex_form_flags BLISSEY,    1, 1
+	dex_form_flags ESPEON,     1, 1
+	dex_form_flags UMBREON,    1, 1
+	dex_form_flags PORYGON2,   1, 1
+	dw 0 ; end
+	assert DEX_FORM_FLAGS <= DEX_FORM_FLAG_CAPACITY_2, "DexFormFlagRows2 needs more than DEX_FORM_FLAG_CAPACITY_2"
+	assert DEX_FORM_FLAG_CAPACITY_2 <= 256, "flag numbers are a byte"
+
 DexFormsLookPlain:
 ; Forms that keep an evolution line's form number but are drawn as the plain form: recorded, never
 ; offered on the PICS page. A mask of form numbers per species; ends with 0.
@@ -122,6 +234,12 @@ DexFormsLookPlain:
 	db 1 << GYARADOS_XS_FORM | 1 << GYARADOS_XL_FORM
 	dw SHUCKLE
 	db 1 << SHUCKLE_SHUCKIE_NEUTRAL_FORM
+	dw CHARMANDER
+	db 1 << CHARMANDER_UNUSED_FORM
+	dw EKANS
+	db 1 << EKANS_UNUSED_FORM
+	dw VOLTORB
+	db 1 << VOLTORB_UNUSED_FORM
 	dw 0 ; end
 
 ; Recording. Every entry point keeps every register; a = the species ID.
@@ -193,9 +311,7 @@ DexRecordForm:
 	ld c, a
 	call DexForms_GetFlag
 	pop bc
-	jr nc, .alternate
-	ld hl, wDexFormsCaught
-	call DexForms_SetBit
+	call c, DexForms_SetBit
 .alternate
 	ld a, b
 	or ~(SHINY_MASK | ALT_SHINY_MASK)
@@ -250,8 +366,18 @@ DexForms_BitAddress:
 
 DexForms_GetFlag:
 ; in: de = species index, c = form number (not 0)
-; out: carry and a = the form's flag if it has one. Clobbers b and hl.
+; out: carry, a = the form's flag and hl = its flag array if it has one. Clobbers b.
 	ld hl, DexFormFlagRows
+	call .search
+	ld hl, wDexFormsCaught
+	ret c
+	ld hl, DexFormFlagRows2
+	call .search
+	ld hl, wDexFormsCaught2
+	ret
+
+.search
+; hl = a table of rows
 	ld b, 0 ; the flag of this row's first form
 .loop
 	ld a, [hli]
@@ -330,14 +456,22 @@ DexForms_GetAltShinyFlag:
 DexForms_FormCount:
 ; in: de = species index
 ; out: a = how many forms it has (1 if it has no flags). Clobbers bc and hl.
-	ld hl, DexFormFlagRows
 	ld c, 1
+	ld hl, DexFormFlagRows
+	call .scan
+	ld hl, DexFormFlagRows2
+	call .scan
+	ld a, c
+	ret
+
+.scan
+; hl = a table of rows; c = the most forms found so far
 .loop
 	ld a, [hli]
 	ld b, a
 	ld a, [hli]
 	or b
-	jr z, .done
+	ret z
 	ld a, b
 	cp e
 	jr nz, .skip
@@ -357,10 +491,6 @@ DexForms_FormCount:
 	inc hl
 	inc hl
 	jr .loop
-
-.done
-	ld a, c
-	ret
 
 DexForms_LooksPlain:
 ; in: de = species index, c = form number
@@ -407,62 +537,104 @@ DexForms_LooksPlain:
 SaveDexForms::
 	ld a, BANK(sDexFormsMagic)
 	ld hl, sDexFormsMagic
+	ld de, sDexForms2Magic
 	jr _SaveDexForms
 
 SaveBackupDexForms::
 	ld a, BANK(sBackupDexFormsMagic)
 	ld hl, sBackupDexFormsMagic
+	ld de, sBackupDexForms2Magic
 _SaveDexForms:
-; a = the copy's SRAM bank, hl = its magic
+; a = the copies' SRAM bank, hl = the first block's magic, de = the second block's
+	assert BANK(sDexForms2Magic) == BANK(sDexFormsMagic) && BANK(sBackupDexForms2Magic) == BANK(sBackupDexFormsMagic)
 	assert sDexForms - sDexFormsMagic == 2 && sDexFormsChecksum - sDexForms == wDexFormsEnd - wDexForms
 	assert sBackupDexForms - sBackupDexFormsMagic == 2 && sBackupDexFormsChecksum - sBackupDexForms == wDexFormsEnd - wDexForms
+	assert sDexForms2 - sDexForms2Magic == 2 && sDexForms2Checksum - sDexForms2 == wDexForms2End - wDexForms2
+	assert sBackupDexForms2 - sBackupDexForms2Magic == 2 && sBackupDexForms2Checksum - sBackupDexForms2 == wDexForms2End - wDexForms2
 	call OpenSRAM
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDexForms)
 	ldh [rSVBK], a
-	ld a, LOW(DEX_FORMS_SAVE_MAGIC)
+	push de
+	ld de, wDexForms
+	lb bc, wDexFormsEnd - wDexForms, LOW(DEX_FORMS_SAVE_MAGIC)
+	call .Copy
+	pop hl
+	ld de, wDexForms2
+	lb bc, wDexForms2End - wDexForms2, LOW(DEX_FORMS_2_SAVE_MAGIC)
+	call .Copy
+	pop af
+	ldh [rSVBK], a
+	jmp CloseSRAM
+
+.Copy:
+; hl = the SRAM copy's magic, de = the block, b = its size, c = the low byte of its magic
+	ld a, c
 	ld [hli], a
 	ld a, HIGH(DEX_FORMS_SAVE_MAGIC)
 	ld [hli], a
-	ld d, h
-	ld e, l
-	ld hl, wDexForms
-	ld bc, wDexFormsEnd - wDexForms
-	rst CopyBytes
+	push bc
 	push de
-	ld hl, wDexForms
+	push hl
+	ld h, d
+	ld l, e
+	pop de
+	ld c, b
+	ld b, 0
+	rst CopyBytes
+	pop hl
+	pop bc
+	push de
 	call DexForms_Checksum
 	pop hl
 	ld a, e
 	ld [hli], a
 	ld [hl], d
-	pop af
-	ldh [rSVBK], a
-	jmp CloseSRAM
+	ret
 
 LoadDexForms::
 	ld a, BANK(sDexFormsMagic)
 	ld hl, sDexFormsMagic
+	ld de, sDexForms2Magic
 	jr _LoadDexForms
 
 LoadBackupDexForms::
 	ld a, BANK(sBackupDexFormsMagic)
 	ld hl, sBackupDexFormsMagic
+	ld de, sBackupDexForms2Magic
 _LoadDexForms:
-; a = the copy's SRAM bank, hl = its magic. A copy without the magic or with a bad checksum (any
-; save from before the record existed) loads as nothing met.
+; a = the copies' SRAM bank, hl = the first block's magic, de = the second block's. A copy without
+; its magic or with a bad checksum (any save from before that block existed) loads as nothing met.
 	call OpenSRAM
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDexForms)
 	ldh [rSVBK], a
+	push de
+	ld de, wDexForms
+	lb bc, wDexFormsEnd - wDexForms, LOW(DEX_FORMS_SAVE_MAGIC)
+	call .Copy
+	pop hl
+	ld de, wDexForms2
+	lb bc, wDexForms2End - wDexForms2, LOW(DEX_FORMS_2_SAVE_MAGIC)
+	call .Copy
+	xor a
+	ld [wDexFormsHold], a
+	pop af
+	ldh [rSVBK], a
+	jmp CloseSRAM
+
+.Copy:
+; hl = the SRAM copy's magic, de = the block, b = its size, c = the low byte of its magic
 	ld a, [hli]
-	cp LOW(DEX_FORMS_SAVE_MAGIC)
+	cp c
 	jr nz, .clear
 	ld a, [hli]
 	cp HIGH(DEX_FORMS_SAVE_MAGIC)
 	jr nz, .clear
+	push bc
+	push de
 	push hl
 	call DexForms_Checksum ; hl ends on the checksum
 	ld a, [hli]
@@ -472,30 +644,30 @@ _LoadDexForms:
 	cp d
 	jr nz, .bad
 	pop hl
-	ld de, wDexForms
-	ld bc, wDexFormsEnd - wDexForms
+	pop de
+	pop bc
+	ld c, b
+	ld b, 0
 	rst CopyBytes
-	jr .done
+	ret
 
 .bad
 	pop hl
+	pop de
+	pop bc
 .clear
-	ld hl, wDexForms
-	ld bc, wDexFormsEnd - wDexForms
+	ld h, d
+	ld l, e
+	ld c, b
+	ld b, 0
 	xor a
 	rst ByteFill
-.done
-	xor a
-	ld [wDexFormsHold], a
-	pop af
-	ldh [rSVBK], a
-	jmp CloseSRAM
+	ret
 
 DexForms_Checksum:
-; in: hl = a copy of the record
-; out: de = the sum of its bytes, hl = just past it
+; in: hl = a copy of a block, b = its size
+; out: de = the sum of its bytes, hl = just past it. Clobbers b.
 	ld de, 0
-	ld b, wDexFormsEnd - wDexForms
 .loop
 	ld a, [hli]
 	add e
@@ -552,10 +724,9 @@ DexForms_IsViewable:
 	ld b, a
 	ldh a, [rSVBK]
 	push af
-	ld a, BANK(wDexFormsCaught)
+	ld a, BANK(wDexForms)
 	ldh [rSVBK], a
 	ld a, b
-	ld hl, wDexFormsCaught
 	call DexForms_TestBit
 	ld b, a ; nz if caught
 	pop af

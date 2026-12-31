@@ -134,11 +134,11 @@ def test_a_two_word_place_fits_on_one_line(game):
 
 
 def test_a_swarm_on_this_map(game):
-	set_swarm_state(game, active=[swarm_ids()["SWARM_WEEDLE_ALT_SHINY"]])
-	onto(game, "ROUTE_30", 7, 26)
+	set_swarm_state(game, active=[swarm_ids()["SWARM_PIDGEY_RB"]])
+	onto(game, "ROUTE_29", 20, 15)
 	set_money(game, 3000)
 	open_menu(game)
-	assert box_lines(game) == ["ROUTE 30", "WEEDLE SWARM!", "¥3000"]
+	assert box_lines(game) == ["ROUTE 29", "PIDGEY SWARM!", "¥3000"]
 
 
 def test_a_swarm_elsewhere_isnt_shown(game):

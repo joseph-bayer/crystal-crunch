@@ -99,7 +99,10 @@ DEF REMEMBERED_POP_FORM_MASK     EQU %00011111
 DEF MAX_REMEMBERED_SWARM_ID      EQU (1 << 9) - 1
 DEF MAX_REMEMBERED_POP_ROWS      EQU 1 << 6
 
-DEF REMEMBERED_SHINIES_SAVE_MAGIC EQU $5e7b ; marks a saved copy of the list; anything else loads as none
+DEF REMEMBERED_SHINIES_SAVE_MAGIC EQU $5e7c ; marks a saved copy of the list; anything else loads as none
+; A copy marked with this is from before the swarm rows last changed: it loads without its swarm shinies
+DEF OLD_REMEMBERED_SHINIES_SAVE_MAGIC EQU $5e7b
+assert HIGH(OLD_REMEMBERED_SHINIES_SAVE_MAGIC) == HIGH(REMEMBERED_SHINIES_SAVE_MAGIC), "the load code shares the magics' high byte"
 
 
 ; Populations (see data/wild/mon_populations.asm and docs/overworld_pokemon.md). A standing

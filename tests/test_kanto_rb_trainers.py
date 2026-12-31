@@ -78,9 +78,10 @@ PLAIN_PARTNERS = ["E4_ROSTER_KOGA", "E4_ROSTER_MORTY", "E4_ROSTER_CLAIR"]
 
 
 def rb_forms():
-	"""{species: its Red/Blue or beta form constant}, from RBFormTable."""
+	"""{species: its Red/Blue or beta form constant}, from RBFormTable, for the forms trainers use:
+	those above the rows for the rest of the 151, which no trainer uses yet."""
 	import re
-	text = data.read("data/pokemon/rb_forms.asm")
+	text = data.read("data/pokemon/rb_forms.asm").split("; The rest of the original 151")[0]
 	return dict(re.findall(r"^\trb_form (\w+),\s*(\w+),", text, re.M))
 
 

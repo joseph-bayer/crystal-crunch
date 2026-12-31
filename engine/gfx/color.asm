@@ -822,8 +822,9 @@ GetMonPalettePointer:
 
 GetMonNormalOrShinyPalettePointer:
 ; in: a = 8bit mon species id, bc = form address
-; out: hl = the two colors this mon draws with: normal, shiny, or its alternate shiny (a copy in
-; wAltShinyColors, overwritten by the next alternate's lookup)
+; out: hl = the two colors this mon draws with: normal, shiny, or its alternate shiny. A form's
+; colors are a copy in wFormColors and an alternate shiny's a copy in wAltShinyColors, each
+; overwritten by the next lookup that needs it.
 	push af
 	call .NormalOrShiny
 	pop af
@@ -933,6 +934,13 @@ GetMonNormalOrShinyPalettePointer:
 	add hl, hl ; * 4
 	add hl, hl ; * 8
 	add hl, de ; add base address of form palette table
+; The per-form tables are in a bank of their own, so this form's row is copied to where any bank
+; can read it.
+	ld de, wFormColors
+	ld bc, 2 * 2 * COLOR_SIZE
+	ld a, BANK(CosmeticFormPalettes)
+	call FarCopyBytes
+	ld hl, wFormColors
 	pop de
 	pop bc
 
@@ -1343,12 +1351,11 @@ INCLUDE "data/pokemon/palettes.asm"
 
 INCLUDE "data/trainers/palettes.asm"
 
-INCLUDE "data/pokemon/cosmetic_palettes.asm"
-
 ; AltShinyPalettes has a section of its own (main.asm); GetMonNormalOrShinyPalettePointer copies a
 ; row's colors to wAltShinyColors.
 ; The master table, CosmeticFormPalettePointersTable, is read with GetFarWord and has a section of
-; its own (main.asm); the per-form tables it points to stay here, beside PokemonPalettes.
+; its own (main.asm). So do the per-form tables it points to, CosmeticFormPalettes;
+; GetMonNormalOrShinyPalettePointer copies the row in use to wFormColors.
 
 LoadMapPals:
 	farcall LoadSpecialMapPalette

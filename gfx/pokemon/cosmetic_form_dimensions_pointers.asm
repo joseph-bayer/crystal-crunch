@@ -27,7 +27,7 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; PIDGEOTTO (11)
 	dw 0					; PIDGEOT (12)
 	dw 0					; RATTATA (13)
-	dw 0					; RATICATE (14)
+	dw RaticateDimensions		; RATICATE (14) - its RB form is smaller
 	dw 0					; SPEAROW (15)
 	dw 0					; FEAROW (16)
 	dw 0					; EKANS (17)
@@ -58,7 +58,7 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; VENONAT (30)
 	dw 0					; VENOMOTH (31)
 	dw 0					; DIGLETT (32)
-	dw 0					; DUGTRIO (33)
+	dw DugtrioDimensions		; DUGTRIO (33) - its RB form is smaller
 	dw 0					; MEOWTH (34)
 	dw 0					; PERSIAN (35)
 	dw 0					; PSYDUCK (36)
@@ -71,7 +71,7 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; POLIWHIRL (3d)
 	dw 0					; POLIWRATH (3e)
 	dw 0					; ABRA (3f)
-	dw 0					; KADABRA (40)
+	dw KadabraDimensions		; KADABRA (40) - its RB form is smaller
 	dw 0					; ALAKAZAM (41)
 	dw 0					; MACHOP (42)
 	dw 0					; MACHOKE (43)
@@ -89,13 +89,13 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; SLOWPOKE (4f)
 	dw 0					; SLOWBRO (50)
 	dw 0					; MAGNEMITE (51)
-	dw 0					; MAGNETON (52)
+	dw MagnetonDimensions		; MAGNETON (52) - its RB form is smaller
 	dw 0					; FARFETCHD (53)
 	dw 0					; DODUO (54)
 	dw 0					; DODRIO (55)
 	dw 0					; SEEL (56)
-	dw 0					; DEWGONG (57)
-	dw 0					; GRIMER (58)
+	dw DewgongDimensions		; DEWGONG (57) - its RB form is smaller
+	dw GrimerDimensions		; GRIMER (58) - its RB form is smaller
 	dw 0					; MUK (59)
 	dw 0					; SHELLDER (5a)
 	dw 0					; CLOYSTER (5b)
@@ -120,7 +120,7 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; WEEZING (6e)
 	dw 0					; RHYHORN (6f)
 	dw 0					; RHYDON (70)
-	dw 0					; CHANSEY (71)
+	dw ChanseyDimensions		; CHANSEY (71) - its RB form is smaller
 	dw 0					; TANGELA (72)
 	dw 0					; KANGASKHAN (73)
 	dw 0					; HORSEA (74)
@@ -189,7 +189,7 @@ CosmeticFormDimensionsPointersTable:
 	dw 0					; MAREEP (b3)
 	dw 0					; FLAAFFY (b4)
 	dw 0					; AMPHAROS (b5)
-	dw 0					; BELLOSSOM (b6)
+	dw BellossomDimensions		; BELLOSSOM (b6) - its beta form is bigger
 	dw 0					; MARILL (b7)
 	dw 0					; AZUMARILL (b8)
 	dw 0					; SUDOWOODO (b9)

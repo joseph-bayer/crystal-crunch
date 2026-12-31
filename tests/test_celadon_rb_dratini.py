@@ -1,8 +1,9 @@
-"""The Celadon Game Corner's Red/Blue Dratini prize: 9900 coins for a Lv 25 RB Dratini.
+"""The Celadon Game Corner's Red/Blue prizes: 9900 coins for a Lv 25 RB Dratini, and 6500 for a
+Lv 25 RB Porygon in Wobbuffet's old row.
 
 The Pokémon menu holds five rows, too tall to leave room for the coin box at the top of the screen,
 so the menu shows the balance in its own top row. A prize new to the Pokédex shows its entry in
-the form it's given in: the RB Dratini's in its RB form, the others plain."""
+the form it's given in: the RB prizes' in their RB form, the others plain."""
 
 import re
 
@@ -25,6 +26,7 @@ def prize_coins(name):
 
 
 RB_DRATINI_COINS = prize_coins("RB_DRATINI")
+RB_PORYGON_COINS = prize_coins("RB_PORYGON")
 PIKACHU_COINS = prize_coins("PIKACHU")
 
 
@@ -56,7 +58,7 @@ def buy(game, row):
 def test_menu_lists_five_rows_and_the_balance(game):
 	open_pokemon_menu(game, 1234)
 	text = game.screen_text()
-	for row in ("PIKACHU", "WOBBUFFET", "LARVITAR", "RB DRATINI", "CANCEL"):
+	for row in ("PIKACHU", "RB PORYGON", "LARVITAR", "RB DRATINI", "CANCEL"):
 		assert row in text, row
 	assert "COIN 1234" in text, "the balance, inside the menu:\n" + text
 
@@ -73,6 +75,20 @@ def test_rb_dratini_costs_its_price(game):
 	assert party_field(game, slot, "Level") == 25
 	assert party_stat(game, slot, "SpclAtk") == party_stat(game, slot, "SpclDef"), "one Special"
 	assert form_constant("DRATINI_RB_FORM") in views, "its new Pokédex entry shows the RB form"
+
+
+def test_rb_porygon_costs_its_price(game):
+	count = game.peek("wPartyCount")
+	open_pokemon_menu(game, MAX_COINS)
+	views = buy(game, "RB PORYGON")
+	assert coins(game) == MAX_COINS - RB_PORYGON_COINS
+	assert game.peek("wPartyCount") == count + 1
+	slot = count
+	assert game.peek("wPartySpecies", slot) == A.species_id(game, "PORYGON")
+	assert party_field(game, slot, "Form") & 0x1f == form_constant("PORYGON_RB_FORM")
+	assert party_field(game, slot, "Level") == 25
+	assert party_stat(game, slot, "SpclAtk") == party_stat(game, slot, "SpclDef"), "one Special"
+	assert form_constant("PORYGON_RB_FORM") in views, "its new Pokédex entry shows the RB form"
 
 
 def test_rb_dratini_needs_its_whole_price(game):
@@ -134,10 +150,10 @@ def test_every_prize_row_fits_its_menu():
 	assert [(shown, room) for shown, room in rows if len(shown) > room] == []
 
 
-def test_wobbuffets_price_lines_up(game):
+def test_the_prices_line_up(game):
 	open_pokemon_menu(game, 1234)
 	lines = game.screen_lines()
 	columns = {row: next(line.index(price) for line in lines if row in line)
-		for row, price in (("PIKACHU", str(PIKACHU_COINS)), ("WOBBUFFET", str(prize_coins("WOBBUFFET"))),
+		for row, price in (("PIKACHU", str(PIKACHU_COINS)), ("RB PORYGON", str(RB_PORYGON_COINS)),
 			("LARVITAR", str(prize_coins("LARVITAR"))), ("RB DRATINI", str(RB_DRATINI_COINS)))}
 	assert len(set(columns.values())) == 1, columns

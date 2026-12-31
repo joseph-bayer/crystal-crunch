@@ -8,15 +8,16 @@ mon on the map rolled shiny. wOverworldMonShinyPending holds one bit per slot (1
 * A shiny Raikou or Entei never chimed: its placement doesn't go through the roll that notes a
   shiny.
 
-These call the ROM's own routines directly (see harness.alt_shiny.call), with Rock Tunnel 1F's four
+These call the ROM's own routines directly (see harness.alt_shiny.call), with Diglett's Cave's four
 land wanderers to work on: a grass swarm map with room for all four map objects."""
 
 from harness import alt_shiny as A
 from harness import legendaries as L
+from test_alt_shiny import swarm_ids
 
-ROUTE = "ROCK_TUNNEL_1F"
-ROUTE_STAND = (15, 10)
-ROUTE_SWARM = 13 # SWARM_GEODUDE_RB
+ROUTE = "DIGLETTS_CAVE"
+ROUTE_STAND = (8, 17)
+ROUTE_SWARM = swarm_ids()["SWARM_DIGLETT_RB"]
 SWARM_SEEDS = range(1, 200)
 
 SPRITE_OW_MON = 0xc0

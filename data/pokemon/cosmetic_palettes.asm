@@ -38,6 +38,8 @@ INCLUDE "gfx/pokemon/charmeleon/shiny.pal"
 INCBIN	"gfx/pokemon/charmeleon_rocket/normal.gbcpal", middle_colors ; built from the front alone, see the Makefile
 ; A shiny Rocket Charmeleon takes the ordinary shiny Charmeleon colours, by design.
 INCLUDE "gfx/pokemon/charmeleon/shiny.pal"
+INCBIN	"gfx/pokemon/charmeleon_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_CHARMELEON_FORMS
 
 CharizardPalettes:
@@ -48,6 +50,8 @@ INCLUDE "gfx/pokemon/charizard/shiny.pal"
 INCBIN	"gfx/pokemon/charizard_rocket/normal.gbcpal", middle_colors ; built from the front alone, see the Makefile
 ; A shiny Rocket Charizard takes the ordinary shiny Charizard colours, by design.
 INCLUDE "gfx/pokemon/charizard/shiny.pal"
+INCBIN	"gfx/pokemon/charizard_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_CHARIZARD_FORMS
 
 CrobatPalettes:
@@ -70,6 +74,8 @@ INCLUDE "gfx/pokemon/electrode/shiny.pal"
 INCBIN	"gfx/pokemon/electrode_rocket/normal.gbcpal", middle_colors ; built from the front alone, see the Makefile
 ; A shiny Rocket Electrode takes the ordinary shiny Electrode colours, by design.
 INCLUDE "gfx/pokemon/electrode/shiny.pal"
+INCBIN	"gfx/pokemon/electrode_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_ELECTRODE_FORMS
 
 ArbokPalettes:
@@ -79,6 +85,8 @@ INCBIN	"gfx/pokemon/arbok/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/arbok/shiny.pal"
 INCBIN	"gfx/pokemon/arbok_rocket/normal.gbcpal", middle_colors ; built from the front alone, see the Makefile
 INCLUDE "gfx/pokemon/arbok_rocket/shiny.pal"
+INCBIN	"gfx/pokemon/arbok_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_ARBOK_FORMS
 
 GolbatPalettes:
@@ -99,6 +107,8 @@ INCBIN	"gfx/pokemon/snorlax/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/snorlax/shiny.pal"
 INCBIN	"gfx/pokemon/snorlax_apricorn/normal.gbcpal", middle_colors ; built from the front alone, see the Makefile
 INCLUDE "gfx/pokemon/snorlax/shiny.pal"
+INCBIN	"gfx/pokemon/snorlax_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_SNORLAX_FORMS
 
 SmearglePalettes:
@@ -127,6 +137,8 @@ INCLUDE "gfx/pokemon/scyther_forest_green/normal.pal"
 INCLUDE "gfx/pokemon/scyther/shiny.pal"
 INCLUDE "gfx/pokemon/scyther_teal/normal.pal"
 INCLUDE "gfx/pokemon/scyther/shiny.pal"
+INCBIN	"gfx/pokemon/scyther_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_SCYTHER_FORMS
 
 ScizorPalettes:
@@ -138,6 +150,8 @@ INCLUDE "gfx/pokemon/scizor_crimson/normal.pal"
 INCLUDE "gfx/pokemon/scizor/shiny.pal"
 INCLUDE "gfx/pokemon/scizor_dusty_rose/normal.pal"
 INCLUDE "gfx/pokemon/scizor/shiny.pal"
+INCBIN	"gfx/pokemon/scizor_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_SCIZOR_FORMS
 
 PinsirPalettes:
@@ -149,6 +163,8 @@ INCLUDE "gfx/pokemon/pinsir_vine/normal.pal"
 INCLUDE "gfx/pokemon/pinsir/shiny.pal"
 INCLUDE "gfx/pokemon/pinsir_slate/normal.pal"
 INCLUDE "gfx/pokemon/pinsir/shiny.pal"
+INCBIN	"gfx/pokemon/pinsir_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_PINSIR_FORMS
 
 MachopPalettes:
@@ -793,3 +809,864 @@ INCLUDE "gfx/pokemon/hitmontop/shiny.pal"
 INCBIN	"gfx/pokemon/hitmontop_beta/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/dmg_shiny.pal"
 	assert_table_length NUM_HITMONTOP_FORMS
+
+BulbasaurPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/bulbasaur/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/bulbasaur/shiny.pal"
+INCBIN	"gfx/pokemon/bulbasaur_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_BULBASAUR_FORMS
+
+IvysaurPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/ivysaur/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/ivysaur/shiny.pal"
+INCBIN	"gfx/pokemon/ivysaur_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_IVYSAUR_FORMS
+
+VenusaurPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/venusaur/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/venusaur/shiny.pal"
+INCBIN	"gfx/pokemon/venusaur_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_VENUSAUR_FORMS
+
+CharmanderPalettes:
+	; 3 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/charmander/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/charmander/shiny.pal"
+INCBIN	"gfx/pokemon/charmander/normal.gbcpal", middle_colors ; looks plain
+INCLUDE "gfx/pokemon/charmander/shiny.pal"
+INCBIN	"gfx/pokemon/charmander_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_CHARMANDER_FORMS
+
+SquirtlePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/squirtle/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/squirtle/shiny.pal"
+INCBIN	"gfx/pokemon/squirtle_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SQUIRTLE_FORMS
+
+WartortlePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/wartortle/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/wartortle/shiny.pal"
+INCBIN	"gfx/pokemon/wartortle_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_WARTORTLE_FORMS
+
+BlastoisePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/blastoise/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/blastoise/shiny.pal"
+INCBIN	"gfx/pokemon/blastoise_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_BLASTOISE_FORMS
+
+CaterpiePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/caterpie/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/caterpie/shiny.pal"
+INCBIN	"gfx/pokemon/caterpie_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_CATERPIE_FORMS
+
+MetapodPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/metapod/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/metapod/shiny.pal"
+INCBIN	"gfx/pokemon/metapod_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_METAPOD_FORMS
+
+ButterfreePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/butterfree/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/butterfree/shiny.pal"
+INCBIN	"gfx/pokemon/butterfree_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_BUTTERFREE_FORMS
+
+WeedlePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/weedle/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/weedle/shiny.pal"
+INCBIN	"gfx/pokemon/weedle_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_WEEDLE_FORMS
+
+KakunaPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/kakuna/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/kakuna/shiny.pal"
+INCBIN	"gfx/pokemon/kakuna_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_KAKUNA_FORMS
+
+BeedrillPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/beedrill/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/beedrill/shiny.pal"
+INCBIN	"gfx/pokemon/beedrill_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_BEEDRILL_FORMS
+
+PidgeyPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/pidgey/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/pidgey/shiny.pal"
+INCBIN	"gfx/pokemon/pidgey_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PIDGEY_FORMS
+
+PidgeottoPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/pidgeotto/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/pidgeotto/shiny.pal"
+INCBIN	"gfx/pokemon/pidgeotto_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PIDGEOTTO_FORMS
+
+PidgeotPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/pidgeot/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/pidgeot/shiny.pal"
+INCBIN	"gfx/pokemon/pidgeot_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PIDGEOT_FORMS
+
+RattataPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/rattata/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/rattata/shiny.pal"
+INCBIN	"gfx/pokemon/rattata_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_RATTATA_FORMS
+
+RaticatePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/raticate/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/raticate/shiny.pal"
+INCBIN	"gfx/pokemon/raticate_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_RATICATE_FORMS
+
+SpearowPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/spearow/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/spearow/shiny.pal"
+INCBIN	"gfx/pokemon/spearow_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SPEAROW_FORMS
+
+FearowPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/fearow/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/fearow/shiny.pal"
+INCBIN	"gfx/pokemon/fearow_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_FEAROW_FORMS
+
+EkansPalettes:
+	; 3 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/ekans/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/ekans/shiny.pal"
+INCBIN	"gfx/pokemon/ekans/normal.gbcpal", middle_colors ; looks plain
+INCLUDE "gfx/pokemon/ekans/shiny.pal"
+INCBIN	"gfx/pokemon/ekans_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_EKANS_FORMS
+
+SandshrewPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/sandshrew/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/sandshrew/shiny.pal"
+INCBIN	"gfx/pokemon/sandshrew_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SANDSHREW_FORMS
+
+SandslashPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/sandslash/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/sandslash/shiny.pal"
+INCBIN	"gfx/pokemon/sandslash_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SANDSLASH_FORMS
+
+VulpixPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/vulpix/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/vulpix/shiny.pal"
+INCBIN	"gfx/pokemon/vulpix_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_VULPIX_FORMS
+
+NinetalesPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/ninetales/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/ninetales/shiny.pal"
+INCBIN	"gfx/pokemon/ninetales_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_NINETALES_FORMS
+
+OddishPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/oddish/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/oddish/shiny.pal"
+INCBIN	"gfx/pokemon/oddish_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ODDISH_FORMS
+
+GloomPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/gloom/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/gloom/shiny.pal"
+INCBIN	"gfx/pokemon/gloom_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_GLOOM_FORMS
+
+VileplumePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/vileplume/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/vileplume/shiny.pal"
+INCBIN	"gfx/pokemon/vileplume_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_VILEPLUME_FORMS
+
+ParasPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/paras/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/paras/shiny.pal"
+INCBIN	"gfx/pokemon/paras_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PARAS_FORMS
+
+ParasectPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/parasect/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/parasect/shiny.pal"
+INCBIN	"gfx/pokemon/parasect_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PARASECT_FORMS
+
+DiglettPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/diglett/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/diglett/shiny.pal"
+INCBIN	"gfx/pokemon/diglett_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_DIGLETT_FORMS
+
+DugtrioPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/dugtrio/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dugtrio/shiny.pal"
+INCBIN	"gfx/pokemon/dugtrio_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_DUGTRIO_FORMS
+
+MeowthPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/meowth/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/meowth/shiny.pal"
+INCBIN	"gfx/pokemon/meowth_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MEOWTH_FORMS
+
+PersianPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/persian/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/persian/shiny.pal"
+INCBIN	"gfx/pokemon/persian_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PERSIAN_FORMS
+
+MankeyPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/mankey/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/mankey/shiny.pal"
+INCBIN	"gfx/pokemon/mankey_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MANKEY_FORMS
+
+PrimeapePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/primeape/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/primeape/shiny.pal"
+INCBIN	"gfx/pokemon/primeape_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PRIMEAPE_FORMS
+
+GrowlithePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/growlithe/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/growlithe/shiny.pal"
+INCBIN	"gfx/pokemon/growlithe_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_GROWLITHE_FORMS
+
+ArcaninePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/arcanine/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/arcanine/shiny.pal"
+INCBIN	"gfx/pokemon/arcanine_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ARCANINE_FORMS
+
+PoliwagPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/poliwag/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/poliwag/shiny.pal"
+INCBIN	"gfx/pokemon/poliwag_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_POLIWAG_FORMS
+
+PoliwhirlPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/poliwhirl/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/poliwhirl/shiny.pal"
+INCBIN	"gfx/pokemon/poliwhirl_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_POLIWHIRL_FORMS
+
+PoliwrathPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/poliwrath/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/poliwrath/shiny.pal"
+INCBIN	"gfx/pokemon/poliwrath_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_POLIWRATH_FORMS
+
+AbraPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/abra/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/abra/shiny.pal"
+INCBIN	"gfx/pokemon/abra_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ABRA_FORMS
+
+KadabraPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/kadabra/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/kadabra/shiny.pal"
+INCBIN	"gfx/pokemon/kadabra_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_KADABRA_FORMS
+
+AlakazamPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/alakazam/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/alakazam/shiny.pal"
+INCBIN	"gfx/pokemon/alakazam_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ALAKAZAM_FORMS
+
+BellsproutPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/bellsprout/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/bellsprout/shiny.pal"
+INCBIN	"gfx/pokemon/bellsprout_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_BELLSPROUT_FORMS
+
+WeepinbellPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/weepinbell/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/weepinbell/shiny.pal"
+INCBIN	"gfx/pokemon/weepinbell_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_WEEPINBELL_FORMS
+
+VictreebelPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/victreebel/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/victreebel/shiny.pal"
+INCBIN	"gfx/pokemon/victreebel_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_VICTREEBEL_FORMS
+
+PonytaPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/ponyta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/ponyta/shiny.pal"
+INCBIN	"gfx/pokemon/ponyta_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PONYTA_FORMS
+
+RapidashPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/rapidash/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/rapidash/shiny.pal"
+INCBIN	"gfx/pokemon/rapidash_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_RAPIDASH_FORMS
+
+SlowpokePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/slowpoke/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/slowpoke/shiny.pal"
+INCBIN	"gfx/pokemon/slowpoke_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SLOWPOKE_FORMS
+
+SlowbroPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/slowbro/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/slowbro/shiny.pal"
+INCBIN	"gfx/pokemon/slowbro_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SLOWBRO_FORMS
+
+MagnemitePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/magnemite/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/magnemite/shiny.pal"
+INCBIN	"gfx/pokemon/magnemite_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MAGNEMITE_FORMS
+
+MagnetonPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/magneton/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/magneton/shiny.pal"
+INCBIN	"gfx/pokemon/magneton_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MAGNETON_FORMS
+
+DoduoPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/doduo/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/doduo/shiny.pal"
+INCBIN	"gfx/pokemon/doduo_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_DODUO_FORMS
+
+DodrioPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/dodrio/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dodrio/shiny.pal"
+INCBIN	"gfx/pokemon/dodrio_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_DODRIO_FORMS
+
+SeelPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/seel/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/seel/shiny.pal"
+INCBIN	"gfx/pokemon/seel_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SEEL_FORMS
+
+DewgongPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/dewgong/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dewgong/shiny.pal"
+INCBIN	"gfx/pokemon/dewgong_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_DEWGONG_FORMS
+
+GrimerPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/grimer/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/grimer/shiny.pal"
+INCBIN	"gfx/pokemon/grimer_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_GRIMER_FORMS
+
+MukPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/muk/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/muk/shiny.pal"
+INCBIN	"gfx/pokemon/muk_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MUK_FORMS
+
+OnixPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/onix/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/onix/shiny.pal"
+INCBIN	"gfx/pokemon/onix_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ONIX_FORMS
+
+DrowzeePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/drowzee/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/drowzee/shiny.pal"
+INCBIN	"gfx/pokemon/drowzee_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_DROWZEE_FORMS
+
+HypnoPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/hypno/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/hypno/shiny.pal"
+INCBIN	"gfx/pokemon/hypno_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_HYPNO_FORMS
+
+KrabbyPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/krabby/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/krabby/shiny.pal"
+INCBIN	"gfx/pokemon/krabby_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_KRABBY_FORMS
+
+KinglerPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/kingler/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/kingler/shiny.pal"
+INCBIN	"gfx/pokemon/kingler_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_KINGLER_FORMS
+
+VoltorbPalettes:
+	; 3 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/voltorb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/voltorb/shiny.pal"
+INCBIN	"gfx/pokemon/voltorb/normal.gbcpal", middle_colors ; looks plain
+INCLUDE "gfx/pokemon/voltorb/shiny.pal"
+INCBIN	"gfx/pokemon/voltorb_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_VOLTORB_FORMS
+
+LickitungPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/lickitung/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/lickitung/shiny.pal"
+INCBIN	"gfx/pokemon/lickitung_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_LICKITUNG_FORMS
+
+ChanseyPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/chansey/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/chansey/shiny.pal"
+INCBIN	"gfx/pokemon/chansey_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_CHANSEY_FORMS
+
+TangelaPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/tangela/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/tangela/shiny.pal"
+INCBIN	"gfx/pokemon/tangela_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_TANGELA_FORMS
+
+GoldeenPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/goldeen/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/goldeen/shiny.pal"
+INCBIN	"gfx/pokemon/goldeen_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_GOLDEEN_FORMS
+
+SeakingPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/seaking/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/seaking/shiny.pal"
+INCBIN	"gfx/pokemon/seaking_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SEAKING_FORMS
+
+MrMimePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/mr__mime/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/mr__mime/shiny.pal"
+INCBIN	"gfx/pokemon/mr__mime_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MR__MIME_FORMS
+
+TaurosPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/tauros/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/tauros/shiny.pal"
+INCBIN	"gfx/pokemon/tauros_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_TAUROS_FORMS
+
+DittoPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/ditto/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/ditto/shiny.pal"
+INCBIN	"gfx/pokemon/ditto_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_DITTO_FORMS
+
+EeveePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/eevee/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/eevee/shiny.pal"
+INCBIN	"gfx/pokemon/eevee_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_EEVEE_FORMS
+
+VaporeonPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/vaporeon/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/vaporeon/shiny.pal"
+INCBIN	"gfx/pokemon/vaporeon_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_VAPOREON_FORMS
+
+JolteonPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/jolteon/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/jolteon/shiny.pal"
+INCBIN	"gfx/pokemon/jolteon_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_JOLTEON_FORMS
+
+FlareonPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/flareon/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/flareon/shiny.pal"
+INCBIN	"gfx/pokemon/flareon_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_FLAREON_FORMS
+
+PorygonPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/porygon/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/porygon/shiny.pal"
+INCBIN	"gfx/pokemon/porygon_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PORYGON_FORMS
+
+OmanytePalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/omanyte/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/omanyte/shiny.pal"
+INCBIN	"gfx/pokemon/omanyte_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_OMANYTE_FORMS
+
+OmastarPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/omastar/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/omastar/shiny.pal"
+INCBIN	"gfx/pokemon/omastar_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_OMASTAR_FORMS
+
+KabutoPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/kabuto/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/kabuto/shiny.pal"
+INCBIN	"gfx/pokemon/kabuto_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_KABUTO_FORMS
+
+KabutopsPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/kabutops/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/kabutops/shiny.pal"
+INCBIN	"gfx/pokemon/kabutops_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_KABUTOPS_FORMS
+
+ArticunoPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/articuno/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/articuno/shiny.pal"
+INCBIN	"gfx/pokemon/articuno_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ARTICUNO_FORMS
+
+ZapdosPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/zapdos/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/zapdos/shiny.pal"
+INCBIN	"gfx/pokemon/zapdos_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ZAPDOS_FORMS
+
+MoltresPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/moltres/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/moltres/shiny.pal"
+INCBIN	"gfx/pokemon/moltres_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MOLTRES_FORMS
+
+MewtwoPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/mewtwo/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/mewtwo/shiny.pal"
+INCBIN	"gfx/pokemon/mewtwo_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MEWTWO_FORMS
+
+MewPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/mew/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/mew/shiny.pal"
+INCBIN	"gfx/pokemon/mew_rb/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_MEW_FORMS
+
+BellossomPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/bellossom/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/bellossom/shiny.pal"
+INCBIN	"gfx/pokemon/bellossom_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_BELLOSSOM_FORMS
+
+PolitoedPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/politoed/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/politoed/shiny.pal"
+INCBIN	"gfx/pokemon/politoed_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_POLITOED_FORMS
+
+SlowkingPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/slowking/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/slowking/shiny.pal"
+INCBIN	"gfx/pokemon/slowking_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_SLOWKING_FORMS
+
+SteelixPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/steelix/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/steelix/shiny.pal"
+INCBIN	"gfx/pokemon/steelix_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_STEELIX_FORMS
+
+BlisseyPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/blissey/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/blissey/shiny.pal"
+INCBIN	"gfx/pokemon/blissey_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_BLISSEY_FORMS
+
+EspeonPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/espeon/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/espeon/shiny.pal"
+INCBIN	"gfx/pokemon/espeon_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_ESPEON_FORMS
+
+UmbreonPalettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/umbreon/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/umbreon/shiny.pal"
+INCBIN	"gfx/pokemon/umbreon_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_UMBREON_FORMS
+
+Porygon2Palettes:
+	; 2 middle palettes, normal and shiny, with 2 colors each
+	table_width COLOR_SIZE * 2 * 2
+INCBIN	"gfx/pokemon/porygon2/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/porygon2/shiny.pal"
+INCBIN	"gfx/pokemon/porygon2_beta/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/dmg_shiny.pal"
+	assert_table_length NUM_PORYGON2_FORMS

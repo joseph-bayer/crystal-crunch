@@ -140,6 +140,14 @@ MACRO swarm_def
 	map_id \3
 	assert !((\4) & ~(SWARM_TERRAIN_MASK | SWARM_ROCKET | SWARM_ALT_SHINY)), "unknown bits in swarm terrain \4"
 	db \4
+	; the radio's bag of marbles, as DailySwarmBroadcast's .Marbles fills it
+	IF (\4) & SWARM_ROCKET
+		DEF SWARM_BAG_MARBLES += SWARM_ROCKET_MARBLES
+	ELIF (\4) & SWARM_ALT_SHINY
+		DEF SWARM_BAG_MARBLES += SWARM_ALT_SHINY_MARBLES
+	ELSE
+		DEF SWARM_BAG_MARBLES += SWARM_MARBLES
+	ENDC
 	IF _NARG >= 5
 		dw \5
 	ELSE

@@ -2,7 +2,7 @@ DEF CELADONGAMECORNERPRIZEROOM_TM32_COINS     EQU 1500
 DEF CELADONGAMECORNERPRIZEROOM_TM29_COINS     EQU 3500
 DEF CELADONGAMECORNERPRIZEROOM_TM15_COINS     EQU 7500
 DEF CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS  EQU 2222
-DEF CELADONGAMECORNERPRIZEROOM_WOBBUFFET_COINS  EQU 5555
+DEF CELADONGAMECORNERPRIZEROOM_RB_PORYGON_COINS EQU 6500
 DEF CELADONGAMECORNERPRIZEROOM_LARVITAR_COINS EQU 8888
 DEF CELADONGAMECORNERPRIZEROOM_RB_DRATINI_COINS EQU 9900
 
@@ -135,7 +135,7 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 	special CoinsVerticalMenu ; five prizes leave no room for the coin box, so the menu shows the balance
 	closewindow
 	ifequal 1, .Pikachu
-	ifequal 2, .Wobbuffet
+	ifequal 2, .RBPorygon
 	ifequal 3, .Larvitar
 	ifequal 4, .RBDratini
 	sjump CeladonPrizeRoom_CancelPurchaseScript
@@ -158,22 +158,22 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 	takecoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
 	sjump .loop
 
-.Wobbuffet:
-	checkcoins CELADONGAMECORNERPRIZEROOM_WOBBUFFET_COINS
+.RBPorygon:
+	checkcoins CELADONGAMECORNERPRIZEROOM_RB_PORYGON_COINS
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, CeladonPrizeRoom_notenoughroom
-	getmonname STRING_BUFFER_3, WOBBUFFET
+	getmonname STRING_BUFFER_3, PORYGON
 	scall CeladonPrizeRoom_askbuy
 	iffalse CeladonPrizeRoom_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	loadmonindex 2, WOBBUFFET
-	special GameCornerPrizeMonCheckDex
-	givepoke WOBBUFFET, 15
-	takecoins CELADONGAMECORNERPRIZEROOM_WOBBUFFET_COINS
+	loadmonindex 2, PORYGON
+	special GameCornerPrizeRBMonCheckDex
+	givepoke PORYGON, 25, NO_ITEM, PORYGON_RB_FORM
+	takecoins CELADONGAMECORNERPRIZEROOM_RB_PORYGON_COINS
 	sjump .loop
 
 .Larvitar:
@@ -222,7 +222,7 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 	db STATICMENU_CURSOR ; flags
 	db 5 ; items
 	db "PIKACHU    {d:CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS}@"
-	db "WOBBUFFET  {d:CELADONGAMECORNERPRIZEROOM_WOBBUFFET_COINS}@"
+	db "RB PORYGON {d:CELADONGAMECORNERPRIZEROOM_RB_PORYGON_COINS}@"
 	db "LARVITAR   {d:CELADONGAMECORNERPRIZEROOM_LARVITAR_COINS}@"
 	db "RB DRATINI {d:CELADONGAMECORNERPRIZEROOM_RB_DRATINI_COINS}@"
 	db "CANCEL@"

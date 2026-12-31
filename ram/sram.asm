@@ -138,6 +138,22 @@ sBackupDexForms:: ds wDexFormsEnd - wDexForms
 sBackupDexFormsChecksum:: dw
 
 
+SECTION "Pokedex Forms 2 Save", SRAM
+
+; wDexForms2, the second block of form flags, with a magic and checksum of its own: saves from
+; before it load it as nothing met, and their first block loads unchanged
+sDexForms2Magic:: dw
+sDexForms2:: ds wDexForms2End - wDexForms2
+sDexForms2Checksum:: dw
+
+
+SECTION "Pokedex Forms 2 Backup", SRAM
+
+sBackupDexForms2Magic:: dw
+sBackupDexForms2:: ds wDexForms2End - wDexForms2
+sBackupDexForms2Checksum:: dw
+
+
 SECTION "Remembered Shinies Save", SRAM
 
 ; wRememberedShinies, guarded by its own magic and checksum like the forms record: older saves have

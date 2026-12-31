@@ -49,6 +49,7 @@ OW_WILDDATA_LENGTH = 2 + 1 + 1 + NUM_OW_WILDMON * OW_WILDMON_LENGTH * 3
 POP_MON_LENGTH = 7
 MORN_F, DAY_F, NITE_F, EVE_F = range(4)
 OLD_SAVE_MAGIC = 0x5e7a # the five-byte list's
+PREVIOUS_SAVE_MAGIC = 0x5e7b # from before the swarm rows last changed
 
 FORCE_SHINY = "EVENT_DEBUG_FORCE_SHINY_BEASTS" # the Scientist's BEASTS -> FORCE SHINY
 
@@ -537,7 +538,7 @@ def swarm_mon(game, number):
 
 
 def rock_tunnel_with_a_swarm(game):
-	"""Rock Tunnel 1F with its Geodude swarm on, and a route shiny remembered in slot 1."""
+	"""Diglett's Cave with its RB Diglett swarm on, and a route shiny remembered in slot 1."""
 	from test_shiny_chime import ROUTE, ROUTE_STAND, ROUTE_SWARM, wanderer_objects
 
 	game.poke("wActiveSwarms", ROUTE_SWARM)
@@ -587,9 +588,9 @@ def test_get_swarm_mon_by_id(game):
 	from harness.data import global_constants
 
 	consts = global_constants().values
-	mon = swarm_mon(game, swarm_id("SWARM_GEODUDE_RB"))
-	assert mon[0] == pokemon_index("GEODUDE")
-	assert mon[1] == consts["GEODUDE_RB_FORM"]
+	mon = swarm_mon(game, swarm_id("SWARM_DIGLETT_RB"))
+	assert mon[0] == pokemon_index("DIGLETT")
+	assert mon[1] == consts["DIGLETT_RB_FORM"]
 	assert mon[3] & 1 == consts["SWARM_GRASS"]
 	assert swarm_mon(game, 0) is None
 	assert swarm_mon(game, consts["NUM_SWARMS"] + 1) is None
@@ -597,7 +598,8 @@ def test_get_swarm_mon_by_id(game):
 
 
 def swarm_shinies_in_rock_tunnel(game):
-	"""Rock Tunnel 1F, swarming, with FORCE SHINY on: [(slot, encounter, entry)] for the swarm's mon."""
+	"""Diglett's Cave, swarming, with FORCE SHINY on: [(slot, encounter, entry)] for the swarm's mon,
+	told from the cave's own Diglett by its form."""
 	from test_shiny_chime import ROUTE, ROUTE_STAND, ROUTE_SWARM
 
 	game.poke("wActiveSwarms", ROUTE_SWARM)
@@ -606,7 +608,7 @@ def swarm_shinies_in_rock_tunnel(game):
 	found = []
 	for entry in on_map(game, ROUTE):
 		enc = encounter(game, slot_of(entry))
-		if species(enc) == geodude[0]:
+		if species(enc) == geodude[0] and enc[OW_MON_FORM] & FORM_MASK == geodude[1] & FORM_MASK:
 			found.append((slot_of(entry), enc, entry))
 	assert found, "the swarm put no Geodude out"
 	return found
@@ -884,6 +886,35 @@ def test_a_five_byte_list_loads_nothing(game):
 	game.pyboy.memory[bank, address + 1] = OLD_SAVE_MAGIC >> 8
 	call(game, "LoadRememberedShinies")
 	assert not any(entry[0] for entry in remembered(game))
+
+
+def test_a_list_from_before_the_swarm_rows_changed_drops_its_swarm_shinies(game):
+	"""Its swarm entries name swarm ids that now belong to other rows: they go, the rest move up and
+	stay."""
+	remember(game, "ROUTE_30", route_entry(1), at=0)
+	remember(game, "ROUTE_30", swarm_entry(2, 5), at=1)
+	remember(game, "ROUTE_29", population_entry(1, 3), at=2)
+	remember(game, "ROUTE_29", swarm_entry(3, 0x123), at=3)
+	remember(game, "ROUTE_31", route_entry(0, water=True), at=4)
+	kept = [entry for entry in remembered(game) if kind(entry) != SWARM]
+	call(game, "SaveRememberedShinies")
+	bank, address = game.pyboy.symbol_lookup("sRememberedShiniesMagic")
+	call(game, "OpenSRAM", a=bank)
+	game.pyboy.memory[bank, address] = PREVIOUS_SAVE_MAGIC & 0xff
+	game.pyboy.memory[bank, address + 1] = PREVIOUS_SAVE_MAGIC >> 8
+	call(game, "CloseSRAM")
+	call(game, "ClearRememberedShinies")
+	call(game, "LoadRememberedShinies")
+	assert remembered(game) == kept + [[0] * ENTRY_LENGTH] * 2
+
+
+def test_a_current_list_keeps_its_swarm_shinies(game):
+	remember(game, "ROUTE_30", swarm_entry(2, 5), at=0)
+	before = remembered(game)
+	call(game, "SaveRememberedShinies")
+	call(game, "ClearRememberedShinies")
+	call(game, "LoadRememberedShinies")
+	assert remembered(game) == before
 
 
 def test_continue_brings_them_back(game):

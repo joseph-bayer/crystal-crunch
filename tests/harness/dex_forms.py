@@ -30,21 +30,43 @@ def _consts():
 	return constants._consts(constants.ROOT / "constants" / "pokemon_constants.asm")
 
 
-def form_rows():
-	"""DexFormFlagRows as [(species, first form, count)], in order."""
-	text = read("engine/pokedex/dex_forms.asm")
+# Each block of form flags: its rows' label, its flag array and its capacity
+FORM_BLOCKS = [
+	("DexFormFlagRows", "wDexFormsCaught", "DEX_FORM_FLAG_CAPACITY"),
+	("DexFormFlagRows2", "wDexFormsCaught2", "DEX_FORM_FLAG_CAPACITY_2"),
+]
+
+
+def block_rows(label):
+	"""One block's rows as [(species, first form, count)], in order."""
+	text = read("engine/pokedex/dex_forms.asm").split("\n%s:\n" % label)[1].split("\tdw 0 ; end")[0]
 	return [(species, int(first), int(count)) for species, first, count in
 		re.findall(r"^\tdex_form_flags (\w+),\s*(\d+),\s*(\d+)", text, re.M)]
 
 
-def form_flag(species, form):
-	"""The flag number of a non-plain form, e.g. ("SCYTHER", 2)."""
-	flag = 0
-	for name, first, count in form_rows():
-		if name == species and first <= form < first + count:
-			return flag + form - first
-		flag += count
+def form_rows():
+	"""Every block's rows as [(species, first form, count)], in order."""
+	return [row for label, _, _ in FORM_BLOCKS for row in block_rows(label)]
+
+
+def _form_place(species, form):
+	for label, array, _ in FORM_BLOCKS:
+		flag = 0
+		for name, first, count in block_rows(label):
+			if name == species and first <= form < first + count:
+				return array, flag + form - first
+			flag += count
 	raise KeyError((species, form))
+
+
+def form_flag(species, form):
+	"""The flag number of a non-plain form within its block, e.g. ("SCYTHER", 2)."""
+	return _form_place(species, form)[1]
+
+
+def form_array(species, form):
+	"""The flag array holding a non-plain form's flag."""
+	return _form_place(species, form)[0]
 
 
 def alt_species():
@@ -68,7 +90,7 @@ def set_flag(game, symbol, number, value=True):
 
 
 def form_caught(game, species, form):
-	return flag(game, "wDexFormsCaught", form_flag(species, form))
+	return flag(game, *_form_place(species, form))
 
 
 def alt_caught(game, species):
@@ -76,7 +98,7 @@ def alt_caught(game, species):
 
 
 def catch_form(game, species, form):
-	set_flag(game, "wDexFormsCaught", form_flag(species, form))
+	set_flag(game, *_form_place(species, form))
 
 
 def catch_alt(game, species):
@@ -84,7 +106,8 @@ def catch_alt(game, species):
 
 
 def record_length(game):
-	return game._address("wDexFormsEnd")[1] - game._address("wDexForms")[1]
+	"""Both blocks, which sit together in WRAM."""
+	return game._address("wDexForms2End")[1] - game._address("wDexForms")[1]
 
 
 def record(game):
@@ -100,7 +123,8 @@ def clear_record(game, value=0):
 def set_flags(game):
 	"""Every set flag, as (array, number)."""
 	found = []
-	for symbol, end in [("wDexFormsCaught", "wDexAltShiniesCaught"), ("wDexAltShiniesCaught", "wDexFormsEnd")]:
+	for symbol, end in [("wDexFormsCaught", "wDexAltShiniesCaught"), ("wDexAltShiniesCaught", "wDexFormsEnd"),
+			("wDexFormsCaught2", "wDexForms2End")]:
 		length = game._address(end)[1] - game._address(symbol)[1]
 		for i, value in enumerate(game.peek(symbol, 0, length)):
 			found += [(symbol, i * 8 + bit) for bit in range(8) if value >> bit & 1]

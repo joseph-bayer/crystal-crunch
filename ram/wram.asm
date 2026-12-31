@@ -1329,6 +1329,13 @@ SECTION "Alt Shiny Colors", WRAM0
 wAltShinyColors:: ds 2 * COLOR_SIZE
 
 
+SECTION "Form Colors", WRAM0
+
+; The per-form palette row GetMonNormalOrShinyPalettePointer last looked up, normal colors then
+; shiny, copied out of CosmeticFormPalettes's bank so a palette read from any bank finds them.
+wFormColors:: ds 2 * 2 * COLOR_SIZE
+
+
 SECTION "Video", WRAM0
 
 UNION
@@ -3687,6 +3694,11 @@ wDexForms::
 wDexFormsCaught:: flag_array DEX_FORM_FLAG_CAPACITY
 wDexAltShiniesCaught:: flag_array DEX_ALT_SHINY_CAPACITY
 wDexFormsEnd::
+
+; The second block of form flags, numbered by DexFormFlagRows2, saved to copies of its own
+wDexForms2::
+wDexFormsCaught2:: flag_array DEX_FORM_FLAG_CAPACITY_2
+wDexForms2End::
 
 wDexFormsHold:: db ; nonzero while a mon is added that mustn't count as met (GiveEgg)
 

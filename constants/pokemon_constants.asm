@@ -331,14 +331,16 @@ DEF NUM_UNOWN EQU const_value ; 26
   const_def 0 ; Note that forms are now 0-indexed
   const CHARMELEON_PLAIN_FORM  ; 0
   const CHARMELEON_ROCKET_FORM ; 1 -- Team Rocket's
-DEF NUM_CHARMELEON_FORMS EQU const_value ; 2
+  const CHARMELEON_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_CHARMELEON_FORMS EQU const_value ; 3
 
 ; Charizard forms
 ; Numbered in parallel with Charmeleon's, so a Rocket Charmeleon stays Rocket when it evolves
   const_def 0 ; Note that forms are now 0-indexed
   const CHARIZARD_PLAIN_FORM  ; 0
   const CHARIZARD_ROCKET_FORM ; 1 -- Team Rocket's
-DEF NUM_CHARIZARD_FORMS EQU const_value ; 2
+  const CHARIZARD_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_CHARIZARD_FORMS EQU const_value ; 3
 
 ; Weezing forms
   const_def 0 ; Note that forms are now 0-indexed
@@ -359,7 +361,8 @@ DEF NUM_CROBAT_FORMS EQU const_value ; 3
   const_def 0 ; Note that forms are now 0-indexed
   const ELECTRODE_PLAIN_FORM  ; 0
   const ELECTRODE_ROCKET_FORM ; 1 -- Team Rocket's; the six in the Rocket Base
-DEF NUM_ELECTRODE_FORMS EQU const_value ; 2
+  const ELECTRODE_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_ELECTRODE_FORMS EQU const_value ; 3
 
 ; Pikachu forms
   const_def 0 ; Note that forms are now 0-indexed
@@ -681,7 +684,8 @@ DEF NUM_DRAGONITE_FORMS EQU const_value ; 2
   const_def 0 ; Note that forms are now 0-indexed
   const ARBOK_PLAIN_FORM  ; 0
   const ARBOK_ROCKET_FORM ; 1 -- Team Rocket's; every Rocket Arbok is one
-DEF NUM_ARBOK_FORMS EQU const_value ; 2
+  const ARBOK_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_ARBOK_FORMS EQU const_value ; 3
 
 ; Golbat forms
   const_def 0 ; Note that forms are now 0-indexed
@@ -694,7 +698,8 @@ DEF NUM_GOLBAT_FORMS EQU const_value ; 3
   const_def 0 ; Note that forms are now 0-indexed
   const SNORLAX_PLAIN_FORM    ; 0
   const SNORLAX_APRICORN_FORM ; 1 -- the one asleep in the Apricorn Forest clearing
-DEF NUM_SNORLAX_FORMS EQU const_value ; 2
+  const SNORLAX_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_SNORLAX_FORMS EQU const_value ; 3
 
 ; Shuckle forms
   const_def 0 ; Note that forms are now 0-indexed
@@ -727,7 +732,8 @@ DEF NUM_SMEARGLE_WILD_FORMS EQU 3 ; Wild Smeargle only get first 3 forms
   const SCYTHER_PLAIN_FORM		; 0
   const SCYTHER_FOREST_GREEN_FORM	; 1
   const SCYTHER_TEAL_FORM		; 2
-DEF NUM_SCYTHER_FORMS EQU const_value 	; 3
+  const SCYTHER_RB_FORM ; 3 -- its Red/Blue sprite
+DEF NUM_SCYTHER_FORMS EQU const_value 	; 4
 DEF NUM_SCYTHER_WILD_FORMS EQU 3
 
 ; Scizor forms
@@ -735,14 +741,18 @@ DEF NUM_SCYTHER_WILD_FORMS EQU 3
   const SCIZOR_PLAIN_FORM	; 0
   const SCIZOR_CRIMSON_FORM	; 1
   const SCIZOR_DUSTY_ROSE_FORM	; 2
-DEF NUM_SCIZOR_FORMS EQU const_value ; 3
+  const SCIZOR_BETA_FORM ; 3 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_SCIZOR_FORMS EQU const_value ; 4
+DEF NUM_SCIZOR_WILD_FORMS EQU 3
 
 ; Pinsir forms
   const_def 0 ; Note that forms are now 0-indexed
   const PINSIR_PLAIN_FORM	; 0
   const PINSIR_VINE_FORM	; 1
   const PINSIR_SLATE_FORM	; 2
-DEF NUM_PINSIR_FORMS EQU const_value ; 3
+  const PINSIR_RB_FORM ; 3 -- its Red/Blue sprite
+DEF NUM_PINSIR_FORMS EQU const_value ; 4
+DEF NUM_PINSIR_WILD_FORMS EQU 3
 
 ; Teddiursa forms
   const_def 0 ; Note that forms are now 0-indexed
@@ -863,11 +873,673 @@ DEF NUM_HITMONCHAN_FORMS EQU const_value ; 2
   const HITMONTOP_BETA_FORM ; 1 -- its Spaceworld beta sprite
 DEF NUM_HITMONTOP_FORMS EQU const_value ; 2
 
+; Bulbasaur forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const BULBASAUR_PLAIN_FORM ; 0
+  const BULBASAUR_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_BULBASAUR_FORMS EQU const_value ; 2
+
+; Ivysaur forms
+; Numbered in parallel with Bulbasaur's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const IVYSAUR_PLAIN_FORM ; 0
+  const IVYSAUR_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_IVYSAUR_FORMS EQU const_value ; 2
+
+; Venusaur forms
+; Numbered in parallel with Bulbasaur's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const VENUSAUR_PLAIN_FORM ; 0
+  const VENUSAUR_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_VENUSAUR_FORMS EQU const_value ; 2
+
+; Charmander forms
+; Numbered in parallel with Charmeleon's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const CHARMANDER_PLAIN_FORM ; 0
+  const CHARMANDER_UNUSED_FORM ; 1 -- looks plain; holds the Rocket number
+  const CHARMANDER_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_CHARMANDER_FORMS EQU const_value ; 3
+
+; Squirtle forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const SQUIRTLE_PLAIN_FORM ; 0
+  const SQUIRTLE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SQUIRTLE_FORMS EQU const_value ; 2
+
+; Wartortle forms
+; Numbered in parallel with Squirtle's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const WARTORTLE_PLAIN_FORM ; 0
+  const WARTORTLE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_WARTORTLE_FORMS EQU const_value ; 2
+
+; Blastoise forms
+; Numbered in parallel with Squirtle's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const BLASTOISE_PLAIN_FORM ; 0
+  const BLASTOISE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_BLASTOISE_FORMS EQU const_value ; 2
+
+; Caterpie forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const CATERPIE_PLAIN_FORM ; 0
+  const CATERPIE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_CATERPIE_FORMS EQU const_value ; 2
+
+; Metapod forms
+; Numbered in parallel with Caterpie's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const METAPOD_PLAIN_FORM ; 0
+  const METAPOD_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_METAPOD_FORMS EQU const_value ; 2
+
+; Butterfree forms
+; Numbered in parallel with Caterpie's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const BUTTERFREE_PLAIN_FORM ; 0
+  const BUTTERFREE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_BUTTERFREE_FORMS EQU const_value ; 2
+
+; Weedle forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const WEEDLE_PLAIN_FORM ; 0
+  const WEEDLE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_WEEDLE_FORMS EQU const_value ; 2
+
+; Kakuna forms
+; Numbered in parallel with Weedle's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const KAKUNA_PLAIN_FORM ; 0
+  const KAKUNA_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_KAKUNA_FORMS EQU const_value ; 2
+
+; Beedrill forms
+; Numbered in parallel with Weedle's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const BEEDRILL_PLAIN_FORM ; 0
+  const BEEDRILL_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_BEEDRILL_FORMS EQU const_value ; 2
+
+; Pidgey forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const PIDGEY_PLAIN_FORM ; 0
+  const PIDGEY_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PIDGEY_FORMS EQU const_value ; 2
+
+; Pidgeotto forms
+; Numbered in parallel with Pidgey's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const PIDGEOTTO_PLAIN_FORM ; 0
+  const PIDGEOTTO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PIDGEOTTO_FORMS EQU const_value ; 2
+
+; Pidgeot forms
+; Numbered in parallel with Pidgey's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const PIDGEOT_PLAIN_FORM ; 0
+  const PIDGEOT_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PIDGEOT_FORMS EQU const_value ; 2
+
+; Rattata forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const RATTATA_PLAIN_FORM ; 0
+  const RATTATA_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_RATTATA_FORMS EQU const_value ; 2
+
+; Raticate forms
+; Numbered in parallel with Rattata's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const RATICATE_PLAIN_FORM ; 0
+  const RATICATE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_RATICATE_FORMS EQU const_value ; 2
+
+; Spearow forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const SPEAROW_PLAIN_FORM ; 0
+  const SPEAROW_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SPEAROW_FORMS EQU const_value ; 2
+
+; Fearow forms
+; Numbered in parallel with Spearow's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const FEAROW_PLAIN_FORM ; 0
+  const FEAROW_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_FEAROW_FORMS EQU const_value ; 2
+
+; Ekans forms
+; Numbered in parallel with Arbok's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const EKANS_PLAIN_FORM ; 0
+  const EKANS_UNUSED_FORM ; 1 -- looks plain; holds the Rocket number
+  const EKANS_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_EKANS_FORMS EQU const_value ; 3
+
+; Sandshrew forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const SANDSHREW_PLAIN_FORM ; 0
+  const SANDSHREW_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SANDSHREW_FORMS EQU const_value ; 2
+
+; Sandslash forms
+; Numbered in parallel with Sandshrew's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const SANDSLASH_PLAIN_FORM ; 0
+  const SANDSLASH_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SANDSLASH_FORMS EQU const_value ; 2
+
+; Vulpix forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const VULPIX_PLAIN_FORM ; 0
+  const VULPIX_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_VULPIX_FORMS EQU const_value ; 2
+
+; Ninetales forms
+; Numbered in parallel with Vulpix's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const NINETALES_PLAIN_FORM ; 0
+  const NINETALES_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_NINETALES_FORMS EQU const_value ; 2
+
+; Oddish forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const ODDISH_PLAIN_FORM ; 0
+  const ODDISH_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ODDISH_FORMS EQU const_value ; 2
+
+; Gloom forms
+; Numbered in parallel with Oddish's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const GLOOM_PLAIN_FORM ; 0
+  const GLOOM_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_GLOOM_FORMS EQU const_value ; 2
+
+; Vileplume forms
+; Numbered in parallel with Oddish's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const VILEPLUME_PLAIN_FORM ; 0
+  const VILEPLUME_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_VILEPLUME_FORMS EQU const_value ; 2
+
+; Paras forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const PARAS_PLAIN_FORM ; 0
+  const PARAS_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PARAS_FORMS EQU const_value ; 2
+
+; Parasect forms
+; Numbered in parallel with Paras's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const PARASECT_PLAIN_FORM ; 0
+  const PARASECT_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PARASECT_FORMS EQU const_value ; 2
+
+; Diglett forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const DIGLETT_PLAIN_FORM ; 0
+  const DIGLETT_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_DIGLETT_FORMS EQU const_value ; 2
+
+; Dugtrio forms
+; Numbered in parallel with Diglett's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const DUGTRIO_PLAIN_FORM ; 0
+  const DUGTRIO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_DUGTRIO_FORMS EQU const_value ; 2
+
+; Meowth forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MEOWTH_PLAIN_FORM ; 0
+  const MEOWTH_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MEOWTH_FORMS EQU const_value ; 2
+
+; Persian forms
+; Numbered in parallel with Meowth's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const PERSIAN_PLAIN_FORM ; 0
+  const PERSIAN_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PERSIAN_FORMS EQU const_value ; 2
+
+; Mankey forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MANKEY_PLAIN_FORM ; 0
+  const MANKEY_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MANKEY_FORMS EQU const_value ; 2
+
+; Primeape forms
+; Numbered in parallel with Mankey's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const PRIMEAPE_PLAIN_FORM ; 0
+  const PRIMEAPE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PRIMEAPE_FORMS EQU const_value ; 2
+
+; Growlithe forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const GROWLITHE_PLAIN_FORM ; 0
+  const GROWLITHE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_GROWLITHE_FORMS EQU const_value ; 2
+
+; Arcanine forms
+; Numbered in parallel with Growlithe's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const ARCANINE_PLAIN_FORM ; 0
+  const ARCANINE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ARCANINE_FORMS EQU const_value ; 2
+
+; Poliwag forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const POLIWAG_PLAIN_FORM ; 0
+  const POLIWAG_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_POLIWAG_FORMS EQU const_value ; 2
+
+; Poliwhirl forms
+; Numbered in parallel with Poliwag's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const POLIWHIRL_PLAIN_FORM ; 0
+  const POLIWHIRL_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_POLIWHIRL_FORMS EQU const_value ; 2
+
+; Poliwrath forms
+; Numbered in parallel with Poliwag's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const POLIWRATH_PLAIN_FORM ; 0
+  const POLIWRATH_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_POLIWRATH_FORMS EQU const_value ; 2
+
+; Abra forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const ABRA_PLAIN_FORM ; 0
+  const ABRA_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ABRA_FORMS EQU const_value ; 2
+
+; Kadabra forms
+; Numbered in parallel with Abra's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const KADABRA_PLAIN_FORM ; 0
+  const KADABRA_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_KADABRA_FORMS EQU const_value ; 2
+
+; Alakazam forms
+; Numbered in parallel with Abra's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const ALAKAZAM_PLAIN_FORM ; 0
+  const ALAKAZAM_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ALAKAZAM_FORMS EQU const_value ; 2
+
+; Bellsprout forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const BELLSPROUT_PLAIN_FORM ; 0
+  const BELLSPROUT_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_BELLSPROUT_FORMS EQU const_value ; 2
+
+; Weepinbell forms
+; Numbered in parallel with Bellsprout's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const WEEPINBELL_PLAIN_FORM ; 0
+  const WEEPINBELL_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_WEEPINBELL_FORMS EQU const_value ; 2
+
+; Victreebel forms
+; Numbered in parallel with Bellsprout's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const VICTREEBEL_PLAIN_FORM ; 0
+  const VICTREEBEL_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_VICTREEBEL_FORMS EQU const_value ; 2
+
+; Ponyta forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const PONYTA_PLAIN_FORM ; 0
+  const PONYTA_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PONYTA_FORMS EQU const_value ; 2
+
+; Rapidash forms
+; Numbered in parallel with Ponyta's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const RAPIDASH_PLAIN_FORM ; 0
+  const RAPIDASH_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_RAPIDASH_FORMS EQU const_value ; 2
+
+; Slowpoke forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const SLOWPOKE_PLAIN_FORM ; 0
+  const SLOWPOKE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SLOWPOKE_FORMS EQU const_value ; 2
+
+; Slowbro forms
+; Numbered in parallel with Slowpoke's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const SLOWBRO_PLAIN_FORM ; 0
+  const SLOWBRO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SLOWBRO_FORMS EQU const_value ; 2
+
+; Magnemite forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MAGNEMITE_PLAIN_FORM ; 0
+  const MAGNEMITE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MAGNEMITE_FORMS EQU const_value ; 2
+
+; Magneton forms
+; Numbered in parallel with Magnemite's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const MAGNETON_PLAIN_FORM ; 0
+  const MAGNETON_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MAGNETON_FORMS EQU const_value ; 2
+
+; Doduo forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const DODUO_PLAIN_FORM ; 0
+  const DODUO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_DODUO_FORMS EQU const_value ; 2
+
+; Dodrio forms
+; Numbered in parallel with Doduo's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const DODRIO_PLAIN_FORM ; 0
+  const DODRIO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_DODRIO_FORMS EQU const_value ; 2
+
+; Seel forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const SEEL_PLAIN_FORM ; 0
+  const SEEL_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SEEL_FORMS EQU const_value ; 2
+
+; Dewgong forms
+; Numbered in parallel with Seel's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const DEWGONG_PLAIN_FORM ; 0
+  const DEWGONG_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_DEWGONG_FORMS EQU const_value ; 2
+
+; Grimer forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const GRIMER_PLAIN_FORM ; 0
+  const GRIMER_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_GRIMER_FORMS EQU const_value ; 2
+
+; Muk forms
+; Numbered in parallel with Grimer's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const MUK_PLAIN_FORM ; 0
+  const MUK_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MUK_FORMS EQU const_value ; 2
+
+; Onix forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const ONIX_PLAIN_FORM ; 0
+  const ONIX_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ONIX_FORMS EQU const_value ; 2
+
+; Drowzee forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const DROWZEE_PLAIN_FORM ; 0
+  const DROWZEE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_DROWZEE_FORMS EQU const_value ; 2
+
+; Hypno forms
+; Numbered in parallel with Drowzee's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const HYPNO_PLAIN_FORM ; 0
+  const HYPNO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_HYPNO_FORMS EQU const_value ; 2
+
+; Krabby forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const KRABBY_PLAIN_FORM ; 0
+  const KRABBY_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_KRABBY_FORMS EQU const_value ; 2
+
+; Kingler forms
+; Numbered in parallel with Krabby's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const KINGLER_PLAIN_FORM ; 0
+  const KINGLER_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_KINGLER_FORMS EQU const_value ; 2
+
+; Voltorb forms
+; Numbered in parallel with Electrode's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const VOLTORB_PLAIN_FORM ; 0
+  const VOLTORB_UNUSED_FORM ; 1 -- looks plain; holds the Rocket number
+  const VOLTORB_RB_FORM ; 2 -- its Red/Blue sprite
+DEF NUM_VOLTORB_FORMS EQU const_value ; 3
+
+; Lickitung forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const LICKITUNG_PLAIN_FORM ; 0
+  const LICKITUNG_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_LICKITUNG_FORMS EQU const_value ; 2
+
+; Chansey forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const CHANSEY_PLAIN_FORM ; 0
+  const CHANSEY_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_CHANSEY_FORMS EQU const_value ; 2
+
+; Tangela forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const TANGELA_PLAIN_FORM ; 0
+  const TANGELA_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_TANGELA_FORMS EQU const_value ; 2
+
+; Goldeen forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const GOLDEEN_PLAIN_FORM ; 0
+  const GOLDEEN_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_GOLDEEN_FORMS EQU const_value ; 2
+
+; Seaking forms
+; Numbered in parallel with Goldeen's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const SEAKING_PLAIN_FORM ; 0
+  const SEAKING_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_SEAKING_FORMS EQU const_value ; 2
+
+; Mr. Mime forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MR__MIME_PLAIN_FORM ; 0
+  const MR__MIME_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MR__MIME_FORMS EQU const_value ; 2
+
+; Tauros forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const TAUROS_PLAIN_FORM ; 0
+  const TAUROS_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_TAUROS_FORMS EQU const_value ; 2
+
+; Ditto forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const DITTO_PLAIN_FORM ; 0
+  const DITTO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_DITTO_FORMS EQU const_value ; 2
+
+; Eevee forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const EEVEE_PLAIN_FORM ; 0
+  const EEVEE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_EEVEE_FORMS EQU const_value ; 2
+
+; Vaporeon forms
+; Numbered in parallel with Eevee's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const VAPOREON_PLAIN_FORM ; 0
+  const VAPOREON_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_VAPOREON_FORMS EQU const_value ; 2
+
+; Jolteon forms
+; Numbered in parallel with Eevee's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const JOLTEON_PLAIN_FORM ; 0
+  const JOLTEON_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_JOLTEON_FORMS EQU const_value ; 2
+
+; Flareon forms
+; Numbered in parallel with Eevee's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const FLAREON_PLAIN_FORM ; 0
+  const FLAREON_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_FLAREON_FORMS EQU const_value ; 2
+
+; Porygon forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const PORYGON_PLAIN_FORM ; 0
+  const PORYGON_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_PORYGON_FORMS EQU const_value ; 2
+
+; Omanyte forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const OMANYTE_PLAIN_FORM ; 0
+  const OMANYTE_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_OMANYTE_FORMS EQU const_value ; 2
+
+; Omastar forms
+; Numbered in parallel with Omanyte's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const OMASTAR_PLAIN_FORM ; 0
+  const OMASTAR_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_OMASTAR_FORMS EQU const_value ; 2
+
+; Kabuto forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const KABUTO_PLAIN_FORM ; 0
+  const KABUTO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_KABUTO_FORMS EQU const_value ; 2
+
+; Kabutops forms
+; Numbered in parallel with Kabuto's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const KABUTOPS_PLAIN_FORM ; 0
+  const KABUTOPS_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_KABUTOPS_FORMS EQU const_value ; 2
+
+; Articuno forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const ARTICUNO_PLAIN_FORM ; 0
+  const ARTICUNO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ARTICUNO_FORMS EQU const_value ; 2
+
+; Zapdos forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const ZAPDOS_PLAIN_FORM ; 0
+  const ZAPDOS_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_ZAPDOS_FORMS EQU const_value ; 2
+
+; Moltres forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MOLTRES_PLAIN_FORM ; 0
+  const MOLTRES_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MOLTRES_FORMS EQU const_value ; 2
+
+; Mewtwo forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MEWTWO_PLAIN_FORM ; 0
+  const MEWTWO_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MEWTWO_FORMS EQU const_value ; 2
+
+; Mew forms
+  const_def 0 ; Note that forms are now 0-indexed
+  const MEW_PLAIN_FORM ; 0
+  const MEW_RB_FORM ; 1 -- its Red/Blue sprite
+DEF NUM_MEW_FORMS EQU const_value ; 2
+
+; Bellossom forms
+; Numbered in parallel with Oddish's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const BELLOSSOM_PLAIN_FORM ; 0
+  const BELLOSSOM_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_BELLOSSOM_FORMS EQU const_value ; 2
+
+; Politoed forms
+; Numbered in parallel with Poliwag's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const POLITOED_PLAIN_FORM ; 0
+  const POLITOED_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_POLITOED_FORMS EQU const_value ; 2
+
+; Slowking forms
+; Numbered in parallel with Slowpoke's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const SLOWKING_PLAIN_FORM ; 0
+  const SLOWKING_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_SLOWKING_FORMS EQU const_value ; 2
+
+; Steelix forms
+; Numbered in parallel with Onix's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const STEELIX_PLAIN_FORM ; 0
+  const STEELIX_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_STEELIX_FORMS EQU const_value ; 2
+
+; Blissey forms
+; Numbered in parallel with Chansey's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const BLISSEY_PLAIN_FORM ; 0
+  const BLISSEY_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_BLISSEY_FORMS EQU const_value ; 2
+
+; Espeon forms
+; Numbered in parallel with Eevee's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const ESPEON_PLAIN_FORM ; 0
+  const ESPEON_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_ESPEON_FORMS EQU const_value ; 2
+
+; Umbreon forms
+; Numbered in parallel with Eevee's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const UMBREON_PLAIN_FORM ; 0
+  const UMBREON_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_UMBREON_FORMS EQU const_value ; 2
+
+; Porygon2 forms
+; Numbered in parallel with Porygon's, so the form survives evolution
+  const_def 0 ; Note that forms are now 0-indexed
+  const PORYGON2_PLAIN_FORM ; 0
+  const PORYGON2_BETA_FORM ; 1 -- its Spaceworld beta sprite, numbered with the line's RB form
+DEF NUM_PORYGON2_FORMS EQU const_value ; 2
+
 	assert CLEFFA_BETA_FORM == CLEFAIRY_RB_FORM && CLEFAIRY_RB_FORM == CLEFABLE_RB_FORM, "evolution keeps the form number"
 	assert SMOOCHUM_BETA_FORM == JYNX_RB_FORM, "evolution keeps the form number"
 	assert MAGBY_BETA_FORM == MAGMAR_RB_FORM, "evolution keeps the form number"
 	assert ELEKID_BETA_FORM == ELECTABUZZ_RB_FORM, "evolution keeps the form number"
 	assert TYROGUE_BETA_FORM == HITMONLEE_RB_FORM && TYROGUE_BETA_FORM == HITMONCHAN_RB_FORM && TYROGUE_BETA_FORM == HITMONTOP_BETA_FORM, "evolution keeps the form number"
+	assert BULBASAUR_RB_FORM == IVYSAUR_RB_FORM && BULBASAUR_RB_FORM == VENUSAUR_RB_FORM, "evolution keeps the form number"
+	assert CHARMANDER_RB_FORM == CHARMELEON_RB_FORM && CHARMANDER_RB_FORM == CHARIZARD_RB_FORM, "evolution keeps the form number"
+	assert SQUIRTLE_RB_FORM == WARTORTLE_RB_FORM && SQUIRTLE_RB_FORM == BLASTOISE_RB_FORM, "evolution keeps the form number"
+	assert CATERPIE_RB_FORM == METAPOD_RB_FORM && CATERPIE_RB_FORM == BUTTERFREE_RB_FORM, "evolution keeps the form number"
+	assert WEEDLE_RB_FORM == KAKUNA_RB_FORM && WEEDLE_RB_FORM == BEEDRILL_RB_FORM, "evolution keeps the form number"
+	assert PIDGEY_RB_FORM == PIDGEOTTO_RB_FORM && PIDGEY_RB_FORM == PIDGEOT_RB_FORM, "evolution keeps the form number"
+	assert RATTATA_RB_FORM == RATICATE_RB_FORM, "evolution keeps the form number"
+	assert SPEAROW_RB_FORM == FEAROW_RB_FORM, "evolution keeps the form number"
+	assert EKANS_RB_FORM == ARBOK_RB_FORM, "evolution keeps the form number"
+	assert SANDSHREW_RB_FORM == SANDSLASH_RB_FORM, "evolution keeps the form number"
+	assert VULPIX_RB_FORM == NINETALES_RB_FORM, "evolution keeps the form number"
+	assert ODDISH_RB_FORM == GLOOM_RB_FORM && ODDISH_RB_FORM == VILEPLUME_RB_FORM && ODDISH_RB_FORM == BELLOSSOM_BETA_FORM, "evolution keeps the form number"
+	assert PARAS_RB_FORM == PARASECT_RB_FORM, "evolution keeps the form number"
+	assert DIGLETT_RB_FORM == DUGTRIO_RB_FORM, "evolution keeps the form number"
+	assert MEOWTH_RB_FORM == PERSIAN_RB_FORM, "evolution keeps the form number"
+	assert MANKEY_RB_FORM == PRIMEAPE_RB_FORM, "evolution keeps the form number"
+	assert GROWLITHE_RB_FORM == ARCANINE_RB_FORM, "evolution keeps the form number"
+	assert POLIWAG_RB_FORM == POLIWHIRL_RB_FORM && POLIWAG_RB_FORM == POLIWRATH_RB_FORM && POLIWAG_RB_FORM == POLITOED_BETA_FORM, "evolution keeps the form number"
+	assert ABRA_RB_FORM == KADABRA_RB_FORM && ABRA_RB_FORM == ALAKAZAM_RB_FORM, "evolution keeps the form number"
+	assert BELLSPROUT_RB_FORM == WEEPINBELL_RB_FORM && BELLSPROUT_RB_FORM == VICTREEBEL_RB_FORM, "evolution keeps the form number"
+	assert PONYTA_RB_FORM == RAPIDASH_RB_FORM, "evolution keeps the form number"
+	assert SLOWPOKE_RB_FORM == SLOWBRO_RB_FORM && SLOWPOKE_RB_FORM == SLOWKING_BETA_FORM, "evolution keeps the form number"
+	assert MAGNEMITE_RB_FORM == MAGNETON_RB_FORM, "evolution keeps the form number"
+	assert DODUO_RB_FORM == DODRIO_RB_FORM, "evolution keeps the form number"
+	assert SEEL_RB_FORM == DEWGONG_RB_FORM, "evolution keeps the form number"
+	assert GRIMER_RB_FORM == MUK_RB_FORM, "evolution keeps the form number"
+	assert ONIX_RB_FORM == STEELIX_BETA_FORM, "evolution keeps the form number"
+	assert DROWZEE_RB_FORM == HYPNO_RB_FORM, "evolution keeps the form number"
+	assert KRABBY_RB_FORM == KINGLER_RB_FORM, "evolution keeps the form number"
+	assert VOLTORB_RB_FORM == ELECTRODE_RB_FORM, "evolution keeps the form number"
+	assert CHANSEY_RB_FORM == BLISSEY_BETA_FORM, "evolution keeps the form number"
+	assert GOLDEEN_RB_FORM == SEAKING_RB_FORM, "evolution keeps the form number"
+	assert SCYTHER_RB_FORM == SCIZOR_BETA_FORM, "evolution keeps the form number"
+	assert EEVEE_RB_FORM == VAPOREON_RB_FORM && EEVEE_RB_FORM == JOLTEON_RB_FORM && EEVEE_RB_FORM == FLAREON_RB_FORM && EEVEE_RB_FORM == ESPEON_BETA_FORM && EEVEE_RB_FORM == UMBREON_BETA_FORM, "evolution keeps the form number"
+	assert PORYGON_RB_FORM == PORYGON2_BETA_FORM, "evolution keeps the form number"
+	assert OMANYTE_RB_FORM == OMASTAR_RB_FORM, "evolution keeps the form number"
+	assert KABUTO_RB_FORM == KABUTOPS_RB_FORM, "evolution keeps the form number"
 
 ; Egg patterns: which egg graphics an egg is drawn with, picked by the species and form inside
 ; (see SpecialEggPatterns). A pattern stands where a form number would in the EGG rows of the cosmetic

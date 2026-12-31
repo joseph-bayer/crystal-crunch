@@ -248,7 +248,7 @@ OverworldWildMonsGrass:
 	end_ow_wildmons
 
 	def_ow_wildmons ROUTE_39
-	db 1 ; how many can be out at once
+	db 2 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
 	; morn
 	ow_wildmon 34, PONYTA,     21, PLAIN_FORM, 0,                  NO_MOVE
@@ -328,7 +328,7 @@ OverworldWildMonsGrass:
 	end_ow_wildmons
 
 	def_ow_wildmons ROUTE_45
-	db 4 ; how many can be out at once
+	db 3 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
 	; morn
 	ow_wildmon 42, DONPHAN,    34, PLAIN_FORM, 0,                  NO_MOVE
@@ -938,7 +938,7 @@ OverworldWildMonsGrass:
 	end_ow_wildmons
 
 	def_ow_wildmons ROUTE_6
-	db 3 ; how many can be out at once
+	db 2 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
 	; morn
 	ow_wildmon 34, RATTATA,    13, PLAIN_FORM, 0,                  NO_MOVE
@@ -1018,7 +1018,7 @@ OverworldWildMonsGrass:
 	end_ow_wildmons
 
 	def_ow_wildmons ROUTE_10_NORTH
-	db 1 ; how many can be out at once
+	db 2 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
 	; morn
 	ow_wildmon 34, SPEAROW,    35, PLAIN_FORM, 0,                  NO_MOVE
@@ -1710,6 +1710,26 @@ OverworldWildMonsWater:
 	ow_wildmon 1,  POLIWAG,    27, PLAIN_FORM, 0,                  HAZE
 	end_ow_wildmons
 
+	def_ow_wildmons ROUTE_45
+	db 1 ; how many can be out at once
+	db 100 percent ; the chance each one shows up
+	; morn
+	ow_wildmon 59, MAGIKARP,   20, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 30, MAGIKARP,   15, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 10, MAGIKARP,    5, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 1,  MAGIKARP,   20, PLAIN_FORM, 0,                  NO_MOVE
+	; day
+	ow_wildmon 59, MAGIKARP,   20, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 30, MAGIKARP,   15, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 10, MAGIKARP,    5, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 1,  MAGIKARP,   20, PLAIN_FORM, 0,                  NO_MOVE
+	; nite
+	ow_wildmon 59, MAGIKARP,   20, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 30, MAGIKARP,   15, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 10, MAGIKARP,    5, PLAIN_FORM, 0,                  NO_MOVE
+	ow_wildmon 1,  MAGIKARP,   20, PLAIN_FORM, 0,                  NO_MOVE
+	end_ow_wildmons
+
 	def_ow_wildmons CIANWOOD_CITY
 	db 3 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
@@ -2042,7 +2062,7 @@ OverworldWildMonsWater:
 ; ==============
 
 	def_ow_wildmons ROUTE_6
-	db 1 ; how many can be out at once
+	db 2 ; how many can be out at once
 	db 100 percent ; the chance each one shows up
 	; morn
 	ow_wildmon 59, PSYDUCK,    10, PLAIN_FORM, 0,                  NO_MOVE

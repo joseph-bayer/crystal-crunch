@@ -433,6 +433,7 @@ SRAM $00
 	"Swarm State Backup"
 	"Plushes Backup"
 	"Berry Pocket Backup"
+	"Pokedex Forms 2 Backup"
 SRAM $01
 	"Save"
 	"Box Metadata"
@@ -447,6 +448,7 @@ SRAM $01
 	"Swarm State Save"
 	"Plushes Save"
 	"Berry Pocket Save"
+	"Pokedex Forms 2 Save"
 SRAM $02
 	"PokeDB Bank 1"
 SRAM $03

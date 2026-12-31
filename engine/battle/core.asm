@@ -9680,7 +9680,7 @@ CheckForMultipleWildForms:
 ; Format: species_id (word), num_forms (byte)
 WildFormTable:
 	dwb SMEARGLE,	NUM_SMEARGLE_WILD_FORMS ; 3 forms for wild encounters
-	dwb SCYTHER,	NUM_SCYTHER_FORMS       ; 3
-	dwb SCIZOR,	NUM_SCIZOR_FORMS        ; 3
-	dwb PINSIR,	NUM_PINSIR_FORMS        ; 3
+	dwb SCYTHER,	NUM_SCYTHER_WILD_FORMS  ; 3: not the RB form
+	dwb SCIZOR,	NUM_SCIZOR_WILD_FORMS   ; 3: not the beta form
+	dwb PINSIR,	NUM_PINSIR_WILD_FORMS   ; 3: not the RB form
 	dw $0000 ; end marker

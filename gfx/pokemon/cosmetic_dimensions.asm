@@ -29,3 +29,35 @@ ElekidDimensions:
 HitmonchanDimensions:
 	INCBIN "gfx/pokemon/hitmonchan/front.dimensions"	; index 0: HITMONCHAN_PLAIN
 	INCBIN "gfx/pokemon/hitmonchan_rb/front.dimensions"	; index 1: HITMONCHAN_RB
+
+RaticateDimensions:
+	INCBIN "gfx/pokemon/raticate/front.dimensions"	; index 0: RATICATE_PLAIN
+	INCBIN "gfx/pokemon/raticate_rb/front.dimensions"	; index 1: RATICATE_RB
+
+DugtrioDimensions:
+	INCBIN "gfx/pokemon/dugtrio/front.dimensions"	; index 0: DUGTRIO_PLAIN
+	INCBIN "gfx/pokemon/dugtrio_rb/front.dimensions"	; index 1: DUGTRIO_RB
+
+KadabraDimensions:
+	INCBIN "gfx/pokemon/kadabra/front.dimensions"	; index 0: KADABRA_PLAIN
+	INCBIN "gfx/pokemon/kadabra_rb/front.dimensions"	; index 1: KADABRA_RB
+
+MagnetonDimensions:
+	INCBIN "gfx/pokemon/magneton/front.dimensions"	; index 0: MAGNETON_PLAIN
+	INCBIN "gfx/pokemon/magneton_rb/front.dimensions"	; index 1: MAGNETON_RB
+
+DewgongDimensions:
+	INCBIN "gfx/pokemon/dewgong/front.dimensions"	; index 0: DEWGONG_PLAIN
+	INCBIN "gfx/pokemon/dewgong_rb/front.dimensions"	; index 1: DEWGONG_RB
+
+GrimerDimensions:
+	INCBIN "gfx/pokemon/grimer/front.dimensions"	; index 0: GRIMER_PLAIN
+	INCBIN "gfx/pokemon/grimer_rb/front.dimensions"	; index 1: GRIMER_RB
+
+ChanseyDimensions:
+	INCBIN "gfx/pokemon/chansey/front.dimensions"	; index 0: CHANSEY_PLAIN
+	INCBIN "gfx/pokemon/chansey_rb/front.dimensions"	; index 1: CHANSEY_RB
+
+BellossomDimensions:
+	INCBIN "gfx/pokemon/bellossom/front.dimensions"	; index 0: BELLOSSOM_PLAIN
+	INCBIN "gfx/pokemon/bellossom_beta/front.dimensions"	; index 1: BELLOSSOM_BETA

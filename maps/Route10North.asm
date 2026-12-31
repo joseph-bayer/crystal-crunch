@@ -1,6 +1,7 @@
 	object_const_def
 	const ROUTE10NORTH_ZAPDOS
 	const ROUTE10NORTH_WILD_MON_1
+	const ROUTE10NORTH_WILD_MON_2
 
 Route10North_MapScripts:
 	def_scene_scripts
@@ -76,3 +77,4 @@ Route10North_MapEvents:
 ; rolled mon, not by a flag.
 	object_event  4, 11, SPRITE_OW_MON_1, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route10NorthZapdosScript, EVENT_ROUTE_10_NORTH_ZAPDOS
 	object_event 11, 10, SPRITE_OW_MON_2, SPRITEMOVEDATA_WANDER_NOCLIP, 2, 2, -1, -1, 0, OBJECTTYPE_WILDMON, 0, ObjectEvent, -1
+	object_event 14, 11, SPRITE_OW_MON_3, SPRITEMOVEDATA_WANDER_NOCLIP, 2, 2, -1, -1, 0, OBJECTTYPE_WILDMON, 0, ObjectEvent, -1

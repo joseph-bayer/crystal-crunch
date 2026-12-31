@@ -1268,14 +1268,17 @@ DailySwarmBroadcast::
 	and a
 	jr nz, .rolled
 
-; Every studied row is equally likely. Count the ones on offer, pick a number below that, then
-; walk the rows again to find it.
-	lb bc, FIRST_STUDIED_SWARM, 0 ; b = the row, c = how many are on offer
+; A bag of marbles: each studied row on offer puts in marbles by its kind (.Marbles). Count the
+; marbles, draw a number below that, then walk the rows again taking marbles off until it lands.
+	lb bc, FIRST_STUDIED_SWARM, 0 ; b = the row, c = how many marbles are in the bag
 .count
 	ld a, b
 	call .IsOnOffer
 	jr nc, .count_next
-	inc c
+	ld a, b
+	call .Marbles
+	add c
+	ld c, a
 .count_next
 	inc b
 	ld a, b
@@ -1292,10 +1295,13 @@ DailySwarmBroadcast::
 	ld a, b
 	call .IsOnOffer
 	jr nc, .pick_next
+	ld a, b
+	call .Marbles
+	ld e, a
 	ld a, c
-	and a
-	jr z, .picked
-	dec c
+	sub e
+	jr c, .picked
+	ld c, a
 .pick_next
 	inc b
 	jr .pick
@@ -1325,6 +1331,24 @@ DailySwarmBroadcast::
 	ld c, [hl]
 	farcall GetMapNameWithFloor
 	scf
+	ret
+
+.Marbles:
+; in: a = a SWARM_* id
+; out: a = how many marbles it puts in the bag. Preserves bc.
+	call GetSwarmRow
+	ld de, 2 + 1 + 2
+	add hl, de ; past the species, form and map, to the terrain
+	ld a, [hl]
+	assert SWARM_ROCKET_F == 7
+	add a
+	ld a, SWARM_ROCKET_MARBLES
+	ret c
+	assert SWARM_ALT_SHINY_F == 6
+	bit SWARM_ALT_SHINY_F, [hl]
+	ld a, SWARM_ALT_SHINY_MARBLES
+	ret nz
+	ld a, SWARM_MARBLES
 	ret
 
 .IsOnOffer:
@@ -1838,8 +1862,8 @@ LoadBackupSwarmState::
 	ld hl, sBackupSwarmStateMagic
 _LoadSwarmState:
 ; a = the copy's SRAM bank, hl = its magic. A copy without the magic or with a bad checksum is a
-; save from before the swarms had a block of their own: they come across from wPlayerData's old
-; bytes, which the caller has just loaded.
+; save from before the swarm rows last changed, or before the swarms had a block of their own: its
+; swarm ids name other rows, so it loads with no swarms.
 	call OpenSRAM
 	ld a, [hli]
 	cp LOW(SWARM_STATE_SAVE_MAGIC)
@@ -1865,21 +1889,8 @@ _LoadSwarmState:
 	pop hl
 .old_save
 	call CloseSRAM
-; The old save's three active swarms, its one pick as the day's, and its two days of history as
-; the most recent. The fourth slot, the evening pick and the rest of the history start empty.
-	assert V1_MAX_ACTIVE_SWARMS <= MAX_ACTIVE_SWARMS && V1_SWARM_HISTORY <= NUM_SWARM_HISTORY
 	call ClearSwarmState
-	ld hl, wV1ActiveSwarms
-	ld de, wActiveSwarms
-	ld bc, V1_MAX_ACTIVE_SWARMS
-	rst CopyBytes
-	ld a, [wV1DailySwarm]
-	ld [wDailySwarms + SWARM_PICK_DAY], a
-	ld hl, wV1SwarmHistory
-	ld de, wSwarmHistory
-	ld bc, V1_SWARM_HISTORY
-	rst CopyBytes
-; The old bytes are spare from here on.
+; An older save's old bytes are spare.
 	assert wV1DailySwarm == wV1ActiveSwarms + V1_MAX_ACTIVE_SWARMS && \
 		wV1SwarmHistory == wV1DailySwarm + 1
 	ld hl, wV1ActiveSwarms

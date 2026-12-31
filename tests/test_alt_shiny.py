@@ -128,7 +128,7 @@ def test_radio_reports_only_the_alt_shiny_swarm_as_oddly_colored(game):
 		game.poke("wSwarmRadioPick", pick)
 		game.poke("wDailySwarms", 0, 1 - pick) # the other pick says nothing about this one
 		for name in ("SWARM_SCYTHER_ALT_SHINY", "SWARM_DRATINI_ALT_SHINY", "SWARM_MAGIKARP_ALT_SHINY",
-				"SWARM_MARILL_ALT_SHINY", "SWARM_WEEDLE_ALT_SHINY", "SWARM_GOLBAT_ROCKET", "SWARM_DUNSPARCE"):
+				"SWARM_MARILL_ALT_SHINY", "SWARM_GOLBAT_ROCKET", "SWARM_DUNSPARCE"):
 			game.poke("wDailySwarms", ids[name], pick)
 			alt = bool(A.call(game, "IsDailySwarmAltShiny")["f"] & CARRY)
 			rocket = bool(A.call(game, "IsDailySwarmRocket")["f"] & CARRY)
@@ -157,17 +157,14 @@ def test_every_alt_shiny_swarm_has_an_alternate():
 	text = (A.constants.ROOT / "data" / "pokemon" / "alt_shiny_palettes.asm").read_text(encoding="utf-8")
 	alternates = set(re.findall(r"^\tdw (\w+)", text, re.M))
 	swarmed = [species for species, _, terrain, _ in swarm_rows() if "SWARM_ALT_SHINY" in terrain]
-	assert "WEEDLE" in swarmed
+	assert sorted(swarmed) == ["DRATINI", "MAGIKARP", "MARILL", "SCYTHER"]
 	assert [s for s in swarmed if s not in alternates] == []
 
 
-def test_weedle_swarm_row():
-	"""Route 30, ungated, appended after every older row since a swarm's id is what the save holds."""
-	ids = swarm_ids()
-	assert ids["SWARM_WEEDLE_ALT_SHINY"] == 26
-	text = (A.constants.ROOT / "data" / "wild" / "swarms.asm").read_text(encoding="utf-8")
-	row = re.search(r"^\tswarm_def WEEDLE,(.*)$", text, re.M).group(1)
-	assert [arg.strip() for arg in row.split(",")] == ["PLAIN_FORM", "ROUTE_30", "SWARM_GRASS | SWARM_ALT_SHINY"]
+def test_the_weedle_swarm_is_gone():
+	"""The alternate-shiny Weedle swarm on Route 30 was cut, row and id both."""
+	assert "SWARM_WEEDLE_ALT_SHINY" not in swarm_ids()
+	assert [row for row in swarm_rows() if row[0] == "WEEDLE"] == []
 
 
 def test_wanderer_reads_its_own_swarms_row(game):

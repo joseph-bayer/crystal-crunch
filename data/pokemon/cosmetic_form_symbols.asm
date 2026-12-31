@@ -8,34 +8,34 @@
 	dw 0					; NULL
 CosmeticFormSymbols::
 	table_width 2
-	dw 0					; BULBASAUR (01)
-	dw 0					; IVYSAUR (02)
-	dw 0					; VENUSAUR (03)
-	dw 0					; CHARMANDER (04)
+	dw BulbasaurFormSymbols		; BULBASAUR (01)
+	dw IvysaurFormSymbols		; IVYSAUR (02)
+	dw VenusaurFormSymbols		; VENUSAUR (03)
+	dw CharmanderFormSymbols		; CHARMANDER (04)
 	dw CharmeleonFormSymbols		; CHARMELEON (05)
 	dw CharizardFormSymbols			; CHARIZARD (06)
-	dw 0					; SQUIRTLE (07)
-	dw 0					; WARTORTLE (08)
-	dw 0					; BLASTOISE (09)
-	dw 0					; CATERPIE (0a)
-	dw 0					; METAPOD (0b)
-	dw 0					; BUTTERFREE (0c)
-	dw 0					; WEEDLE (0d)
-	dw 0					; KAKUNA (0e)
-	dw 0					; BEEDRILL (0f)
-	dw 0					; PIDGEY (10)
-	dw 0					; PIDGEOTTO (11)
-	dw 0					; PIDGEOT (12)
-	dw 0					; RATTATA (13)
-	dw 0					; RATICATE (14)
-	dw 0					; SPEAROW (15)
-	dw 0					; FEAROW (16)
-	dw 0					; EKANS (17)
+	dw SquirtleFormSymbols		; SQUIRTLE (07)
+	dw WartortleFormSymbols		; WARTORTLE (08)
+	dw BlastoiseFormSymbols		; BLASTOISE (09)
+	dw CaterpieFormSymbols		; CATERPIE (0a)
+	dw MetapodFormSymbols		; METAPOD (0b)
+	dw ButterfreeFormSymbols		; BUTTERFREE (0c)
+	dw WeedleFormSymbols		; WEEDLE (0d)
+	dw KakunaFormSymbols		; KAKUNA (0e)
+	dw BeedrillFormSymbols		; BEEDRILL (0f)
+	dw PidgeyFormSymbols		; PIDGEY (10)
+	dw PidgeottoFormSymbols		; PIDGEOTTO (11)
+	dw PidgeotFormSymbols		; PIDGEOT (12)
+	dw RattataFormSymbols		; RATTATA (13)
+	dw RaticateFormSymbols		; RATICATE (14)
+	dw SpearowFormSymbols		; SPEAROW (15)
+	dw FearowFormSymbols		; FEAROW (16)
+	dw EkansFormSymbols		; EKANS (17)
 	dw ArbokFormSymbols		; ARBOK (18)
 	dw PikachuFormSymbols			; PIKACHU (19)
 	dw RaichuFormSymbols			; RAICHU (1a)
-	dw 0					; SANDSHREW (1b)
-	dw 0					; SANDSLASH (1c)
+	dw SandshrewFormSymbols		; SANDSHREW (1b)
+	dw SandslashFormSymbols		; SANDSLASH (1c)
 	dw NidoranFFormSymbols			; NIDORAN_F (1d)
 	dw NidorinaFormSymbols			; NIDORINA (1e)
 	dw NidoqueenFormSymbols			; NIDOQUEEN (1f)
@@ -44,70 +44,70 @@ CosmeticFormSymbols::
 	dw NidokingFormSymbols			; NIDOKING (22)
 	dw ClefairyFormSymbols					; CLEFAIRY (23)
 	dw ClefableFormSymbols					; CLEFABLE (24)
-	dw 0					; VULPIX (25)
-	dw 0					; NINETALES (26)
+	dw VulpixFormSymbols		; VULPIX (25)
+	dw NinetalesFormSymbols		; NINETALES (26)
 	dw JigglypuffFormSymbols			; JIGGLYPUFF (27)
 	dw WigglytuffFormSymbols			; WIGGLYTUFF (28)
 	dw ZubatFormSymbols			; ZUBAT (29)
 	dw GolbatFormSymbols			; GOLBAT (2a)
-	dw 0					; ODDISH (2b)
-	dw 0					; GLOOM (2c)
-	dw 0					; VILEPLUME (2d)
-	dw 0					; PARAS (2e)
-	dw 0					; PARASECT (2f)
+	dw OddishFormSymbols		; ODDISH (2b)
+	dw GloomFormSymbols		; GLOOM (2c)
+	dw VileplumeFormSymbols		; VILEPLUME (2d)
+	dw ParasFormSymbols		; PARAS (2e)
+	dw ParasectFormSymbols		; PARASECT (2f)
 	dw VenonatFormSymbols		; VENONAT (30)
 	dw VenomothFormSymbols		; VENOMOTH (31)
-	dw 0					; DIGLETT (32)
-	dw 0					; DUGTRIO (33)
-	dw 0					; MEOWTH (34)
-	dw 0					; PERSIAN (35)
+	dw DiglettFormSymbols		; DIGLETT (32)
+	dw DugtrioFormSymbols		; DUGTRIO (33)
+	dw MeowthFormSymbols		; MEOWTH (34)
+	dw PersianFormSymbols		; PERSIAN (35)
 	dw PsyduckFormSymbols			; PSYDUCK (36)
 	dw GolduckFormSymbols			; GOLDUCK (37)
-	dw 0					; MANKEY (38)
-	dw 0					; PRIMEAPE (39)
-	dw 0					; GROWLITHE (3a)
-	dw 0					; ARCANINE (3b)
-	dw 0					; POLIWAG (3c)
-	dw 0					; POLIWHIRL (3d)
-	dw 0					; POLIWRATH (3e)
-	dw 0					; ABRA (3f)
-	dw 0					; KADABRA (40)
-	dw 0					; ALAKAZAM (41)
+	dw MankeyFormSymbols		; MANKEY (38)
+	dw PrimeapeFormSymbols		; PRIMEAPE (39)
+	dw GrowlitheFormSymbols		; GROWLITHE (3a)
+	dw ArcanineFormSymbols		; ARCANINE (3b)
+	dw PoliwagFormSymbols		; POLIWAG (3c)
+	dw PoliwhirlFormSymbols		; POLIWHIRL (3d)
+	dw PoliwrathFormSymbols		; POLIWRATH (3e)
+	dw AbraFormSymbols		; ABRA (3f)
+	dw KadabraFormSymbols		; KADABRA (40)
+	dw AlakazamFormSymbols		; ALAKAZAM (41)
 	dw MachopFormSymbols			; MACHOP (42)
 	dw MachokeFormSymbols			; MACHOKE (43)
 	dw MachampFormSymbols			; MACHAMP (44)
-	dw 0					; BELLSPROUT (45)
-	dw 0					; WEEPINBELL (46)
-	dw 0					; VICTREEBEL (47)
+	dw BellsproutFormSymbols		; BELLSPROUT (45)
+	dw WeepinbellFormSymbols		; WEEPINBELL (46)
+	dw VictreebelFormSymbols		; VICTREEBEL (47)
 	dw TentacoolFormSymbols			; TENTACOOL (48)
 	dw TentacruelFormSymbols			; TENTACRUEL (49)
 	dw GeodudeFormSymbols			; GEODUDE (4a)
 	dw GravelerFormSymbols			; GRAVELER (4b)
 	dw GolemFormSymbols			; GOLEM (4c)
-	dw 0					; PONYTA (4d)
-	dw 0					; RAPIDASH (4e)
-	dw 0					; SLOWPOKE (4f)
-	dw 0					; SLOWBRO (50)
-	dw 0					; MAGNEMITE (51)
-	dw 0					; MAGNETON (52)
+	dw PonytaFormSymbols		; PONYTA (4d)
+	dw RapidashFormSymbols		; RAPIDASH (4e)
+	dw SlowpokeFormSymbols		; SLOWPOKE (4f)
+	dw SlowbroFormSymbols		; SLOWBRO (50)
+	dw MagnemiteFormSymbols		; MAGNEMITE (51)
+	dw MagnetonFormSymbols		; MAGNETON (52)
 	dw FarfetchDFormSymbols	; FARFETCHD (53)
-	dw 0					; DODUO (54)
-	dw 0					; DODRIO (55)
-	dw 0					; SEEL (56)
-	dw 0					; DEWGONG (57)
-	dw 0					; GRIMER (58)
-	dw 0					; MUK (59)
+	dw DoduoFormSymbols		; DODUO (54)
+	dw DodrioFormSymbols		; DODRIO (55)
+	dw SeelFormSymbols		; SEEL (56)
+	dw DewgongFormSymbols		; DEWGONG (57)
+	dw GrimerFormSymbols		; GRIMER (58)
+	dw MukFormSymbols		; MUK (59)
 	dw ShellderFormSymbols			; SHELLDER (5a)
 	dw CloysterFormSymbols			; CLOYSTER (5b)
 	dw GastlyFormSymbols			; GASTLY (5c)
 	dw HaunterFormSymbols			; HAUNTER (5d)
 	dw GengarFormSymbols			; GENGAR (5e)
-	dw 0					; ONIX (5f)
-	dw 0					; DROWZEE (60)
-	dw 0					; HYPNO (61)
-	dw 0					; KRABBY (62)
-	dw 0					; KINGLER (63)
-	dw 0					; VOLTORB (64)
+	dw OnixFormSymbols		; ONIX (5f)
+	dw DrowzeeFormSymbols		; DROWZEE (60)
+	dw HypnoFormSymbols		; HYPNO (61)
+	dw KrabbyFormSymbols		; KRABBY (62)
+	dw KinglerFormSymbols		; KINGLER (63)
+	dw VoltorbFormSymbols		; VOLTORB (64)
 	dw ElectrodeFormSymbols			; ELECTRODE (65)
 	dw ExeggcuteFormSymbols	; EXEGGCUTE (66)
 	dw ExeggutorFormSymbols	; EXEGGUTOR (67)
@@ -115,50 +115,50 @@ CosmeticFormSymbols::
 	dw MarowakFormSymbols		; MAROWAK (69)
 	dw HitmonleeFormSymbols					; HITMONLEE (6a)
 	dw HitmonchanFormSymbols					; HITMONCHAN (6b)
-	dw 0					; LICKITUNG (6c)
+	dw LickitungFormSymbols		; LICKITUNG (6c)
 	dw KoffingFormSymbols			; KOFFING (6d)
 	dw WeezingFormSymbols			; WEEZING (6e)
 	dw RhyhornFormSymbols		; RHYHORN (6f)
 	dw RhydonFormSymbols		; RHYDON (70)
-	dw 0					; CHANSEY (71)
-	dw 0					; TANGELA (72)
+	dw ChanseyFormSymbols		; CHANSEY (71)
+	dw TangelaFormSymbols		; TANGELA (72)
 	dw KangaskhanFormSymbols	; KANGASKHAN (73)
 	dw HorseaFormSymbols			; HORSEA (74)
 	dw SeadraFormSymbols			; SEADRA (75)
-	dw 0					; GOLDEEN (76)
-	dw 0					; SEAKING (77)
+	dw GoldeenFormSymbols		; GOLDEEN (76)
+	dw SeakingFormSymbols		; SEAKING (77)
 	dw StaryuFormSymbols			; STARYU (78)
 	dw StarmieFormSymbols			; STARMIE (79)
-	dw 0					; MR__MIME (7a)
-	dw 0					; SCYTHER (7b)
+	dw MrMimeFormSymbols		; MR__MIME (7a)
+	dw ScytherFormSymbols		; SCYTHER (7b)
 	dw JynxFormSymbols					; JYNX (7c)
 	dw ElectabuzzFormSymbols					; ELECTABUZZ (7d)
 	dw MagmarFormSymbols					; MAGMAR (7e)
-	dw 0					; PINSIR (7f)
-	dw 0					; TAUROS (80)
+	dw PinsirFormSymbols		; PINSIR (7f)
+	dw TaurosFormSymbols		; TAUROS (80)
 	dw MagikarpFormSymbols			; MAGIKARP (81)
 	dw GyaradosFormSymbols			; GYARADOS (82)
 	dw LaprasFormSymbols		; LAPRAS (83)
-	dw 0					; DITTO (84)
-	dw 0					; EEVEE (85)
-	dw 0					; VAPOREON (86)
-	dw 0					; JOLTEON (87)
-	dw 0					; FLAREON (88)
-	dw 0					; PORYGON (89)
-	dw 0					; OMANYTE (8a)
-	dw 0					; OMASTAR (8b)
-	dw 0					; KABUTO (8c)
-	dw 0					; KABUTOPS (8d)
+	dw DittoFormSymbols		; DITTO (84)
+	dw EeveeFormSymbols		; EEVEE (85)
+	dw VaporeonFormSymbols		; VAPOREON (86)
+	dw JolteonFormSymbols		; JOLTEON (87)
+	dw FlareonFormSymbols		; FLAREON (88)
+	dw PorygonFormSymbols		; PORYGON (89)
+	dw OmanyteFormSymbols		; OMANYTE (8a)
+	dw OmastarFormSymbols		; OMASTAR (8b)
+	dw KabutoFormSymbols		; KABUTO (8c)
+	dw KabutopsFormSymbols		; KABUTOPS (8d)
 	dw AerodactylFormSymbols			; AERODACTYL (8e)
-	dw 0					; SNORLAX (8f)
-	dw 0					; ARTICUNO (90)
-	dw 0					; ZAPDOS (91)
-	dw 0					; MOLTRES (92)
+	dw SnorlaxFormSymbols		; SNORLAX (8f)
+	dw ArticunoFormSymbols		; ARTICUNO (90)
+	dw ZapdosFormSymbols		; ZAPDOS (91)
+	dw MoltresFormSymbols		; MOLTRES (92)
 	dw DratiniFormSymbols		; DRATINI (93)
 	dw DragonairFormSymbols	; DRAGONAIR (94)
 	dw DragoniteFormSymbols	; DRAGONITE (95)
-	dw 0					; MEWTWO (96)
-	dw 0					; MEW (97)
+	dw MewtwoFormSymbols		; MEWTWO (96)
+	dw MewFormSymbols		; MEW (97)
 	dw 0					; CHIKORITA (98)
 	dw 0					; BAYLEEF (99)
 	dw 0					; MEGANIUM (9a)
@@ -189,11 +189,11 @@ CosmeticFormSymbols::
 	dw 0					; MAREEP (b3)
 	dw 0					; FLAAFFY (b4)
 	dw 0					; AMPHAROS (b5)
-	dw 0					; BELLOSSOM (b6)
+	dw BellossomFormSymbols		; BELLOSSOM (b6)
 	dw 0					; MARILL (b7)
 	dw 0					; AZUMARILL (b8)
 	dw 0					; SUDOWOODO (b9)
-	dw 0					; POLITOED (ba)
+	dw PolitoedFormSymbols		; POLITOED (ba)
 	dw 0					; HOPPIP (bb)
 	dw 0					; SKIPLOOM (bc)
 	dw 0					; JUMPLUFF (bd)
@@ -203,10 +203,10 @@ CosmeticFormSymbols::
 	dw 0					; YANMA (c1)
 	dw 0					; WOOPER (c2)
 	dw 0					; QUAGSIRE (c3)
-	dw 0					; ESPEON (c4)
-	dw 0					; UMBREON (c5)
+	dw EspeonFormSymbols		; ESPEON (c4)
+	dw UmbreonFormSymbols		; UMBREON (c5)
 	dw 0					; MURKROW (c6)
-	dw 0					; SLOWKING (c7)
+	dw SlowkingFormSymbols		; SLOWKING (c7)
 	dw 0					; MISDREAVUS (c8)
 	dw 0					; UNOWN (c9)
 	dw 0					; WOBBUFFET (ca)
@@ -215,11 +215,11 @@ CosmeticFormSymbols::
 	dw 0					; FORRETRESS (cd)
 	dw 0					; DUNSPARCE (ce)
 	dw 0					; GLIGAR (cf)
-	dw 0					; STEELIX (d0)
+	dw SteelixFormSymbols		; STEELIX (d0)
 	dw 0					; SNUBBULL (d1)
 	dw 0					; GRANBULL (d2)
 	dw 0					; QWILFISH (d3)
-	dw 0					; SCIZOR (d4)
+	dw ScizorFormSymbols		; SCIZOR (d4)
 	dw 0					; SHUCKLE (d5)
 	dw 0					; HERACROSS (d6)
 	dw 0					; SNEASEL (d7)
@@ -240,7 +240,7 @@ CosmeticFormSymbols::
 	dw KingdraFormSymbols			; KINGDRA (e6)
 	dw 0					; PHANPY (e7)
 	dw 0					; DONPHAN (e8)
-	dw 0					; PORYGON2 (e9)
+	dw Porygon2FormSymbols		; PORYGON2 (e9)
 	dw 0					; STANTLER (ea)
 	dw 0					; SMEARGLE (eb)
 	dw TyrogueFormSymbols					; TYROGUE (ec)
@@ -249,7 +249,7 @@ CosmeticFormSymbols::
 	dw ElekidFormSymbols					; ELEKID (ef)
 	dw MagbyFormSymbols					; MAGBY (f0)
 	dw 0					; MILTANK (f1)
-	dw 0					; BLISSEY (f2)
+	dw BlisseyFormSymbols		; BLISSEY (f2)
 	dw 0					; RAIKOU (f3)
 	dw 0					; ENTEI (f4)
 	dw 0					; SUICUNE (f5)
@@ -278,12 +278,14 @@ CharmeleonFormSymbols:
 	table_width 1
 	db 0
 	db "<ROCKET_LOGO>"
+	db "<CARTRIDGE>"
 	assert_table_length NUM_CHARMELEON_FORMS
 
 CharizardFormSymbols:
 	table_width 1
 	db 0
 	db "<ROCKET_LOGO>"
+	db "<CARTRIDGE>"
 	assert_table_length NUM_CHARIZARD_FORMS
 
 WeezingFormSymbols:
@@ -304,12 +306,14 @@ ElectrodeFormSymbols:
 	table_width 1
 	db 0
 	db "<ROCKET_LOGO>"
+	db "<CARTRIDGE>"
 	assert_table_length NUM_ELECTRODE_FORMS
 
 ArbokFormSymbols:
 	table_width 1
 	db 0
 	db "<ROCKET_LOGO>"
+	db "<CARTRIDGE>"
 	assert_table_length NUM_ARBOK_FORMS
 
 GolbatFormSymbols:
@@ -706,3 +710,607 @@ HitmontopFormSymbols:
 	db 0
 	db "<CARTRIDGE>"
 	assert_table_length NUM_HITMONTOP_FORMS
+
+BulbasaurFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_BULBASAUR_FORMS
+
+IvysaurFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_IVYSAUR_FORMS
+
+VenusaurFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_VENUSAUR_FORMS
+
+CharmanderFormSymbols:
+	table_width 1
+	db 0
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_CHARMANDER_FORMS
+
+SquirtleFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SQUIRTLE_FORMS
+
+WartortleFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_WARTORTLE_FORMS
+
+BlastoiseFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_BLASTOISE_FORMS
+
+CaterpieFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_CATERPIE_FORMS
+
+MetapodFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_METAPOD_FORMS
+
+ButterfreeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_BUTTERFREE_FORMS
+
+WeedleFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_WEEDLE_FORMS
+
+KakunaFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_KAKUNA_FORMS
+
+BeedrillFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_BEEDRILL_FORMS
+
+PidgeyFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PIDGEY_FORMS
+
+PidgeottoFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PIDGEOTTO_FORMS
+
+PidgeotFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PIDGEOT_FORMS
+
+RattataFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_RATTATA_FORMS
+
+RaticateFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_RATICATE_FORMS
+
+SpearowFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SPEAROW_FORMS
+
+FearowFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_FEAROW_FORMS
+
+EkansFormSymbols:
+	table_width 1
+	db 0
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_EKANS_FORMS
+
+SandshrewFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SANDSHREW_FORMS
+
+SandslashFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SANDSLASH_FORMS
+
+VulpixFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_VULPIX_FORMS
+
+NinetalesFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_NINETALES_FORMS
+
+OddishFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ODDISH_FORMS
+
+GloomFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_GLOOM_FORMS
+
+VileplumeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_VILEPLUME_FORMS
+
+ParasFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PARAS_FORMS
+
+ParasectFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PARASECT_FORMS
+
+DiglettFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_DIGLETT_FORMS
+
+DugtrioFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_DUGTRIO_FORMS
+
+MeowthFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MEOWTH_FORMS
+
+PersianFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PERSIAN_FORMS
+
+MankeyFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MANKEY_FORMS
+
+PrimeapeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PRIMEAPE_FORMS
+
+GrowlitheFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_GROWLITHE_FORMS
+
+ArcanineFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ARCANINE_FORMS
+
+PoliwagFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_POLIWAG_FORMS
+
+PoliwhirlFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_POLIWHIRL_FORMS
+
+PoliwrathFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_POLIWRATH_FORMS
+
+AbraFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ABRA_FORMS
+
+KadabraFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_KADABRA_FORMS
+
+AlakazamFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ALAKAZAM_FORMS
+
+BellsproutFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_BELLSPROUT_FORMS
+
+WeepinbellFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_WEEPINBELL_FORMS
+
+VictreebelFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_VICTREEBEL_FORMS
+
+PonytaFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PONYTA_FORMS
+
+RapidashFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_RAPIDASH_FORMS
+
+SlowpokeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SLOWPOKE_FORMS
+
+SlowbroFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SLOWBRO_FORMS
+
+MagnemiteFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MAGNEMITE_FORMS
+
+MagnetonFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MAGNETON_FORMS
+
+DoduoFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_DODUO_FORMS
+
+DodrioFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_DODRIO_FORMS
+
+SeelFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SEEL_FORMS
+
+DewgongFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_DEWGONG_FORMS
+
+GrimerFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_GRIMER_FORMS
+
+MukFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MUK_FORMS
+
+OnixFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ONIX_FORMS
+
+DrowzeeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_DROWZEE_FORMS
+
+HypnoFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_HYPNO_FORMS
+
+KrabbyFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_KRABBY_FORMS
+
+KinglerFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_KINGLER_FORMS
+
+VoltorbFormSymbols:
+	table_width 1
+	db 0
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_VOLTORB_FORMS
+
+LickitungFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_LICKITUNG_FORMS
+
+ChanseyFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_CHANSEY_FORMS
+
+TangelaFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_TANGELA_FORMS
+
+GoldeenFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_GOLDEEN_FORMS
+
+SeakingFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SEAKING_FORMS
+
+MrMimeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MR__MIME_FORMS
+
+ScytherFormSymbols:
+	table_width 1
+	db 0
+	db 0
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SCYTHER_FORMS
+
+PinsirFormSymbols:
+	table_width 1
+	db 0
+	db 0
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PINSIR_FORMS
+
+TaurosFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_TAUROS_FORMS
+
+DittoFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_DITTO_FORMS
+
+EeveeFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_EEVEE_FORMS
+
+VaporeonFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_VAPOREON_FORMS
+
+JolteonFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_JOLTEON_FORMS
+
+FlareonFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_FLAREON_FORMS
+
+PorygonFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PORYGON_FORMS
+
+OmanyteFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_OMANYTE_FORMS
+
+OmastarFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_OMASTAR_FORMS
+
+KabutoFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_KABUTO_FORMS
+
+KabutopsFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_KABUTOPS_FORMS
+
+SnorlaxFormSymbols:
+	table_width 1
+	db 0
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SNORLAX_FORMS
+
+ArticunoFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ARTICUNO_FORMS
+
+ZapdosFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ZAPDOS_FORMS
+
+MoltresFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MOLTRES_FORMS
+
+MewtwoFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MEWTWO_FORMS
+
+MewFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_MEW_FORMS
+
+BellossomFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_BELLOSSOM_FORMS
+
+PolitoedFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_POLITOED_FORMS
+
+SlowkingFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SLOWKING_FORMS
+
+SteelixFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_STEELIX_FORMS
+
+ScizorFormSymbols:
+	table_width 1
+	db 0
+	db 0
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_SCIZOR_FORMS
+
+BlisseyFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_BLISSEY_FORMS
+
+EspeonFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_ESPEON_FORMS
+
+UmbreonFormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_UMBREON_FORMS
+
+Porygon2FormSymbols:
+	table_width 1
+	db 0
+	db "<CARTRIDGE>"
+	assert_table_length NUM_PORYGON2_FORMS

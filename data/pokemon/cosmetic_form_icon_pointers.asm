@@ -278,6 +278,7 @@ SnorlaxIconPointers:
 	table_width 2, SnorlaxIconPointers
 	dw SnorlaxPlainIcon
 	dw SnorlaxApricornIcon
+	dw SnorlaxPlainIcon ; uses the species icon
 	assert_table_length NUM_SNORLAX_FORMS
 
 IgglybuffIconPointers:

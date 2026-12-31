@@ -887,11 +887,29 @@ GetMonAnimPointer:
 	ld a, c
 	ld [wPokeAnimPointerBank], a
 	call GetFarWord
+	ld a, h
+	or l
+	jr z, .form_uses_species
 	ld a, l
 	ld [wPokeAnimPointerAddr], a
 	ld a, h
 	ld [wPokeAnimPointerAddr + 1], a
 	ret
+
+.form_uses_species
+; A 0 row in a form's table: the form animates like the species
+	ld c, BANK(AnimationPointers) ; aka BANK(AnimationIdlePointers)
+	ld hl, AnimationPointers - 2
+	ld de, AnimationIdlePointers - 2
+	ld a, [wPokeAnimIdleFlag]
+	and a
+	jr nz, .species_idle
+	ld d, h
+	ld e, l
+.species_idle
+	ld a, [wPokeAnimSpecies]
+	call GetPokemonIndexFromID
+	jr .got_index
 
 .egg
 	ld hl, EggAnimation
@@ -1018,11 +1036,32 @@ GetMonFramesPointer:
 	ld a, c
 .no_bank
 	call GetFarWord
+	ld a, h
+	or l
+	jr z, .form_uses_species
+.got_frames_addr
 	ld a, l
 	ld [wPokeAnimFramesAddr], a
 	ld a, h
 	ld [wPokeAnimFramesAddr + 1], a
 	ret
+
+.form_uses_species
+; A 0 row in a form's table: the form uses the species' frames
+	ld a, [wPokeAnimSpecies]
+	call GetPokemonIndexFromID
+	ld b, h
+	ld c, l
+	ld hl, FramesPointers - 3
+	ld a, 3 ; FramesPointers tables are 3 bytes per row
+	rst AddNTimes
+	ld a, BANK(FramesPointers)
+	call GetFarByte
+	ld [wPokeAnimFramesBank], a
+	inc hl
+	ld a, BANK(FramesPointers)
+	call GetFarWord
+	jr .got_frames_addr
 
 .egg
 ; Every egg pattern runs the egg's animation script, but over its own frames.
@@ -1093,11 +1132,28 @@ GetMonBitmaskPointer:
 	add hl, de
 	ld a, [wPokeAnimBitmaskBank]
 	call GetFarWord
+	ld a, h
+	or l
+	jr z, .form_uses_species
+.got_bitmask_addr
 	ld a, l
 	ld [wPokeAnimBitmaskAddr], a
 	ld a, h
 	ld [wPokeAnimBitmaskAddr + 1], a
 	ret
+
+.form_uses_species
+; A 0 row in a form's table: the form uses the species' bitmasks
+	ld a, BANK(BitmasksPointers)
+	ld [wPokeAnimBitmaskBank], a
+	ld a, [wPokeAnimSpecies]
+	call GetPokemonIndexFromID
+	add hl, hl
+	ld de, BitmasksPointers - 2
+	add hl, de
+	ld a, BANK(BitmasksPointers)
+	call GetFarWord
+	jr .got_bitmask_addr
 
 .egg
 ; Every egg pattern runs the egg's animation script, but with its own bitmasks.

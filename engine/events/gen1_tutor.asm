@@ -356,6 +356,15 @@ Gen1TutorRelatives:
 	dw MAGBY,     MAGMAR
 	dw TYROGUE,   HITMONLEE  ; Hitmonlee's and Hitmonchan's lists are the same
 	dw HITMONTOP, HITMONLEE
+	dw BELLOSSOM, GLOOM
+	dw POLITOED,  POLIWHIRL
+	dw SLOWKING,  SLOWPOKE
+	dw STEELIX,   ONIX
+	dw SCIZOR,    SCYTHER
+	dw BLISSEY,   CHANSEY
+	dw ESPEON,    EEVEE
+	dw UMBREON,   EEVEE
+	dw PORYGON2,  PORYGON
 	dw 0 ; end
 
 GetGen1TutorMoveIndex:

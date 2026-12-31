@@ -43,6 +43,14 @@ SECTION "Cosmetic Form Palette Pointers", ROMX
 INCLUDE "data/pokemon/cosmetic_form_palette_pointers.asm"
 
 
+SECTION "Cosmetic Form Palettes", ROMX
+
+; Every per-form table the master table points to. GetMonNormalOrShinyPalettePointer copies the
+; row in use to wFormColors, so nothing reads them in place.
+CosmeticFormPalettes::
+INCLUDE "data/pokemon/cosmetic_palettes.asm"
+
+
 SECTION "bank3", ROMX
 
 INCLUDE "engine/events/checktime.asm"
@@ -568,6 +576,11 @@ INCLUDE "engine/debug/badge_case.asm"
 SECTION "Overworld Mons", ROMX
 
 INCLUDE "engine/overworld/overworld_mons.asm"
+
+
+SECTION "Remembered Shinies Saving", ROMX
+
+INCLUDE "engine/overworld/remembered_shinies_save.asm"
 
 
 SECTION "bank41", ROMX

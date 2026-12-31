@@ -208,8 +208,8 @@ SWARMS = {
 
 def test_the_new_swarms_come_after_the_old_ones():
 	ids = swarm_ids()
-	assert sorted(ids[name] for name in SWARMS) == list(range(34, 41))
-	assert max(ids.values()) == 40
+	first = ids["SWARM_EXEGGCUTE_RB"] + 1
+	assert sorted(ids[name] for name in SWARMS) == list(range(first, first + len(SWARMS)))
 
 
 def test_each_swarm_row_is_its_species_on_its_map():
@@ -229,7 +229,8 @@ def test_the_swarms_wait_for_the_elite_four(game):
 
 def test_the_pokedex_rows_come_last():
 	"""New form flags go at the end, so a save's earlier flags stay put."""
-	rows = re.findall(r"^\tdex_form_flags (\w+),\s*(\d+),\s*(\d+)", data.read("engine/pokedex/dex_forms.asm"), re.M)
+	rows = re.findall(r"^\tdex_form_flags (\w+),\s*(\d+),\s*(\d+)",
+		data.read("engine/pokedex/dex_forms.asm").split("\nDexFormFlagRows2:")[0], re.M)
 	species = ["CLEFFA", "CLEFAIRY", "CLEFABLE", "SMOOCHUM", "JYNX", "ELEKID", "ELECTABUZZ", "MAGBY", "MAGMAR",
 		"TYROGUE", "HITMONLEE", "HITMONCHAN", "HITMONTOP"]
 	assert rows[-14:] == [("TOGETIC", "1", "1")] + [(name, "1", "1") for name in species]

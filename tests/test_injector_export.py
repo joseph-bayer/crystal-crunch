@@ -54,7 +54,7 @@ def test_each_species_has_only_its_own_forms():
 	Charmeleon's, giving Charmeleon all 26 letters as forms."""
 	text = (constants.ROOT / "constants" / "pokemon_constants.asm").read_text(encoding="utf-8")
 	forms = species_forms(text)
-	assert forms["CHARMELEON"] == ["CHARMELEON_PLAIN_FORM", "CHARMELEON_ROCKET_FORM"]
+	assert forms["CHARMELEON"] == ["CHARMELEON_PLAIN_FORM", "CHARMELEON_ROCKET_FORM", "CHARMELEON_RB_FORM"]
 	assert len(forms["UNOWN"]) == 26 and forms["UNOWN"][0] == "UNOWN_A"
 	for species, names in forms.items():
 		if species != "UNOWN":

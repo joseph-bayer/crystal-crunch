@@ -84,7 +84,7 @@ def swarm_lookup(game, map_name, terrain):
 @pytest.mark.parametrize("swarm, map_name, alt, perks", [
 	("SWARM_SCYTHER_ALT_SHINY", "NATIONAL_PARK", True, 0),
 	("SWARM_GOLBAT_ROCKET", "ROUTE_42", False, OW_PERK_ROCKET),
-	("SWARM_GEODUDE_RB", "ROCK_TUNNEL_1F", False, 0),
+	("SWARM_DIGLETT_RB", "DIGLETTS_CAVE", False, 0),
 ])
 def test_wandering_roll_reads_its_own_rows_terrain(game, swarm, map_name, alt, perks):
 	"""GetSwarmSpeciesForMap takes the alternate-shiny and Rocket bits from the swarm's own row (it
@@ -124,10 +124,10 @@ def test_grass_marks_only_a_rocket_swarms_mon(game):
 		assert game.peek("wTempWildMonRocket") == (ROCKET_MON_SWARM if is_golbat else 0)
 	assert met[True] and met[False], met
 
-	group, number = constants.maps()["ROCK_TUNNEL_1F"]
+	group, number = constants.maps()["DIGLETTS_CAVE"]
 	game.poke("wMapGroup", group)
 	game.poke("wMapNumber", number)
-	run_swarm(game, "SWARM_GEODUDE_RB")
+	run_swarm(game, "SWARM_DIGLETT_RB")
 	for seed in SEEDS:
 		game.seed_random(seed)
 		call(game, "ChooseWildEncounter")

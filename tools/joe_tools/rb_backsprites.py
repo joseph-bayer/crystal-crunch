@@ -20,6 +20,7 @@ from PIL import Image
 # pokered file names that don't match ours once the _rb is dropped
 POKERED_NAMES = {
 	"farfetch_d": "farfetchd",
+	"mr__mime": "mr.mime",
 	"nidoran_f": "nidoranf",
 	"nidoran_m": "nidoranm",
 }
