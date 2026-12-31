@@ -256,14 +256,14 @@ To add a pattern, worked for Elekid:
 
 | What | Where |
 |---|---|
-| The art | `gfx/pokemon/egg_<species>/front.png`, the egg's 40x120 three-frame layout, plus a hand-written `shiny.pal`. No back sprite, no `anim.asm`: every pattern runs the egg's animation scripts |
+| The art | `gfx/pokemon/egg_<species>/front.png`, the egg's 40x120 three-frame layout. No back sprite, no `anim.asm`: every pattern runs the egg's animation scripts |
 | Makefile | two lines, like the egg's, so the front takes its colors from its own `front.gbcpal` |
 | The icon | `gfx/icons/egg_<species>.png`, 16x32, four greys, `INCBIN` in `gfx/cosmetic_icons.asm` |
 | The constant | `EGG_<SPECIES>_PATTERN` after the others in `constants/pokemon_constants.asm`; `NUM_EGG_PATTERNS` follows |
 | Which eggs | a `dw SPECIES` / `db FORM, EGG_<SPECIES>_PATTERN` row in `SpecialEggPatterns` (`engine/pokemon/egg_draw_form.asm`). The first matching row wins; `EGG_PATTERN_ANY_FORM` matches every form, so a row for one form goes above the species' catch-all (an Elekid-patterned Togepi draws as an Elekid egg) |
 | Pic | `INCBIN` in a `Pics N` section, then a row in `EggPicPointers` (`data/pokemon/cosmetic_form_pic_pointers.asm`), `dbw -1, -1` for the back |
 | Icon | a row in `EggIconPointers` (`data/pokemon/cosmetic_form_icon_pointers.asm`) |
-| Palettes | a row in `EggPalettes` (`data/pokemon/cosmetic_palettes.asm`): its `front.gbcpal` and `shiny.pal` |
+| Palettes | a row in `EggPalettes` (`data/pokemon/cosmetic_palettes.asm`): its `front.gbcpal`, then the species' own `gfx/pokemon/<species>/shiny.pal`, so a shiny egg is in its Pokémon's shiny colors |
 | Frames and bitmask | `INCLUDE` the generated `frames.asm` in `gfx/pokemon/johto_frames.asm` and `bitmask.asm` in `gfx/pokemon/bitmasks.asm`, then rows in `EggFramesPointers` and `EggBitmasksPointers` (`engine/gfx/pic_animation.asm`) |
 
 Every per-pattern table asserts `NUM_EGG_PATTERNS`, so a missed one fails the build. The `EGG` rows of

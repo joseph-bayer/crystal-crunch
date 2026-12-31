@@ -4,14 +4,26 @@
 
 EggPalettes:
 ; indexed by egg pattern (EGG_*_PATTERN), not by form. Eggs have no back sprite, so the normal
-; colors come from front.gbcpal.
+; colors come from front.gbcpal. A pattern's shiny colors are its species' own.
 	table_width COLOR_SIZE * 2 * 2
 INCBIN	"gfx/pokemon/egg/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/egg/shiny.pal"
 INCBIN	"gfx/pokemon/egg_elekid/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/egg_elekid/shiny.pal"
 INCBIN	"gfx/pokemon/egg_togepi/front.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/egg_togepi/shiny.pal"
+INCLUDE "gfx/pokemon/togepi/shiny.pal"
+INCBIN	"gfx/pokemon/egg_pichu/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/pichu/shiny.pal"
+INCBIN	"gfx/pokemon/egg_cleffa/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/cleffa/shiny.pal"
+INCBIN	"gfx/pokemon/egg_igglybuff/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/igglybuff/shiny.pal"
+INCBIN	"gfx/pokemon/egg_smoochum/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/smoochum/shiny.pal"
+INCBIN	"gfx/pokemon/egg_magby/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/magby/shiny.pal"
+INCBIN	"gfx/pokemon/egg_tyrogue/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/tyrogue/shiny.pal"
 	assert_table_length NUM_EGG_PATTERNS
 
 PikachuPalettes:

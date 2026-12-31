@@ -304,4 +304,5 @@ IconPaletteOrderForms:
 	dwbb ARBOK, ARBOK_ROCKET_FORM, 0
 	dwbb MACHOKE, MACHOKE_RB_FORM, 0
 	dwbb EGG, EGG_TOGEPI_PATTERN, ICON_PAL_OFFWHITE ; an egg's "form" here is its pattern
+	dwbb EGG, EGG_CLEFFA_PATTERN, ICON_PAL_SWAP | ICON_PAL_OFFWHITE ; its pink, on white
 	dw 0 ; terminator -- add entries above this line

@@ -361,6 +361,12 @@ EggIconPointers:
 	dw EggPlainIcon
 	dw EggElekidIcon
 	dw EggTogepiIcon
+	dw EggPichuIcon
+	dw EggCleffaIcon
+	dw EggIgglybuffIcon
+	dw EggSmoochumIcon
+	dw EggMagbyIcon
+	dw EggTyrogueIcon
 	assert_table_length NUM_EGG_PATTERNS
 
 UnownIconPointers:

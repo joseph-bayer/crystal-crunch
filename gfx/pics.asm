@@ -858,6 +858,12 @@ ExeggcuteRBBackpic:  INCBIN "gfx/pokemon/exeggcute_rb/back.2bpp.lz"
 SECTION "Pics 24", ROMX
 
 EggTogepiPic:           	INCBIN "gfx/pokemon/egg_togepi/front.animated.2bpp.lz"
+EggPichuPic:            	INCBIN "gfx/pokemon/egg_pichu/front.animated.2bpp.lz"
+EggCleffaPic:           	INCBIN "gfx/pokemon/egg_cleffa/front.animated.2bpp.lz"
+EggIgglybuffPic:        	INCBIN "gfx/pokemon/egg_igglybuff/front.animated.2bpp.lz"
+EggSmoochumPic:         	INCBIN "gfx/pokemon/egg_smoochum/front.animated.2bpp.lz"
+EggMagbyPic:            	INCBIN "gfx/pokemon/egg_magby/front.animated.2bpp.lz"
+EggTyroguePic:          	INCBIN "gfx/pokemon/egg_tyrogue/front.animated.2bpp.lz"
 
 ; The Red/Blue Dratini line
 DratiniRBFrontpic: INCBIN "gfx/pokemon/dratini_rb/front.animated.2bpp.lz"

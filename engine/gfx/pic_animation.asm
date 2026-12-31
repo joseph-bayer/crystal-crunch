@@ -1085,6 +1085,12 @@ EggFramesPointers:
 	dba EggFrames
 	dba EggElekidFrames
 	dba EggTogepiFrames
+	dba EggPichuFrames
+	dba EggCleffaFrames
+	dba EggIgglybuffFrames
+	dba EggSmoochumFrames
+	dba EggMagbyFrames
+	dba EggTyrogueFrames
 	assert_table_length NUM_EGG_PATTERNS
 
 GetMonBitmaskPointer:
@@ -1177,6 +1183,12 @@ EggBitmasksPointers:
 	dba EggBitmasks
 	dba EggElekidBitmasks
 	dba EggTogepiBitmasks
+	dba EggPichuBitmasks
+	dba EggCleffaBitmasks
+	dba EggIgglybuffBitmasks
+	dba EggSmoochumBitmasks
+	dba EggMagbyBitmasks
+	dba EggTyrogueBitmasks
 	assert_table_length NUM_EGG_PATTERNS
 
 PokeAnim_GetSpeciesOrMonWithForm:

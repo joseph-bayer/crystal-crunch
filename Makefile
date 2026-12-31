@@ -239,6 +239,20 @@ gfx/pokemon/egg_elekid/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
 gfx/pokemon/egg_togepi/front.2bpp: gfx/pokemon/egg_togepi/front.png gfx/pokemon/egg_togepi/front.gbcpal
 gfx/pokemon/egg_togepi/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
 
+# Nor do the patterns of the Odd Egg's babies
+gfx/pokemon/egg_pichu/front.2bpp: gfx/pokemon/egg_pichu/front.png gfx/pokemon/egg_pichu/front.gbcpal
+gfx/pokemon/egg_pichu/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
+gfx/pokemon/egg_cleffa/front.2bpp: gfx/pokemon/egg_cleffa/front.png gfx/pokemon/egg_cleffa/front.gbcpal
+gfx/pokemon/egg_cleffa/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
+gfx/pokemon/egg_igglybuff/front.2bpp: gfx/pokemon/egg_igglybuff/front.png gfx/pokemon/egg_igglybuff/front.gbcpal
+gfx/pokemon/egg_igglybuff/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
+gfx/pokemon/egg_smoochum/front.2bpp: gfx/pokemon/egg_smoochum/front.png gfx/pokemon/egg_smoochum/front.gbcpal
+gfx/pokemon/egg_smoochum/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
+gfx/pokemon/egg_magby/front.2bpp: gfx/pokemon/egg_magby/front.png gfx/pokemon/egg_magby/front.gbcpal
+gfx/pokemon/egg_magby/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
+gfx/pokemon/egg_tyrogue/front.2bpp: gfx/pokemon/egg_tyrogue/front.png gfx/pokemon/egg_tyrogue/front.gbcpal
+gfx/pokemon/egg_tyrogue/front.2bpp: rgbgfx += --colors gbc:$(word 2,$^)
+
 # Apricorn Snorlax has its own colours but no back sprite, so its palette comes from the front alone
 gfx/pokemon/snorlax_apricorn/normal.gbcpal: gfx/pokemon/snorlax_apricorn/front.gbcpal
 	tools/gbcpal $(tools/gbcpal) $@ $^

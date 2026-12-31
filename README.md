@@ -387,7 +387,7 @@ Red/Blue and beta forms play like they came from Red and Blue - one special stat
 - Fewer step cycles required to hatch eggs.
 - Updated "hatching soon" and egg animation logic to scale down with the lower overall cycles.
 - Eggs have blue spots when shiny.
-- Eggs that will hatch into Elekid or Togepi have their own pattern.
+- Eggs that contain Pokemon that hatch from the Odd Egg and Togepi have their own pattern.
 - The Day-Care Man stands outside the fence when an egg is ready.
 - Hatched Pokémon show a Poké Ball as the ball they were caught in.
 - Updated the Route 34 map to remove the grass patch in the egg hatching path.
@@ -627,7 +627,7 @@ Ported from or based on [Sour Crystal](https://github.com/SoupPotato/sourcrystal
 - **MauveSea**
   - Giovanni's trainer sprite
 - **piaCRT**
-  - Togepi egg sprite
+  - Togepi, Pichu, Cleffa, Igglybuff, Smoochum and Magby egg sprites
 - **[Nayru62](https://github.com/Nayru62)**
   - Pokédex tab, page number and symbol tiles, and the Pokégear's time of day icons, from Nayru's Pokédex
 - **[Polished Crystal](https://github.com/Rangi42/polishedcrystal)**

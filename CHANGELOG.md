@@ -8,6 +8,8 @@
 - **They grow up into Red/Blue forms**: beta Cleffa into RB Clefairy and Clefable, Smoochum into RB Jynx, Elekid into RB Electabuzz, Magby into RB Magmar, and Tyrogue into RB Hitmonlee, RB Hitmonchan or a beta Hitmontop. Like every Red/Blue and beta Pokémon, they have one Special stat and no gender, and the Pewter Museum's tutor teaches them.
 - **They breed true**: each Red/Blue form, and beta Hitmontop, produces its line's beta baby.
 - **Kanto's trainers use them**: Lt. Surge's Electabuzz, Sabrina's Jynx, Blaine's Magmar and the other Kanto trainers' Clefairy, Jynx, Electabuzz and Magmar are Red/Blue forms now, in the Open League too.
+- **New egg patterns**: Pichu, Cleffa, Igglybuff, Smoochum, Magby and Tyrogue eggs have their own patterns, as Elekid and Togepi eggs do, wherever the egg came from. Eggs you already have get them too. Sprites by piaCRT, except Tyrogue's.
+- **Shiny Togepi eggs** are in shiny Togepi's yellow and blue now.
 
 ### Red/Blue forms for the whole 151
 - **Every one of the original 151 has a Red/Blue form now**, and the Gen 2 evolutions of the new lines have their beta look from the Spaceworld '97 demo: Bellossom, Politoed, Slowking, Steelix, Scizor, Blissey, Espeon, Umbreon and Porygon2. A Red/Blue Pokémon keeps its form when it evolves, so a Sun Stone turns an RB Gloom into a beta Bellossom. Like every Red/Blue and beta Pokémon they have one Special stat and no gender, their babies keep the form, and the Pewter Museum's tutor teaches them.

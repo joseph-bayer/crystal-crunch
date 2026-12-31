@@ -50,7 +50,13 @@ TogeticElekidIcon:: INCBIN "gfx/icons/togetic_elekid.2bpp"
 
 EggPlainIcon::  INCBIN "gfx/icons/egg.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md
 EggElekidIcon:: INCBIN "gfx/icons/egg_elekid.2bpp"
-EggTogepiIcon:: INCBIN "gfx/icons/egg_togepi.2bpp" ; for now a copy of the Elekid egg's
+EggTogepiIcon:: INCBIN "gfx/icons/egg_togepi.2bpp"
+EggPichuIcon::     INCBIN "gfx/icons/egg_pichu.2bpp"
+EggCleffaIcon::    INCBIN "gfx/icons/egg_cleffa.2bpp"
+EggIgglybuffIcon:: INCBIN "gfx/icons/egg_igglybuff.2bpp"
+EggSmoochumIcon::  INCBIN "gfx/icons/egg_smoochum.2bpp"
+EggMagbyIcon::     INCBIN "gfx/icons/egg_magby.2bpp"
+EggTyrogueIcon::   INCBIN "gfx/icons/egg_tyrogue.2bpp"
 
 ; The Odd Egg's beta babies and their Red/Blue evolutions
 CleffaPlainIcon:: INCBIN "gfx/icons/cleffa.2bpp" ; a copy in this bank; see adding_cosmetic_forms.md

@@ -1548,5 +1548,11 @@ DEF NUM_PORYGON2_FORMS EQU const_value ; 2
   const EGG_PLAIN_PATTERN  ; 0
   const EGG_ELEKID_PATTERN ; 1
   const EGG_TOGEPI_PATTERN ; 2
-DEF NUM_EGG_PATTERNS EQU const_value ; 3
+  const EGG_PICHU_PATTERN  ; 3
+  const EGG_CLEFFA_PATTERN ; 4
+  const EGG_IGGLYBUFF_PATTERN; 5
+  const EGG_SMOOCHUM_PATTERN; 6
+  const EGG_MAGBY_PATTERN  ; 7
+  const EGG_TYROGUE_PATTERN; 8
+DEF NUM_EGG_PATTERNS EQU const_value ; 9
 DEF EGG_PATTERN_ANY_FORM EQU $ff ; a SpecialEggPatterns row for every form of its species
